@@ -1,0 +1,122 @@
+[
+  {
+    "seed_key": "dotnet-missing-using-mvc",
+    "entry_type": "mistake",
+    "module_id": "s1-dotnet-ado",
+    "language_tag": "C# / ASP.NET Core MVC",
+    "title": "نسيان استيراد Microsoft.AspNetCore.Mvc في الكنترولر",
+    "wrong_or_question": "كتابة `public class TodoController : Controller` بدون `using Microsoft.AspNetCore.Mvc;`، مما يمنع المترجم من التعرف على `Controller` و `IActionResult`.",
+    "fix_or_answer": "إضافة `using Microsoft.AspNetCore.Mvc;` في أعلى كل ملف Controller و Filter.",
+    "prevention_rule": "عند إنشاء أي ملف Controller أو Filter جديد، ابدأ دائماً بـ `using Microsoft.AspNetCore.Mvc;` ثم `namespace mymvcapp.Controllers;`."
+  },
+  {
+    "seed_key": "dotnet-namespace-singular-controller",
+    "entry_type": "mistake",
+    "module_id": "s1-dotnet-ado",
+    "language_tag": "C# Namespaces",
+    "title": "خطأ CS0118 بسبب كتابة namespace mymvcapp.Controller (بالمفرد)",
+    "wrong_or_question": "كتابة `namespace mymvcapp.Controller;` بدون حرف `s`، مما جعل المترجم يظن أن `Controller` في `: Controller` هو اسم الـ namespace وليس الكلاس الأم (`CS0118: 'Controller' est un espace de noms mais est utilisé comme un type`).",
+    "fix_or_answer": "استخدام صيغة الجمع دائماً المطابقة لاسم المجلد: `namespace mymvcapp.Controllers;`.",
+    "prevention_rule": "اسم الـ namespace في C# يجب أن يطابق اسم المجلد بالجمع (`Controllers`, `Models`, `Filters`) حتى لا يتصادم مع اسم الكلاس الأم `Controller`."
+  },
+  {
+    "seed_key": "dotnet-two-namespaces-instead-of-using",
+    "entry_type": "mistake",
+    "module_id": "s1-dotnet-ado",
+    "language_tag": "C# Namespaces",
+    "title": "كتابة namespace ثانٍ بدل using عند استيراد الفلاتر",
+    "wrong_or_question": "كتابة `namespace mymvcapp.Filters;` تحت `namespace mymvcapp.Controllers;` داخل `TodoController.cs` عند محاولة استخدام `[AuthFilter]`.",
+    "fix_or_answer": "استيراد الفلاتر يتم عبر `using mymvcapp.Filters;` في الأعلى، وليس بتعريف `namespace` جديد.",
+    "prevention_rule": "قاعدة ذهبية: لكل ملف `namespace` واحد فقط يعرّف مكانه؛ أما استدعاء ملفات من مجلدات أخرى فيكون دائماً بـ `using`."
+  },
+  {
+    "seed_key": "dotnet-action-name-vs-default-route",
+    "entry_type": "mistake",
+    "module_id": "s1-dotnet-ado",
+    "language_tag": "ASP.NET Core Routing",
+    "title": "تسمية الـ Action الافتراضي باسم غير Index يُرجع 404",
+    "wrong_or_question": "تسمية الدالة `Todo()` وملف العرض `Views/Todo/Todo.cshtml` بينما نمط التوجيه في `Program.cs` هو `{controller=Home}/{action=Index}/{id?}`، فزيارة `/Todo` ترجع 404.",
+    "fix_or_answer": "تسمية الدالة الافتراضية `Index()` وملفها `Views/Todo/Index.cshtml` (أو الدخول عبر `/Todo/Todo`).",
+    "prevention_rule": "الـ Action الرئيسي لأي Controller يجب أن يُسمى `Index()` وملف العرض الخاص به `Index.cshtml` ليفتح مباشرة على `/اسم_الكنترولر`."
+  },
+  {
+    "seed_key": "dotnet-razor-form-typos-and-path",
+    "entry_type": "mistake",
+    "module_id": "s1-dotnet-ado",
+    "language_tag": "Razor / HTML Forms",
+    "title": "أخطاء الفورم في Razor (وسم form، مسار الـ View، وخاصية name)",
+    "wrong_or_question": "1) كتابة `<from methode=\"post\">` (خطأ `RZ1034`).\n2) وضع `Login.cshtml` داخل `Views/Todo/` بدل `Views/Users/`.\n3) نسيان `name=\"login\"` و `name=\"password\"` داخل `<input>`، فتصل القيم للكنترولر `null`.",
+    "fix_or_answer": "استخدام `<form method=\"post\">`، وضع الملف في `Views/Users/Login.cshtml`، وإعطاء كل `<input>` خاصية `name` مطابقة تماماً لاسم بارامتر الـ Action.",
+    "prevention_rule": "تحقق دائماً من ثلاثية الفورم: المسار الصحيح (`Views/<Controller>/<Action>.cshtml`)، التهجئة (`<form method=\"post\">`)، ومطابقة `name` لأسماء بارامترات دالة `[HttpPost]`."
+  },
+  {
+    "seed_key": "dotnet-session-redirect-typos",
+    "entry_type": "mistake",
+    "module_id": "s1-dotnet-ado",
+    "language_tag": "ASP.NET Core Session & Redirect",
+    "title": "أخطاء Session و RedirectToAction في UsersController",
+    "wrong_or_question": "حفظ الدخول في `ViewBag` بدل `Session`، خطأ إملائي `RedirectToAcyion`، نسيان `;` بعد `HttpContext.Session.Clear()`، وعكس ترتيب المعاملات في `RedirectToAction(\"Index\", \"Login\")`.",
+    "fix_or_answer": "استخدام `HttpContext.Session.SetString(\"login\", login);`، وتصحيح التوجيه إلى `RedirectToAction(\"Login\", \"Users\")`.",
+    "prevention_rule": "تذكّر ترتيب `RedirectToAction`: أولاً اسم الـ **Action** ثم اسم الـ **Controller** — `(Action, Controller)` — و`ViewBag` يموت بنهاية الطلب بينما `Session` يبقى عبر الصفحات."
+  },
+  {
+    "seed_key": "maven-pom-xml-structure",
+    "entry_type": "mistake",
+    "module_id": "s1-devops-usine",
+    "language_tag": "Maven XML / pom.xml",
+    "title": "أخطاء بنية XML في pom.xml (الوسم الجذري والجمع مقابل المفرد)",
+    "wrong_or_question": "نسيان `<project xmlns=\"...\">...</project>` و`<modelVersion>4.0.0</modelVersion>`، وضع إعدادات المترجم خارج `<properties>`، كتابة الإضافات كنص، والخلط بين حاوية الجمع (`<dependencies>`, `<plugins>`) وعنصر المفرد (`<dependency>`, `<plugin>`).",
+    "fix_or_answer": "وضع حاوية جمع واحدة `<dependencies>` بداخلها عدة `<dependency>`، وحاوية `<plugins>` واحدة بداخلها عدة `<plugin>` داخل `<build>`، مع إغلاق `</project>` في النهاية.",
+    "prevention_rule": "قاعدة XML في Maven: **الجمع يحيط بالمفرد** (`<dependencies>` ← `<dependency>`، و`<plugins>` ← `<plugin>`)، واختبر ملفك فوراً بـ `mvn validate`."
+  },
+  {
+    "seed_key": "dotnet-new-mvc-command",
+    "entry_type": "question",
+    "module_id": "s1-dotnet-ado",
+    "language_tag": ".NET CLI",
+    "title": "ما هو أمر إنشاء وتشغيل تطبيق ASP.NET Core MVC جديد؟",
+    "wrong_or_question": "la commande pour créer une nouvelle application MVC dotnet",
+    "fix_or_answer": "```powershell\ndotnet new mvc -n MonAppMvc\ncd MonAppMvc\ndotnet watch run\n```\n(`dotnet run` للتشغيل العادي، و`dotnet watch run` لإعادة التشغيل التلقائي عند الحفظ).",
+    "prevention_rule": "استخدم `dotnet watch run` أثناء التطوير لتجنب إيقاف وإعادة تشغيل التطبيق يدوياً في كل تعديل."
+  },
+  {
+    "seed_key": "dotnet-filters-problems-solved",
+    "entry_type": "question",
+    "module_id": "s1-dotnet-ado",
+    "language_tag": "ASP.NET Core Filters",
+    "title": "لماذا استبدلنا الوراثة بـ Action Filters في TP Todos؟",
+    "wrong_or_question": "ما هي المشاكل التي واجهناها في TP Todos وكيف حلّتها الـ Action Filters؟",
+    "fix_or_answer": "1. **التكرار (Copier-Coller):** حذفنا `if (Session == null)` من 7 دوال.\n2. **مبدأ SOLID (O):** لا يجوز تعديل الكلاس الأم `Controller`.\n3. **إيقاف التدفق:** `OnActionExecuting` نوعها `void` و`Response.Redirect` لا توقف التنفيذ، فاستخدمنا `context.Result = new RedirectToActionResult(...)`.\n4. **التعميم الإجباري:** الفلتر يوضع على الكنترولر أو على Action محدد.\n5. **انعدام الوراثة المتعددة في C#:** بدل الوراثة من 3 كلاسات، نضع `[AuthFilter]` و`[ThemeFilter]` و`[LogFilter]` معاً فوق الكنترولر.",
+    "prevention_rule": "كل منطق عرضي يتكرر قبل أو بعد الـ Actions (مصادقة، ثيم، تسجيل Logs) يُعالج بـ `ActionFilterAttribute` ويوقف التنفيذ عبر `context.Result`."
+  },
+  {
+    "seed_key": "maven-lifecycle-and-mvnw",
+    "entry_type": "question",
+    "module_id": "s1-devops-usine",
+    "language_tag": "Maven Lifecycle",
+    "title": "الفرق بين mvn validate / compile / test / package و mvnw",
+    "wrong_or_question": "ما الفرق بين `mvn validate` و`mvn compile` و`mvn test` و`mvn package` وما هو `mvnw`؟",
+    "fix_or_answer": "مراحل Maven تراكمية بالترتيب:\n- `validate`: يفحص `pom.xml` وهيكل المشروع فقط.\n- `compile`: يترجم `src/main/java` إلى `target/classes`.\n- `test`: يترجم ثم يشغّل اختبارات `src/test/java`.\n- `package`: ينفّذ `test` ثم يبني الـ `.jar` في `target/` (ويتوقف لو فشل أي اختبار).\n- `mvnw` (**Maven Wrapper**): سكربت يثبّت نفس إصدار Maven لكل الفريق وCI/CD.",
+    "prevention_rule": "في الامتحان: تشغيل `mvn package` ينفّذ `validate` و`compile` و`test` تلقائياً قبله؛ وإذا فشل `test` لا يُنشأ الـ JAR."
+  },
+  {
+    "seed_key": "maven-scopes-and-shade-goal",
+    "entry_type": "question",
+    "module_id": "s1-devops-usine",
+    "language_tag": "Maven Scopes & Shade",
+    "title": "ما معنى <scope> والهدف الأساسي من TP_MAVEN_SCOPE؟",
+    "wrong_or_question": "ما هو `<scope>` وما الغرض الأساسي من تمرين `TP_MAVEN_SCOPE`؟",
+    "fix_or_answer": "`<scope>` يحدد ظهور المكتبة في مسارات **Compile / Runtime / Test** والحزم النهائي:\n- `compile`: في الكود الرئيسي والتشغيل والاختبار (`commons-codec`).\n- `runtime`: في التشغيل والاختبار فقط (`h2` لأن الكود يستخدم `java.sql.DriverManager` فقط).\n- `test`: في الاختبارات فقط ولا تُحزم في الإنتاج (`junit-jupiter`).\n- `provided`: للترجمة والاختبار ويوفرها السيرفر عند التشغيل.\nوالـ **Fat JAR (`maven-shade-plugin`)** يدمج `compile + runtime` مع `Main-Class` و`META-INF/services` ليعمل بـ `java -jar` بدون تضمين `test`.",
+    "prevention_rule": "اختر أضيق `<scope>` ممكن: إذا لم تكتب `import` للمكتبة في `src/main/java` (مثل JDBC Driver)، فمكانها `runtime` وليس `compile`."
+  },
+  {
+    "seed_key": "msbuild-file-locked-msb3027",
+    "entry_type": "observation",
+    "module_id": "s1-dotnet-ado",
+    "language_tag": "MSBuild / Windows",
+    "title": "خطأ قفل الملف MSB3027 / MSB3021 أثناء dotnet build",
+    "wrong_or_question": "فشل `dotnet build` برسالة `The process cannot access the file 'mymvcapp.exe' / 'mymvcapp.dll' because it is being used by another process`.",
+    "fix_or_answer": "التطبيق كان لا يزال مشغّلاً في نافذة طرفية سابقة (`dotnet run`). أوقف العملية المفتوحة بـ `Ctrl+C` قبل إعادة البناء أو استخدم `dotnet watch run`.",
+    "prevention_rule": "على Windows، أي عملية `dotnet run` مفتوحة تقفل `.exe` و`.dll` وتمنع البناء الجديد حتى توقفها بـ `Ctrl+C`."
+  }
+]

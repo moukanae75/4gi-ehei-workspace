@@ -1,0 +1,15 @@
+@model mymvcapp.Models.Todo
+@{
+    ViewData["Title"] = "Détails du Todo";
+}
+
+<div class="card col-md-6">
+    <div class="card-body">
+        <h3 class="card-title">@Model.Libelle</h3>
+        <p class="card-text">@Model.Description</p>
+        <p><strong>Date limite :</strong> @Model.DateLimite.ToString("yyyy-MM-dd")</p>
+        <p><strong>Statut :</strong> <span class="badge bg-info text-dark">@Model.Statut</span></p>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Modifier</a>
+        <a asp-action="Index" class="btn btn-secondary">Retour à la liste</a>
+    </div>
+</div>

@@ -1,0 +1,18 @@
+# Configuration Prometheus Starter (TP Monitoring Prometheus + Grafana)
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'Node_Exporter'
+    scrape_interval: 5s
+    static_configs:
+      # TODO : Remplacer par l'adresse IP du serveur Linux exécutant Node Exporter sur le port 9100
+      - targets: ['127.0.0.1:9100']
+
+# Étapes suivantes dans Grafana (port 3000) :
+# 1. Ajouter Prometheus (http://localhost:9090) comme Data Source
+# 2. Importer le Dashboard Grafana.com ID : 14513

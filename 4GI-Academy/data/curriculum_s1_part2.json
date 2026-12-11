@@ -1,0 +1,2749 @@
+{
+  "s1-tech-ia": {
+    "module_id": "s1-tech-ia",
+    "overview_ar": "مادة **تقنيات الذكاء الاصطناعي** (الأستاذ حمزة شهابي - M. Hamza Chehabi) تغطي المسار العملي والرياضي لتعلم الآلة وفق الشرائح وحصة الانطلاقة المسجلة (`[10/10/2026]`): 1) **بيئة Python للذكاء الاصطناعي (VS Code، Jupyter Notebook عبر Anaconda Prompt، Google Colab)، التنميط الديناميكي، `input()` و`f-strings`، الفهرسة السالبة، قواعد الإزاحة الصارمة في الامتحان الورقي، ونطاق `global` ومصفوفات `NumPy ndarray`** (`[10/10]`). 2) **خريطة التعلم الخاضع للإشراف مقابل غير الخاضع للإشراف، والانحدار الخطي والانحدار التدريجي (Gradient Descent)** ودالة الخسارة MSE. 3) **الانحدار متعدد الحدود (Polynomial Regression)**، مقاييس الأداء (**MSE, RMSE, MAE, R²**)، فرط التوافق (**Overfitting**)، توحيد المقياس (`StandardScaler`)، خط الأنابيب (`Pipeline`) والتنظيم (`RidgeCV`). 4) **التصنيف: بايز الساذج (`MultinomialNB`) وأشجار القرار (`ID3`: Entropie & Gain / Gini)**.",
+    "overview_fr": "Module Techniques de l'IA (Pr. Hamza Chehabi) intégrant cours, DS1, TPs et séance enregistrée du 10/10 : écosystème Python IA (Anaconda/Jupyter, Colab, VS Code), bases Python (typage dynamique, input(), f-strings, slicing négatif, indentation stricte sur copie, local vs global), NumPy, Régression Linéaire & Gradient Descent, Polynomial/Pipeline/RidgeCV (DS1), Métriques, Naive Bayes et ID3.",
+    "exam_strategy_ar": "في امتحانات الأستاذ شهابي (نموذج DS1 + تمارين TP + توجيهات حصة `[10/10]`): 1) **انتبه عند كتابة كود Python على الورق (`[10/10 - 01:02:55]`):** الإزاحة (**Indentation** — 4 مسافات بعد `if/elif/else` أو `def` أو `for`) إجبارية وخطأها يغير الكتلة البرمجية! وتذكّر أن `input()` تعيد دائماً `str` (يجب `int(input())` أو `float(input())`), وأن تعديل متغير داخل دالة دون `global` يتركه محلياً (TP1). 2) في **NumPy**: فرّق بين `np.max` و `np.argmax`، وراجع التقطيع `v[start:end:step]` و `v[::-1]`. 3) في **الخطي والانحدار التدريجي**: احفظ صيغ **MSE, RMSE, MAE, R²** ولماذا تفضل `MAE` مع Outliers، وأثر كبر `lr`. 4) في **Polynomial & Pipeline (DS1.pdf)**: فرّق بين **Overfitting** (درجة 20) و **Underfitting**، ودور **`Pipeline`** في منع **Data Leakage**. 5) في **ID3**: احفظ قانون الإنتروبيا $E(S) = -\\sum p_i \\log_2(p_i)$ وكسب المعلومات $\\text{Gain}(S, A)$.",
+    "estimated_hours": 15,
+    "chapters": [
+      {
+        "id": "ch1",
+        "order": 1,
+        "title_ar": "بيئة Python IA، أساسيات اللغة وقواعد الورقة الامتحانية، ومصفوفات NumPy (`[10/10]`)",
+        "title_fr": "Écosystème Python IA (Jupyter/Colab), Bases Python (Indentation, Portée, Slicing) et NumPy",
+        "source_files": [
+          "4GI-ehei/S1/Techniques de l_intelligence artificielle/cours/Chapitre1 Python IA.pdf",
+          "4GI-ehei/S1/Techniques de l_intelligence artificielle/cours/Chapitre2 Numpy.pdf",
+          "4GI-ehei/S1/Techniques de l_intelligence artificielle/audio/REC_20261010_103901_transcript.md",
+          "4GI-ehei/S1/Techniques de l_intelligence artificielle/exam/TP1tex.pdf",
+          "4GI-ehei/S1/Techniques de l_intelligence artificielle/exam/TP2 Numpy.pdf"
+        ],
+        "steps": [
+          {
+            "id": "ch1-s1",
+            "order": 1,
+            "title_ar": "خريطة مكتبات الذكاء الاصطناعي وبيئات التشغيل (Anaconda/Jupyter vs Colab vs VS Code)",
+            "title_fr": "Bibliothèques IA (NumPy, Pandas, Scikit-learn, Matplotlib/Seaborn) et Outils (Jupyter, Colab, VS Code)",
+            "key_terms": [
+              {
+                "fr": "Anaconda Prompt & Jupyter Notebook",
+                "ar": "تشغيل دفتر الملاحظات التفاعلي بأقل استهلاك للموارد",
+                "en": "Jupyter via Anaconda Prompt"
+              },
+              {
+                "fr": "Mode interactif vs Script (.py)",
+                "ar": "التشغيل التفاعلي بالخلايا مقابل ملف سكربت",
+                "en": "Interactive vs Script Mode"
+              },
+              {
+                "fr": "Variables quantitatives (continues vs discrètes)",
+                "ar": "المتغيرات الكمية المتصلة والمنفصلة",
+                "en": "Continuous vs Discrete Variables"
+              }
+            ],
+            "explanation_ar": "### انطلاقة Python للذكاء الاصطناعي (من محاضرة `[10/10]`)\nيفتتح الأستاذ شهابي المقرر بخارطة طريق متكاملة (`[10/10 - 00:07:16]–[00:14:45]` و `[00:21:00]–[00:23:50]`):\n1. **منظومة المكتبات الأساسية:**\n   - **الحساب العلمي والبيانات:** `NumPy`, `SciPy`, `Pandas`.\n   - **التصوير البياني:** `Matplotlib` و **`Seaborn`** (رسومات إحصائية أكثر تطوراً `[10/10 - 00:22:16]`).\n   - **الرؤية الحاسوبية و NLP:** `OpenCV`, `PIL` للصور والفيديو؛ و `spaCy`, `NLTK` لمعالجة اللغة الطبيعية `[10/10 - 00:23:09]–[00:23:50]`.\n   - **التعلم الآلي والعميق:** `Scikit-learn`, `XGBoost`؛ ثم `TensorFlow`, `Keras`؛ مع التمييز بين **التعلم الخاضع للإشراف** (انحدار خطي بالانحدار التدريجي، تصنيف Spam/Ham، أشجار القرار) و**غير الخاضع للإشراف** (التجميع وتقليص الأبعاد ACP `[10/10 - 00:09:50]–[00:14:45]`).\n2. **أدوات العمل والنصائح العملية (`[10/10 - 00:24:21]–[00:34:52]`):**\n   - **Mode script (`.py`) في VS Code** مع الطرفية المدمجة، مقابل **Mode interactif في Jupyter Notebook** حيث ننتبه لرقم ترتيب تنفيذ الخلايا (`[1]`, `[2]`, `[3]`) لتجنب أخطاء الحالة غير المنفذة!\n   - **حيلة الأداء من الأستاذ (`[10/10 - 00:28:32]–[00:31:04]`):** واجهة Anaconda Navigator الرسومية ثقيلة جداً وتستهلك الذاكرة؛ الأفضل فتح **Anaconda Prompt** وكتابة `jupyter notebook` مباشرة (أو العمل سحابياً على **Google Colab**).\n3. **تصنيف المتغيرات الكمية (`[10/10 - 01:08:27]–[01:10:14]`):** مثل عمر ركاب **Titanic** (كمي متصل Continuous لأن فيه كسوراً كـ `0.5` سنة) مقابل عدد الغرف (كمي منفصل Discret)، ولكل نوع معالجة ورسوم مختلفة!",
+            "code_example": {
+              "language": "python",
+              "code": "# نصيحة حصة 10/10: التحويل عند الإدخال وتمثيل المتغيرات الكمية + f-strings\nage_str = input(\"Entrez votre âge : \")  # ترجع str دائماً!\nage = float(age_str)                    # Titanic: Age متغير كمي متصل\nnb_chambres = int(\"3\")                  # عدد الغرف متغير كمي منفصل\nprint(f\"Âge={age}, Chambres={nb_chambres}, Troncature={int(3.7)}\") # int(3.7) -> 3",
+              "caption_ar": "تحويل أنواع الإدخال input() والتمييز بين المتغيرات الكمية واستخدام f-strings (حصة 10/10)"
+            },
+            "key_takeaways_ar": [
+              "لتفادي بطء واجهة Anaconda Navigator نُشغّل `jupyter notebook` مباشرة من Anaconda Prompt (`[10/10 - 00:30:26]`).",
+              "`input()` تعيد نصاً دائماً؛ حوّله عبر `int()` (بتر للجزء العشري `int(3.7)==3`) أو `float()` (`[10/10 - 00:44:33]`, `[01:05:08]`)."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Dans Jupyter Notebook (séance 10/10), comment vérifier l'ordre réel d'exécution des cellules, et que retourne toujours `input()` en Python ?",
+                "question_ar": "في Jupyter Notebook، كيف نتحقق من الترتيب الفعلي لتنفيذ الخلايا، وما نوع القيمة التي ترجعها `input()` دائماً في Python؟",
+                "options": [
+                  "Par le numéro `[n]` à gauche de la cellule ; `input()` retourne toujours une chaîne `str`",
+                  "Par la couleur du thème VS Code ; `input()` retourne un `int` automatiquement",
+                  "Les cellules s'exécutent toujours de bas en haut ; `input()` retourne `float`",
+                  "Impossible à vérifier ; `input()` retourne un `bool`"
+                ],
+                "correct_index": 0,
+                "hint_ar": "تذكّر ما ذُكر عند `[10/10 - 00:32:49]` و `[01:05:08]`.",
+                "explanation_ar": "يشير الرقم بين معقوفتين `[1]`, `[2]` بجانب الخلية إلى تسلسل التنفيذ الفعلي، ودالة `input()` تعيد دائماً نصاً (`str`) يجب تحويله قبل العمليات الحسابية.",
+                "remediation": {
+                  "explanation_ar": "`Seaborn` مبنية فوق `Matplotlib` وتوفر رسومات إحصائية أكثر تطوراً (`[10/10 - 00:22:16]`).",
+                  "question_ar": "أي مكتبة أشار إليها الأستاذ شهابي لتصور إحصائي أكثر تطوراً من `Matplotlib`؟",
+                  "options": [
+                    "`Seaborn`",
+                    "`CountVectorizer`",
+                    "`Flask`"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch1-s2",
+            "order": 2,
+            "title_ar": "القواعد الصارمة لـ Python (الإزاحة، السلاسل `[-1]`، ونطاق `global` في TP1)",
+            "title_fr": "Indentation stricte, Chaînes (index négatif, split), f-strings et Portée (Local vs Global)",
+            "key_terms": [
+              {
+                "fr": "Indentation stricte (4 espaces)",
+                "ar": "تحديد الكتل البرمجية بالمسافات (مهم في الامتحان!)",
+                "en": "Python Indentation"
+              },
+              {
+                "fr": "Variable locale vs globale",
+                "ar": "المتغير المحلي مقابل العام",
+                "en": "Local vs Global Scope"
+              },
+              {
+                "fr": "Indexation négative & Slicing",
+                "ar": "الفهرسة السالبة من النهاية والتقطيع",
+                "en": "Negative Indexing & Slicing"
+              }
+            ],
+            "explanation_ar": "### أساسيات Python وفخاخ الامتحان (من `[10/10]` و `TP1`)\n- **التنميط الديناميكي والقواعد (`[10/10 - 00:19:50]`، `[00:36:13]–[00:42:14]`):**\n  - لا يبدأ اسم المتغير برقم ولا يكون كلمة محجوزة (`for`, `print`)، ويُسمح بـ `_`.\n  - القسمة العادية `/` تعطي `float`، أما القسمة الصحيحة `//` والأس `**` وباقي القسمة `%`.\n- **تحذير الأستاذ في الامتحان الورقي (`[10/10 - 01:02:21]–[01:04:17]`):** لا يعتمد بايثون على `{ }`، بل على **الإزاحة (Indentation — 4 مسافات / Tab)** لتحديد كتل `if / elif / else` (`[10/10 - 01:13:26]`) و `def`. إغفال الإزاحة على ورقة الامتحان يجعل الكود خارج الكتلة أو خاطئاً نحوياً!\n- **السلاسل النصية وتقطيعها (`[10/10 - 00:46:08]–[01:01:58]`):**\n  - الفهرسة السالبة تبدأ من اليمين: `s[-1]` الحرف الأخير، `s[-2]` ما قبل الأخير (`[10/10 - 01:01:08]`).\n  - `s.split()` تفصل على المسافات افتراضياً أو على فاصل محدد (`s.split(',')`) (`[10/10 - 00:55:08]`)، و `s.find(sub)` ترجع `-1` إن لم يوجد، و `s.replace(old, new, count)`.\n- **تنسيق الطباعة (`[10/10 - 01:10:46]–[01:12:39]`):** يوصي الأستاذ بـ **f-strings (`f\"Nom: {nom}\"`)** لوضوحها مقارنة بـ `.format()`.\n- **فخ امتحان TP1 (`local` مقابل `global`):** تعديل متغير داخل دالة دون `global p` ينشئ متغيراً محلياً فقط ولا يغير `p` العام!",
+            "code_example": {
+              "language": "python",
+              "code": "# 1) فخ نطاق المتغيرات (TP1) + 2) الفهرسة السالبة والإزاحة (10/10)\np = 4\ndef mult_local(x):\n    p = 5  # متغير محلي فقط، إزاحة 4 مسافات إلزامية!\n    return p * x\n\ndef mult_global(x):\n    global p\n    p = 5  # يعدّل p العام\n    return p * x\n\nmot = \"PythonIA\"\nprint(mult_local(3), p, mot[-2:], mot.split(\"I\")) # 15 4 IA ['Python', 'A']",
+              "caption_ar": "فخ local vs global (TP1) مع الفهرسة السالبة و split و الإزاحة الصارمة (10/10)"
+            },
+            "key_takeaways_ar": [
+              "انتبه لـ 4 مسافات إزاحة داخل `if/elif/else` و`def` عند كتابة الكود على ورق الامتحان (`[10/10 - 01:02:55]`).",
+              "إسناد متغير داخل دالة دون `global` ينشئ متغيراً محلياً لا يؤثر على الخارج (`TP1`).",
+              "`s[-1]` يعيد آخر حرف؛ `f\"...\"` أسلوب التنسيق المفضل؛ و`//` للقسمة الصحيحة."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Soit `p = 4`, puis `def mult(x): p = 5; return p * x`. Qu'affiche `print(mult(3), p)` ?",
+                "question_ar": "ليكن `p = 4`، والدالة `def mult(x): p = 5; return p * x`. ماذا يطبع `print(mult(3), p)`؟",
+                "options": [
+                  "15 4",
+                  "15 5",
+                  "12 4",
+                  "Erreur UnboundLocalError"
+                ],
+                "correct_index": 0,
+                "hint_ar": "هل توجد كلمة `global p` داخل الدالة `mult`؟",
+                "explanation_ar": "داخل `mult` تم إنشاء متغير محلي اسمه `p = 5` فحسب `5 * 3 = 15`، بينما بقي `p` العام خارج الدالة مساوياً `4`.",
+                "remediation": {
+                  "explanation_ar": "`s[-1]` هي `'e'` و`s[-2]` هي `'n'` (`[10/10 - 01:01:08]`)، و`7 // 2` قسمة صحيحة = `3` (`[10/10 - 00:41:29]`).",
+                  "question_ar": "ليكن `s = \"Machine\"`. ماذا تُرجع `s[-2]` و `7 // 2` على التوالي؟",
+                  "options": [
+                    "`'n'` et `3`",
+                    "`'e'` et `3.5`",
+                    "`'i'` et `3`"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch1-s3",
+            "order": 3,
+            "title_ar": "مكتبة NumPy: المصفوفات `ndarray` والتقطيع والعمليات الشعاعية",
+            "title_fr": "NumPy (ndarray, shape, slicing début:fin:pas, dot, argmax/argsort)",
+            "key_terms": [
+              {
+                "fr": "ndarray",
+                "ar": "مصفوفة NumPy متجانسة وسريعة",
+                "en": "N-dimensional Array"
+              },
+              {
+                "fr": "shape / ndim / dtype / size",
+                "ar": "الأبعاد، عدد الأبعاد، النوع، الحجم",
+                "en": "Array Attributes"
+              },
+              {
+                "fr": "v[début:fin:pas] & v[::-1]",
+                "ar": "التقطيع بالخطوة وعكس الشعاع",
+                "en": "NumPy Slicing"
+              }
+            ],
+            "explanation_ar": "### مكتبة NumPy للحساب العلمي السريع\nتُعالج مصفوفات **`ndarray`** عناصر من نفس النوع (`dtype`) بسرعة تفوق قوائم Python بـ 10 إلى 100 مرة (ضرب مصفوفتين $1000\\times 1000$ يأخذ ~0.03 ثانية مقابل >10 دقائق بالحلقات!).\n- **الخصائص الأساسية:** `a.ndim` (عدد الأبعاد)، `a.shape` (الشكل مثل `(3, 3)`)، `a.size` (العدد الكلي للعناصر)، `a.dtype`.\n- **التقطيع العام `v[début:fin:pas]`:** (العنصر `fin` **غير مشمول**!):\n  - `v[::-1]` يعكس الشعاع بالكامل.\n  - `v[-3:]` يعيد آخر 3 عناصر.\n- **دوال مهمة:** `np.max`, **`np.argmax`** (فهرس أكبر قيمة)، `np.sort`, **`np.argsort`** (فهارس الترتيب)، `np.unique`, `np.dot(v1, v2)` (الجداء السلمي)، `np.cross(v1, v2)` (الجداء الشعاعي)، `np.linalg.norm(v)`.\n- **ملاحظة من الشرائح:** التحويل لقائمة يتم بـ `a.tolist()` وليس `np.tolist(a)`!",
+            "code_example": {
+              "language": "python",
+              "code": "import numpy as np\nv1 = np.array([2, 3, 4])\nv2 = np.array([1, 0, -1])\nprint(\"Somme:\", v1 + v2)               # [3 3 3]\nprint(\"Dot:\", np.dot(v1, v2))          # -2\nprint(\"Norme v1:\", np.linalg.norm(v1)) # 5.385...\nprint(\"Inversé:\", v1[::-1])            # [4 3 2]\nprint(\"Argmax v1:\", np.argmax(v1))     # 2",
+              "caption_ar": "تطبيقات من TP2 NumPy للأستاذ شهابي"
+            },
+            "key_takeaways_ar": [
+              "`ndarray` متجانسة النوع؛ `argmax` يعطي فهرس القيمة العظمى و `argsort` فهارس الترتيب.",
+              "`v[::-1]` يعكس المصفوفة، و `reshape(-1, 1)` يحول الشعاع 1D إلى مصفوفة عمود 2D لـ scikit-learn."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Soit `v = np.array([1.2, 7.4, 4.2, 8.5, 6.3])`. Que retournent respectivement `np.argmax(v)` et `v[::-1]` ?",
+                "question_ar": "ليكن `v = np.array([1.2, 7.4, 4.2, 8.5, 6.3])`. ماذا يرجع كل من `np.argmax(v)` و `v[::-1]`؟",
+                "options": [
+                  "`3` et `[6.3, 8.5, 4.2, 7.4, 1.2]`",
+                  "`8.5` et `[1.2, 7.4, 4.2, 8.5, 6.3]`",
+                  "`4` et `[6.3]`",
+                  "`3` et `[4.2, 8.5]`"
+                ],
+                "correct_index": 0,
+                "hint_ar": "`argmax` يرجع *فهرس* أكبر قيمة (تذكر أن الفهرسة تبدأ من 0)، و `[::-1]` خطوة سالبة.",
+                "explanation_ar": "أكبر عنصر هو `8.5` عند الفهرس **`3`**، و `v[::-1]` يعكس الترتيب بالكامل.",
+                "remediation": {
+                  "explanation_ar": "نماذج `scikit-learn` تتطلب مصفوفة ميزات ثنائية البعد `(n_samples, n_features)`.",
+                  "question_ar": "لماذا نستدعي `X.reshape(-1, 1)` قبل تمرير `X` إلى `LinearRegression().fit(X, y)`؟",
+                  "options": [
+                    "لتحويل شعاع 1D إلى مصفوفة 2D بعمود واحد كما يتطلب scikit-learn",
+                    "لحذف القيم السالبة من X",
+                    "لترتيب قيم X تصاعدياً"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch2",
+        "order": 2,
+        "title_ar": "الانحدار الخطي، الانحدار التدريجي (Gradient Descent) ومقاييس الأداء",
+        "title_fr": "Régression Linéaire, Descente de Gradient et Métriques (MSE, RMSE, MAE, R²)",
+        "source_files": [
+          "4GI-ehei/S1/Techniques de l_intelligence artificielle/cours/1-Cours IntroMachine learning + Regression linéaire.pdf",
+          "4GI-ehei/S1/Techniques de l_intelligence artificielle/cours/DescGrad.pdf",
+          "4GI-ehei/S1/Techniques de l_intelligence artificielle/cours/RegressPolyn.pdf",
+          "4GI-ehei/S1/Techniques de l_intelligence artificielle/audio/REC_20261010_103901_transcript.md",
+          "4GI-ehei/S1/Techniques de l_intelligence artificielle/exam/Desc grad.pdf"
+        ],
+        "steps": [
+          {
+            "id": "ch2-s1",
+            "order": 1,
+            "title_ar": "دالة الخسارة (Moindres carrés) وخوارزمية الانحدار التدريجي (Gradient Descent)",
+            "title_fr": "Fonction coût (Loss MSE) et Descente de Gradient (w, b, learning rate)",
+            "key_terms": [
+              {
+                "fr": "Fonction coût (Loss / MSE)",
+                "ar": "دالة التكلفة بأصغر المربعات",
+                "en": "Cost / Loss Function"
+              },
+              {
+                "fr": "Descente de gradient",
+                "ar": "خوارزمية الانحدار التدريجي",
+                "en": "Gradient Descent"
+              },
+              {
+                "fr": "Taux d'apprentissage (lr / α)",
+                "ar": "معدل التعلم (حجم الخطوة)",
+                "en": "Learning Rate"
+              }
+            ],
+            "explanation_ar": "### كيف يتعلم النموذج الخطي $f(x) = wx + b$؟ (برمجة يدوية قبل المكتبات `[10/10 - 00:11:04]`)\nكما أكد الأستاذ شهابي (`[10/10 - 00:11:04]–[00:11:46]`): نبرمج الانحدار الخطي أولاً **دون استدعاء مكتبة جاهزة** لفهم الرياضيات خلف **الانحدار التدريجي (Gradient Descent)**!\nتُقاس جودة النموذج عبر **الباقي (Résidu)** لكل نقطة $R^{(i)} = f(x^{(i)}) - y^{(i)}$. ولأن الأخطاء الموجبة والسالبة تلغي بعضها عند الجمع، نربّع كل باقٍ لنحصل على **دالة التكلفة (MSE)**:\n$$\\text{Loss}(w, b) = \\frac{1}{m} \\sum_{i=1}^{m} (w x^{(i)} + b - y^{(i)})^2$$\nتأخذ هذه الدالة شكل **قطع مكافئ (وعاء محدب)** له قاع وحيد (Minimum global).\n\n#### خوارزمية الانحدار التدريجي (Descente de Gradient - تشبيه المتنزه في الضباب):\nنبدأ بقيم عشوائية $(w_0, b_0)$، ثم في كل تكرار نخطو خطوة بعكس اتجاه الميل (Gradient) بمقدار **معدل التعلم $\\alpha$ (`lr`)**:\n$$w \\leftarrow w - \\alpha \\frac{\\partial \\text{Loss}}{\\partial w}, \\qquad b \\leftarrow b - \\alpha \\frac{\\partial \\text{Loss}}{\\partial b}$$\n- إذا كان `lr` **صغيراً جداً**: التقارب بطيء جداً.\n- إذا كان `lr` **كبيراً جداً**: قد يقفز فوق القاع ويتباعد (Divergence)!",
+            "code_example": {
+              "language": "python",
+              "code": "# تنفيذ دالة الانحدار التدريجي من الصفر (TP5 Desc grad.pdf — دون مكتبة كما شُرح في 10/10)\nimport numpy as np\n\ndef desc(X, y, lr=0.01, n_iter=1000):\n    w, b = 0.0, 0.0\n    m = len(X)\n    for _ in range(n_iter):\n        y_pred = w * X + b\n        err = y_pred - y\n        dw = (2 / m) * np.dot(err, X)\n        db = (2 / m) * np.sum(err)\n        w -= lr * dw\n        b -= lr * db\n    return w, b",
+              "caption_ar": "تنفيذ Gradient Descent من الصفر في Python متطابق مع TP5 للأستاذ شهابي"
+            },
+            "key_takeaways_ar": [
+              "التربيع في دالة التكلفة MSE يمنع إلغاء الأخطاء الموجبة والسالبة لبعضها.",
+              "تتجه Gradient Descent بعكس إشارة المشتقة (Gradient) نحو أدنى قيمة لـ Loss.",
+              "اختيار معدل التعلم `lr` حرج: صغير جداً = بطء، كبير جداً = تباعد."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Dans la fonction coût par moindres carrés (MSE), pourquoi élève-t-on chaque résidu $R^{(i)} = f(x^{(i)}) - y^{(i)}$ au carré ?",
+                "question_ar": "في دالة التكلفة بأصغر المربعات (MSE)، لماذا نرفع كل باقٍ $R^{(i)}$ إلى المربع؟",
+                "options": [
+                  "Pour éviter que les résidus positifs et négatifs ne s'annulent et obtenir une courbe convexe",
+                  "Pour convertir les unités en pourcentage",
+                  "Pour accélérer l'exécution de NumPy uniquement",
+                  "Pour supprimer les variables catégorielles"
+                ],
+                "correct_index": 0,
+                "hint_ar": "ماذا يحدث لو جمعت `+20` و `-20` بدون تربيع؟",
+                "explanation_ar": "التربيع يجعل كل الأخطاء موجبة فلا تلغي بعضها، ويعطي دالة ملساء محدبة قابلة للاشتقاق بسهولة في Gradient Descent.",
+                "remediation": {
+                  "explanation_ar": "الخطوة الكبيرة تقفز من ضفة القطع المكافئ للأخرى فترتفع الخسارة بدل أن تنخفض.",
+                  "question_ar": "ماذا يحدث إذا ضبطنا معدل التعلم `lr` في Gradient Descent على قيمة كبيرة جداً؟",
+                  "options": [
+                    "قد يتجاوز النموذج القاع ويتذبذب أو يتباعد (Diverge) بدل التقارب",
+                    "يتقارب النموذج دائماً في خطوة واحدة فقط",
+                    "يصبح الانحدار الخطي شجرة قرار"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch2-s2",
+            "order": 2,
+            "title_ar": "مقاييس التقييم (MSE, RMSE, MAE, R²) وتفسيرها",
+            "title_fr": "Métriques de régression : MSE, RMSE, MAE et Coefficient de détermination R²",
+            "key_terms": [
+              {
+                "fr": "MSE / RMSE",
+                "ar": "متوسط مربع الخطأ وجذره",
+                "en": "MSE / RMSE"
+              },
+              {
+                "fr": "MAE (Mean Absolute Error)",
+                "ar": "متوسط الخطأ المطلق (مقاوم للشاذة)",
+                "en": "MAE"
+              },
+              {
+                "fr": "R² (Coefficient de détermination)",
+                "ar": "معامل التحديد (جودة الشرح)",
+                "en": "R-squared"
+              }
+            ],
+            "explanation_ar": "### كيف نقيس جودة نموذج الانحدار؟\n- **$\\text{MSE} = \\frac{1}{n}\\sum (y_i - \\hat{y}_i)^2$:** حساسة جداً للقيم الشاذة (Outliers) ووحدتها مربعة (مثلاً $\\text{Salaire}^2$!).\n- **$\\text{RMSE} = \\sqrt{\\text{MSE}}$:** تعيد الخطأ لنفس وحدة المتغير الهدف $y$ ليسهل تفسيره.\n- **$\\text{MAE} = \\frac{1}{n}\\sum |y_i - \\hat{y}_i|$:** **أكثر مقاومة (Plus robuste)** للقيم الشاذة لأنها لا تربع الخطأ.\n- **$R^2 = 1 - \\frac{\\sum (y_i - \\hat{y}_i)^2}{\\sum (y_i - \\bar{y})^2}$:** يقيس نسبة التباين المُفسَّرة بواسطة النموذج:\n  - $R^2 = 1$: نموذج مثالي.\n  - $R^2 = 0$: نموذج لا يفسر أفضل من المتوسط البسيط $\\bar{y}$.\n  - قد يكون $R^2 < 0$ إذا كان النموذج أسوأ من مجرد التنبؤ بالمتوسط!",
+            "code_example": {
+              "language": "python",
+              "code": "import numpy as np\nfrom sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score\n\ny_true = [3, -0.5, 2, 7]\ny_pred = [2.5, 0.0, 2, 8]\nmse = mean_squared_error(y_true, y_pred)\nrmse = np.sqrt(mse)\nmae = mean_absolute_error(y_true, y_pred)\nr2 = r2_score(y_true, y_pred)\nprint(f\"MSE={mse:.3f}, RMSE={rmse:.3f}, MAE={mae:.3f}, R2={r2:.3f}\")",
+              "caption_ar": "حساب المقاييس الأربعة كما في شرائح RegressPolyn.pdf"
+            },
+            "key_takeaways_ar": [
+              "MAE أقل تأثراً بالقيم الشاذة (Outliers) مقارنة بـ MSE و RMSE.",
+              "RMSE لها نفس وحدة القياس للهدف y، بينما MSE بوحدة مربعة.",
+              "كلما اقترب $R^2$ من 1 وقلّت MSE/RMSE/MAE كان النموذج أفضل."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Parmi les métriques de régression suivantes, laquelle est la MOINS sensible aux valeurs aberrantes (outliers) et laquelle remet l'erreur dans la même unité que y ?",
+                "question_ar": "من بين مقاييس الانحدار، أيها أقل حساسية للقيم الشاذة (Outliers) وأيها يعيد الخطأ لنفس وحدة المتغير الهدف `y`؟",
+                "options": [
+                  "MAE est moins sensible aux outliers ; RMSE remet l'erreur à l'unité de y",
+                  "MSE est moins sensible aux outliers ; R² remet à l'unité de y",
+                  "R² est moins sensible aux outliers ; MSE remet à l'unité de y",
+                  "RMSE est moins sensible aux outliers ; MAE est au carré"
+                ],
+                "correct_index": 0,
+                "hint_ar": "التربيع يضخم أثر الأخطاء الكبيرة، بينما القيمة المطلقة تحافظ على الأثر الخطي.",
+                "explanation_ar": "**MAE** تستخدم القيمة المطلقة فتكون أمتن تجاه القيم الشاذة، و **RMSE** تأخذ الجذر التربيعي لـ MSE لتعود بنفس وحدة `y`.",
+                "remediation": {
+                  "explanation_ar": "$R^2 = 0$ تعني أن مربع أخطاء النموذج يعادل مربع الانحراف عن المتوسط.",
+                  "question_ar": "ماذا يعني حصولك على قيمة $R^2 = 0$ لنموذج انحدار؟",
+                  "options": [
+                    "النموذج غير تفسيري ولا يتفوق على متوسط القيم",
+                    "النموذج مثالي بنسبة 100%",
+                    "خطأ MAE يساوي صفراً"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch3",
+        "order": 3,
+        "title_ar": "الانحدار متعدد الحدود، فرط التوافق، Pipeline وتحضير البيانات",
+        "title_fr": "Régression Polynomiale, Overfitting, StandardScaler, Pipeline et Encodage",
+        "source_files": [
+          "4GI-ehei/S1/Techniques de l_intelligence artificielle/cours/RegressPolyn.pdf",
+          "4GI-ehei/S1/Techniques de l_intelligence artificielle/exam/DS1.pdf",
+          "4GI-ehei/S1/Techniques de l_intelligence artificielle/exam/Untitled (1).ipynb"
+        ],
+        "steps": [
+          {
+            "id": "ch3-s1",
+            "order": 1,
+            "title_ar": "الانحدار متعدد الحدود، Overfitting (درجة 20) والتنظيم `RidgeCV`",
+            "title_fr": "PolynomialFeatures, Overfitting (degré 20) et Régularisation RidgeCV",
+            "key_terms": [
+              {
+                "fr": "PolynomialFeatures(degree)",
+                "ar": "توليد حدود متعددة الحدود",
+                "en": "Polynomial Features"
+              },
+              {
+                "fr": "Surapprentissage (Overfitting)",
+                "ar": "فرط التوافق (حفظ الضجيج)",
+                "en": "Overfitting"
+              },
+              {
+                "fr": "Régularisation (RidgeCV)",
+                "ar": "معاقبة الأوزان الكبيرة لمنع فرط التوافق",
+                "en": "Ridge Regularization"
+              }
+            ],
+            "explanation_ar": "### الانحدار غير الخطي وخطر الـ Overfitting (صلب DS1 و TP4)\nعندما تأخذ البيانات شكلاً منحنياً ($y = 0.5x^3 - x^2 + 2x + 3 + \\varepsilon$) لا تكفي المستقيمة الخطية (Underfitting). نستعمل `PolynomialFeatures(degree=d)` لتحويل $x$ إلى $[1, x, x^2, \\dots, x^d]$ ثم نطبق `LinearRegression()` أو **`RidgeCV`**.\n- **الـ Overfitting (كما في تجربة درجة 20 في `Untitled (1).ipynb`):** درجة عالية جداً تجعل المنحنى يحفظ الضجيج في `Train` ($R^2_{\\text{train}} \\approx 1$) لكنه ينهار على بيانات `Test` الجديدة!\n- **الحلول الثلاثة (سؤال DS1):**\n  1. تقسيم البيانات (`train_test_split`).\n  2. اختيار درجة مناسبة عبر الـ Cross-Validation.\n  3. **التنظيم (Régularisation)** مثل **`Ridge`** (L2: يعاقب الأوزان الكبيرة $\\alpha \\sum w_j^2$).",
+            "code_example": {
+              "language": "python",
+              "code": "from sklearn.preprocessing import PolynomialFeatures\nfrom sklearn.linear_model import LinearRegression\n\npoly3 = PolynomialFeatures(degree=3)\nX_poly3 = poly3.fit_transform(X_train)\nmodel = LinearRegression().fit(X_poly3, y_train)\nprint(\"R2 test (deg 3):\", model.score(poly3.transform(X_test), y_test))",
+              "caption_ar": "تحويل الميزات إلى متعدد حدود من الدرجة 3 وملاحظة جودة التعميم"
+            },
+            "key_takeaways_ar": [
+              "درجة متعددة حدود منخفضة جداً تسبب Underfitting، وعالية جداً (مثل 20) تسبب Overfitting.",
+              "التنظيم L2 (Ridge) يقلل التباين عبر معاقبة الأوزان الكبيرة."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Dans le notebook TP4 (`Untitled (1).ipynb`), que se passe-t-il lorsqu'on ajuste un polynôme de degré 20 sur 100 points bruités ?",
+                "question_ar": "في تجربة TP4، ماذا يحدث عند تدريب نموذج متعدد حدود من الدرجة 20 على 100 نقطة فيها ضجيج؟",
+                "options": [
+                  "Surapprentissage (Overfitting) : l'erreur sur le train est très faible mais le modèle généralise mal sur le test",
+                  "Sous-apprentissage (Underfitting) : le modèle devient une droite horizontale",
+                  "Le modèle élimine automatiquement le bruit gaussien",
+                  "R² sur le test atteint toujours 1.0"
+                ],
+                "correct_index": 0,
+                "hint_ar": "كثرة المعاملات تجعل المنحنى يتأرجح ليمر بكل نقطة تدريب.",
+                "explanation_ar": "الدرجة 20 تجعل النموذج يحفظ الضجيج في مجموعة التدريب مما يدمر قدرته على التنبؤ في مجموعة الاختبار.",
+                "remediation": {
+                  "explanation_ar": "`PolynomialFeatures(degree=d)` تولد حدود القوى والجداءات المتقاطعة.",
+                  "question_ar": "أي دالة في `scikit-learn` تحول مصفوفة $X$ لإضافة قوى المتغيرات حتى الدرجة $d$؟",
+                  "options": [
+                    "PolynomialFeatures(degree=d)",
+                    "StandardScaler()",
+                    "MultinomialNB()"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch3-s2",
+            "order": 2,
+            "title_ar": "تحضير البيانات (`StandardScaler`, Encodage) و `Pipeline` لمنع Data Leakage",
+            "title_fr": "Préparation des données, Encodage (One-Hot vs Ordinal) et Pipeline (DS1)",
+            "key_terms": [
+              {
+                "fr": "Pipeline scikit-learn",
+                "ar": "سلسلة المعالجة والتدريب الموحدة",
+                "en": "scikit-learn Pipeline"
+              },
+              {
+                "fr": "StandardScaler & Data Leakage",
+                "ar": "توحيد المقياس ومنع تسرب البيانات",
+                "en": "StandardScaler & Data Leakage"
+              },
+              {
+                "fr": "One-Hot vs Ordinal Encoding",
+                "ar": "ترميز الفئات غير المرتبة مقابل المرتبة",
+                "en": "Categorical Encoding"
+              }
+            ],
+            "explanation_ar": "### لماذا نُغلف التحضير والنموذج داخل `Pipeline` (محور DS1)؟\n1. **توحيد المقياس (`StandardScaler`: $z = (x - \\mu)/\\sigma$):** ضروري للانحدار التدريجي و Ridge/KNN/SVM لأن الميزات بأرقام كبيرة لا يجب أن تهيمن على دالة التكلفة أو مسافة النموذج.\n2. **منع تسرب البيانات (Data Leakage):** الـ **`Pipeline`** يضمن تنفيذ `.fit_transform` على `X_train` فقط و `.transform` على `X_test` دون حساب متوسط مجموعة الاختبار!\n3. **ترميز المتغيرات الفئوية (Encodage):**\n   - **One-Hot Encoding:** للفئات دون علاقة ترتيب (الألوان، المدن).\n   - **Label / Ordinal Encoding:** للفئات التي لها تدرج طبيعي (أحجام `S, M, L`, المستوى الدراسي).",
+            "code_example": {
+              "language": "python",
+              "code": "# حل السؤال 2 من DS1 (Pr. Chehabi): Pipeline متعدد الحدود + StandardScaler + RidgeCV\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import PolynomialFeatures, StandardScaler\nfrom sklearn.linear_model import RidgeCV\nfrom sklearn.model_selection import train_test_split\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\n\npoly_pipe = Pipeline([\n    ('poly', PolynomialFeatures(degree=2)),\n    ('scaler', StandardScaler()),\n    ('ridge', RidgeCV(alphas=[0.1, 1.0, 10.0], cv=3))\n])\npoly_pipe.fit(X_train, y_train)\nprint(\"R2 test:\", poly_pipe.score(X_test, y_test))",
+              "caption_ar": "Pipeline كامل من DS1 و Untitled(1).ipynb يجمع PolynomialFeatures و StandardScaler و RidgeCV"
+            },
+            "key_takeaways_ar": [
+              "الـ `Pipeline` يمنع تسرب البيانات (Data Leakage) ويؤتمت التسلسل في Train و Test و CV.",
+              "One-Hot Encoding للفئات غير المرتبة، و Ordinal/Label Encoding للفئات المرتبة."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Pourquoi recommande-t-on d'intégrer `StandardScaler()` à l'intérieur d'un `Pipeline` scikit-learn plutôt que de le calculer avant `train_test_split` ?",
+                "question_ar": "لماذا يُنصح بوضع `StandardScaler()` داخل `Pipeline` في scikit-learn بدل تطبيقه على كل البيانات قبل `train_test_split`؟",
+                "options": [
+                  "Pour éviter la fuite de données (Data Leakage) en ne calculant moyenne/écart-type que sur le train",
+                  "Parce que `StandardScaler` ne fonctionne pas sur des DataFrames pandas",
+                  "Pour augmenter le degré du polynôme automatiquement",
+                  "Pour supprimer les valeurs nulles"
+                ],
+                "correct_index": 0,
+                "hint_ar": "حساب المتوسط والانحراف المعياري على كامل البيانات يسرّب معلومات مجموعة الاختبار إلى التدريب.",
+                "explanation_ar": "الـ `Pipeline` يطبق `fit_transform` على مجموعة التدريب فقط ثم `transform` على الاختبار، مما يمنع Data Leakage.",
+                "remediation": {
+                  "explanation_ar": "One-Hot Encoding يتجنب فرض ترتيب رقمي مصطنع بين الألوان.",
+                  "question_ar": "أي تقنية ترميز نختار لمتغير فئوي غير مرتب مثل `Couleur = ['Rouge', 'Vert', 'Bleu']`؟",
+                  "options": [
+                    "One-Hot Encoding",
+                    "Ordinal Encoding",
+                    "PolynomialFeatures"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch4",
+        "order": 4,
+        "title_ar": "التصنيف الخاضع للإشراف: Naive Bayes وأشجار القرار (ID3)",
+        "title_fr": "Classification : Naive Bayes (Spam/Ham) et Arbres de Décision (ID3 / Entropie / Gini)",
+        "source_files": [
+          "4GI-ehei/S1/Techniques de l_intelligence artificielle/cours/naive Bayes.pdf",
+          "4GI-ehei/S1/Techniques de l_intelligence artificielle/cours/coursCLASSIFICATION Arbres de décision.pdf",
+          "4GI-ehei/S1/Techniques de l_intelligence artificielle/audio/REC_20261010_103901_transcript.md",
+          "4GI-ehei/S1/Techniques de l_intelligence artificielle/exam/TP8 (1).pdf",
+          "4GI-ehei/S1/Techniques de l_intelligence artificielle/exam/Capture d’écran 2025-12-20 124807.png"
+        ],
+        "steps": [
+          {
+            "id": "ch4-s1",
+            "order": 1,
+            "title_ar": "مبرهنة بايز ومصنّف Naive Bayes (تطبيق Spam/Ham بـ `MultinomialNB`)",
+            "title_fr": "Théorème de Bayes, Indépendance conditionnelle et MultinomialNB",
+            "key_terms": [
+              {
+                "fr": "Théorème de Bayes",
+                "ar": "مبرهنة بايز للاحتمال البعدي",
+                "en": "Bayes' Theorem"
+              },
+              {
+                "fr": "Hypothèse naïve (Indépendance)",
+                "ar": "فرضية الاستقلال الشرطي للميزات",
+                "en": "Conditional Independence"
+              },
+              {
+                "fr": "MultinomialNB",
+                "ar": "مصنف بايز لتصنيف النصوص (Spam/Ham)",
+                "en": "Multinomial Naive Bayes"
+              }
+            ],
+            "explanation_ar": "### التصنيف الاحتمالي: Naive Bayes (كشف Spam vs Ham `[10/10 - 00:12:07]`)\nيعتمد على **صيغة بايز**:\n$$P(C \\mid X) = \\frac{P(X \\mid C) \\cdot P(C)}{P(X)}$$\nحيث $P(C)$ الاحتمال القبلي للفئة، و $P(X \\mid C)$ الاحتمال الشرطي للميزات.\n- **لماذا سُمي «ساذجاً» (Naïve)؟** لأنه يفترض أن جميع الميزات $x_1, x_2, \\dots, x_n$ **مستقلة شرطياً** بمعرفة الفئة $C$:\n  $$P(x_1, \\dots, x_n \\mid C) = \\prod_{j=1}^{n} P(x_j \\mid C)$$\n- رغم بساطة الفرضية، يتفوق في **تصنيف النصوص والرسائل المزعجة (Spam vs Non-Spam `[10/10 - 00:12:07]`)** بعد معالجة النص الأولية (`Prétraitement / Tokenisation / Normalisation` `[10/10 - 01:01:48]`) عبر **`MultinomialNB` + `CountVectorizer`/`TfidfVectorizer` (`TP7`)**.",
+            "code_example": {
+              "language": "python",
+              "code": "# مصنف Spam/Ham من TP7 (naive Bayes)\nfrom sklearn.feature_extraction.text import CountVectorizer\nfrom sklearn.naive_bayes import MultinomialNB\nfrom sklearn.pipeline import make_pipeline\n\ntexts = [\"Gagnez un iPhone gratuit\", \"Réunion projet demain 10h\", \"Offre promo urgente\", \"Rapport PFA ci-joint\"]\nlabels = [1, 0, 1, 0] # 1=Spam, 0=Ham\n\nclf = make_pipeline(CountVectorizer(), MultinomialNB())\nclf.fit(texts, labels)\nprint(\"Prédiction:\", clf.predict([\"Promo gratuite urgente\"])) # [1]",
+              "caption_ar": "خط تصنيف نصوص Spam/Ham باستعمال CountVectorizer و MultinomialNB"
+            },
+            "key_takeaways_ar": [
+              "فرضية Naive Bayes هي الاستقلال الشرطي للميزات بمعرفة الفئة.",
+              "`MultinomialNB` هو الأنسب لتصنيف النصوص الممثلة بتكرار الكلمات (Spam/Ham)."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Pourquoi le classifieur Naive Bayes est-il qualifié de « naïf », et quelle variante de scikit-learn est utilisée pour classer des emails (Spam/Ham) dans le TP ?",
+                "question_ar": "لماذا يُوصَف مصنّف Naive Bayes بـ «الساذج»، وأي صنف من scikit-learn يُستخدم لتصنيف رسائل البريد (Spam/Ham) في الـ TP؟",
+                "options": [
+                  "Il suppose l'indépendance conditionnelle des attributs sachant la classe ; on utilise `MultinomialNB`",
+                  "Il suppose que toutes les classes ont toujours 50% de probabilité ; `LinearRegression`",
+                  "Il ne fonctionne qu'avec des nombres négatifs ; `RidgeCV`",
+                  "Il n'utilise jamais le théorème de Bayes ; `ID3`"
+                ],
+                "correct_index": 0,
+                "hint_ar": "تذكّر الفرضية الرياضية $P(A \\cap B \\mid C) = P(A \\mid C) P(B \\mid C)$ وخطوة TP7.",
+                "explanation_ar": "سُمي ساذجاً لافتراضه استقلال الميزات شرطياً بمعرفة الفئة، ويُستعمل `MultinomialNB` مع مصفوفات تكرار الكلمات.",
+                "remediation": {
+                  "explanation_ar": "`CountVectorizer` تحول الكلمات إلى مصفوفة تكرارات رقمية.",
+                  "question_ar": "لتحويل الرسائل النصية إلى متجهات رقمية قبل تمريرها إلى `MultinomialNB`، ماذا نستخدم؟",
+                  "options": [
+                    "CountVectorizer أو TfidfVectorizer",
+                    "PolynomialFeatures",
+                    "StandardScaler فقط بدون تحليل نصي"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch4-s2",
+            "order": 2,
+            "title_ar": "أشجار القرار وخوارزمية ID3 (الإنتروبيا وكسب المعلومات) و CART (Gini)",
+            "title_fr": "Arbres de Décision (ID3, C4.5, CART/Gini), Entropie E(S) et Gain d'Information",
+            "key_terms": [
+              {
+                "fr": "Entropie E(S)",
+                "ar": "قياس عدم اليقين أو الفوضى في العينة",
+                "en": "Shannon Entropy"
+              },
+              {
+                "fr": "Gain d'information",
+                "ar": "مقدار تقليص الإنتروبيا بعد التقسيم",
+                "en": "Information Gain"
+              },
+              {
+                "fr": "ID3 vs C4.5 vs CART (Gini)",
+                "ar": "خوارزميات بناء أشجار القرار ومؤشر Gini",
+                "en": "Decision Tree Algorithms"
+              }
+            ],
+            "explanation_ar": "### أشجار القرار وخوارزمية ID3 (كما في المحاضرة و جدول Jouer ذو الـ 14 صفاً)\nتتكون شجرة القرار من: **عقد داخلية** (اختبار ميزة)، **فروع** (قيم الميزة)، و**أوراق** (القرار/الفئة).\n- **ID3 (Quinlan, 1986):** للميزات الاسمية (Nominales) والتصنيف فقط، ويعتمد على الإنتروبيا وكسب المعلومات.\n- **C4.5:** يوسع ID3 ليدعم القيم المستمرة والناقصة.\n- **CART (`DecisionTreeClassifier` في scikit-learn `[10/10 - 01:14:49]`):** يدعم التصنيف والانحدار ويستخدم **مؤشر Gini** ($1 - \\sum p_i^2$) أو الإنتروبيا.\n\n#### معادلتا ID3 الذهبيتان في الامتحان:\n1. **الإنتروبيا (Entropie) لمجموعة $S$ ذات $K$ فئات:** ($0 \\le E(S) \\le 1$ لفئتين)\n   $$E(S) = -\\sum_{i=1}^{K} p_i \\log_2(p_i)$$\n   - إذا كانت العينة **نقية 100%** (مثلاً كلها `Oui` أو كلها `Non`) $\\implies E = 0$ (تتحول إلى **ورقة Feuille**!).\n   - إذا كانت مقسومة بالتساوي (7 Oui و 7 Non) $\\implies E = 1$ (أقصى فوضى!).\n2. **كسب المعلومات (Gain d'information) لسمة $A$:**\n   $$\\text{Gain}(S, A) = E(S) - \\sum_{v \\in \\text{Valeurs}(A)} \\frac{|S_v|}{|S|} E(S_v)$$\nنختار في كل عقدة السمة صاحبة **أكبر $\\text{Gain}$** كجذر أو عقدة تقسيم، ونكرر استدعاء الخوارزمية تكرارياً على الفروع غير النقية.",
+            "code_example": {
+              "language": "python",
+              "code": "import math\n\ndef entropy(counts):\n    total = sum(counts)\n    return -sum((c/total)*math.log2(c/total) for c in counts if c > 0)\n\n# مثال جدول Jouer (14 ملاحظة: 9 Oui, 5 Non) من شاشة المقرر:\nE_S = entropy([9, 5]) # ~0.940\n# لسمة Ensoleillement: soleil(2+,3-), couvert(4+,0-), pluie(3+,2-)\nE_soleil = entropy([2, 3])   # 0.971\nE_couvert = entropy([4, 0])  # 0.0 -> ورقة نقية (Oui)!\nE_pluie = entropy([3, 2])    # 0.971\ngain_ensoleil = E_S - (5/14)*E_soleil - (4/14)*E_couvert - (5/14)*E_pluie\nprint(f\"E(S)={E_S:.3f}, Gain(Ensoleillement)={gain_ensoleil:.3f}\") # 0.247",
+              "caption_ar": "حساب الإنتروبيا وكسب المعلومات لجدول Jouer ذي الـ 14 صفاً في المقرر"
+            },
+            "key_takeaways_ar": [
+              "الإنتروبيا 0 تعني عينة نقية (ورقة في الشجرة)، و 1 لفئتين متساويتين تعني أقصى عدم يقين.",
+              "تختار ID3 السمة ذات أكبر Gain d'information في كل خطوة؛ وتستخدم CART في scikit-learn مؤشر Gini افتراضياً (`[10/10 - 01:14:49]`)."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Dans l'algorithme ID3, que vaut l'entropie $E(S)$ si un sous-ensemble contient uniquement des observations de la classe `Oui` (ex: 4 Oui, 0 Non), et que devient ce nœud ?",
+                "question_ar": "في خوارزمية ID3، كم تساوي الإنتروبيا $E(S)$ إذا احتوى فرع على 4 حالات `Oui` و 0 `Non` فقط، وماذا تصبح هذه العقدة؟",
+                "options": [
+                  "`E(S) = 0` ; le nœud devient une feuille (prédiction `Oui`) sans division supplémentaire",
+                  "`E(S) = 1` ; le nœud doit être subdivisé immédiatement",
+                  "`E(S) = 0.5` ; le nœud devient la racine de l'arbre",
+                  "`E(S) = -1` ; erreur mathématique"
+                ],
+                "correct_index": 0,
+                "hint_ar": "لا يوجد أي عدم يقين عندما تنتمي كل العينات لنفس الفئة.",
+                "explanation_ar": "العينة النقية تماماً إنتروبيتها تساوي **0**، وبالتالي لا حاجة لتقسيمها أكثر وتتحول مباشرة إلى **ورقة (Feuille)**.",
+                "remediation": {
+                  "explanation_ar": "أكبر Gain يعني أكبر انخفاض في الإنتروبيا (عدم اليقين).",
+                  "question_ar": "بناءً على أي معيار تختار ID3 السمة الأفضل للتقسيم عند كل عقدة؟",
+                  "options": [
+                    "السمة التي تحقق أكبر كسب معلومات (Gain d'information)",
+                    "السمة التي تحقق أصغر كسب معلومات",
+                    "السمة التي لها أقل عدد من القيم دائماً"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "synthesis": {
+      "definitions": [
+        {
+          "term_fr": "Machine Learning",
+          "term_ar": "التعلم الآلي",
+          "definition_ar": "تحسين أداء برنامج في مهمة T عبر التجربة E مقاساً بمقياس أداء P (خاضع للإشراف في S1، وغير خاضع/ACP في S2 `[10/10 - 00:14:00]`)."
+        },
+        {
+          "term_fr": "Indentation & input() Python",
+          "term_ar": "الإزاحة والإدخال في Python",
+          "definition_ar": "الإزاحة بـ 4 مسافات تحدد الكتل البرمجية (حرج على ورق الامتحان `[10/10 - 01:02:55]`) و `input()` تعيد دائماً `str` (`[10/10 - 01:05:08]`)."
+        },
+        {
+          "term_fr": "Descente de gradient",
+          "term_ar": "الانحدار التدريجي",
+          "definition_ar": "خوارزمية تحسين تكرارية لتحديث المعاملات $(w,b)$ بعكس اتجاه مشتقة دالة الخسارة."
+        },
+        {
+          "term_fr": "Overfitting (Surapprentissage)",
+          "term_ar": "فرط التوافق",
+          "definition_ar": "حفظ النموذج لضجيج بيانات التدريب بحيث يصبح ممتازاً في Train وضعيفاً في Test."
+        },
+        {
+          "term_fr": "Pipeline",
+          "term_ar": "خط المعالجة المتسلسل",
+          "definition_ar": "أداة scikit-learn تدمج التحضير (Scaler/Poly) والنموذج في كائن واحد لمنع Data Leakage."
+        },
+        {
+          "term_fr": "Naive Bayes",
+          "term_ar": "بايز الساذج",
+          "definition_ar": "مصنف احتمالي يطبق مبرهنة بايز بافتراض الاستقلال الشرطي للميزات (تطبيق Spam/Non-Spam `[10/10 - 00:12:07]`)."
+        },
+        {
+          "term_fr": "Entropie & Gain (ID3) / Gini",
+          "term_ar": "الإنتروبيا وكسب المعلومات ومؤشر Gini",
+          "definition_ar": "مقاييس نقاء البيانات لاختيار أفضل خاصية تقسيم في أشجار القرار."
+        }
+      ],
+      "rules_and_formulas": [
+        "MSE = $\\frac{1}{n}\\sum(y_i-\\hat{y}_i)^2$ | RMSE = $\\sqrt{\\text{MSE}}$ | MAE = $\\frac{1}{n}\\sum|y_i-\\hat{y}_i|$ | $R^2 = 1 - \\frac{\\sum(y_i-\\hat{y}_i)^2}{\\sum(y_i-\\bar{y})^2}$.",
+        "Gradient Descent: $w \\leftarrow w - \\alpha \\frac{\\partial L}{\\partial w}$.",
+        "Entropie ID3: $E(S) = -\\sum p_i \\log_2(p_i)$ حيث $\\log_2(x) = \\frac{\\ln x}{\\ln 2}$.",
+        "Gain ID3: $\\text{Gain}(S, A) = E(S) - \\sum \\frac{|S_v|}{|S|} E(S_v)$."
+      ],
+      "common_exam_traps_ar": [
+        "نسيان الإزاحة (4 مسافات) داخل `if/elif/else` أو `def` عند كتابة كود Python على ورقة الامتحان (`[10/10 - 01:02:55]`).",
+        "العمليات الحسابية على ناتج `input()` مباشرة دون تحويله بـ `int()` أو `float()`، أو نسيان `global` في الدوال (TP1).",
+        "استخدام `np.max` بدل `np.argmax` عندما يُطلب *فهرس* القيمة القصوى.",
+        "تطبيق `StandardScaler().fit_transform(X)` على كامل البيانات قبل `train_test_split` (يسبب Data Leakage).",
+        "الخلط بين `MSE` (بالوحدة المربعة وحساس للـ Outliers) و `MAE` (أمتن تجاه Outliers)."
+      ],
+      "cheatsheet_code": {
+        "language": "python",
+        "code": "from sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import PolynomialFeatures, StandardScaler\nfrom sklearn.linear_model import RidgeCV\npipe = Pipeline([('poly', PolynomialFeatures(2)), ('scaler', StandardScaler()), ('model', RidgeCV(alphas=[0.1,1,10]))])\npipe.fit(X_train, y_train)\nr2 = pipe.score(X_test, y_test)"
+      }
+    },
+    "mock_exam": {
+      "title_ar": "امتحان تجريبي: تقنيات الذكاء الاصطناعي (نموذج DS1 + حصة 10/10 Pr. Chehabi)",
+      "title_fr": "Examen Blanc : Techniques de l'IA (Python, Régression, Pipeline, Bayes, ID3)",
+      "duration_minutes": 45,
+      "total_points": 20,
+      "questions": [
+        {
+          "id": "q1",
+          "points": 1.5,
+          "type": "mcq",
+          "question_fr": "En Python (séance 10/10 & TP1), que retourne `input(\"Âge: \")` si l'utilisateur saisit `20`, et que vaut `int(3.9) + (7 // 2)` ?",
+          "question_ar": "في Python، ماذا تُرجع `input(\"Âge: \")` عند إدخال `20`، وكم يساوي `int(3.9) + (7 // 2)`؟",
+          "decoder": {
+            "verbe": "retourne / vaut",
+            "entite": "input(), int() et division entière //",
+            "condition": "Python bases"
+          },
+          "options": [
+            "La chaîne `'20'` (`str`) et `6` (car `3 + 3`)",
+            "L'entier `20` (`int`) et `7` (car `4 + 3`)",
+            "La chaîne `'20'` et `7.4`",
+            "Un flottant `20.0` et `6.5`"
+          ],
+          "correct_index": 0,
+          "correction_ar": "`input()` تعيد دائماً `str` (`[10/10 - 01:05:08]`)، و`int(3.9)` تبتر الكسر إلى `3` (`[10/10 - 00:44:33]`)، و`7 // 2 = 3` (`[10/10 - 00:41:29]`)."
+        },
+        {
+          "id": "q2",
+          "points": 1.5,
+          "type": "mcq",
+          "question_fr": "Quelle métrique est la plus robuste face aux valeurs aberrantes (outliers) en régression ?",
+          "question_ar": "أي مقياس في الانحدار أكثر مقاومة للقيم الشاذة (Outliers)؟",
+          "decoder": {
+            "verbe": "est plus robuste",
+            "entite": "métrique de régression",
+            "condition": "face aux outliers"
+          },
+          "options": [
+            "MAE (Mean Absolute Error)",
+            "MSE (Mean Squared Error)",
+            "RMSE",
+            "Variance"
+          ],
+          "correct_index": 0,
+          "correction_ar": "`MAE` لا تربع الفروقات فتتأثر بشكل أقل بكثير من `MSE`/`RMSE` بالقيم الشاذة."
+        },
+        {
+          "id": "q3",
+          "points": 1.5,
+          "type": "mcq",
+          "question_fr": "Un modèle polynomial de degré 20 obtient R² = 0.99 sur le train mais R² = 0.15 sur le test. Comment nomme-t-on ce phénomène ?",
+          "question_ar": "حقق نموذج متعدد حدود من الدرجة 20 قيمة $R^2=0.99$ في التدريب و $0.15$ في الاختبار. ما اسم هذه الظاهرة؟",
+          "decoder": {
+            "verbe": "nomme-t-on",
+            "entite": "degré 20 / R² train vs test",
+            "condition": "phénomène ML"
+          },
+          "options": [
+            "Overfitting (Surapprentissage)",
+            "Underfitting (Sous-apprentissage)",
+            "Data Leakage",
+            "Normalisation"
+          ],
+          "correct_index": 0,
+          "correction_ar": "تعلم النموذج الضجيج في بيانات التدريب ففقد القدرة على التعميم (Overfitting)."
+        },
+        {
+          "id": "q4",
+          "points": 1.5,
+          "type": "mcq",
+          "question_fr": "Dans un `Pipeline`, pourquoi la standardisation (`StandardScaler`) est-elle importante avant `RidgeCV` ou la descente de gradient ?",
+          "question_ar": "في `Pipeline`، لماذا يُعد توحيد المقياس (`StandardScaler`) مهماً قبل `RidgeCV` أو الانحدار التدريجي؟",
+          "decoder": {
+            "verbe": "est importante",
+            "entite": "StandardScaler",
+            "condition": "avant RidgeCV / Gradient Descent"
+          },
+          "options": [
+            "Pour mettre les variables sur la même échelle, accélérer la convergence et équilibrer la régularisation",
+            "Pour convertir des labels texte en arbres de décision",
+            "Pour augmenter le nombre de colonnes dans le CSV",
+            "Pour supprimer la variable cible Y"
+          ],
+          "correct_index": 0,
+          "correction_ar": "الميزات ذات المقاييس الكبيرة تهيمن على التنظيم L2 وتبطئ الانحدار التدريجي إذا لم تُوحد."
+        },
+        {
+          "id": "q5",
+          "points": 1.5,
+          "type": "mcq",
+          "question_fr": "Quelle hypothèse fondamentale fait le classifieur Naive Bayes sur les variables d'entrée sachant la classe ?",
+          "question_ar": "ما الفرضية الأساسية لمصنف Naive Bayes حول متغيرات الإدخال بمعرفة الفئة؟",
+          "decoder": {
+            "verbe": "fait",
+            "entite": "hypothèse Naive Bayes",
+            "condition": "sachant la classe"
+          },
+          "options": [
+            "L'indépendance conditionnelle entre les caractéristiques",
+            "La linéarité stricte entre X et Y",
+            "L'égalité de toutes les variances à 100",
+            "L'absence de toute probabilité préalable"
+          ],
+          "correct_index": 0,
+          "correction_ar": "يفترض الاستقلال الشرطي بين الخصائص بمعرفة الفئة لتفكيك الجداء الاحتمالي."
+        },
+        {
+          "id": "q6",
+          "points": 1.5,
+          "type": "mcq",
+          "question_fr": "Dans ID3, si un attribut divise un ensemble en sous-ensembles tous purs (entropie 0 chacun), que vaut le Gain d'information ?",
+          "question_ar": "في ID3، إذا قسمت سمةٌ المجموعةَ إلى فروع نقية كلها (إنتروبيا كل فرع = 0)، فكم يساوي كسب المعلومات؟",
+          "decoder": {
+            "verbe": "vaut",
+            "entite": "Gain d'information ID3",
+            "condition": "sous-ensembles tous purs (E=0)"
+          },
+          "options": [
+            "Gain = E(S) (maximum possible)",
+            "Gain = 0",
+            "Gain = -1",
+            "Gain = 0.5"
+          ],
+          "correct_index": 0,
+          "correction_ar": "$\\text{Gain}(S, A) = E(S) - 0 = E(S)$ وهي القيمة العظمى الممكنة."
+        },
+        {
+          "id": "q_case1",
+          "points": 6,
+          "type": "open_case",
+          "question_fr": "Cas Pratique DS1 (Chehabi) : À partir d'un DataFrame `df` contenant `X1, X2, X3` et cible `Y`, rédigez le code Python complet pour : 1) Séparer X et Y en Train/Test (80%/20%), 2) Construire un `Pipeline` avec `PolynomialFeatures(degree=2)`, `StandardScaler()`, et régularisation `RidgeCV(alphas=[0.1, 1.0, 10.0])`, 3) Entraîner et afficher le R² et la RMSE sur le jeu de test.",
+          "question_ar": "حالة تطبيقية 1 (من DS1 للأستاذ شهابي): اكتب كود Python كامل لبناء `Pipeline` انحدار متعدد الحدود (درجة 2) مع توحيد المقياس وتنظيم `RidgeCV` وحساب $R^2$ و RMSE على بيانات الاختبار.",
+          "rubric_ar": [
+            "استخراج X, Y وتقسيم train_test_split(test_size=0.2, random_state=42) (1.5 نقطة)",
+            "بناء Pipeline الصحيح: PolynomialFeatures(2) -> StandardScaler -> RidgeCV (2.5 نقطة)",
+            "التدريب fit() وحساب r2_score و np.sqrt(mean_squared_error) على X_test (2 نقطة)"
+          ],
+          "model_answer": "import numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import PolynomialFeatures, StandardScaler\nfrom sklearn.linear_model import RidgeCV\nfrom sklearn.metrics import r2_score, mean_squared_error\n\nX = df[['X1', 'X2', 'X3']]\nY = df['Y']\nX_train, X_test, Y_train, Y_test = train_test_split(X, Y, test_size=0.2, random_state=42)\n\npipe = Pipeline([\n    ('poly', PolynomialFeatures(degree=2)),\n    ('scaler', StandardScaler()),\n    ('ridge', RidgeCV(alphas=[0.1, 1.0, 10.0]))\n])\npipe.fit(X_train, Y_train)\nY_pred = pipe.predict(X_test)\nprint('R2:', r2_score(Y_test, Y_pred))\nprint('RMSE:', np.sqrt(mean_squared_error(Y_test, Y_pred)))",
+          "correction_ar": "تطبيق `RidgeCV` يختار معامل التنظيم $\\alpha$ الأمثل عبر Cross-Validation لمنع فرط التوافق."
+        },
+        {
+          "id": "q_case2",
+          "points": 5,
+          "type": "open_case",
+          "question_fr": "Cas Pratique ID3 (Entropie & Gain) : Dans un jeu de données de 14 observations (7 Oui, 7 Non), l'attribut `Âge` divise les données en 3 groupes : `<18` (3 Oui, 0 Non), `18-35` (3 Oui, 4 Non), `>35` (0 Oui, 4 Non). Calculez `E(S)` global, l'entropie de `<18`, le `Gain(S, Âge)` sachant E(3/7, 4/7) ≈ 0.985, et expliquez quels nœuds deviennent des feuilles immédiatement.",
+          "question_ar": "حالة تطبيقية 2 (ID3 من محاضرة الأشجار): لعينة من 14 حالة (7 نعم، 7 لا)، السمة `Âge` تقسم إلى `<18` (3 نعم، 0 لا)، `18-35` (3 نعم، 4 لا)، `>35` (0 نعم، 4 لا). احسب $E(S)$ وإنتروبيا `<18` و `Gain(S, Âge)` وحدد العقد التي تصبح أوراقاً مباشرة مع التعليل.",
+          "rubric_ar": [
+            "حساب E(S) = -(7/14)log2(7/14) - (7/14)log2(7/14) = 1 (1.5 نقطة)",
+            "حساب E(<18) = 0 و E(>35) = 0، واستخدام E(18-35)=0.985 لحساب Gain = 1 - (7/14)*0.985 = 0.507 (2 نقطة)",
+            "تحديد أن <18 و >35 أوراق نقية بينما 18-35 يتطلب تقسيماً إضافياً (1.5 نقطة)"
+          ],
+          "model_answer": "- E(S) = -(7/14)*log2(7/14) - (7/14)*log2(7/14) = 1.0\n- E(<18) = 0 (pur : 3 Oui, 0 Non) -> Feuille 'Oui'\n- E(>35) = 0 (pur : 0 Oui, 4 Non) -> Feuille 'Non'\n- E(18-35) = -(3/7)log2(3/7) - (4/7)log2(4/7) ≈ 0.985 (impur -> à subdiviser avec les attributs restants)\n- Gain(S, Âge) = 1 - [ (3/14)*0 + (7/14)*0.985 + (4/14)*0 ] ≈ 0.507.",
+          "correction_ar": "هذا التمرين مأخوذ مباشرة من شرائح محاضرة Pr. Chehabi (`coursCLASSIFICATION Arbres de décision.pdf`)."
+        }
+      ]
+    },
+    "flashcards": [
+      {
+        "front_fr": "Indentation & input() (10/10)",
+        "front_ar": "قاعدتا Python الحرجتان في ورقة الامتحان",
+        "back_ar": "1) الإزاحة بـ 4 مسافات تحدد الكتل البرمجية؛ 2) input() تعيد دائماً str.",
+        "tag": "Python (10/10)"
+      },
+      {
+        "front_fr": "global vs local en Python",
+        "front_ar": "متى تعدل الدالة متغيراً عاماً في Python؟",
+        "back_ar": "فقط عند التصريح بـ global var داخل الدالة؛ وإلا يُنشأ متغير محلي.",
+        "tag": "Python"
+      },
+      {
+        "front_fr": "np.argmax vs np.max",
+        "front_ar": "الفرق بين max و argmax في NumPy",
+        "back_ar": "max تعيد أكبر قيمة؛ argmax تعيد فهرس (Index) أكبر قيمة.",
+        "tag": "NumPy"
+      },
+      {
+        "front_fr": "MSE vs RMSE vs MAE",
+        "front_ar": "أي مقياس يقاوم القيم الشاذة وأيها بنفس وحدة y؟",
+        "back_ar": "MAE أمتن تجاه Outliers؛ RMSE بنفس وحدة y؛ MSE بوحدة مربعة.",
+        "tag": "Métriques"
+      },
+      {
+        "front_fr": "Descente de gradient (lr)",
+        "front_ar": "أثر كبر معدل التعلم lr جداً",
+        "back_ar": "يقفز النموذج فوق القاع وقد يتباعد (Diverge) بدل أن يتقارب.",
+        "tag": "Optimisation"
+      },
+      {
+        "front_fr": "Overfitting",
+        "front_ar": "كيف تميز فرط التوافق؟",
+        "back_ar": "أداء شبه مثالي على Train وأداء ضعيف على Test؛ يعالج بـ Ridge/Lasso وتخفيض الدرجة.",
+        "tag": "ML"
+      },
+      {
+        "front_fr": "Data Leakage & Pipeline",
+        "front_ar": "كيف يمنع Pipeline تسرب البيانات؟",
+        "back_ar": "بحساب fit_transform (مثل StandardScaler) على بيانات Train فقط وتطبيق transform على Test.",
+        "tag": "Pipeline"
+      },
+      {
+        "front_fr": "MultinomialNB",
+        "front_ar": "لماذا يفضل MultinomialNB في تصنيف البريد Spam؟",
+        "back_ar": "مصمم لمتجهات تكرار الكلمات الناتجة عن CountVectorizer/TfidfVectorizer.",
+        "tag": "Bayes"
+      },
+      {
+        "front_fr": "Entropie ID3 = 0",
+        "front_ar": "ماذا تعني E(S) = 0 في شجرة القرار؟",
+        "back_ar": "العقدة نقية 100% (كلها من فئة واحدة) وتتحول فوراً إلى ورقة (Feuille).",
+        "tag": "ID3"
+      },
+      {
+        "front_fr": "Supervisé vs Non-Supervisé (S1/S2)",
+        "front_ar": "الفرق بين منهجي ML في المقرر",
+        "back_ar": "S1: تعلم خاضع للإشراف (انحدار وتصنيف بمخرجات معروفة)؛ S2: غير خاضع للإشراف وتقليص الأبعاد ACP.",
+        "tag": "ML (10/10)"
+      }
+    ]
+  },
+  "s1-devops-usine": {
+    "module_id": "s1-devops-usine",
+    "overview_ar": "مادة **المصنع البرمجي وأدوات DevOps** (الأستاذ حادوتي - Pr. HADDOUTI) تجمع بين الامتحانات الحقيقية (2022-2026) والحصتين المسجلتين (`[08/10]` و `[29/10]`): 1) **أسس Java الخاصة بالبناء والاختبار (`[08/10]`):** الفرق بين **التجميع `javac` والتنفيذ `JRE/JVM`**، ثبات `String` مقابل `StringBuilder`، المراجع الفارغة و `NullPointerException`، والربط الديناميكي `TypeRef x = new TypeReel()`. 2) **Maven:** ملف `pom.xml` (GAV)، المستودعات (`~/.m2`, Central, Nexus)، النطاقات (`compile/provided/runtime/test`) وفخاخ `-DskipTests`. 3) **استراتيجية الاختبارات الآلية (`[29/10]` و JUnit 5):** المواصفات كمصدر وحيد للحقيقة (`Comportement attendu vs actuel`)، التمييز بين **TU و Mockito و TI و الوظيفية E2E**، **TNR و Batchs**، **Boîte Blanche vs Boîte Noire (Zero-Trust)**، **نسبة النجاح مقابل تغطية الكود `Code Coverage`**، وألغاز تتبع `@BeforeEach`/`@AfterEach`. 4) **Git/Git Flow، CI/CD و Docker (`-v` Volumes)**.",
+    "overview_fr": "Module Usine Logicielle & Outils DevOps (Pr. Haddouti) intégrant examens 2022-2026 et séances enregistrées (08/10 & 29/10) : Compilation javac vs Exécution JVM, Immuabilité String & Polymorphisme ; Maven (GAV, Scopes, Lifecycle & -DskipTests) ; Tests JUnit 5, TDD, Mockito, TI/E2E, TNR, Batchs, Boîte Blanche/Noire, Code Coverage & Traçage ; Git/Git Flow, CI/CD et Docker.",
+    "exam_strategy_ar": "استراتيجية القناص في امتحانات الأستاذ حادوتي (2022-2026، حيث الخطأ في QCM يخصم `-1`!): 1) **ميّز فوراً بين خطأ التجميع (Compilation) وخطأ التشغيل (Runtime) (`[08/10 - 00:36:10]–[00:41:47]`):** استدعاء دالة على مرجع `null` أو القسمة على صفر `1/0` تمران من `javac` وترمان استثناءً عند التشغيل فقط؛ أما التوقيع المفقود أو استدعاء دالة غير موجودة في نوع المرجع المعلَن `TypeRef` فيفشلان في **التجميع**! 2) **فخ Maven `-DskipTests`:** يجمع `test-compile` ويتخطى `test` فقط؛ ووضع JUnit بنطاق `runtime` يفشل `mvn test-compile` (تنجح `mvn compile` فقط). 3) **استراتيجية الاختبار (`[29/10]`):** المواصفات هي المرجع الوحيد؛ **Mockito** يعزل الوحدة عن الأنظمة الخارجية؛ ونميّز بين **Taux de réussite (100% من حالات الاختبار)** و **Couverture de code (`SonarQube`)**. 4) **لغز تتبع JUnit 5 (`2025-2026`):** `@BeforeEach` دائماً أولاً، وفشل `assertEquals` يوقف `@Test` فوراً لكن **`@AfterEach` تتنفذ حتماً!** (مثال: `RUM`, `ODSOGS`, `TXQ`). 5) **فخ Git:** التعديل بعد `git add` يجعل الملف `Staged` و`Unstaged` معاً.",
+    "estimated_hours": 16,
+    "chapters": [
+      {
+        "id": "ch1",
+        "order": 1,
+        "title_ar": "أسس Java للبناء (التجميع مقابل التنفيذ `[08/10]`)، Maven والنطاقات ودورة الحياة",
+        "title_fr": "Java Compilation vs Exécution (08/10), Maven (GAV, Repositories, Scopes) et Cycle de Vie",
+        "source_files": [
+          "4GI-ehei/S1/Usine logicielle(Outils Devops)/cours/Gestion des dépendances - Maven.pptx",
+          "4GI-ehei/S1/Usine logicielle(Outils Devops)/audio/REC_20261008_183209_transcript.md",
+          "4GI-ehei/S1/Usine logicielle(Outils Devops)/QCM_Usine_Logicielle.md",
+          "4GI-ehei/S1/Usine logicielle(Outils Devops)/exam/Examen_devOps_HADDOUTI_2025-2026.pdf",
+          "4GI-ehei/S1/Usine logicielle(Outils Devops)/exam/-Examen_devOps_HADDOUTI_2024-2025.pdf",
+          "4GI-ehei/S1/Usine logicielle(Outils Devops)/TP/TP_MAVEN_SCOPE.pdf"
+        ],
+        "steps": [
+          {
+            "id": "ch1-s1",
+            "order": 1,
+            "title_ar": "التجميع (`javac`) مقابل التنفيذ (`JVM`)، ثبات `String`، Interfaces والربط الديناميكي (`[08/10]`)",
+            "title_fr": "JDK vs JRE, Immuabilité String, Interfaces (default) et Type Déclaré vs Instancié (Séance 08/10)",
+            "key_terms": [
+              {
+                "fr": "Compilation (javac) vs Exécution (JVM)",
+                "ar": "فحص الأنواع والنحو مقابل أخطاء وقت التشغيل",
+                "en": "Compile-time vs Runtime"
+              },
+              {
+                "fr": "Immuabilité de String",
+                "ar": "ثبات السلاسل النصية مقابل StringBuilder",
+                "en": "String Immutability"
+              },
+              {
+                "fr": "Type de référence vs Type d'instance",
+                "ar": "نوع التصريح للتجميع مقابل الكائن الحقيقي للتنفيذ",
+                "en": "Static vs Dynamic Dispatch"
+              }
+            ],
+            "explanation_ar": "### الأسس التي يبني عليها الأستاذ حادوتي أسئلة الكود (حصة `[08/10]`)\nخصص الأستاذ الحصة الأولى (`[08/10]`) لضبط الفروق التي تسقط الطلبة في امتحانات Maven و JUnit 5:\n1. **JDK مقابل JRE والتجميع مقابل التشغيل (`[08/10 - 00:32:42]–[00:43:41]`):**\n   - `javac` (في JDK) يترجم `.java` إلى `.class` (Bytecode) ويفحص النحو والأنواع فقط؛ ولا يمكن تنفيذ كود فيه خطأ تجميع!\n   - الأخطاء المنطقية مثل القسمة على صفر (`ArithmeticException` `[08/10 - 00:37:26]`) أو استدعاء دالة على مرجع `null` (`NullPointerException` `[08/10 - 00:36:10]`, `[00:41:11]–[00:41:47]`) **تنجح في التجميع** وتنفجر وقت **التشغيل (Execution)** في JRE/JVM فقط!\n2. **ثبات `String` مقابل `StringBuilder` (`[08/10 - 00:03:04]–[00:04:21]` و `[00:56:22]–[00:57:55]`):** `String` كائن ثابت (`Immutable`) لا يتعدل في مكانه بل يرجع نسخة جديدة؛ بينما `sb.append(...)` في `StringBuilder` تعدّل المحتوى مباشرة!\n3. **الواجهات (`Interface`) وتوقيع الدوال (`[08/10 - 00:08:15]–[00:22:49]`):** الدوال داخل Interface مجردة (`abstract`) وعامة افتراضياً؛ التوقيع يتكون من الاسم والمعاملات، ومنذ **Java 8** يمكن إضافة دوال مدمجة بـ `default`.\n4. **نوع المرجع مقابل نوع الكائن الحقيقي (`[08/10 - 01:41:41]–[01:58:52]`):** في `TypeRef x = new TypeReel();`: يفحص المترجم وجود الدالة في `TypeRef`، بينما ينفذ JVM النسخة المعاد تعريفها (`Override`) في `TypeReel` وقت التشغيل!",
+            "code_example": {
+              "language": "java",
+              "code": "// فخاخ حصة 08/10 التي تظهر في تتبع الاختبارات:\nString s = \"Dev\";\ns.concat(\"Ops\");              // لا تعدّل s لأن String غير قابلة للتعديل!\nStringBuilder sb = new StringBuilder(\"Dev\");\nsb.append(\"Ops\");             // تعدّل sb في مكانها -> \"DevOps\"\n\nString refNull = null;        // تترجم بنجاح في javac\n// refNull.length();          // ترمي NullPointerException عند التشغيل فقط!",
+              "caption_ar": "ثبات String مقابل StringBuilder والفرق بين التجميع والتشغيل (حصة 08/10)"
+            },
+            "key_takeaways_ar": [
+              "`String` غير قابلة للتعديل (Immutable)، بينما `StringBuilder.append()` تعدّل الكائن مباشرة (`[08/10 - 00:56:22]`).",
+              "`NullPointerException` و`ArithmeticException` خطآن وقت التشغيل لا يمنعان نجاح `mvn compile` (`[08/10 - 00:39:42]`).",
+              "في التعدد الشكلي: نوع المرجع يحدد ما يراه المترجم، ونوع الكائن يحدد ما يُنفذ فعلاً (`[08/10 - 01:54:58]`)."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Selon la séance du 08/10 (Pr. Haddouti), que se passe-t-il si une classe Java contient `String s = null; int n = s.length();` lors d'un build Maven ?",
+                "question_ar": "حسب ما شُرح في حصة 08/10، ماذا يحدث عند وجود `String s = null; int n = s.length();` داخل دالة أثناء بناء Maven؟",
+                "options": [
+                  "La compilation (`javac` / `mvn compile`) réussit, mais une `NullPointerException` est levée à l'exécution",
+                  "La compilation `javac` échoue immédiatement",
+                  "`s.length()` retourne `0` sans erreur",
+                  "Le JRE corrige automatiquement la référence null"
+                ],
+                "correct_index": 0,
+                "hint_ar": "المترجم يفحص نوع `s` (`String` يملك دالة `length()`) فقط، ولا يعرف قيمته `null` إلا عند التشغيل.",
+                "explanation_ar": "الأخطاء على المراجع `null` (`NullPointerException`) أو القسمة على صفر أخطاء تشغيل (**Runtime**) لا تمنع التجميع (`[08/10 - 00:39:42]–[00:41:47]`).",
+                "remediation": {
+                  "explanation_ar": "`String` ثابتة (`Immutable`)؛ `toLowerCase()` ترجع سلسلة جديدة دون تعديل `s` (`[08/10 - 00:56:22]`).",
+                  "question_ar": "ما ناتج طباعة `s` بعد تنفيذ `String s = \"4GI\"; s.toLowerCase(); System.out.print(s);`؟",
+                  "options": [
+                    "`4GI` (لأن String غير قابلة للتعديل ولم نسند النتيجة لـ s)",
+                    "`4gi`",
+                    "خطأ تجميع"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch1-s2",
+            "order": 2,
+            "title_ar": "ملف `pom.xml`، إحداثيات GAV، التعدي والمستودعات",
+            "title_fr": "POM, Coordonnées GAV, Dépendances transitives et Repositories (~/.m2 / Central / Nexus)",
+            "key_terms": [
+              {
+                "fr": "Coordonnées GAV",
+                "ar": "الهوية الفريدة (groupId, artifactId, version)",
+                "en": "GAV Coordinates"
+              },
+              {
+                "fr": "Dépendance transitive",
+                "ar": "تبعية غير مباشرة تجلبها تبعية أخرى",
+                "en": "Transitive Dependency"
+              },
+              {
+                "fr": "Dépôt Local / Central / Distant",
+                "ar": "المستودع المحلي ~/.m2 والمركزي والخاص",
+                "en": "Maven Repositories"
+              },
+              {
+                "fr": "Archétype Maven",
+                "ar": "قالب مشروع جاهز مسبقاً",
+                "en": "Maven Archetype"
+              }
+            ],
+            "explanation_ar": "### حل أزمة التبعيات مع Apache Maven\nقبل Maven كان المبرمج يحمل ملفات `.jar` يدوياً في مجلد `lib/` ويقع في تضارب الإصدارات. يعتمد Maven على ملف **`pom.xml`** (Project Object Model) وهوية **GAV**:\n- **`groupId`:** اسم المنظمة بصيغة نطاق معكوس (مثلاً `ma.ehei.gi4`).\n- **`artifactId`:** اسم المشروع/الوحدة (`tp-maven`).\n- **`version`:** الإصدار (`1.0-SNAPSHOT` قيد التطوير، أو `2.11.0` مستقر).\n\n#### التبعيات التعدية وصراع الماسة (Diamond Conflict):\nإذا احتاج مشروعك Lib A (تعتمد على `guava 16`) و Lib B (تعتمد على `guava 30`)، يحل Maven التضارب بقاعدة **Nearest Definition** (الأقرب في شجرة التبعيات).\n\n#### تسلسل البحث في المستودعات (Repositories):\n1. **المستودع المحلي (`~/.m2/repository`):** كاش على جهازك يُفحص **أولاً**.\n2. **المستودع المركزي (`Maven Central`):** المستودع العالمي العام.\n3. **مستودع بعيد خاص (`Remote` مثل Nexus / Artifactory):** لمشاركة مكتبات الشركة الداخلية.\nوإنشاء مشروع بقالب جاهز (مثل `maven-archetype-quickstart`) يتم عبر **Archétype**.",
+            "code_example": {
+              "language": "xml",
+              "code": "<!-- حل Partie D من امتحان حادوتي 2024-2025: إضافة Servlet API بنطاق provided -->\n<dependencies>\n    <dependency>\n        <groupId>javax.servlet</groupId>\n        <artifactId>javax.servlet-api</artifactId>\n        <version>4.0.1</version>\n        <scope>provided</scope>\n    </dependency>\n</dependencies>",
+              "caption_ar": "حل الجزء D الرسمي من امتحان حادوتي 2024-2025"
+            },
+            "key_takeaways_ar": [
+              "يبحث Maven أولاً في المستودع المحلي (`~/.m2/repository`) ثم المركزي ثم المستودعات البعيدة.",
+              "التبعية التعدية تُجلب تلقائياً، وعند تعارض النسخ يعتمد Maven قاعدة Nearest Definition.",
+              "الـ Archétype قالب مشروع مهيأ مسبقاً؛ و GAV هو groupId + artifactId + version."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Lors de la résolution des dépendances, où Maven recherche-t-il les bibliothèques en premier lieu, et que signifie « dépendance transitive » ?",
+                "question_ar": "أثناء حل التبعيات، أين يبحث Maven أولاً، وما معنى «تبعية تعدية» (Dépendance transitive)؟",
+                "options": [
+                  "D'abord dans `~/.m2/repository` ; bibliothèque requise indirectement par une dépendance directe",
+                  "Directement sur Google ; bibliothèque utilisée uniquement par le navigateur",
+                  "Dans `target/classes` ; bibliothèque écrite en C++",
+                  "Dans Maven Central puis suppression immédiate"
+                ],
+                "correct_index": 0,
+                "hint_ar": "تذكّر الكاش المحلي على جهازك وعلاقة A -> B -> C.",
+                "explanation_ar": "يفحص Maven الكاش المحلي `~/.m2/repository` أولاً؛ والتبعية التعدية هي مكتبة تطلبها مكتبة أخرى أضفتها أنت.",
+                "remediation": {
+                  "explanation_ar": "`maven-archetype-quickstart` ينشئ هيكل `src/main/java` و `src/test/java` و `pom.xml` تلقائياً.",
+                  "question_ar": "ما المقصود بمصطلح «Archetype Maven»؟",
+                  "options": [
+                    "نموذج/قالب مشروع معرف مسبقاً (Modèle de projet prédéfini)",
+                    "نوع من أنواع اختبارات JUnit",
+                    "أداة لضغط صور Docker"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch1-s3",
+            "order": 3,
+            "title_ar": "نطاقات التبعيات (Scopes) ودورة الحياة (Lifecycle) وفخاخ `-DskipTests`",
+            "title_fr": "Scopes (compile, provided, runtime, test) et Phases Maven",
+            "key_terms": [
+              {
+                "fr": "Scope provided",
+                "ar": "متاح للترجمة والاختبار ولا يُحزم في WAR/JAR",
+                "en": "Provided Scope"
+              },
+              {
+                "fr": "Scope runtime / test",
+                "ar": "نطاق التشغيل مقابل نطاق الاختبار فقط",
+                "en": "Runtime & Test Scopes"
+              },
+              {
+                "fr": "Lifecycle Maven & -DskipTests",
+                "ar": "دورة البناء وتخطي تشغيل الاختبارات فقط",
+                "en": "Maven Lifecycle"
+              }
+            ],
+            "explanation_ar": "### جدول الذهب لنطاقات Maven (حجر الزاوية في كل امتحان لحادوتي!)\n| Scope | `compile` (src/main) | `test` (تجميع وتشغيل) | `runtime` | يُحزم في JAR/WAR؟ | مثال شهير |\n| :--- | :---: | :---: | :---: | :---: | :--- |\n| **`compile`** (افتراضي) | ✅ | ✅ | ✅ | ✅ **نعم** | `gson`, `commons-lang3` |\n| **`provided`** | ✅ | ✅ | ❌ (يوفره السيرفر) | ❌ **لا** | `javax.servlet-api`, `lombok` |\n| **`runtime`** | ❌ | ✅ | ✅ | ✅ **نعم** | `mysql-connector-java` |\n| **`test`** | ❌ | ✅ | ❌ | ❌ **لا** | `junit-jupiter` |\n\n#### دورة الحياة الصارمة (Default Lifecycle):\n`1. validate` ⬅️ `2. compile` (`src/main/java`) ⬅️ `3. test-compile` (`src/test/java`) ⬅️ `4. test` ⬅️ `5. package` (JAR/WAR) ⬅️ `6. install` (`~/.m2`) ⬅️ `7. deploy`.\n\n#### أقوى 3 فخاخ من امتحانات 2023-2026:\n1. **`mvn package -DskipTests`:** يقوم بتجميع الاختبارات (`test-compile`) ويتخطى تشغيل `test` فقط!\n2. **كود تست معطوب أو فاشل داخل `src/main/java/AppTest.java` (امتحان 2025-2026 Q5 & Q6):**\n   - لو فيه **خطأ تجميع**: تفشل `compile` وبالتالي تفشل `test-compile`, `test`, `package`!\n   - لو فيه **فشل Assertion فقط** (سليم نحوياً): تنجح `compile` و `test-compile` و **`test` و `package` أيضاً** (لأن Surefire لا يشغّل اختبارات في `src/main/java`!).\n3. **لو وضعنا JUnit بنطاق `runtime` (امتحان 2024-2025 Q6):** يفشل `test-compile`! فتنجح **`mvn compile` فقط**.",
+            "code_example": {
+              "language": "bash",
+              "code": "# تجميع المشروع وتخطي تشغيل الاختبارات (يتم تجميع test-compile رغم -DskipTests!)\nmvn package -DskipTests\n\n# ترتيب المراحل:\n# validate -> compile -> test-compile -> test -> package -> install -> deploy",
+              "caption_ar": "فهم تأثير -DskipTests على مراحل دورة حياة Maven"
+            },
+            "key_takeaways_ar": [
+              "`provided` متاح في compile و test ولا يُحزم في JAR/WAR (يقدمه خادم التطبيق كـ Tomcat).",
+              "`-DskipTests` يجمع `test-compile` ويتخطى تشغيل `test` فقط.",
+              "لا يتجاوز Maven أي مرحلة فاشلة؛ فشل `compile` يوقف كل المراحل التالية."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Si `mvn package -DskipTests` échoue durant la phase `package`, quelles phases se sont terminées avec succès avant cet échec ?",
+                "question_ar": "إذا فشل تنفيذ الأمر `mvn package -DskipTests` خلال مرحلة `package`، فأي مراحل انتهت بنجاح قبل هذا الفشل؟",
+                "options": [
+                  "`validate`, `compile`, et `test-compile`",
+                  "`compile` et `test` seulement",
+                  "`validate`, `compile`, `test-compile`, `test`",
+                  "Aucune phase"
+                ],
+                "correct_index": 0,
+                "hint_ar": "تذكّر أن `-DskipTests` يتخطى تشغيل `test` لكنه يُبقي `test-compile`!",
+                "explanation_ar": "تمر الدورة بـ `validate` ثم `compile` ثم `test-compile` بنجاح، وتُتخطى `test` بسبب `-DskipTests`، ثم تفشل في `package`.",
+                "remediation": {
+                  "explanation_ar": "تضمينه في WAR بنطاق `compile` يسبب تضارب ClassLoader مع خادم Tomcat.",
+                  "question_ar": "لماذا يُعطى `javax.servlet-api` النطاق `provided` بدل `compile`؟",
+                  "options": [
+                    "لأنه مطلوب للترجمة والاختبار لكنه لا يُحزم في الـ WAR لأن السيرفر (Tomcat) يوفره",
+                    "لأنه يُستخدم فقط في الاختبارات مثل JUnit",
+                    "لأنه لا يُستعمل إلا بعد تشغيل الـ JAR"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch1-s4",
+            "order": 4,
+            "title_ar": "تطبيق Maven Scopes (compile / runtime / test) والفرق بين Standard JAR و Fat JAR (Maven Shade)",
+            "title_fr": "TP Maven Scope Lab : Expérimentations Classpath (A/B/C), JAR Standard vs Fat JAR (Maven Shade)",
+            "key_terms": [
+              {
+                "fr": "Classpath de compilation",
+                "ar": "مسار الكلاسات أثناء الترجمة",
+                "en": "Compile Classpath"
+              },
+              {
+                "fr": "Classpath d'exécution",
+                "ar": "مسار الكلاسات أثناء التشغيل",
+                "en": "Runtime Classpath"
+              },
+              {
+                "fr": "Fat JAR (Uber JAR)",
+                "ar": "أرشيف JAR تنفيذي شامل للتبعيات",
+                "en": "Fat / Shaded JAR"
+              },
+              {
+                "fr": "SPI (META-INF/services)",
+                "ar": "آلية اكتشاف المشغّلات تلقائياً",
+                "en": "Service Provider Interface"
+              }
+            ],
+            "explanation_ar": "في تطبيق **`TP_MAVEN_SCOPE.pdf`** (`ma.ehei:scope-lab:1.0-SNAPSHOT`) نختبر عملياً تأثير كل `<scope>` على الـ **Classpath** وعلى الحزمة النهائية:\n\n- **`commons-codec` -> `<scope>compile</scope>`:** لأن `EmpreinteService` يستورد `DigestUtils.sha256Hex` مباشرة في `src/main/java`، فهي مطلوبة في الترجمة والتشغيل والاختبار.\n- **`com.h2database:h2` -> `<scope>runtime</scope>`:** لأن `Application` يستعمل فقط `java.sql.DriverManager` من الـ JDK؛ لا توجد أي إشارة مباشرة لـ `org.h2.*` في الكود. عند التشغيل يكتشف `DriverManager` مشغّل H2 تلقائياً عبر `META-INF/services/java.sql.Driver`.\n- **`junit-jupiter` -> `<scope>test</scope>`:** محصورة في `src/test/java` ولا تدخل أبداً في `src/main/java` ولا في الـ JAR النهائي.\n\n### خلاصة التجارب الثلاث (أسئلة امتحان كلاسيكية!):\n1. **التجربة A (استدعاء `org.h2.Driver.class` مع بقاء H2 في `runtime`):** ❌ **يفشل `mvn clean compile`** لأن `runtime` غير موجود في Compile Classpath.\n2. **التجربة B (نقل `EmpreinteServiceTest.java` إلى `src/main/java`):** ❌ **يفشل `mvn clean compile`** لأن `test` غير موجود في Main Compile Classpath.\n3. **التجربة C (تغيير H2 إلى `test`):** ✅ ينجح `mvn clean test` (لأن الاختبار لا يفتح H2، وحتى لو فتحه فـ H2 في Test Classpath)، لكن ❌ **يفشل `exec:java`** بعد طباعة بصمة SHA-256 برسالة `No suitable driver found` لأن `exec:java` يستخدم `compile + runtime` فقط!\n\n### الفرق بين Standard JAR و Fat JAR (`maven-shade-plugin`):\n- **Standard JAR (`mvn clean package`):** يحتوي فقط على كلاسات مشروعك (`ma/ehei/*.class`)؛ لا يضم H2 ولا Commons Codec.\n- **Fat JAR (`-all.jar` عبر `maven-shade-plugin`):** يدمج كلاسات `compile` و`runtime` **مفكوكة (`.class`)** داخل نفس الـ JAR (ويستثني `test` مثل JUnit!). ويحتاج محوّلين أساسيين:\n  - `ManifestResourceTransformer`: يحدد `Main-Class: ma.ehei.Application` في `MANIFEST.MF`.\n  - `ServicesResourceTransformer`: يدمج ملفات `META-INF/services/*` حتى يعمل اكتشاف مشغّل JDBC (H2) عند التشغيل بـ `java -jar`.",
+            "code_example": {
+              "language": "xml",
+              "code": "<dependency>\n    <groupId>com.h2database</groupId>\n    <artifactId>h2</artifactId>\n    <version>2.3.232</version>\n    <scope>runtime</scope>\n</dependency>\n<!-- Dans maven-shade-plugin : -->\n<transformers>\n    <transformer implementation=\"org.apache.maven.plugins.shade.resource.ManifestResourceTransformer\">\n        <mainClass>ma.ehei.Application</mainClass>\n    </transformer>\n    <transformer implementation=\"org.apache.maven.plugins.shade.resource.ServicesResourceTransformer\"/>\n</transformers>",
+              "caption_ar": "إعداد H2 بنطاق runtime ومحولي Maven Shade لإنتاج Fat JAR تنفيذي"
+            },
+            "key_takeaways_ar": [
+              "نطاق runtime يختفي من Compile Classpath لكنه يحضر في Runtime Classpath ويدمج داخل Fat JAR.",
+              "نطاق test لا يُضمّن أبداً لا في Standard JAR ولا في Fat JAR (مثل org/junit/jupiter/api/Test.class).",
+              "بدون ServicesResourceTransformer قد يفشل اكتشاف JDBC Driver في Fat JAR عند تشغيل java -jar."
+            ],
+            "exercises": [
+              {
+                "id": "ex-scope-1",
+                "type": "mcq",
+                "question_fr": "Expérience A : Dans scope-lab, H2 a le scope runtime. On ajoute System.out.println(org.h2.Driver.class.getName()); dans Application.main puis on lance mvn clean compile. Que se passe-t-il ?",
+                "question_ar": "التجربة A: في مشروع scope-lab، مكتبة H2 لها نطاق runtime. أضفنا org.h2.Driver.class.getName() في Application.main ثم شغّلنا mvn clean compile. ماذا يحدث؟",
+                "options": [
+                  "La compilation réussit car H2 est déclarée dans pom.xml",
+                  "La compilation échoue (package org.h2 does not exist) car runtime est absent du compile classpath principal",
+                  "La compilation réussit mais java -jar échoue",
+                  "Maven bascule automatiquement H2 vers compile"
+                ],
+                "correct_index": 1,
+                "hint_ar": "تذكّر: أي النطاقات تدخل في Main Compile Classpath وأيها يُؤجّل لوقت التشغيل فقط؟",
+                "explanation_ar": "يفشل mvn clean compile لأن نطاق runtime لا يدخل في مسار الترجمة الرئيسي، وبالتالي لا يرى المترجم javac حزمة org.h2.",
+                "remediation": {
+                  "explanation_ar": "صحيح! الكود يشير فقط لواجهات java.sql القياسية في الـ JDK، ويُكتشف H2 ديناميكياً عند التشغيل.",
+                  "question_ar": "لماذا نجح الكود الأصلي DriverManager.getConnection(\"jdbc:h2:mem:clients\", ...) في الترجمة رغم أن H2 في نطاق runtime؟",
+                  "options": [
+                    "لأن DriverManager ينتمي إلى java.sql المدمجة في الـ JDK ولا يشير الكود مباشرة إلى org.h2",
+                    "لأن Maven يتجاهل أخطاء JDBC أثناء الترجمة",
+                    "لأن نطاق runtime مكافئ تماماً لنطاق compile"
+                  ],
+                  "correct_index": 0
+                }
+              },
+              {
+                "id": "ex-scope-2",
+                "type": "mcq",
+                "question_fr": "Dans le fat JAR généré par maven-shade-plugin (scope-lab-1.0-SNAPSHOT-all.jar), quelles classes sont embarquées et sous quelle forme ?",
+                "question_ar": "في الـ Fat JAR الناتج عن maven-shade-plugin، أي الكلاسات يتم تضمينها وبأي شكل؟",
+                "options": [
+                  "Uniquement les classes de ma.ehei (comme le JAR standard)",
+                  "Les classes de ma.ehei + commons-codec (compile) + H2 (runtime) décompressées (.class), mais PAS JUnit (test)",
+                  "Toutes les dépendances y compris JUnit (test)",
+                  "Des fichiers .jar imbriqués sans décompression"
+                ],
+                "correct_index": 1,
+                "hint_ar": "ما الفرق بين نطاق الإنتاج (compile/runtime) ونطاق الاختبارات (test) عند التغليف؟",
+                "explanation_ar": "يدمج Maven Shade كلاسات المشروع مع تبعيات compile وruntime مفكوكة كملفات .class، ويستثني نهائياً تبعيات test مثل JUnit.",
+                "remediation": {
+                  "explanation_ar": "ممتاز! مكتبات test لا تدخل أبداً لا في Standard JAR ولا في Fat JAR.",
+                  "question_ar": "هل نجد الملف org/junit/jupiter/api/Test.class داخل scope-lab-1.0-SNAPSHOT-all.jar؟",
+                  "options": [
+                    "لا، لأن JUnit في نطاق test ولا يُحزم أبداً في JAR الإنتاج",
+                    "نعم، لأنه ضروري لتشغيل main()",
+                    "نعم، ولكن فقط عند تشغيل mvn test"
+                  ],
+                  "correct_index": 0
+                }
+              },
+              {
+                "id": "ex-scope-3",
+                "type": "mcq",
+                "question_fr": "Expérience B : On déplace EmpreinteServiceTest.java de src/test/java vers src/main/java puis on lance mvn clean compile. Quel est le résultat ?",
+                "question_ar": "التجربة B: نقلنا EmpreinteServiceTest.java من src/test/java إلى src/main/java ثم شغّلنا mvn clean compile. ما النتيجة؟",
+                "options": [
+                  "La compilation réussit car JUnit est dans pom.xml",
+                  "La compilation échoue car Maven utilise le Main Compile Classpath qui exclut le scope test",
+                  "Maven exécute automatiquement le test pendant compile",
+                  "Le test réussit mais le JAR est vide"
+                ],
+                "correct_index": 1,
+                "hint_ar": "بعد نقل الملف إلى src/main/java، أي Classpath يستخدمه Maven لترجمته؟",
+                "explanation_ar": "يفشل mvn clean compile لأن src/main/java يُترجم باستخدام Main Compile Classpath الذي لا يتضمن مكتبات <scope>test</scope> مثل JUnit.",
+                "remediation": {
+                  "explanation_ar": "صحيح! src/test/java هو المجلد الوحيد الذي يستفيد من Test Classpath.",
+                  "question_ar": "في أي مجلد يجب أن تبقى ملفات اختبارات JUnit حتى ترى مكتبات <scope>test</scope>؟",
+                  "options": [
+                    "في src/test/java فقط",
+                    "في src/main/java",
+                    "في مجلد target/"
+                  ],
+                  "correct_index": 0
+                }
+              },
+              {
+                "id": "ex-scope-4",
+                "type": "mcq",
+                "question_fr": "Expérience C : On change le scope de H2 de runtime vers test. On lance mvn clean test puis mvn compile exec:java. Qu'observe-t-on ?",
+                "question_ar": "التجربة C: غيّرنا نطاق H2 من runtime إلى test، ثم شغّلنا mvn clean test تليه mvn compile exec:java. ماذا نلاحظ؟",
+                "options": [
+                  "mvn clean test échoue et exec:java réussit",
+                  "Les deux commandes échouent dès la compilation",
+                  "mvn clean test réussit, mais exec:java affiche le SHA-256 puis échoue avec SQLException: No suitable driver found",
+                  "Les deux commandes réussissent sans erreur"
+                ],
+                "correct_index": 2,
+                "hint_ar": "فكّر: ماذا يختبر EmpreinteServiceTest؟ وأي النطاقات يستخدمها exec:java؟",
+                "explanation_ar": "ينجح mvn clean test (لأن الاختبار يتحقق من SHA-256 فقط، وH2 متاح في Test Classpath)، لكن exec:java يطبع البصمة أولاً ثم يفشل عند فتح اتصال H2 لأن exec:java يستخدم compile + runtime فقط.",
+                "remediation": {
+                  "explanation_ar": "دقيق جداً! commons-codec (compile) ظلت متاحة، بينما H2 (test) اختفت من Runtime Classpath.",
+                  "question_ar": "لماذا لم تفشل طباعة بصمة SHA-256 لـ \"abc\" قبل حدوث خطأ H2 في التجربة C؟",
+                  "options": [
+                    "لأن commons-codec ما زالت في نطاق compile فتعمل في التشغيل، بينما H2 وحدها نُقلت إلى test",
+                    "لأن SHA-256 لا تستخدم أي مكتبة",
+                    "لأن exec:java لا يشغّل EmpreinteService"
+                  ],
+                  "correct_index": 0
+                }
+              },
+              {
+                "id": "ex-scope-5",
+                "type": "mcq",
+                "question_fr": "Le JAR standard produit par mvn clean package (scope-lab-1.0-SNAPSHOT.jar) ne contient ni H2 ni commons-codec. Comment exec:java réussit-il pourtant à lancer l'application ?",
+                "question_ar": "الـ JAR القياسي الناتج عن mvn clean package لا يحتوي على H2 ولا commons-codec. كيف نجح exec:java رغم ذلك في تشغيل التطبيق؟",
+                "options": [
+                  "exec:java décompresse automatiquement les dépendances dans src/main/java",
+                  "exec:java construit le classpath dynamiquement en ajoutant les JAR compile et runtime depuis le dépôt local ~/.m2/repository",
+                  "Java télécharge H2 à chaque appel de DriverManager",
+                  "Le JDK intègre déjà H2 et commons-codec"
+                ],
+                "correct_index": 1,
+                "hint_ar": "أين يخزّن Maven ملفات .jar المحمّلة من Maven Central على حاسوبك؟",
+                "explanation_ar": "يقوم exec:java ببناء الـ Runtime Classpath ديناميكياً من مستودعك المحلي ~/.m2/repository لكل تبعيات compile وruntime دون الحاجة لدمجها داخل الـ JAR القياسي.",
+                "remediation": {
+                  "explanation_ar": "صحيح! الـ JAR القياسي خفيف ويضم فقط كلاسات مشروعك.",
+                  "question_ar": "ماذا يحتوي الملف القياسي target/scope-lab-1.0-SNAPSHOT.jar فعلياً؟",
+                  "options": [
+                    "كلاسات مشروعك ma/ehei/*.class ومعلومات META-INF فقط (بدون مكتبات خارجية)",
+                    "جميع مكتبات ~/.m2/repository",
+                    "ملفات .java المصدرية فقط"
+                  ],
+                  "correct_index": 0
+                }
+              },
+              {
+                "id": "ex-scope-6",
+                "type": "mcq",
+                "question_fr": "Dans la configuration de maven-shade-plugin, quel est le rôle exact de ManifestResourceTransformer et de ServicesResourceTransformer ?",
+                "question_ar": "في إعداد maven-shade-plugin، ما الدور الدقيق لكل من ManifestResourceTransformer و ServicesResourceTransformer؟",
+                "options": [
+                  "Compiler le code Java 17 et exécuter les tests JUnit",
+                  "Déclarer Main-Class dans MANIFEST.MF (pour java -jar) et fusionner META-INF/services (pour la découverte SPI du pilote JDBC H2)",
+                  "Télécharger les dépendances depuis GitHub et supprimer le dossier target",
+                  "Chiffrer le JAR avec SHA-256"
+                ],
+                "correct_index": 1,
+                "hint_ar": "تذكّر ما تحتاجه لتشغيل java -jar بدون كتابة اسم الكلاس، وما يحتاجه DriverManager لاكتشاف H2.",
+                "explanation_ar": "ManifestResourceTransformer يكتب Main-Class: ma.ehei.Application في MANIFEST.MF، وServicesResourceTransformer يدمج ملفات META-INF/services/java.sql.Driver حتى يكتشف DriverManager مشغّل H2.",
+                "remediation": {
+                  "explanation_ar": "ممتاز! آلية SPI تعتمد على META-INF/services/java.sql.Driver.",
+                  "question_ar": "ما الملف الذي يقرأه DriverManager تلقائياً لاكتشاف مشغّل H2 في Fat JAR؟",
+                  "options": [
+                    "META-INF/services/java.sql.Driver",
+                    "src/main/java/pom.xml",
+                    "target/surefire-reports.txt"
+                  ],
+                  "correct_index": 0
+                }
+              },
+              {
+                "id": "ex-scope-7",
+                "type": "mcq",
+                "question_fr": "Quelle est la différence fondamentale entre <dependencies> et <plugins> dans pom.xml ?",
+                "question_ar": "ما الفرق الجوهري بين <dependencies> و <plugins> في ملف pom.xml؟",
+                "options": [
+                  "Aucune différence, les deux termes sont synonymes",
+                  "<dependencies> sont les bibliothèques utilisées par le code Java du projet ; <plugins> sont les outils exécutés par Maven pour compiler, tester ou packager le projet",
+                  "<plugins> sont embarqués dans le Fat JAR tandis que <dependencies> ne le sont jamais",
+                  "<dependencies> viennent du JDK et <plugins> du système Windows"
+                ],
+                "correct_index": 1,
+                "hint_ar": "تذكّر تشبيه المنزل: مواد البناء (للتطبيق) مقابل الآلات والأدوات (التي يستعملها Maven).",
+                "explanation_ar": "الـ dependencies هي المكتبات التي يستعملها تطبيقك (commons-codec، H2، JUnit)، بينما الـ plugins هي أدوات البناء التي يشغّلها Maven نفسه (compiler، surefire، exec، shade) ولا تدخل في الـ JAR النهائي.",
+                "remediation": {
+                  "explanation_ar": "صحيح! maven-surefire-plugin إضافة لـ Maven لتشغيل الاختبارات.",
+                  "question_ar": "أي من التالي يُعد <plugin> وليس <dependency>؟",
+                  "options": [
+                    "maven-surefire-plugin",
+                    "com.h2database:h2",
+                    "commons-codec:commons-codec"
+                  ],
+                  "correct_index": 0
+                }
+              },
+              {
+                "id": "ex-scope-8",
+                "type": "mcq",
+                "question_fr": "Que désignent respectivement POM, GAV et ~/.m2/repository dans l'écosystème Maven ?",
+                "question_ar": "إلى ماذا يرمز كل من POM و GAV و ~/.m2/repository في بيئة Maven؟",
+                "options": [
+                  "Un serveur Web, un langage SQL et un dossier temporaire de Windows",
+                  "Project Object Model (pom.xml), les coordonnées groupId:artifactId:version, et le dépôt local sur votre machine où Maven met en cache les JAR téléchargés",
+                  "Un compilateur C#, une base NoSQL et un dépôt Git",
+                  "Un plugin Shade, une classe Java et le dossier target"
+                ],
+                "correct_index": 1,
+                "hint_ar": "فكّر في الحروف الأولى لكل اختصار: Project Object Model و GroupId / ArtifactId / Version.",
+                "explanation_ar": "POM هو ملف توصيف المشروع (pom.xml)، وGAV هو المعرّف الفريد لأي مكتبة أو مشروع (groupId:artifactId:version)، و~/.m2/repository هو المخزن المحلي على جهازك الذي يحفظ فيه Maven المكتبات المحمّلة من Maven Central.",
+                "remediation": {
+                  "explanation_ar": "ممتاز! ma.ehei هو groupId، وscope-lab هو artifactId، و1.0-SNAPSHOT هو version.",
+                  "question_ar": "في ma.ehei:scope-lab:1.0-SNAPSHOT، ما هو الـ artifactId؟",
+                  "options": [
+                    "scope-lab",
+                    "ma.ehei",
+                    "1.0-SNAPSHOT"
+                  ],
+                  "correct_index": 0
+                }
+              },
+              {
+                "id": "ex-scope-9",
+                "type": "mcq",
+                "question_fr": "Si vous exécutez mvn package et qu'un test JUnit échoue durant la phase test, quelles phases se sont terminées avec succès et le JAR est-il généré ?",
+                "question_ar": "إذا شغّلت mvn package وفشل اختبار JUnit أثناء مرحلة test، أي المراحل انتهت بنجاح وهل يُنشأ ملف الـ JAR؟",
+                "options": [
+                  "Toutes les phases réussissent et le JAR est généré avec un avertissement",
+                  "Les phases validate, compile et test-compile ont réussi ; la phase package n'est PAS exécutée et aucun JAR n'est généré",
+                  "Seule la phase clean a réussi",
+                  "Maven passe directement à install"
+                ],
+                "correct_index": 1,
+                "hint_ar": "دورة حياة Maven متسلسلة وتتوقف فوراً عند أول مرحلة فاشلة (Fail Fast).",
+                "explanation_ar": "في Default Lifecycle، المراحل التي تسبق test (validate، compile، test-compile) انتهت بنجاح، وعند فشل test يتوقف البناء فوراً ولا تُنفّذ مرحلة package.",
+                "remediation": {
+                  "explanation_ar": "صحيح! mvn validate يتحقق من صحة POM فقط.",
+                  "question_ar": "أي أمر يفحص فقط صحة pom.xml وهيكل المشروع دون ترجمة أي كود؟",
+                  "options": [
+                    "mvn validate",
+                    "mvn package",
+                    "mvn test"
+                  ],
+                  "correct_index": 0
+                }
+              },
+              {
+                "id": "ex-scope-10",
+                "type": "mcq",
+                "question_fr": "Pourquoi recommande-t-on d'inclure le Maven Wrapper (mvnw / mvnw.cmd) dans un dépôt Git d'équipe et en CI/CD ?",
+                "question_ar": "لماذا يُنصح بإضافة Maven Wrapper (mvnw / mvnw.cmd) داخل مستودع Git للفريق وفي خطوط CI/CD؟",
+                "options": [
+                  "Pour remplacer complètement le JDK",
+                  "Pour garantir que tous les développeurs et le serveur CI exécutent exactement la même version de Maven sans installation manuelle préalable",
+                  "Pour convertir un projet Java en projet .NET",
+                  "Pour désactiver les scopes Maven"
+                ],
+                "correct_index": 1,
+                "hint_ar": "فكّر في مشكلة اختلاف إصدارات Maven بين جهاز المبرمج وسيرفر Jenkins/GitHub Actions.",
+                "explanation_ar": "يضمن mvnw تشغيل نفس إصدار Maven المحدد في .mvn/wrapper/maven-wrapper.properties للجميع ويحمّله تلقائياً إذا لم يكن مثبّتاً.",
+                "remediation": {
+                  "explanation_ar": "ممتاز! maven-wrapper.properties يحدد رابط وإصدار Maven بدقة.",
+                  "question_ar": "أين تُخزَّن نسخة Maven المطلوبة التي يستخدمها mvnw؟",
+                  "options": [
+                    "في ملف .mvn/wrapper/maven-wrapper.properties",
+                    "في ملف EmpreinteService.java",
+                    "في META-INF/MANIFEST.MF"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch2",
+        "order": 2,
+        "title_ar": "استراتيجية الاختبارات الآلية، JUnit 5 و Mockito و TDD (`[29/10]`)",
+        "title_fr": "Stratégie de Tests (TU/TI/E2E, Mockito, TNR, Boîte Blanche/Noire), TDD et Traçage JUnit 5",
+        "source_files": [
+          "4GI-ehei/S1/Usine logicielle(Outils Devops)/cours/Testing_JUnit5.pptx",
+          "4GI-ehei/S1/Usine logicielle(Outils Devops)/audio/REC_20261029_182539_transcript.md",
+          "4GI-ehei/S1/Usine logicielle(Outils Devops)/QCM_Usine_Logicielle.md",
+          "4GI-ehei/S1/Usine logicielle(Outils Devops)/exam/Examen_devOps_HADDOUTI_2025-2026.pdf"
+        ],
+        "steps": [
+          {
+            "id": "ch2-s1",
+            "order": 1,
+            "title_ar": "العيوب مقابل التراجعات (Régression)، TNR و حلقة TDD",
+            "title_fr": "Spécifications (Source de vérité), Anomalie vs Régression, TNR et Cycle TDD",
+            "key_terms": [
+              {
+                "fr": "Spécifications = Source de vérité",
+                "ar": "دفتر التحملات كمرجع وحيد للتحقق",
+                "en": "Specs as Source of Truth"
+              },
+              {
+                "fr": "Anomalie vs Régression",
+                "ar": "عيب عام مقابل عيب عاد بعد تعديل",
+                "en": "Bug vs Regression"
+              },
+              {
+                "fr": "TNR (Tests Non Régressifs)",
+                "ar": "اختبارات عدم التراجع",
+                "en": "Regression Tests"
+              },
+              {
+                "fr": "TDD (Red - Green - Refactor)",
+                "ar": "التطوير الموجه بالاختبارات",
+                "en": "Test-Driven Development"
+              }
+            ],
+            "explanation_ar": "### مفاهيم الجودة والاختبارات الآلية (من حصة `[29/10]`)\nيؤكد الأستاذ حادوتي (`[29/10 - 00:13:26]–[00:15:15]`, `[00:34:11]`، `[01:18:46]–[01:26:37]`):\n- **أتمتة الاختبارات (`[29/10 - 00:13:54]`):** تزيل أخطاء التكرار اليدوي وتختصر أسابيع التحقق قبل الإطلاق.\n- **المواصفات هي «المصدر الوحيد للحقيقة» (`[29/10 - 00:34:11]–[00:34:26]`):** كل حالة اختبار تقارن **`Comportement attendu`** (المحدد في المواصفات) مع **`Comportement actuel/réel`**؛ وأي اختلاف بينهما يعلن **Anomalie** ويوقف تنفيذ السيناريو (`[29/10 - 01:55:21]–[01:59:32]`).\n- **Régression (`[29/10 - 01:19:01]–[01:19:21]`):** عطل يصيب ميزة **كانت تعمل بنجاح مسبقاً** بعد تعديل أو إصلاح في الكود.\n- **TNR (`[29/10 - 01:25:06]–[01:25:36]`):** إعادة تشغيل الاختبارات الآلية لضمان أن الإضافات الجديدة لم تخرّب الميزات القائمة (بما فيها الـ **Batchs** الليلية المجدولة `[29/10 - 01:12:13]`).\n- **حلقة TDD:** **RED** (اختبار فاشل قبل الكود) ⬅️ **GREEN** (أقل كود للنجاح) ⬅️ **REFACTOR** (تحسين التصميم بأمان).",
+            "code_example": {
+              "language": "java",
+              "code": "// تطبيق قاعدة RG004 من TP TDD: رمي IllegalArgumentException عند سعر <= 0\nimport org.junit.jupiter.api.*;\nimport static org.junit.jupiter.api.Assertions.*;\n\nclass ProduitServiceTest {\n    private ProduitService service;\n    @BeforeEach\n    void setUp() { service = new ProduitService(); }\n\n    @Test\n    void shouldThrowWhenPriceNegative() {\n        assertThrows(IllegalArgumentException.class, () -> service.ajouter(\"123\", -10.0));\n    }\n}",
+              "caption_ar": "اختبار الاستثناءات في JUnit 5 باستخدام assertThrows"
+            },
+            "key_takeaways_ar": [
+              "الـ TNR تهدف لكشف التراجعات (Régressions) في الميزات القديمة بعد تعديل جديد (`[29/10 - 01:25:06]`).",
+              "في JUnit 5 نستخدم `@BeforeEach` / `@AfterEach` و `assertThrows(Ex.class, () -> ...)`.",
+              "تنتهي فئة الاختبار بنجاح فقط إذا نجحت **جميع** التأكيدات في **جميع** دوال الاختبار."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "L'exécution d'une classe de tests JUnit se termine avec succès uniquement si :",
+                "question_ar": "ينتهي تنفيذ كلاس اختبارات JUnit بنجاح فقط إذا:",
+                "options": [
+                  "La totalité des méthodes de tests et la totalité des assertions ont été évaluées avec succès",
+                  "Au moins une méthode de test s'est exécutée avec succès",
+                  "La majorité des méthodes de tests ont réussi",
+                  "Toutes les méthodes sont annotées `@Disabled`"
+                ],
+                "correct_index": 0,
+                "hint_ar": "سؤال Partie B رقم 1 من امتحان حادوتي 2024-2025.",
+                "explanation_ar": "فشل تأكيد (Assertion) واحد يكفي لإفشال دالة الاختبار وبالتالي فشل تشغيل الكلاس كله.",
+                "remediation": {
+                  "explanation_ar": "الـ TNR مخصصة لاكتشاف أي تراجع (Régression) في الوظائف القديمة (`[29/10 - 01:19:01]`).",
+                  "question_ar": "حسب حصة 29/10، ما الفرق بين Anomalie عادية و Régression؟",
+                  "options": [
+                    "Régression هي عيب أصاب ميزة كانت تعمل سابقاً بعد تعديل جديد في الكود",
+                    "Régression تعني أن الكود نجح بنسبة 100%",
+                    "Anomalie تظهر فقط في قواعد البيانات NoSQL"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch2-s2",
+            "order": 2,
+            "title_ar": "Mockito، مستويات الاختبار (TU/TI/E2E)، Boîte Blanche/Noire والتغطية (`[29/10]`)",
+            "title_fr": "TU avec Mockito, Tests d'Intégration/Fonctionnels, Boîte Blanche/Noire et Code Coverage (29/10)",
+            "key_terms": [
+              {
+                "fr": "Mockito (Mocks)",
+                "ar": "محاكاة التبعيات الخارجية لعزل الاختبار الوحدوي",
+                "en": "Mocking with Mockito"
+              },
+              {
+                "fr": "TU vs TI vs Fonctionnel (E2E)",
+                "ar": "وحدوي (معزول) مقابل تكامل مقابل وظيفي شامل",
+                "en": "Test Levels"
+              },
+              {
+                "fr": "Taux de réussite vs Code Coverage",
+                "ar": "نسبة نجاح الاختبارات مقابل تغطية الكود",
+                "en": "Pass Rate vs Code Coverage"
+              }
+            ],
+            "explanation_ar": "### هندسة الاختبارات المتكاملة (محور حصة `[29/10]`)\nشرح الأستاذ حادوتي بدقة كيف تتكامل الطبقات الأربعة لاختبار نظام مؤسسي:\n1. **Test Unitaire (TU) + Mockito (`[29/10 - 00:40:32]`, `[00:55:54]–[01:05:36]`):**\n   - يختبر وحدة/خدمة واحدة **معزولة تماماً** عن قاعدة البيانات أو بوابات الدفع.\n   - نستخدم **Mockito (`when(...).thenReturn(...)`)** لإرجاع ردود وهمية محددة مسبقاً (Mocking) حتى لا يفشل الاختبار الوحدوي بسبب انقطاع خادم خارجي (`[29/10 - 01:00:49]`).\n2. **Test d'Intégration (TI) (`[29/10 - 01:05:51]–[01:08:09]`):** يتحقق من الترابط الفعلي وتوافق العقود/الـ Mapping بين مكونين أو أكثر (خدمة + قاعدة بيانات، أو API + نظام شريك).\n3. **Test Fonctionnel / E2E (`[29/10 - 01:08:14]–[01:09:49]`, `[01:52:08]`):** يحاكي سيناريو المستخدم من A إلى Z (الدخول ⬅️ السلة ⬅️ الدفع) بالـ Action والبيانات والنتيجة المنتظرة.\n4. **Boîte Blanche vs Boîte Noire (حتى في اختبار الأمن `[29/10 - 01:37:16]–[01:44:02]`):**\n   - **Boîte Noire:** بدون الاطلاع على الكود المصدري (**Zero-Trust** `[29/10 - 01:42:41]`).\n   - **Boîte Blanche:** باختراق/تحليل المسارات الداخلية والشيفرة المصدرية.\n5. **فخ المقاييس (`[29/10 - 02:03:54]–[02:06:15]`):** نجاح **100%** من اختباراتك لا يعني أن الكود محمي إذا كانت **تغطية الكود (Code Coverage في SonarQube)** لا تغطي إلا 10% من الدوال!",
+            "code_example": {
+              "language": "java",
+              "code": "// عزل خدمة الدفع باستعمال Mockito في JUnit 5 (مثال حصة 29/10)\nimport org.junit.jupiter.api.Test;\nimport org.mockito.Mockito;\nimport static org.junit.jupiter.api.Assertions.*;\nimport static org.mockito.Mockito.*;\n\nclass CommandeServiceTest {\n    @Test\n    void testPaiementAvecMock() {\n        BanqueApi mockBanque = mock(BanqueApi.class);\n        when(mockBanque.autoriser(\"4111\", 500.0)).thenReturn(true);\n        CommandeService svc = new CommandeService(mockBanque);\n        assertTrue(svc.validerPaiement(\"4111\", 500.0));\n    }\n}",
+              "caption_ar": "محاكاة تبعية خارجية بـ Mockito لعزل الاختبار الوحدوي (حصة 29/10)"
+            },
+            "key_takeaways_ar": [
+              "Mockito يعزل الاختبار الوحدوي عبر محاكاة الردود الخارجية، بينما اختبار التكامل (TI) يفحص الترابط الحقيقي (`[29/10 - 01:00:49]`, `[01:06:46]`).",
+              "Black Box بدون كود (Zero-Trust)، و White Box بفحص الشيفرة والمسارات (`[29/10 - 01:42:37]`).",
+              "نسبة نجاح الاختبارات (100% Pass) تختلف كلياً عن تغطية الكود (Code Coverage) (`[29/10 - 02:04:18]–[02:05:18]`)."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Dans un test unitaire (séance 29/10), quel est le rôle de Mockito (`mock` / `when(...).thenReturn(...)`), et quelle différence existe entre Taux de Réussite et Couverture de Code ?",
+                "question_ar": "في الاختبار الوحدوي، ما دور Mockito، وما الفرق بين نسبة نجاح الاختبارات (Taux de réussite) وتغطية الكود (Code Coverage)؟",
+                "options": [
+                  "Mockito simule les dépendances externes pour isoler l'unité ; 100% de réussite des tests ne garantit pas 100% de couverture du code",
+                  "Mockito remplace Maven ; 100% de réussite signifie toujours 100% de couverture",
+                  "Mockito exécute les tests sur navigateur uniquement",
+                  "La couverture de code mesure le nombre de commits Git"
+                ],
+                "correct_index": 0,
+                "hint_ar": "فكّر في مثال الكود الذي نجح اختباره الوحيد لكن باقي المسارات لم تُختبر أصلاً (`[29/10 - 02:05:18]`).",
+                "explanation_ar": "يعزل Mockito التبعيات (`[29/10 - 01:00:49]`)؛ وقد تنجح جميع الاختبارات المكتوبة (`100%`) بينما تغطي فقط `10%` من الكود الفعلي (`[29/10 - 02:05:18]`).",
+                "remediation": {
+                  "explanation_ar": "اختبار الصندوق الأسود (Black Box) يتعامل مع النظام من الخارج فقط (`[29/10 - 01:42:37]`).",
+                  "question_ar": "أي اختبار يُنفَّذ بدون أي معرفة بالكود المصدري وبنهج Zero-Trust؟",
+                  "options": [
+                    "Test Boîte Noire (Black Box)",
+                    "Test Boîte Blanche (White Box)",
+                    "mvn test-compile"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch2-s3",
+            "order": 3,
+            "title_ar": "ألغاز تتبع تنفيذ JUnit 5 (أسئلة امتحان 2025-2026 الحرفية!)",
+            "title_fr": "Traçage d'exécution JUnit 5 : @BeforeEach, @Test, @AfterEach et Exceptions",
+            "key_terms": [
+              {
+                "fr": "@BeforeEach / @AfterEach",
+                "ar": "تنفذ قبل وبعد كل دالة @Test",
+                "en": "JUnit 5 Lifecycle Hooks"
+              },
+              {
+                "fr": "Garantie @AfterEach",
+                "ar": "تنفيذ التنظيف دائماً حتى عند الفشل",
+                "en": "Guaranteed Teardown"
+              },
+              {
+                "fr": "assertThrows()",
+                "ar": "التحقق من إطلاق استثناء معين",
+                "en": "assertThrows"
+              }
+            ],
+            "explanation_ar": "### فك لغز تتبع التنفيذ في JUnit 5 (جاء 3 مرات في امتحان 2025-2026!)\nاقرأ **السمات (Annotations)** ولا تنخدع بترتيب كتابة الدوال داخل الملف ولا بأسماء الدوال!\n1. **القاعدة 1 (الترتيب حسب Annotations):** JUnit يبحث عن `@BeforeEach` وينفذها **قبل كل `@Test`** (حتى لو كُتبت في آخر الكلاس وسُميت `tearDown`!).\n2. **القاعدة 2 (توقف دالة `@Test` عند أول فشل):** إذا فشل `assertEquals(\"abc\", \"ABC\")` أو حدث `NullPointerException` (`s.toString()` على `null`)، يتوقف تنفيذ باقي أسطر تلك الـ `@Test` فوراً!\n3. **القاعدة 3 (`@AfterEach` لا تموت أبداً!):** تُنفذ دالة `@AfterEach` **دائماً** بعد كل `@Test` سواء نجحت أم فشلت أم رمت استثناءً!\n\n#### أمثلة امتحان 2025-2026 الثلاثة:\n- **المثال 1:** `@AfterEach` يطبع `M`، `@Test` يطبع `U` ثم يفشل `assertEquals(\"abc\",\"ABC\")` فلا يطبع `E`، و`@BeforeEach` يطبع `R` $\\implies$ النتيجة **`RUM`**!\n- **المثال 2:** `@BeforeEach` يطبع `O`، دالتا `@Test` تطبعان `D` و `G`، `@AfterEach` يطبع `S` $\\implies$ تتكرر الدورة لكل اختبار: **`ODSOGS`**!\n- **المثال 3:** `@BeforeEach` (`T`) ⬅️ `@Test` يطبع `X` ثم `s.toString()` يرمي `NullPointerException` فلا يطبع `W` ⬅️ `@AfterEach` (`Q`) $\\implies$ النتيجة **`TXQ`**!",
+            "code_example": {
+              "language": "java",
+              "code": "// تتبع امتحان حادوتي 2025-2026 (Q1):\npublic class AppTest {\n    @AfterEach  void setUp()    { System.out.print(\"M\"); } // 3. دائماً في النهاية!\n    @Test       void testMethod() {\n        System.out.print(\"U\");                               // 2. يطبع U\n        assertEquals(\"abc\", \"ABC\");                          // يفشل هنا -> يتوقف!\n        System.out.print(\"E\");                               // لا يُنفذ أبداً\n    }\n    @BeforeEach void tearDown() { System.out.print(\"R\"); } // 1. دائماً في البداية!\n}\n// المخرج النهائي: RUM",
+              "caption_ar": "تشريح السؤال 1 من امتحان حادوتي 2025-2026: لماذا المخرج هو RUM"
+            },
+            "key_takeaways_ar": [
+              "الترتيب في JUnit تحدده السمات (`@BeforeEach`, `@Test`, `@AfterEach`) وليس ترتيب السطور ولا أسماء الدوال!",
+              "فشل Assertion أو حدوث Exception يقطع دالة `@Test` فوراً، لكن `@AfterEach` تُنفذ حتماً.",
+              "عند وجود اختبارين `@Test`، تعمل `@BeforeEach` و `@AfterEach` مرتين (مرة لكل اختبار)."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Quel sera le résultat affiché par `ATest` : `@BeforeEach` imprime `O`, `@Test` `testMethod1` imprime `D`, `@Test` `testMethod2` imprime `G`, et `@AfterEach` imprime `S` ?",
+                "question_ar": "ما النتيجة المطبوعة عند تشغيل كلاس يحتوي على `@BeforeEach` يطبع `O`، اختبارين يطبعان `D` و `G`، و`@AfterEach` يطبع `S`؟",
+                "options": [
+                  "ODSOGS",
+                  "ODGS",
+                  "DGOS",
+                  "SDOSGO"
+                ],
+                "correct_index": 0,
+                "hint_ar": "كلمة `Each` تعني: قبل وبعد **كل** دالة `@Test` على حدة!",
+                "explanation_ar": "الاختبار الأول: `O` + `D` + `S` = `ODS`؛ ثم الاختبار الثاني: `O` + `G` + `S` = `OGS`؛ المجموع **`ODSOGS`**.",
+                "remediation": {
+                  "explanation_ar": "`s.toString()` ترمي `NullPointerException` فتمنع طباعة `W`، لكن `@AfterEach` تطبع `Q` فتصبح `TXQ`.",
+                  "question_ar": "في اختبار يطبع `T` في `@BeforeEach`، ثم `X` في `@Test`، ثم `s.toString()` حيث `s = null`، ثم `W`، و `Q` في `@AfterEach`. ما المخرج؟",
+                  "options": [
+                    "TXQ",
+                    "TXQW",
+                    "TX"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch3",
+        "order": 3,
+        "title_ar": "Git و Git Flow و CI/CD و Docker",
+        "title_fr": "Git (États, Staging Trap, Merge, Git Flow), CI/CD Pipelines et Docker",
+        "source_files": [
+          "4GI-ehei/S1/Usine logicielle(Outils Devops)/QCM_Usine_Logicielle.md",
+          "4GI-ehei/S1/Usine logicielle(Outils Devops)/exam/Examen_devOps_HADDOUTI_2025-2026.pdf",
+          "4GI-ehei/S1/Usine logicielle(Outils Devops)/exam/Examen_devOps_HADDOUTI_2023-2024.pdf"
+        ],
+        "steps": [
+          {
+            "id": "ch3-s1",
+            "order": 1,
+            "title_ar": "حالات الملفات في Git وفخ التعديل بعد `git add` و Git Flow",
+            "title_fr": "États Git (Untracked/Staged/Unstaged), Double Modification, Merge et Git Flow",
+            "key_terms": [
+              {
+                "fr": "Untracked / Staged / Unstaged",
+                "ar": "غير متتبع / مجهز / معدل غير مجهز",
+                "en": "Git File States"
+              },
+              {
+                "fr": "Double modification (Staging)",
+                "ar": "ظهور الملف Staged و Unstaged معاً",
+                "en": "Staged + Modified Trap"
+              },
+              {
+                "fr": "Git Flow (master/develop/release/hotfix)",
+                "ar": "استراتيجية الفروع القياسية",
+                "en": "Git Flow Branches"
+              }
+            ],
+            "explanation_ar": "### حالات Git وفخاخ الامتحان المتكررة\n1. **ملف جديد تماماً:** حالته فوراً قبل أي أمر هي **`Untracked`**.\n2. **فخ التعديل المزدوج (امتحان 2025-2026 Q9):** قمت بعمل `git add Main.java` (أصبح `Staged` لقطة v1)، ثم عدلته مرة ثانية دون `git add` جديدة!\n   - **النتيجة:** يظهر الملف **في آنٍ واحد (Simultanément) في حالتي `Staged` و `Unstaged`**!\n   - وإذا نفذت `git commit` الآن، فلن يحفظ سوى **التعديل الأول (v1)** الموجود في الـ Index/Staging!\n3. **قاعدة الدمج (Merge):** لدمج فرع `A` **داخل** فرع `B`: قِف أولاً على `B` (`git checkout B` أو `git switch B`) ثم نفذ `git merge A`.\n4. **لإنشاء فرع `brancheA` انطلاقاً من `brancheB` (امتحان 2024-2025 Q9):** `git checkout brancheB` ثم `git checkout -b brancheA`.\n5. **أدوار فروع Git Flow:**\n   - `main`/`master`: كود الإنتاج المستقر.\n   - `develop`: فرع التكامل للميزات الجديدة.\n   - `release`: تحضير وإصلاح اختبارات إصدار جديد قبل دمجه في `main`.\n   - `hotfix`: إصلاح طارئ وسريع لخلل في الإنتاج انطلاقاً من `main`.",
+            "code_example": {
+              "language": "bash",
+              "code": "# حل Partie C من امتحان 2024-2025 (develop: c1 -> c2 -> c3 ثم push)\n# c1: تعديل 1.txt\ngit add 1.txt && git commit -m \"c1: modif 1.txt\"\n# c2: إنشاء 2.txt\ngit add 2.txt && git commit -m \"c2: ajout 2.txt\"\n# c3: إنشاء 3.txt\ngit add 3.txt && git commit -m \"c3: ajout 3.txt\"\ngit push origin develop",
+              "caption_ar": "حل Partie C من امتحان حادوتي 2024-2025"
+            },
+            "key_takeaways_ar": [
+              "الملف المنشأ حديثاً يكون `Untracked`؛ تعديل ملف بعد `git add` يجعله `Staged` و `Unstaged` معاً.",
+              "للدمج A في B: انتقل إلى B ثم نفذ `git merge A`.",
+              "ممارسات Git الحسنة: Conventional Commits، `.gitignore`، فروع feature، وعدم رفع `.jar` أو كلمات المرور."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Une modification est apportée à un fichier déjà Staged (sans relancer `git add`). Quelles affirmations sont correctes ?",
+                "question_ar": "أُجري تعديل جديد على ملف موجود مسبقاً في منطقة Stage (دون إعادة `git add`). أي العبارات صحيحة؟",
+                "options": [
+                  "Le fichier apparaît à la fois dans l'état Staged et Unstaged, et le commit ne prendra que la première modification",
+                  "Le fichier redevient Untracked et le commit échouera",
+                  "Le commit enregistrera automatiquement les deux modifications",
+                  "Le fichier est supprimé du dépôt local"
+                ],
+                "correct_index": 0,
+                "hint_ar": "الـ Staging Area تخزن لقطة لمحتوى الملف وقت تنفيذ `git add` وليس مؤشراً حياً.",
+                "explanation_ar": "تبقى اللقطة الأولى في Stage وتظهر الثانية كـ Unstaged/Modified؛ لذا يلتقط `git commit` اللقطة الأولى فقط.",
+                "remediation": {
+                  "explanation_ar": "نقف دائماً على الفرع المستقبل (`master`) ونسحب إليه الفرع المصدري (`release`).",
+                  "question_ar": "لدمج الفرع `release` في الفرع `master`، ما الأمران الصحيحان؟",
+                  "options": [
+                    "`git checkout master` ثم `git merge release`",
+                    "`git checkout release` ثم `git merge master`",
+                    "`git merge master release` مباشرة من أي فرع"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch3-s2",
+            "order": 2,
+            "title_ar": "المصنع البرمجي، التكامل المستمر (CI/CD Pipeline) و Docker",
+            "title_fr": "Usine Logicielle, Pipeline CI/CD (Jenkins/SonarQube) et Conteneurisation Docker",
+            "key_terms": [
+              {
+                "fr": "Usine Logicielle",
+                "ar": "سلسلة الأدوات المؤتمتة لبناء واختبار ونشر البرمجيات",
+                "en": "Software Factory"
+              },
+              {
+                "fr": "Intégration Continue (CI)",
+                "ar": "التكامل المستمر لاكتشاف الأخطاء مبكراً (Fail Fast)",
+                "en": "Continuous Integration"
+              },
+              {
+                "fr": "Image vs Conteneur Docker",
+                "ar": "قالب ثابت للقراءة فقط مقابل نسخة قيد التشغيل",
+                "en": "Docker Image vs Container"
+              },
+              {
+                "fr": "Volume Docker (-v)",
+                "ar": "ربط مجلد من المضيف بالحاوية لاستدامة البيانات",
+                "en": "Docker Volume / Bind Mount"
+              }
+            ],
+            "explanation_ar": "### التكامل المستمر (CI) وحاويات Docker\n- **المصنع البرمجي (`[29/10 - 01:10:22]`):** Git (المصدر) ⬅️ Maven (البناء) ⬅️ JUnit 5 + Mockito (الاختبار) ⬅️ **SonarQube** (التحليل الساكن وجودة وتغطية الكود) ⬅️ **Jenkins** (CI Pipeline) ⬅️ Docker (التحزيم).\n- **أهداف الـ CI (سؤال مقالي مكرر!):**\n  1. اكتشاف الأخطاء وتضارب الدمج والتراجعات **في أقرب وقت ممكن (Au plus tôt / Fail Fast)** عند كل commit.\n  2. ضمان جودة واستقرار الكود على الفرع الرئيسي دوماً وتسهيل التسليم المتكرر.\n- **الـ Pipeline (سؤال 2023-2024 Q9):** يصف وينفذ مراحل التحقق بالتسلسل (Checkout -> Build -> Test -> Package)، ويُشغَّل بواسطة أحداث (**Déclenchée par des événements** مثل Git Push / Webhook).\n\n#### Docker (الصورة والحاوية والاستدامة):\n- **Image vs Conteneur (تشبيه POO):** الـ **Image** مثل **Class** (قالب ثابت لا يتغير **Immuable**)، والـ **Conteneur** مثل **Object** (نسخة حية قيد التشغيل في الذاكرة).\n- **فائدة Docker:** حل مشكلة *\"يعمل على جهازي!\"* بفضل توحيد البيئة وعزلها وخفتها مقارنة بالآلات الافتراضية (VMs).\n- **مشاركة الملفات واستدامتها (امتحان 2023-2024 Q10):** الحاويات **زائلة (Éphémères)**؛ لمشاركة مجلد مع الآلة المضيفة (Machine hôte) وحفظ البيانات نقوم بـ **ربط حجم (Monter un volume)** عبر الخيار `-v /hote:/conteneur`.",
+            "code_example": {
+              "language": "bash",
+              "code": "# بناء صورة وتشغيل حاوية مع ربط Volume لمشاركة البيانات\ndocker build -t mon-app:1.0 .\ndocker run -d -p 8080:8080 -v /mon/dossier/hote:/var/app/data mon-app:1.0",
+              "caption_ar": "بناء صورة Docker وتشغيلها مع ربط Volume (-v)"
+            },
+            "key_takeaways_ar": [
+              "CI تكتشف العيوب والتراجعات مبكراً (Au plus tôt) عند كل Push عبر الـ Pipeline.",
+              "Image Docker = Class (ثابتة Immuable)؛ Conteneur = Object (حي لكن زائل Éphémère).",
+              "لمشاركة مجلد مع المضيف في Docker نركّب Volume (`-v`)."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Comment partager un dossier entre un conteneur Docker et la machine hôte, et quelle analogie décrit Image vs Conteneur ?",
+                "question_ar": "كيف نشارك مجلداً بين حاوية Docker والجهاز المضيف، وما التشبيه الدقيق بين الصورة والحاوية؟",
+                "options": [
+                  "Monter un volume (`-v`) ; l'Image est une Classe (immuable) et le Conteneur est une Instance/Objet",
+                  "Monter une partition ; l'Image est un Objet et le Conteneur est une Classe",
+                  "Les dossiers sont partagés par défaut sans configuration",
+                  "C'est impossible pour des raisons de sécurité"
+                ],
+                "correct_index": 0,
+                "hint_ar": "تذكر سؤال 10 من امتحان حادوتي 2023-2024 وسؤال 19-20 من QCM_Usine_Logicielle.",
+                "explanation_ar": "الحاويات زائلة ومعزولة، لذا نستخدم **Volume (`-v`)** للمشاركة والاستدامة؛ والصورة تشبه الكلاس بينما الحاوية هي الكائن المشغل.",
+                "remediation": {
+                  "explanation_ar": "الـ Pipeline تصف المراحل وتنفذها تلقائياً استجابة لأحداث المستودع.",
+                  "question_ar": "في امتحان حادوتي 2023-2024، ما هي الأدوار الصحيحة لـ Pipeline الـ CI؟ (اختر الجواب الأدق)",
+                  "options": [
+                    "وصف وتنفيذ مراحل التكامل المستمر وتشغيلها بأحداث (مثل Git Push)",
+                    "إنشاء قواعد بيانات NoSQL فقط",
+                    "استبدال Git بالرفع اليدوي عبر FTP"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "synthesis": {
+      "definitions": [
+        {
+          "term_fr": "Compilation vs Runtime (08/10)",
+          "term_ar": "التجميع مقابل التشغيل في Java",
+          "definition_ar": "`javac` يفحص النحو والأنواع؛ أما `NullPointerException` و `ArithmeticException` فتظهر عند التشغيل في JVM فقط."
+        },
+        {
+          "term_fr": "GAV & Scopes (pom.xml)",
+          "term_ar": "إحداثيات ونطاقات Maven",
+          "definition_ar": "groupId/artifactId/version؛ `provided` متاح للترجمة والاختبار ولا يُحزم في JAR/WAR؛ `runtime` غير متاح لـ compile/test-compile."
+        },
+        {
+          "term_fr": "Mockito & TU/TI/E2E (29/10)",
+          "term_ar": "المحاكاة ومستويات الاختبار",
+          "definition_ar": "Mockito يعزل TU عن التبعيات الخارجية؛ TI يفحص الترابط الفعلي؛ والاختبار الوظيفي يحاكي المستخدم حسب المواصفات."
+        },
+        {
+          "term_fr": "Régression, TNR & Coverage",
+          "term_ar": "التراجع و TNR وتغطية الكود",
+          "definition_ar": "Régression: عطل لميزة كانت تعمل؛ TNR تكشفه آلياً؛ نسبة النجاح (100%) تختلف عن Code Coverage."
+        },
+        {
+          "term_fr": "TDD",
+          "term_ar": "التطوير الموجه بالاختبار",
+          "definition_ar": "دورة Red (اختبار فاشل) -> Green (أقل كود للنجاح) -> Refactor (تحسين)."
+        },
+        {
+          "term_fr": "Double modification Git",
+          "term_ar": "التعديل بعد التجهيز",
+          "definition_ar": "الملف يصبح Staged و Unstaged معاً، والـ commit يأخذ النسخة الأولى فقط."
+        },
+        {
+          "term_fr": "Image vs Conteneur Docker",
+          "term_ar": "صورة مقابل حاوية دوكر",
+          "definition_ar": "الصورة قالب ثابت (Class)؛ الحاوية نسخة مشغلة معزولة وزائلة (Object)."
+        }
+      ],
+      "rules_and_formulas": [
+        "دورة حياة Maven: `validate -> compile -> test-compile -> test -> package -> install -> deploy`.",
+        "`-DskipTests` يشغّل `test-compile` ويتخطى `test` فقط.",
+        "ترتيب JUnit 5: `@BeforeEach` -> `@Test` (ينقطع عند الفشل) -> `@AfterEach` (يعمل دائماً!).",
+        "دمج A في B: `git checkout B && git merge A`."
+      ],
+      "common_exam_traps_ar": [
+        "الخلط بين أخطاء التجميع (`javac`) وأخطاء وقت التشغيل (`NullPointerException`, `/ 0`) أو ثبات `String` (`[08/10]`).",
+        "وضع JUnit بنطاق `runtime` يفشل `mvn test-compile`؛ تنجح `mvn compile` فقط.",
+        "وضع ملف اختبار فيه فشل assertion داخل `src/main/java` لا يفشل `mvn test` أو `mvn package` لأنه لا يُشغّل هناك، أما خطأ الترجمة فيفشل `compile`!",
+        "الخلط بين نسبة نجاح الاختبارات (100% Pass) وتغطية الكود (Code Coverage في SonarQube) (`[29/10 - 02:04:18]`).",
+        "نسيان تنفيذ `@AfterEach` في تتبع JUnit 5 بعد فشل `assertEquals` أو `NullPointerException`؛ وفي امتحان حادوتي QCM الخطأ يخصم `-1`!",
+        "في Maven Shade (Fat JAR): تُضمّن تبعيات compile وruntime فقط (مفكوكة كـ .class)، بينما لا تدخل تبعيات test (مثل JUnit) أبداً، ويجب استخدام ServicesResourceTransformer لاكتشاف مشغّل JDBC (META-INF/services)."
+      ],
+      "cheatsheet_code": {
+        "language": "bash",
+        "code": "# Git + Maven + Docker Quick Sheet\ngit checkout -b feature/x develop   # فرع جديد من develop\ngit add f && git commit -m \"feat: x\" && git push -u origin feature/x\nmvn clean package -DskipTests      # يجمع main و test ويتخطى تشغيل test\ndocker run -d -p 8080:8080 -v $(pwd)/data:/app/data myapp:1.0"
+      }
+    },
+    "mock_exam": {
+      "title_ar": "امتحان تجريبي: المصنع البرمجي و DevOps (نموذج Pr. Haddouti 2023-2026 + حصتا 08/10 و 29/10)",
+      "title_fr": "Examen Blanc : Usine Logicielle & Outils DevOps (Pr. Haddouti)",
+      "duration_minutes": 45,
+      "total_points": 24.0,
+      "questions": [
+        {
+          "id": "q1",
+          "points": 1.5,
+          "type": "mcq",
+          "question_fr": "Quel sera le résultat affiché par AppTest : `@AfterEach` imprime `M`, `@Test` imprime `U` puis `assertEquals(\"abc\",\"ABC\")` puis imprime `E`, et `@BeforeEach` imprime `R` ?",
+          "question_ar": "ما المخرج المطبوع لـ `AppTest` (امتحان 2025-2026): `@AfterEach` يطبع `M`، `@Test` يطبع `U` ثم `assertEquals(\"abc\",\"ABC\")` ثم `E`، و `@BeforeEach` يطبع `R`؟",
+          "decoder": {
+            "verbe": "sera affiché",
+            "entite": "ordre JUnit 5 avec échec assertion",
+            "condition": "@BeforeEach/@Test/@AfterEach"
+          },
+          "options": [
+            "RUM",
+            "RUEM",
+            "MUER",
+            "MUR"
+          ],
+          "correct_index": 0,
+          "correction_ar": "`@BeforeEach` (R) -> `@Test` (U ثم تفشل assertion ولا تطبع E) -> `@AfterEach` (M) => `RUM`."
+        },
+        {
+          "id": "q2",
+          "points": 1.5,
+          "type": "mcq",
+          "question_fr": "La dépendance Maven JUnit a un scope `runtime`. Des tests JUnit sont présents dans `src/test/java`. Quelle commande s'exécute avec succès ?",
+          "question_ar": "تم تعريف تبعية JUnit بنطاق `runtime`. أي من أوامر Maven التالية ينجح رغم وجود اختبارات في `src/test/java`؟",
+          "decoder": {
+            "verbe": "s'exécute avec succès",
+            "entite": "scope runtime sur JUnit",
+            "condition": "phases Maven"
+          },
+          "options": [
+            "mvn compile",
+            "mvn test-compile",
+            "mvn test",
+            "mvn package"
+          ],
+          "correct_index": 0,
+          "correction_ar": "نطاق `runtime` غير متاح في مرحلة ترجمة الاختبارات `test-compile`؛ لذا تنجح `mvn compile` (التي تترجم `src/main/java` فقط) وتفشل البقية!"
+        },
+        {
+          "id": "q3",
+          "points": 1.5,
+          "type": "mcq",
+          "question_fr": "Une assertion JUnit échoue dans `src/main/java/AppTest2.java` (sans erreur de compilation). Quelles étapes s'exécutent avec succès ?",
+          "question_ar": "تفشل Assertion لـ JUnit داخل ملف `src/main/java/AppTest2.java` (دون خطأ ترجمة). أي مراحل Maven تنتهي بنجاح؟",
+          "decoder": {
+            "verbe": "s'exécutent avec succès",
+            "entite": "échec assertion dans src/main/java",
+            "condition": "aucune erreur de compilation"
+          },
+          "options": [
+            "Toutes : compile, test-compile, test et package (Surefire n'exécute que src/test/java)",
+            "compile et test-compile seulement",
+            "Aucune étape",
+            "package seulement"
+          ],
+          "correct_index": 0,
+          "correction_ar": "سؤال امتحان 2025-2026! Maven Surefire يبحث عن الاختبارات في `src/test/java` فقط، ولا يشغل `src/main/java`!"
+        },
+        {
+          "id": "q4",
+          "points": 1.5,
+          "type": "mcq",
+          "question_fr": "Dans un projet testé avec JUnit 5 et Mockito (séance 29/10), quel énoncé est exact ?",
+          "question_ar": "في مشروع مختبر بـ JUnit 5 و Mockito (حصة 29/10)، أي عبارة صحيحة؟",
+          "decoder": {
+            "verbe": "est exact",
+            "entite": "Mockito vs Couverture de code",
+            "condition": "tests unitaires"
+          },
+          "options": [
+            "Mockito isole un composant en simulant ses dépendances, et 100% de réussite des tests ne garantit pas une couverture complète du code",
+            "Mockito sert uniquement à exécuter les tests fonctionnels E2E en production",
+            "100% de réussite des tests implique automatiquement 100% de couverture dans SonarQube",
+            "Un test en boîte noire nécessite toujours le code source complet"
+          ],
+          "correct_index": 0,
+          "correction_ar": "Mockito يحاكي التبعيات لعزل الاختبار الوحدوي (`[29/10 - 01:00:49]`)، ونسبة نجاح الاختبارات تختلف عن تغطية الكود (`[29/10 - 02:05:18]`)."
+        },
+        {
+          "id": "q5",
+          "points": 1.5,
+          "type": "mcq",
+          "question_fr": "Une modification est apportée à un fichier déjà `Staged` dans Git (sans relancer `git add`). Que fait le prochain `git commit` ?",
+          "question_ar": "تم تعديل ملف كان في حالة `Staged` دون إعادة `git add`. ماذا يسجل الـ `git commit` الموالي؟",
+          "decoder": {
+            "verbe": "fait le prochain commit",
+            "entite": "fichier Staged puis modifié",
+            "condition": "sans relancer git add"
+          },
+          "options": [
+            "Le fichier est Staged et Unstaged simultanément ; le commit ne prend que la première version",
+            "Le commit prend les deux modifications",
+            "Git annule le staging et refuse le commit",
+            "Le fichier redevient Untracked"
+          ],
+          "correct_index": 0,
+          "correction_ar": "سؤال 9 من امتحان 2025-2026: تحفظ اللقطة الأولى فقط في الـ commit."
+        },
+        {
+          "id": "q6",
+          "points": 1.5,
+          "type": "mcq",
+          "question_fr": "Selon la séance du 08/10, si un test exécute `String s = null; System.out.print(s.toString());` entre `@BeforeEach` ('T') et `@AfterEach` ('Q'), que se passe-t-il ?",
+          "question_ar": "وفق حصة 08/10، إذا نفّذ `@Test` الأمر `String s = null; System.out.print(s.toString());` بعد طباعة `X` وبين `@BeforeEach` (`T`) و `@AfterEach` (`Q`)، ماذا يحدث؟",
+          "decoder": {
+            "verbe": "se passe-t-il",
+            "entite": "NullPointerException dans @Test",
+            "condition": "compilation vs exécution"
+          },
+          "options": [
+            "La compilation réussit, l'exécution lève NullPointerException, et l'affichage est `TXQ`",
+            "La compilation échoue dès `mvn test-compile`",
+            "L'affichage est `TX` car `@AfterEach` est annulé",
+            "L'affichage est `TXnullQ`"
+          ],
+          "correct_index": 0,
+          "correction_ar": "تمر مرحلة التجميع (`[08/10 - 00:41:47]`)، ثم يرمي التنفيذ `NullPointerException` فيتوقف `@Test` لكن `@AfterEach` تطبع `Q` -> **`TXQ`**."
+        },
+        {
+          "id": "q_case1",
+          "points": 6,
+          "type": "open_case",
+          "question_fr": "Partie C (Examen Haddouti 2023-2024 & Mockito 29/10) : Complétez la classe de test JUnit 5 `TvaServiceTest` pour tester que `service.calcul(\"Maroc\", 100)` retourne 20.0 (taux TVA 20%) avec `@BeforeEach` pour initialiser `service`, et ajoutez un test vérifiant que pour un montant négatif `-50`, une `IllegalArgumentException` est levée.",
+          "question_ar": "حالة تطبيقية 1 (من امتحان 2023-2024 Partie C): أكمل كلاس `TvaServiceTest` بـ JUnit 5 مع `@BeforeEach` لتهيئة `service`، واختبار حساب ضريبة 20% للمغرب، واختبار رمي `IllegalArgumentException` للمبلغ السالب.",
+          "rubric_ar": [
+            "تهيئة service في @BeforeEach void init() (1.5 نقطة)",
+            "اختبار @Test لـ testTvaMaroc باستخدام assertEquals(20.0, tva, 0.001) (2 نقطة)",
+            "اختبار @Test لـ assertThrows(IllegalArgumentException.class, () -> service.calcul(\"Maroc\", -50)) (2.5 نقطة)"
+          ],
+          "model_answer": "import org.junit.jupiter.api.*;\nimport static org.junit.jupiter.api.Assertions.*;\n\npublic class TvaServiceTest {\n    private TvaService service;\n\n    @BeforeEach\n    void init() {\n        service = new TvaService();\n    }\n\n    @Test\n    void testTvaMaroc() {\n        double tva = service.calcul(\"Maroc\", 100);\n        assertEquals(20.0, tva, 0.001);\n    }\n\n    @Test\n    void testMontantNegatifLeveException() {\n        assertThrows(IllegalArgumentException.class, () -> service.calcul(\"Maroc\", -50));\n    }\n}",
+          "correction_ar": "لاحظ استعمال `@BeforeEach` و `assertEquals` و `assertThrows` بـ JUnit 5."
+        },
+        {
+          "id": "q_case2",
+          "points": 5,
+          "type": "open_case",
+          "question_fr": "Partie A & C (Examen Haddouti 2024-2025) : 1) Expliquez les rôles des 4 branches Git Flow (`master`, `develop`, `release`, `hotfix`). 2) Sur un dépôt local positionné sur `main`, donnez la suite de commandes Git pour créer une branche `exam`, créer un fichier `a.txt`, faire un premier commit et le pousser vers le dépôt central.",
+          "question_ar": "حالة تطبيقية 2 (من امتحانات حادوتي 2023-2025): 1) اشرح أدوار فروع Git Flow الأربعة. 2) انطلاقاً من `main`، اكتب أوامر Git لإنشاء فرع `exam`، إنشاء `a.txt`، عمل commit ثم دفعه للمستودع البعيد.",
+          "rubric_ar": [
+            "تحديد دور master (الإنتاج), develop (التكامل), release (التحضير للإطلاق), hotfix (الإصلاح الطارئ) (2.5 نقطة)",
+            "أوامر Git الدقيقة: checkout -b exam / touch a.txt / git add a.txt / git commit -m / git push -u origin exam (2.5 نقطة)"
+          ],
+          "model_answer": "1) Git Flow :\n- master (main) : code stable en production.\n- develop : branche d'intégration des nouvelles fonctionnalités.\n- release : préparation finale d'une version (tests/correctifs mineurs avant merge dans master et develop).\n- hotfix : correction urgente d'un bug en production (créée depuis master, mergée dans master et develop).\n\n2) Commandes Git :\ngit checkout -b exam main\ntouch a.txt\ngit add a.txt\ngit commit -m \"feat: ajout a.txt\"\ngit push -u origin exam",
+          "correction_ar": "الأمر `git checkout -b exam` (أو `git switch -c exam`) ينشئ الفرع وينتقل إليه في خطوة واحدة."
+        },
+        {
+          "id": "q7_scope_shade",
+          "points": 2,
+          "type": "mcq",
+          "question_fr": "Dans un projet Maven avec H2 en scope runtime et JUnit en scope test, que contient le fat JAR généré par maven-shade-plugin ?",
+          "question_ar": "في مشروع Maven حيث H2 بنطاق runtime وJUnit بنطاق test، ماذا يحتوي الـ Fat JAR الناتج عن maven-shade-plugin؟",
+          "decoder": {
+            "verbe": "contient",
+            "entite": "le fat JAR généré par maven-shade-plugin",
+            "condition": "H2 en scope runtime et JUnit en scope test"
+          },
+          "options": [
+            "Uniquement les classes du projet (sans H2 ni JUnit)",
+            "Les classes du projet + les dépendances compile et runtime (dont H2), sans JUnit (test)",
+            "Toutes les dépendances y compris JUnit",
+            "Uniquement les fichiers .java sources"
+          ],
+          "correct_index": 1,
+          "correction_ar": "يدمج Maven Shade تبعيات compile وruntime فقط (مفكوكة كـ .class) ويستثني تبعيات test مثل JUnit نهائياً."
+        },
+        {
+          "id": "q8_h2_test_exec",
+          "points": 2,
+          "type": "mcq",
+          "question_fr": "Si le pilote H2 est passé en scope test dans scope-lab, que se passe-t-il lors de mvn compile exec:java ?",
+          "question_ar": "إذا نُقل مشغّل H2 إلى نطاق test في scope-lab، ماذا يحدث عند تشغيل mvn compile exec:java؟",
+          "decoder": {
+            "verbe": "se passe-t-il",
+            "entite": "mvn compile exec:java",
+            "condition": "pilote H2 en scope test"
+          },
+          "options": [
+            "La compilation échoue immédiatement",
+            "L'application affiche l'empreinte SHA-256 puis lève SQLException: No suitable driver found",
+            "La connexion H2 réussit normalement",
+            "Maven supprime automatiquement le test"
+          ],
+          "correct_index": 1,
+          "correction_ar": "الترجمة تنجح (لأن الكود يستخدم java.sql فقط) وcommons-codec (compile) تطبع البصمة، لكن عند فتح الاتصال يفشل التطبيق لأن exec:java لا يضم نطاق test."
+        }
+      ]
+    },
+    "flashcards": [
+      {
+        "front_fr": "Compilation vs Runtime (08/10)",
+        "front_ar": "أين يظهر NullPointerException في بناء Maven؟",
+        "back_ar": "عند التشغيل (Runtime/test) فقط؛ التجميع (javac/compile) ينجح إذا كانت الأنواع صحيحة.",
+        "tag": "Java (08/10)"
+      },
+      {
+        "front_fr": "String immuable vs StringBuilder",
+        "front_ar": "لماذا لا تتغير String بعد s.concat()؟",
+        "back_ar": "String غير قابلة للتعديل وترجع سلسلة جديدة؛ عكس StringBuilder.append() (حصة 08/10).",
+        "tag": "Java (08/10)"
+      },
+      {
+        "front_fr": "Ordre Maven Lifecycle",
+        "front_ar": "ما الترتيب الصارم لمراحل Maven؟",
+        "back_ar": "validate -> compile -> test-compile -> test -> package -> install -> deploy.",
+        "tag": "Maven"
+      },
+      {
+        "front_fr": "mvn package -DskipTests",
+        "front_ar": "هل ينفذ -DskipTests مرحلة test-compile؟",
+        "back_ar": "نعم! يجمع اختبارات test-compile ويتخطى تشغيل test فقط.",
+        "tag": "Maven"
+      },
+      {
+        "front_fr": "Scope provided vs runtime",
+        "front_ar": "الفرق بين provided و runtime",
+        "back_ar": "provided متاح في compile و test ولا يُحزم؛ runtime غير متاح في compile ويُحزم للتشغيل.",
+        "tag": "Maven"
+      },
+      {
+        "front_fr": "Mockito vs Test d'Intégration (29/10)",
+        "front_ar": "لماذا نستخدم Mockito في الاختبار الوحدوي؟",
+        "back_ar": "لعزل الوحدة بمحاكاة الأنظمة الخارجية بردود جاهزة، بينما TI يختبر الترابط الحقيقي.",
+        "tag": "Tests (29/10)"
+      },
+      {
+        "front_fr": "TNR & Batchs (29/10)",
+        "front_ar": "ما هدف اختبارات عدم التراجع TNR؟",
+        "back_ar": "ضمان أن التعديلات الجديدة لم تكسر ميزات كانت تعمل مسبقاً (Régression).",
+        "tag": "JUnit"
+      },
+      {
+        "front_fr": "Taux de réussite vs Code Coverage",
+        "front_ar": "هل 100% نجاح في الاختبارات يعني 100% تغطية؟",
+        "back_ar": "لا! قد تنجح كل اختباراتك بينما لا تغطي سوى 10% من أسطر وفروع الكود (SonarQube).",
+        "tag": "Qualité (29/10)"
+      },
+      {
+        "front_fr": "@AfterEach lors d'un échec",
+        "front_ar": "هل تنفذ @AfterEach إذا فشل @Test؟",
+        "back_ar": "نعم دائماً! سواء فشل assertEquals أو وقع Exception.",
+        "tag": "JUnit"
+      },
+      {
+        "front_fr": "Double modification Git",
+        "front_ar": "ماذا يحدث عند تعديل ملف بعد git add؟",
+        "back_ar": "يظهر Staged و Unstaged معاً، والـ commit يحفظ النسخة الأولى فقط.",
+        "tag": "Git"
+      },
+      {
+        "front_fr": "Docker -v Volume",
+        "front_ar": "كيف تحافظ على بيانات الحاوية وتشاركها مع المضيف؟",
+        "back_ar": "بتركيب Volume عبر -v /chemin/hote:/chemin/conteneur.",
+        "tag": "Docker"
+      },
+      {
+        "front_fr": "Pourquoi H2 (JDBC Driver) utilise-t-il <scope>runtime</scope> ?",
+        "front_ar": "لماذا نضع مشغّل H2 في نطاق runtime بدلاً من compile؟",
+        "back_ar": "لأن الكود يستخدم فقط واجهات java.sql القياسية من الـ JDK (DriverManager)، ويُكتشف مشغّل H2 تلقائياً عند التشغيل عبر META-INF/services/java.sql.Driver (SPI).",
+        "tag": "Maven Scope TP"
+      },
+      {
+        "front_fr": "JAR standard vs Fat JAR (maven-shade-plugin)",
+        "front_ar": "ما الفرق بين JAR القياسي و Fat JAR المنتج بـ Maven Shade؟",
+        "back_ar": "الـ JAR القياسي يحتوي فقط على كلاسات مشروعك؛ أما Fat JAR (-all.jar) فيدمج كلاسات compile + runtime مفكوكة مع Main-Class (ManifestResourceTransformer) وملفات SPI (ServicesResourceTransformer)، بدون تضمين test (JUnit).",
+        "tag": "Maven Shade"
+      }
+    ]
+  },
+  "s2-langues": {
+    "module_id": "s2-langues",
+    "overview_ar": "مادة **اللغات والتواصل التقني والمهني (Langues Étrangères 7)** (الفرنسية: **الأستاذة فاسلا - Mme. Fasla**، صباح كل ثلاثاء 08h00-10h00؛ والإنجليزية: **الأستاذ صالحي - Mr. Salehi**، صباح كل إثنين 08h00-10h00) تجمع بين: 1) **الفرنسية التقنية وفك شفرة أسئلة الامتحانات الهندسية** (`Guide_Francais_Technique_4GI.md`: خوارزمية `[Verbe] + [Entité] + [Condition]`، أفعال التعليمات والروابط المنطقية). 2) **الاستعداد لمقابلات التوظيف و الـ PFE (Entretiens RH & Techniques)** بالفرنسية والإنجليزية (نموذج STAR، أسئلة SoftBuild Solutions, CloudOps Dynamics, DataMind AI, SecureNet Systems). 3) **المقارنات المعمارية متعددة الأطر (Multi-Frameworks Q&R)** باللغتين: Spring Boot، ASP.NET Core، Symfony، Laravel، NestJS، و Django.",
+    "overview_fr": "Module Langues Étrangères 7 (Français : Mme. Fasla / Anglais : Pr. Salehi) : Français technique & algorithme de décryptage d'examens (4GI), préparation aux entretiens RH et techniques IT (SoftBuild, CloudOps, DataMind, SecureNet) et Q&R Multi-Frameworks.",
+    "exam_strategy_ar": "لتجاوز عقدة الفرنسية والإنجليزية في الامتحانات والمقابلات: 1) لا تحفظ قواعد الأدب والروايات؛ ركّز على **100-150 كلمة تقنية** (قاعدة **80/20**) في `Guide_Francais_Technique_4GI.md` مثل *Échouer, Embarquer, Déclencher, Simultanément, Au plus tôt, Auparavant, Immuable, Éphémère*. 2) عند قراءة أي سؤال امتحان طويل، قسّمه برمجياً إلى 3 أجزاء: **الفعل (`Verbe`) + الكيان (`Entité`) + الشرط (`Condition`)**. 3) في مقابلات **RH** طبّق أسلوب الإجابة المهيكلة (**STAR**: Situation, Task, Action, Result) واذكر أخطاءك التقنية كفرص تعلم ناضجة. 4) في مقابلات **المقارنة المعمارية** (Spring Boot vs ASP.NET Core vs Symfony vs NestJS vs Django) ركّز على **الكلمة المفتاحية المميزة** لكل إطار (Auto-configuration، DI/Middlewares، Modularité/Doctrine، TypeScript Modules، Batteries-included).",
+    "estimated_hours": 10,
+    "chapters": [
+      {
+        "id": "ch1",
+        "order": 1,
+        "title_ar": "الفرنسية التقنية وخوارزمية فك شفرة أسئلة الامتحانات (قاعدة 80/20)",
+        "title_fr": "Français Technique 4GI : Algorithme de Décryptage, Verbes de Consigne et Connecteurs",
+        "source_files": [
+          "4GI-ehei/S1/Usine logicielle(Outils Devops)/Guide_Francais_Technique_4GI.md"
+        ],
+        "steps": [
+          {
+            "id": "ch1-s1",
+            "order": 1,
+            "title_ar": "خوارزمية تفكيك السؤال الهندسي وأفعال التعليمات المتكررة",
+            "title_fr": "Algorithme [Verbe + Entité + Condition] et Verbes de Consigne",
+            "key_terms": [
+              {
+                "fr": "Échouer / S'exécuter",
+                "ar": "يفشل / يُنفَّذ",
+                "en": "Fail / Execute"
+              },
+              {
+                "fr": "Embarquer / Fournir",
+                "ar": "يحزم داخلياً / يوفّر من السيرفر",
+                "en": "Bundle / Provide"
+              },
+              {
+                "fr": "Déclencher / Lever (exception)",
+                "ar": "يُطلق تلقائياً / يرمي استثناءً",
+                "en": "Trigger / Throw"
+              },
+              {
+                "fr": "Prévenir / Engendrer",
+                "ar": "يمنع مسبقاً / يسبّب أو يولّد",
+                "en": "Prevent / Cause"
+              }
+            ],
+            "explanation_ar": "### كسر حاجز الفرنسية الهندسية: قاعدة 80/20\nفي امتحانات الهندسة (DevOps, Java, Réseaux, BD, IA)، **80% من الأسئلة** تتكرر فيها نفس 100–150 كلمة تقنية فقط!\nبدل الترجمة الحرفية، طبّق **خوارزمية فك الشفرة**:\n$$\\text{Question} = [\\text{Verbe d'Action}] + [\\text{Entité Technique}] + [\\text{Condition / Contrainte}]$$\n\n#### مثال حي من امتحان حادوتي:\n> *« Si l'exécution de la commande `mvn package` **échoue** **durant la phase** `package`, quelles phases **se sont terminées** avec succès ? »*\n1. **الشرط (`Condition`):** `Si ... échoue durant la phase package` (إذا فشلت أثناء مرحلة package).\n2. **الكيان (`Entité`):** `la commande mvn package`.\n3. **الفعل والمطلوب (`Verbe / Objectif`):** `quelles phases se sont terminées avec succès ?` (أي المراحل انتهت بنجاح؟).\n\n#### أهم أفعال التعليمات (Verbes de Consigne):\n- **Échouer** (يفشل) | **Embarquer** (يُضمّن/يحزم داخل JAR) | **Fournir** (يزوّد من البيئة).\n- **Déclencher** (يشغّل تلقائياً كـ Webhook) | **Lever une exception** (يرمي استثناء).\n- **Engendrer / Provoquer** (يولّد تعارضاً) | **Prévenir** (يمنع مسبقاً) | **Fusionner** (يدمج) | **Préconiser / Prôner** (يوصي بـ).",
+            "code_example": {
+              "language": "text",
+              "code": "Decoder Pattern:\nFR: \"Quelle assertion permet de vérifier qu'une méthode lève IllegalArgumentException ?\"\n  -> [Verbe]: permet de vérifier / lève (يرمي)\n  -> [Entité]: assertion JUnit 5 & IllegalArgumentException\n  -> [Condition]: lors de l'appel d'une méthode\nAR: ما دالة التأكيد التي تتحقق من أن الدالة ترمي استثناء IllegalArgumentException؟",
+              "caption_ar": "تطبيق خوارزمية التفكيك الثلاثي على سؤال JUnit 5"
+            },
+            "key_takeaways_ar": [
+              "تفكيك أي سؤال فرنسي إلى [فعل + كيان + شرط] يزيل التوتر ويكشف المطلوب بدقة.",
+              "`Embarquer` = يُحزم داخل JAR/WAR؛ `Lever` = يرمي Exception؛ `Déclencher` = يشغل تلقائياً."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Dans un énoncé d'examen : « La dépendance `servlet-api` ne doit pas être embarquée dans le WAR car elle est fournie par le serveur ». Que signifient « embarquée » et « fournie » ?",
+                "question_ar": "في نص امتحان: «La dépendance servlet-api ne doit pas être embarquée dans le WAR car elle est fournie par le serveur». ما معنى «embarquée» و «fournie»؟",
+                "options": [
+                  "Incluse/empaquetée dans le fichier WAR ; et mise à disposition par le serveur",
+                  "Supprimée de Internet ; et compilée en C++",
+                  "Chiffrée par SSL ; et testée par JUnit",
+                  "Écrite en Markdown ; et poussée sur Git"
+                ],
+                "correct_index": 0,
+                "hint_ar": "اربط الكلمتين بنطاق `provided` في Maven!",
+                "explanation_ar": "**Embarquée** تعني محزمة/مضمّنة داخل الـ WAR، و **Fournie** تعني مزوّدة من طرف الخادم (Tomcat) — وهو تعريف نطاق `provided` حرفياً.",
+                "remediation": {
+                  "explanation_ar": "الفعل `lever` في البرمجة بالفرنسية يقابل `throw` بالإنجليزية.",
+                  "question_ar": "ما المعنى الدقيق لجملة «Le service doit lever une exception» في سؤال برمجي؟",
+                  "options": [
+                    "يجب أن يرمي/يطلق الخدمة استثناءً (Throw an exception)",
+                    "يجب أن يحذف الخدمة الاستثناء من الذاكرة",
+                    "يجب أن يرفع الخدمة ملفاً إلى السحابة"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch1-s2",
+            "order": 2,
+            "title_ar": "الروابط المنطقية والزمنية في أسئلة الفخاخ الامتحانية",
+            "title_fr": "Connecteurs Logiques & Temporels (Simultanément, Au plus tôt, Auparavant, Immuable)",
+            "key_terms": [
+              {
+                "fr": "Simultanément",
+                "ar": "في آنٍ واحد (فخ Git Staged+Unstaged)",
+                "en": "Simultaneously"
+              },
+              {
+                "fr": "Au plus tôt / Auparavant",
+                "ar": "في أقرب وقت (Fail Fast) / مسبقاً",
+                "en": "As early as possible / Previously"
+              },
+              {
+                "fr": "Tandis que / Alors que",
+                "ar": "بينما / في المقابل (للمقارنة)",
+                "en": "Whereas"
+              },
+              {
+                "fr": "Immuable vs Éphémère",
+                "ar": "غير قابل للتغيير مقابل زائل/مؤقت",
+                "en": "Immutable vs Ephemeral"
+              }
+            ],
+            "explanation_ar": "### الكلمات المنطقية التي تحسم الإجابة في الـ QCM\nكثيراً ما يفهم الطالب المفهوم التقني لكنه يخطئ بسبب رابط منطقي أو ظرف زمني حاسم:\n- **`Simultanément` (في آنٍ واحد):** مثل سؤال Git: هل يظهر الملف `Staged` و `Unstaged` **معاً في وقت واحد**؟ أو في CAP: هل نضمن C و A و P **في آنٍ واحد**؟\n- **`Au plus tôt` (في أقرب وقت ممكن):** جوهر مبدأ **Fail Fast** في التكامل المستمر (CI).\n- **`Auparavant / Préalable` (مسبقاً / في وقت سابق):** مفتاح تعريف **Régression** (عطل لميزة كانت تعمل *مسبقاً*) ومفهوم **Prérequis** في JUnit (`@BeforeEach`).\n- **`Strictement` (قطعي / تماماً):** في القاعدة `RG001`: `Strictement positif` تعني **`> 0`** (إذن `0` مرفوض ويرمي استثناءً!).\n- **`Immuable` (ثابت غير قابل للتغيير):** كـ Image Docker أو `String` في Java/C#.\n- **`Éphémère / Volatile` (زائل / مؤقت):** كبيانات حاوية Docker بدون Volume أو ذاكرة RAM.",
+            "code_example": {
+              "language": "text",
+              "code": "Connecteur -> Piège d'Examen :\n- \"Strictement positif\"       -> x > 0 (0 est refusé !)\n- \"Au moins une méthode\"       -> >= 1 (piège JUnit : il faut LA TOTALITÉ !)\n- \"Fonctionnait auparavant\"    -> Définition de Régression\n- \"Simultanément Staged/Unstaged\" -> Modification après git add",
+              "caption_ar": "خريطة الربط بين الكلمات المنطقية الفرنسية وفخاخ الامتحانات"
+            },
+            "key_takeaways_ar": [
+              "`Strictement positif` تعني `> 0` (الصفر مرفوض)، و `Au moins` تعني `>=`.",
+              "`Immuable` يعني ثابتاً (Docker Image)، و `Éphémère` يعني زائلاً (Conteneur بدون Volume)."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Dans un cahier des charges : « Le prix doit être strictement positif » et « L'image Docker est immuable tandis que le conteneur est éphémère ». Que signifient « strictement », « immuable » et « éphémère » ?",
+                "question_ar": "في مواصفات تقنية: ما المعنى الدقيق لـ `strictement positif`، `immuable`، و `éphémère`؟",
+                "options": [
+                  "`> 0` (zéro exclu), non modifiable après création, et temporaire/non persistant par défaut",
+                  "`>= 0` (zéro inclus), modifiable à chaud, et permanent sur disque",
+                  "`< 0`, compressé en ZIP, et exécuté sur Windows uniquement",
+                  "`== 100`, chiffré en AES, et partagé automatiquement"
+                ],
+                "correct_index": 0,
+                "hint_ar": "انتبه: `strictement positif` تستبعد الصفر!",
+                "explanation_ar": "`strictement > 0` تعني أكبر قطعي من 0؛ `immuable` ثابت لا يتغير؛ و `éphémère` مؤقت يزول عند الإزالة.",
+                "remediation": {
+                  "explanation_ar": "`Au plus tôt` تعني في أبكر لحظة ممكنة فور عمل Push للكود.",
+                  "question_ar": "ماذا تعني عبارة «Détecter les anomalies au plus tôt» في التكامل المستمر (CI)؟",
+                  "options": [
+                    "اكتشاف العيوب في أقرب وقت ممكن (مبدأ Fail Fast)",
+                    "تأجيل اكتشاف العيوب إلى ما بعد تسليم المشروع",
+                    "اكتشاف العيوب يدوياً مرة واحدة في السنة"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch2",
+        "order": 2,
+        "title_ar": "مقابلات التوظيف (RH & Techniques) لشركات IT بالفرنسية والإنجليزية",
+        "title_fr": "Entretiens IT (SoftBuild, CloudOps, DataMind, SecureNet) : RH & Technique FR/EN",
+        "source_files": [
+          "4GI-ehei/S2/Langues/cours/Engineering - Entretien IT.pdf",
+          "4GI-ehei/S2/Langues/cours/QR Entreprise - SoftBuild Solutions.pdf",
+          "4GI-ehei/S2/Langues/cours/QR - Entreprise 2 - CloudOps Dynamics.pdf",
+          "4GI-ehei/S2/Langues/cours/QR - Entreprise 3 - DataMind AI (1).pdf",
+          "4GI-ehei/S2/Langues/cours/QR - Entreprise 4 - SecureNet Systems.pdf"
+        ],
+        "steps": [
+          {
+            "id": "ch2-s1",
+            "order": 1,
+            "title_ar": "إتقان مقابلة الموارد البشرية (RH) بمنهجية STAR بالفرنسية والإنجليزية",
+            "title_fr": "Entretien RH structuré (STAR) : Pitch, Défauts, Conflits, Code Review",
+            "key_terms": [
+              {
+                "fr": "Méthode STAR",
+                "ar": "الموقف - المهمة - الفعل - النتيجة",
+                "en": "Situation, Task, Action, Result"
+              },
+              {
+                "fr": "Revue de code (Code Review)",
+                "ar": "مراجعة الكود بعقلية منفتحة",
+                "en": "Code Review Mindset"
+              },
+              {
+                "fr": "Veille technologique",
+                "ar": "المتابعة المستمرة للتقنيات الجديدة",
+                "en": "Continuous Learning / Tech Watch"
+              }
+            ],
+            "explanation_ar": "### كيف تجيب على أسئلة RH الصعبة (من ملفات الشركات الأربع في المقرر)؟\nتكررت هذه الأسئلة في ملفات **SoftBuild Solutions** و **CloudOps Dynamics** و **DataMind AI** و **SecureNet Systems**:\n1. **«Présentez-vous / Tell me about yourself»:** لا تسرد حياتك! اربط **التكوين (4GI)** + **أهم مشروع/تقنية** + **ما تبحث عنه في هذه الشركة**.\n2. **«Vos faiblesses / Weaknesses»:** لا تقل *\"أنا كمالي\"* بشكل مكرر فحسب؛ اذكر نقطة واقعية وكيف تتحكم بها (مثلاً من ملف SoftBuild: *\"تعودتُ على المبالغة في التحسين المبكر للكود، والآن أركز على تسليم نسخة عاملة أولاً ثم التحسين التدريجي\"*).\n3. **«Code refusé en revue / Disagreement with a colleague»:**\n   - لا تأخذ الملاحظات بشكل شخصي! قل: *\"أفهم الملاحظات أولاً، أناقش بالبراهين التقنية لا الشخصية، وأطبق التحسينات لأن الـ Code Review أداة تعلم جماعي\"*.\n4. **«Panne en production / Bug difficile» (منهجية STAR):**\n   - **S/T:** صف العطل وتأثيره. **A:** احتواء الأثر أولاً (Stabiliser) ثم تحليل السبب الجذري (Root Cause في الـ Logs) وإصلاحه مع اختبار يمنع تكراره (TNR). **R:** ما تعلمته.",
+            "code_example": {
+              "language": "text",
+              "code": "Bilingual Interview Pitch (4GI Engineering):\nFR: \"Étudiant en 4e année Génie Informatique à l'EHEI, j'ai développé des backends en .NET/Spring/Symfony, automatisé des pipelines CI/CD avec Maven/Docker et travaillé en équipe sous Git.\"\nEN: \"I am a 4th-year Computer Engineering student at EHEI focused on backend architectures, DevOps automation, and scalable data systems, eager to contribute to your engineering team.\"",
+              "caption_ar": "نموذج تقديم شخصي احترافي ثنائي اللغة (FR/EN) لطلبة 4GI"
+            },
+            "key_takeaways_ar": [
+              "في أسئلة السلوك والأخطاء (Bug/Panne)، اتبع بنية STAR (الموقف، المهمة، الإجراء، النتيجة).",
+              "عند رفض الكود في Code Review أو الخلاف التقني، نركّز على الحجج التقنية وجودة المشروع لا المشاعر الشخصية."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "En entretien RH chez SoftBuild Solutions, quelle est la meilleure réponse à la question : « Que feriez-vous si votre code est refusé en revue de code ? »",
+                "question_ar": "في مقابلة RH لدى SoftBuild Solutions، ما أفضل إجابة لسؤال: «ماذا تفعل إذا رُفض كودك أثناء المراجعة (Code Review)؟»",
+                "options": [
+                  "Comprendre les remarques sans le prendre personnellement et corriger en intégrant les bonnes pratiques d'équipe",
+                  "Contester immédiatement sans lire les commentaires pour défendre son ego",
+                  "Contourner la revue en poussant directement sur `main`",
+                  "Supprimer toute la fonctionnalité"
+                ],
+                "correct_index": 0,
+                "hint_ar": "تذكّر أن مراجعة الكود أداة تحسين جماعي لجودة البرمجيات.",
+                "explanation_ar": "الإجابة الناضجة في SoftBuild Solutions تعتبر المراجعة فرصة لتبادل المعرفة ورفع الجودة بعيداً عن الشخصنة.",
+                "remediation": {
+                  "explanation_ar": "أولوية الإنتاج هي تقليل الأثر على المستخدمين ثم تشخيص السبب الجذري (RCA).",
+                  "question_ar": "عند سؤالك في مقابلة CloudOps عن رد فعلك أمام عطل مفاجئ في الإنتاج (Panne en production)، ما الخطوة الأولى الصحيحة؟",
+                  "options": [
+                    "تقييم الأثر واستقرار النظام بسرعة (Stabiliser) ثم تحليل السبب الجذري من السجلات",
+                    "إعادة كتابة التطبيق من الصفر فوراً",
+                    "إغلاق الهاتف وانتظار الصباح"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch2-s2",
+            "order": 2,
+            "title_ar": "الأسئلة التقنية المعمارية: CloudOps و DataMind AI و SecureNet",
+            "title_fr": "Q&R Architecture : Scalability, Blue/Green, Circuit Breaker, MLOps & Zero Trust",
+            "key_terms": [
+              {
+                "fr": "Blue/Green & Rolling Deployment",
+                "ar": "النشر دون توقف الخدمة (Zero Downtime)",
+                "en": "Blue/Green & Rolling Update"
+              },
+              {
+                "fr": "Circuit Breaker & Saga",
+                "ar": "قاطع الدائرة ونمط المعاملات الموزعة",
+                "en": "Circuit Breaker & Saga Pattern"
+              },
+              {
+                "fr": "SLA / SLO / SLI",
+                "ar": "اتفاقية وأهداف ومؤشرات مستوى الخدمة",
+                "en": "SLA / SLO / SLI"
+              },
+              {
+                "fr": "Data Drift (MLOps)",
+                "ar": "انحراف بيانات الإنتاج",
+                "en": "Data Drift"
+              }
+            ],
+            "explanation_ar": "### خلاصة الأسئلة المتقدمة من ملفات CloudOps و DataMind و SecureNet\n- **Circuit Breaker:** يمنع استمرار نداء خدمة معطلة لتفادي **تأثير الدومينو (Effet domino)**.\n- **CQRS & Saga:** CQRS يفصل القراءة عن الكتابة، و Saga تدير المعاملات الموزعة عبر أحداث وتعويضات (Compensations).\n- **Pagination à grande échelle:** تجنب `OFFSET/LIMIT` البطيء؛ استخدم **Cursor-based pagination** (بالـ `id` أو `timestamp`).\n- **نشر بدون توقف (Zero Downtime):** **Blue/Green** (بيئتان بالتوازي + تحويل الترافيك + Rollback فوري) أو **Rolling Deployment** (تحديث تدريجي في Kubernetes).\n- **SLA / SLO / SLI:** **SLA** التزام تعاقدي مع العميل؛ **SLO** هدف داخلي للأداء؛ **SLI** مقياس فعلي مقاس (مثل زمن الاستجابة).\n- **الذكاء الاصطناعي والأمن:** **Data Drift** (تغير توزيع البيانات الحقيقية عن التدريب)، و **Observability** (المقاييس + السجلات المركزية ELK + التتبع Jaeger).",
+            "code_example": {
+              "language": "text",
+              "code": "Interview Cheat Answers (EN/FR):\n- Why Circuit Breaker? -> Prevents cascading failures (effet domino) when a downstream microservice is down.\n- Why Blue/Green? -> Zero-downtime deployment with instant rollback by switching router/load-balancer traffic.\n- Why Cursor Pagination? -> Avoids slow OFFSET scans on huge tables by indexing id/timestamp.",
+              "caption_ar": "إجابات مركزة بالفرنسية والإنجليزية لأكثر أسئلة المقابلات المعمارية وروداً"
+            },
+            "key_takeaways_ar": [
+              "Circuit Breaker يحمي الأنظمة الموزعة من تأثير الدومينو؛ و Blue/Green يحقق نشراً بدون توقف مع تراجع فوري.",
+              "ثلاثية المراقبة (Observability): Métriques (Prometheus/Grafana) + Logs (ELK) + Traces (Jaeger)."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Dans les architectures Cloud & Microservices (CloudOps Dynamics), quel est le rôle exact du pattern « Circuit Breaker » et la différence entre SLA, SLO et SLI ?",
+                "question_ar": "في معمارية السحابة والخدمات المصغرة (CloudOps Dynamics)، ما دور نمط **Circuit Breaker** وما الفرق بين **SLA** و **SLO** و **SLI**؟",
+                "options": [
+                  "Circuit Breaker bloque temporairement les appels vers un service en panne (évite l'effet domino) ; SLA = contrat, SLO = objectif interne, SLI = métrique mesurée",
+                  "Circuit Breaker chiffre les mots de passe ; SLA = serveur Linux, SLO = conteneur, SLI = base SQL",
+                  "Circuit Breaker remplace Docker ; SLA/SLO/SLI sont trois langages de programmation",
+                  "Circuit Breaker accélère uniquement les requêtes SQL `OFFSET/LIMIT`"
+                ],
+                "correct_index": 0,
+                "hint_ar": "A = Agreement (اتفاق تعاقدي)، O = Objective (هدف)، I = Indicator (مؤشر قياس).",
+                "explanation_ar": "الـ Circuit Breaker يفتح الدائرة عند تكرار الأخطاء لحماية النظام من الانهيار المتسلسل؛ و SLA تعاقدي، SLO هدف داخلي، SLI مؤشر مُقاس.",
+                "remediation": {
+                  "explanation_ar": "Cursor pagination يضمن أداءً ثابتاً حتى في الصفحات العميقة.",
+                  "question_ar": "لماذا نفضل الترقيم بالمؤشر (Cursor-based pagination) على `OFFSET/LIMIT` في الجداول الضخمة؟",
+                  "options": [
+                    "لأن OFFSET يضطر القاعدة لقراءة وتجاهل آلاف الصفوف السابقة كل مرة، بينما المؤشر يستخدم الفهرس مباشرة",
+                    "لأن SQL لا يدعم OFFSET مع ORDER BY",
+                    "لأن المؤشر يلغي الحاجة لقواعد البيانات"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch3",
+        "order": 3,
+        "title_ar": "المقارنات المعمارية متعددة الأطر (Multi-Frameworks Q&R) والنشر الحديث",
+        "title_fr": "Multi-Frameworks Q&R : Spring Boot, ASP.NET Core, Symfony, Laravel, NestJS & Django",
+        "source_files": [
+          "4GI-ehei/S2/Langues/cours/QUESTIONS & RÉPONSES — MULTI-FRAMEWORKS.pdf"
+        ],
+        "steps": [
+          {
+            "id": "ch3-s1",
+            "order": 1,
+            "title_ar": "مقارنة Spring Boot و ASP.NET Core و Symfony و Laravel في المقابلات",
+            "title_fr": "Spring Boot vs ASP.NET Core vs Symfony vs Laravel (DI, ORM, Routing)",
+            "key_terms": [
+              {
+                "fr": "Auto-configuration (Spring Boot)",
+                "ar": "التهيئة التلقائية في سبرينغ بوت",
+                "en": "Spring Boot Auto-Configuration"
+              },
+              {
+                "fr": "Cycle de vie DI (Singleton/Scoped)",
+                "ar": "دورة حياة الخدمات المحقونة",
+                "en": "DI Service Lifetimes"
+              },
+              {
+                "fr": "Symfony vs Laravel",
+                "ar": "المعيارية المؤسسية مقابل سرعة الإنتاجية",
+                "en": "Symfony vs Laravel"
+              }
+            ],
+            "explanation_ar": "### مقارنة الأطر المؤسسية الكبرى (من `MULTI-FRAMEWORKS.pdf`)\n| الإطار | اللغة | نقطة القوة الرئيسية | إدارة التبعيات والبيانات |\n| :--- | :--- | :--- | :--- |\n| **Spring Boot** | Java | **Auto-configuration** بناءً على تبعيات المشروع | Spring IoC + **JPA / Hibernate** |\n| **ASP.NET Core** | C# | أداء فائق، **Routing** بالاصطلاح أو السمات، و Middlewares | حاوية DI مدمجة (**Singleton / Scoped / Transient**) + EF Core / ADO.NET |\n| **Symfony** | PHP | **معيارية عالية (Modularité)** للمشاريع المعقدة طويلة المدى | Service Container + **Doctrine** + Twig |\n| **Laravel** | PHP | بساطة الصياغة و**إنتاجية سريعة** + Migrations مدمجة | Eloquent (ActiveRecord) + Blade |",
+            "code_example": {
+              "language": "text",
+              "code": "Résumé d'entretien (MULTI-FRAMEWORKS):\n- Q: Pourquoi Symfony pour un projet complexe ? -> Architecture modulaire, flexible et maintenable à long terme.\n- Q: Comment Spring Boot simplifie la config ? -> Auto-configuration selon les dépendances (starters) + JPA/Hibernate.\n- Q: Comment ASP.NET Core gère les dépendances ? -> Conteneur DI intégré (Singleton, Scoped, Transient).",
+              "caption_ar": "ملخص الإجابات النموذجية من وثيقة MULTI-FRAMEWORKS"
+            },
+            "key_takeaways_ar": [
+              "Spring Boot يتميز بـ Auto-configuration و JPA/Hibernate؛ و ASP.NET Core بحاوية DI مدمجة و `appsettings.json`.",
+              "Symfony مفضل للبنيات المعقدة المعيارية، و Laravel لسرعة الإنتاجية والبساطة."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Selon le support Multi-Frameworks, qu'est-ce qui distingue principalement Symfony de Laravel, et Spring Boot des anciens projets Java EE ?",
+                "question_ar": "حسب ملف Multi-Frameworks، ما الذي يميز Symfony عن Laravel، ويميز Spring Boot عن مشاريع Java التقليدية؟",
+                "options": [
+                  "Symfony est plus modulaire pour les projets complexes à long terme ; Spring Boot offre l'auto-configuration selon les dépendances",
+                  "Laravel est écrit en Python ; Spring Boot n'utilise aucun ORM",
+                  "Symfony interdit l'injection de dépendances ; Spring Boot oblige à tout configurer en XML",
+                  "Les quatre frameworks utilisent le même moteur de template Razor"
+                ],
+                "correct_index": 0,
+                "hint_ar": "تذكّر السؤالين 1 و 6 و 9 من ملف Multi-Frameworks.",
+                "explanation_ar": "Symfony يتألق في المعيارية والمرونة طويلة الأمد، بينما Spring Boot يزيل الإعدادات الثقيلة عبر Auto-configuration.",
+                "remediation": {
+                  "explanation_ar": "ملف `appsettings.json` يجمع الإعدادات حسب البيئة دون تعديل الكود.",
+                  "question_ar": "أين تُركز إعدادات البيئة (مثل سلاسل الاتصال) في مشروع ASP.NET Core؟",
+                  "options": [
+                    "appsettings.json (و ملفات appsettings.{Env}.json)",
+                    "public/index.php",
+                    "requirements.txt"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch3-s2",
+            "order": 2,
+            "title_ar": "مقارنة NestJS و Django والتعامل مع الأخطاء والنشر بـ Docker/Kubernetes",
+            "title_fr": "NestJS vs Django, Gestion centralisée des erreurs et Déploiement Docker/K8s",
+            "key_terms": [
+              {
+                "fr": "NestJS (Modulaire / TypeScript)",
+                "ar": "بنية منظمة فوق Node.js اللامتزامن",
+                "en": "NestJS Modular Architecture"
+              },
+              {
+                "fr": "Django (Batteries-included)",
+                "ar": "إطار Python متكامل (Admin, ORM, Auth)",
+                "en": "Django Framework"
+              },
+              {
+                "fr": "Conteneurisation & Orchestration",
+                "ar": "Docker للنقل و Kubernetes للتوسع والتوافر",
+                "en": "Docker & Kubernetes"
+              }
+            ],
+            "explanation_ar": "### NestJS مقابل Django + استراتيجيات الأخطاء والنشر الحديث\n- **NestJS مقابل Node.js الخام:** Node.js مرن لكنه غير منظم افتراضياً؛ يضيف **NestJS** بنية **Modules / Controllers / Services** (مستوحاة من Spring/Angular) مع **Exception Filters** لتوحيد ردود الأخطاء و **Jest** للاختبار.\n- **Node.js مقابل Django:** **Node.js** يعمل بنموذج **لامتزامن غير حاجز (Asynchrone non bloquant)** ممتاز لتطبيقات الإدخال/الإخراج الكثيفة (Real-time/APIs)؛ بينما **Django** (Python) متزامن تقليدياً لكنه **شامل وجاهز فوراً** (ORM، واجهة Admin، نظام Auth مدمج).\n- **إدارة الأخطاء المركزية:** Middlewares أو Global Exception Filters (في ASP.NET Core و NestJS) تعترض كل الاستثناءات لإرجاع JSON موحد دون تكرار `try/catch`.\n- **النشر القياسي لأي Backend حديث:** تغليف التطبيق في حاوية **Docker** لضمان القابلية للنقل (Portabilité)، ثم إدارته بـ **Kubernetes** للتوسع التلقائي والتوافر العالي.",
+            "code_example": {
+              "language": "text",
+              "code": "Multi-Framework Quick Pitch (Q25):\n\"Pour déployer un backend moderne (Spring Boot, ASP.NET Core, Symfony, NestJS ou Django), on conteneurise l'application avec Docker pour garantir la portabilité entre dev et prod, puis on orchestre avec Kubernetes pour la scalabilité et la haute disponibilité.\"",
+              "caption_ar": "الإجابة الشاملة لسؤال 25 من وثيقة MULTI-FRAMEWORKS"
+            },
+            "key_takeaways_ar": [
+              "NestJS يجلب هيكلة Modules/Services/Exception Filters لعالم Node.js؛ و Django يوفر Admin/ORM/Auth جاهزة.",
+              "Node.js لامتزامن للـ I/O الكثيف؛ Docker يضمن النقل الموحد و Kubernetes يدير التوسع والتوافر."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Quelle est la différence architecturale majeure entre Node.js (modèle d'exécution) et Django, et quel outil complète Docker pour la scalabilité en production ?",
+                "question_ar": "ما الفرق الجوهري بين نموذج تنفيذ Node.js و Django، وما الأداة التي تكمل Docker لإدارة التوسع والتوافر في الإنتاج؟",
+                "options": [
+                  "Node.js est asynchrone non bloquant tandis que Django est traditionnellement synchrone « batteries-included » ; Kubernetes assure l'orchestration",
+                  "Django est écrit en TypeScript et Node.js en Java ; Maven assure l'orchestration",
+                  "Node.js ne peut pas faire d'APIs REST ; Twig assure l'orchestration",
+                  "Django n'a pas d'ORM intégré"
+                ],
+                "correct_index": 0,
+                "hint_ar": "راجع الأسئلة 11 و 18 و 25 من ملف Multi-Frameworks.",
+                "explanation_ar": "Node.js يعتمد حلقة أحداث غير حاجزة مثالية للـ I/O، و Django إطار بايثون متكامل؛ وتكتمل حاويات Docker بتنسيق **Kubernetes**.",
+                "remediation": {
+                  "explanation_ar": "فلسفة Django («Batteries-included») تقدم لوحة إدارة ومصادقة و ORM منذ اللحظة الأولى.",
+                  "question_ar": "ما ميزة Django الأولى التي يذكرها ملف Multi-Frameworks للانطلاق السريع؟",
+                  "options": [
+                    "ميزات جاهزة مدمجة (Auth، لوحة Admin، و ORM) تقلل الحاجة للإعداد اليدوي",
+                    "العمل داخل المتصفح بدل الخادم",
+                    "الاعتماد الإلزامي على لغة C#"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "synthesis": {
+      "definitions": [
+        {
+          "term_fr": "Algorithme de décryptage",
+          "term_ar": "خوارزمية فك شفرة السؤال",
+          "definition_ar": "تفكيك سؤال الامتحان الفرنسي إلى: [Verbe d'action] + [Entité technique] + [Condition]."
+        },
+        {
+          "term_fr": "Méthode STAR",
+          "term_ar": "منهجية الإجابة في المقابلات",
+          "definition_ar": "Situation, Task, Action, Result — لسرد التجارب التقنية والأخطاء بإقناع."
+        },
+        {
+          "term_fr": "Circuit Breaker",
+          "term_ar": "قاطع الدائرة المعماري",
+          "definition_ar": "نمط صمود يوقف نداء خدمة معطلة مؤقتاً لتفادي تأثير الدومينو."
+        },
+        {
+          "term_fr": "Blue/Green Deployment",
+          "term_ar": "النشر الأزرق/الأخضر",
+          "definition_ar": "نشر بدون توقف بين نسختين متوازيتين يتيح التراجع الفوري (Rollback)."
+        },
+        {
+          "term_fr": "SLA / SLO / SLI",
+          "term_ar": "اتفاقية وأهداف ومؤشرات الخدمة",
+          "definition_ar": "SLA التزام تعاقدي، SLO هدف أداء داخلي، SLI مقياس فعلي (latency/error rate)."
+        },
+        {
+          "term_fr": "Data Drift (MLOps)",
+          "term_ar": "انحراف البيانات",
+          "definition_ar": "تغير خصائص بيانات الإنتاج مع الوقت مقارنة ببيانات التدريب مما يخفض دقة النموذج."
+        }
+      ],
+      "rules_and_formulas": [
+        "قاعدة 80/20: 100-150 كلمة تقنية فرنسية تغطي 80% من أسئلة امتحانات 4GI.",
+        "فك الشفرة: `Échouer` (يفشل)، `Embarquer` (يُحزم)، `Lever` (يرمي استثناء)، `Au plus tôt` (Fail Fast)، `Auparavant` (مسبقاً).",
+        "في المقابلات الإنجليزية والفرنسية: اربط كل إجابة تقنية بمثال عملي من مشاريعك (PFA / TPs)."
+      ],
+      "common_exam_traps_ar": [
+        "الترجمة الحرفية دون فصل الشرط (`Si...`, `Lorsque...`, `Dans le cas où...`) عن المطلوب الفعلي.",
+        "إغفال كلمة `strictement` (> 0) أو `simultanément` (معاً في آن واحد) أو `uniquement` (حصراً).",
+        "في مقابلات RH: التحدث بسلبية عن الزملاء عند سؤال الخلاف أو أخذ نقد الـ Code Review بشكل شخصي."
+      ],
+      "cheatsheet_code": {
+        "language": "markdown",
+        "code": "# Top 10 French Exam Keys -> English/Arabic\n- Échouer -> Fail -> يفشل | Embarquer -> Bundle -> يحزم داخلياً\n- Lever une exception -> Throw -> يرمي استثناءً | Déclencher -> Trigger -> يشغّل تلقائياً\n- Simultanément -> Simultaneously -> في آن واحد | Auparavant -> Previously -> مسبقاً\n- Au plus tôt -> As early as possible -> في أقرب وقت | Immuable -> Immutable -> ثابت"
+      }
+    },
+    "mock_exam": {
+      "title_ar": "امتحان وتقييم شامل: الفرنسية التقنية ومقابلات الهندسة (4GI)",
+      "title_fr": "Évaluation Finale : Français Technique, Décryptage & Entretien IT Multi-Frameworks",
+      "duration_minutes": 40,
+      "total_points": 20,
+      "questions": [
+        {
+          "id": "q1",
+          "points": 1.5,
+          "type": "mcq",
+          "question_fr": "Dans l'énoncé « Cette pratique permet de prévenir les régressions au plus tôt », que signifient « prévenir » et « au plus tôt » ?",
+          "question_ar": "في الجملة «Cette pratique permet de prévenir les régressions au plus tôt»، ما معنى «prévenir» و «au plus tôt»؟",
+          "decoder": {
+            "verbe": "permet de prévenir",
+            "entite": "les régressions",
+            "condition": "au plus tôt"
+          },
+          "options": [
+            "Éviter à l'avance (منع مسبقاً) et le plus rapidement possible (في أقرب وقت)",
+            "Créer des bugs et attendre la production",
+            "Supprimer les tests et livrer tard",
+            "Notifier un client après une panne"
+          ],
+          "correct_index": 0,
+          "correction_ar": "`Prévenir` تعني المنع/التفادي المسبق، و `au plus tôt` تعني في أبكر وقت ممكن."
+        },
+        {
+          "id": "q2",
+          "points": 1.5,
+          "type": "mcq",
+          "question_fr": "In a technical interview (English), how do you best define a « Reverse Proxy » such as Nginx?",
+          "question_ar": "في مقابلة تقنية بالإنجليزية، ما التعريف الأدق للخادم الوكيل العكسي (Reverse Proxy) مثل Nginx؟",
+          "decoder": {
+            "verbe": "define",
+            "entite": "Reverse Proxy (Nginx)",
+            "condition": "technical interview EN"
+          },
+          "options": [
+            "An intermediary server sitting in front of backend servers to handle routing, load balancing, SSL termination and caching",
+            "A client-side browser extension that blocks ads",
+            "A relational database engine replacing PostgreSQL",
+            "A unit testing framework for Java"
+          ],
+          "correct_index": 0,
+          "correction_ar": "الوكيل العكسي يقف أمام خوادم الـ Backend لإدارة التوجيه، توزيع الحمل، شهادات TLS والتخزين المؤقت."
+        },
+        {
+          "id": "q3",
+          "points": 1.5,
+          "type": "mcq",
+          "question_fr": "Quel énoncé décrit le mieux la différence entre `REST` et `SOAP` (SoftBuild Solutions) ?",
+          "question_ar": "أي عبارة تصف بشكل أدق الفرق بين `REST` و `SOAP` في مقابلات SoftBuild Solutions؟",
+          "decoder": {
+            "verbe": "décrit la différence",
+            "entite": "REST vs SOAP",
+            "condition": "architecture API"
+          },
+          "options": [
+            "REST est un style architectural léger basé sur HTTP (souvent JSON), tandis que SOAP est un protocole strict basé sur XML",
+            "SOAP utilise JSON et REST utilise uniquement du binaire TCP",
+            "REST est réservé aux bases NoSQL et SOAP à Python",
+            "Il n'y a aucune différence entre les deux"
+          ],
+          "correct_index": 0,
+          "correction_ar": "REST خفيف يعتمد معايير HTTP و JSON غالباً، بينما SOAP بروتوكول صارم يفرض رسائل XML و WSDL."
+        },
+        {
+          "id": "q4",
+          "points": 1.5,
+          "type": "mcq",
+          "question_fr": "Lors d'une question d'entretien sur les API à grande échelle, pourquoi remplace-t-on `OFFSET/LIMIT` par la pagination par curseur (Cursor-based) ?",
+          "question_ar": "لماذا يُفضّل استبدال `OFFSET/LIMIT` بالترقيم بالمؤشر (Cursor-based pagination) في الأنظمة الضخمة؟",
+          "decoder": {
+            "verbe": "remplace-t-on",
+            "entite": "OFFSET/LIMIT vs Cursor pagination",
+            "condition": "à grande échelle"
+          },
+          "options": [
+            "Parce que `OFFSET` devient très lent sur de grands volumes (la BD scanne et ignore les lignes précédentes), alors que le curseur utilise un index (`id`/`timestamp`)",
+            "Parce que SQL interdit `LIMIT` au-delà de 10 lignes",
+            "Parce que le curseur supprime le besoin d'index",
+            "Uniquement pour l'affichage CSS"
+          ],
+          "correct_index": 0,
+          "correction_ar": "سؤال SoftBuild Experts #5: الترقيم بالمؤشر يقفز مباشرة عبر الفهرس دون مسح آلاف الصفوف المهملة."
+        },
+        {
+          "id": "q5",
+          "points": 1.5,
+          "type": "mcq",
+          "question_fr": "Que permet l'auto-configuration dans Spring Boot par rapport aux anciens projets Spring XML ?",
+          "question_ar": "ما الذي تتيحه ميزة الـ Auto-configuration في Spring Boot مقارنة بمشاريع Spring التقليدية؟",
+          "decoder": {
+            "verbe": "permet",
+            "entite": "auto-configuration Spring Boot",
+            "condition": "dépendances du projet"
+          },
+          "options": [
+            "Configurer automatiquement les composants nécessaires en fonction des dépendances du classpath sans lourde configuration manuelle",
+            "Remplacer Java par PHP automatiquement",
+            "Éviter l'utilisation de Maven ou Gradle",
+            "Exécuter du code Python dans le navigateur"
+          ],
+          "correct_index": 0,
+          "correction_ar": "Spring Boot يفحص المكتبات المضافة في `pom.xml` ويهيئ الـ Beans المناسبة تلقائياً."
+        },
+        {
+          "id": "q6",
+          "points": 1.5,
+          "type": "mcq",
+          "question_fr": "Dans un pipeline DataMind AI / MLOps, que signifie « détecter le drift des données » (Data Drift) ?",
+          "question_ar": "في مشاريع الذكاء الاصطناعي (DataMind AI)، ماذا يعني مصطلح «Data Drift»؟",
+          "decoder": {
+            "verbe": "signifie",
+            "entite": "Data Drift (MLOps)",
+            "condition": "modèle en production"
+          },
+          "options": [
+            "La distribution des données réelles en production s'écarte de celle des données d'entraînement, dégradant le modèle",
+            "Le disque dur du serveur est plein",
+            "L'algorithme ID3 a une entropie égale à zéro",
+            "Les données sont triées par ordre décroissant"
+          ],
+          "correct_index": 0,
+          "correction_ar": "تغير توزيع البيانات الحية عن بيانات التدريب يتطلب مراقبة مستمرة وإعادة تدريب النموذج."
+        },
+        {
+          "id": "q_case1",
+          "points": 6,
+          "type": "open_case",
+          "question_fr": "Atelier Décryptage d'Examen (FR -> AR) : Décortiquez selon l'algorithme [Verbe + Entité + Condition] puis traduisez et résolvez ces 2 phrases d'examen : 1) « Si le conteneur s'arrête sans volume monté, les données écrites localement disparaissent car il est éphémère. » 2) « Pour fusionner `feature-api` dans `develop`, positionnez-vous sur `develop` puis exécutez `git merge`. »",
+          "question_ar": "ورشة فك شفرة أسئلة الامتحان (فرنسي -> عربي): فكّك الجملتين وفق ثلاثية [الفعل + الكيان + الشرط] ثم قدّم الترجمة الهندسية الدقيقة.",
+          "rubric_ar": [
+            "تفكيك الجملة 1 بدقة (الشرط: Si... sans volume monté؛ الكيان: conteneur/données؛ النتيجة: disparaissent/éphémère) وترجمتها (3 نقاط)",
+            "تفكيك الجملة 2 بدقة (الشرط/الهدف: Pour fusionner... dans develop؛ الفعل: positionnez-vous / exécutez؛ الكيان: develop / git merge) (3 نقاط)"
+          ],
+          "model_answer": "1) Phrase 1 :\n- Condition : Si le conteneur s'arrête sans volume monté (إذا توقفت الحاوية بدون ربط مجلد/Volume)\n- Entité : les données écrites localement dans le conteneur (البيانات المكتوبة محلياً داخل الحاوية)\n- Verbe/Raison : disparaissent car il est éphémère (تزول/تضيع لأن الحاوية زائلة).\n\n2) Phrase 2 :\n- Objectif/Condition : Pour fusionner `feature-api` dans `develop` (لدمج الفرع feature-api داخل develop)\n- Verbes d'action : positionnez-vous sur... puis exécutez... (انتقل إلى... ثم نفذ...)\n- Entités : branche `develop`, commande `git merge feature-api`.",
+          "correction_ar": "التفكيك المنهجي يمنع الخلط الشائع في اتجاه `git merge` ويفسّر لماذا نستخدم `-v` في Docker."
+        },
+        {
+          "id": "q_case2",
+          "points": 5,
+          "type": "open_case",
+          "question_fr": "Simulation d'Entretien Bilingue (FR & EN) : Un recruteur vous pose deux questions : 1) (FR) « Quelle différence faites-vous entre la scalabilité horizontale et verticale, et quand utiliser NoSQL plutôt que SQL ? » 2) (EN) « Tell me about a technical challenge you faced in a project and how you solved it (use STAR). »",
+          "question_ar": "محاكاة مقابلة عمل ثنائية اللغة (FR و EN): أجب بأسلوب هندسي مقنع على سؤال معمارية البيانات بالفرنسية وسؤال تحدٍ تقني بالإنجليزية وفق منهجية STAR.",
+          "rubric_ar": [
+            "تمييز Scalabilité verticale (ترقية خادم واحد) vs horizontale (إضافة خوادم) و SQL (ACID/علاقات صارمة) vs NoSQL (حجم/مخطط مرن) بالفرنسية (2.5 نقطة)",
+            "إجابة إنجليزية منظمة وفق STAR (Situation, Task, Action, Result) واضحة وخالية من الحشو (2.5 نقطة)"
+          ],
+          "model_answer": "1) Réponse FR :\n« La scalabilité verticale consiste à augmenter les ressources d'une seule machine (CPU, RAM), ce qui a des limites matérielles, tandis que la scalabilité horizontale ajoute plusieurs nœuds/serveurs derrière un load balancer, offrant plus de flexibilité dans le cloud. On choisit SQL pour des données structurées nécessitant des transactions ACID strictes, et NoSQL lorsque le schéma est évolutif ou pour absorber de très forts volumes distribués. »\n\n2) Answer EN (STAR) :\n\"Situation: During our 4GI MVC web project, slow database queries delayed the product listing page. Task: I needed to optimize response time without breaking existing features. Action: I added targeted indexes on filter columns and introduced Redis caching with a 5-minute TTL for frequently read catalog items. Result: Page load latency dropped by 70%, and the team adopted caching guidelines across all endpoints.\"",
+          "correction_ar": "الإجابة القصيرة الدقيقة المدعومة بالأرقام والأسباب المعمارية تترك انطباعاً ممتازاً لدى اللجان التقنية."
+        }
+      ]
+    },
+    "flashcards": [
+      {
+        "front_fr": "Échouer / S'exécuter",
+        "front_ar": "معنى Échouer و S'exécuter",
+        "back_ar": "Échouer = يفشل (Build failed)؛ S'exécuter = يُنفَّذ / يعمل.",
+        "tag": "Verbes"
+      },
+      {
+        "front_fr": "Embarquer vs Fournir",
+        "front_ar": "معنى Embarquer و Fournir في Maven",
+        "back_ar": "Embarquer = يحزم داخل الـ JAR/WAR؛ Fournir = يوفره السيرفر خارجياً.",
+        "tag": "Verbes"
+      },
+      {
+        "front_fr": "Simultanément",
+        "front_ar": "معنى Simultanément",
+        "back_ar": "في آنٍ واحد / معاً في نفس اللحظة (مثل ملف Staged و Unstaged معاً).",
+        "tag": "Connecteurs"
+      },
+      {
+        "front_fr": "Au plus tôt",
+        "front_ar": "معنى Au plus tôt في DevOps",
+        "back_ar": "في أقرب وقت ممكن (مبدأ Fail Fast في التكامل المستمر).",
+        "tag": "Connecteurs"
+      },
+      {
+        "front_fr": "Auparavant / Préalable",
+        "front_ar": "معنى Auparavant و Préalable",
+        "back_ar": "مسبقاً / في وقت سابق (مفتاح تعريف Régression و Prérequis).",
+        "tag": "Connecteurs"
+      },
+      {
+        "front_fr": "Immuable vs Éphémère",
+        "front_ar": "معنى Immuable و Éphémère في Docker",
+        "back_ar": "Immuable = ثابت لا يتغير (Image)؛ Éphémère = زائل مؤقت (Conteneur).",
+        "tag": "Termes"
+      },
+      {
+        "front_fr": "Méthode STAR",
+        "front_ar": "ما هي حروف STAR في المقابلات؟",
+        "back_ar": "Situation, Task, Action, Result — أسلوب منظم لسرد الإنجازات وحل المشاكل.",
+        "tag": "Entretien"
+      },
+      {
+        "front_fr": "Circuit Breaker",
+        "front_ar": "دور نمط Circuit Breaker",
+        "back_ar": "منع استمرار نداء خدمة معطلة لتجنب الانهيار المتسلسل (Effet domino).",
+        "tag": "Architecture"
+      },
+      {
+        "front_fr": "SLA / SLO / SLI",
+        "front_ar": "الفرق بين SLA و SLO و SLI",
+        "back_ar": "SLA التزام تعاقدي؛ SLO هدف داخلي؛ SLI مؤشر قياس فعلي.",
+        "tag": "CloudOps"
+      },
+      {
+        "front_fr": "Multi-Frameworks Keywords",
+        "front_ar": "ميزة كل إطار: Spring Boot / Symfony / NestJS",
+        "back_ar": "Spring Boot: Auto-config | Symfony: Modularité/Doctrine | NestJS: Architecture TypeScript.",
+        "tag": "Frameworks"
+      }
+    ]
+  }
+}

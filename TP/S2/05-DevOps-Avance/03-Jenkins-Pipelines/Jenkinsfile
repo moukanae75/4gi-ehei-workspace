@@ -1,0 +1,35 @@
+// Jenkinsfile Starter (TP Jenkins + SonarQube + Docker Hub)
+pipeline {
+  agent any
+
+  stages {
+    stage('Checkout') {
+      steps {
+        // TODO 1 : Configurer Pipeline script from SCM vers votre dépôt Git
+        echo 'Récupération du code source...'
+      }
+    }
+
+    stage('Tests') {
+      steps {
+        // TODO 2 : Lancer les tests unitaires (mvn test / pytest)
+        echo 'Exécution des tests...'
+      }
+    }
+
+    stage('SonarQube Analysis') {
+      steps {
+        // TODO 3 : Utiliser le credential Secret Text 'sonar-token' dans withCredentials
+        echo 'Analyse SonarQube...'
+      }
+    }
+
+    stage('Docker Build & Push') {
+      steps {
+        // TODO 4 : Vérifier que l'utilisateur jenkins est dans le groupe docker (usermod -aG docker jenkins)
+        // puis exécuter docker build et docker push vers Docker Hub
+        echo 'Build & Push image Docker...'
+      }
+    }
+  }
+}

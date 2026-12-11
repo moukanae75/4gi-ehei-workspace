@@ -1,0 +1,33 @@
+@model mymvcapp.Models.Todo
+@{
+    ViewData["Title"] = "Modifier un Todo";
+}
+
+<h2 class="mb-3">Modifier le Todo #@Model.Id</h2>
+
+<form method="post" class="col-md-6">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label asp-for="Libelle" class="form-label">Libellé</label>
+        <input asp-for="Libelle" class="form-control" required />
+        <span asp-validation-for="Libelle" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label">Description</label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DateLimite" class="form-label">Date limite</label>
+        <input asp-for="DateLimite" type="date" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Statut" class="form-label">Statut</label>
+        <select asp-for="Statut" class="form-select">
+            <option value="À faire">À faire</option>
+            <option value="En cours">En cours</option>
+            <option value="Terminé">Terminé</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-warning">Mettre à jour</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

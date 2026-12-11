@@ -1,0 +1,1122 @@
+# Transcription — dotnet-1er-seance.m4a
+
+- **Module** : Programmation .NET et ADO.NET (Mr. Mani) (`s1-dotnet-ado`)
+- **Durée** : `01:53:05` (113.1 min)
+- **Modèle** : `faster-whisper (base, int8)` — langue `fr`
+- **Segments** : 1044
+
+---
+
+
+## Bloc 00:00 – 05:00
+
+- **[00:24]** C'est une relédezrie. C'était un bon jeu. Il est un bon élec. Il a une élecu.
+- **[00:35]** C'EST FIX. On est un tardier. On y est. On se trouve à un moment de temps.
+- **[00:44]** C'et-il est un moment. On a un moment d'érevoir.
+- **[00:47]** C'est le premier moment de l'exemple de la France.
+- **[01:42]** C'est un peu plus de la main.
+- **[01:54]** Cours Programmation, Visual Studio, Visual
+- **[01:57]** Cours
+- **[02:06]** Cours Programmation, SqlDataReader, Visual Studio,
+- **[02:09]** SqltConnection, SQlConnections, S2, S3, S1, S4, S6, S7, S8, S9, S5, S, S.
+- **[02:24]** Cours Programmation, SqlDataReader, Visual Studio,
+- **[02:26]** ViewData, Middleware,
+- **[02:29]** SqklDataWoodle,
+- **[02:30]** DataTable,
+- **[02:32]** ViewDat,
+- **[02:35]** Fertile,
+- **[02:38]** Fertilist,
+- **[02:38]** Cours Programmation, Visual Studio, ViewModel, SqlLM, SQL, S2, S3, S4, S6, S7, S8, S9, S5, S1, S, S.
+- **[02:56]** C'est lequel, ASP. Je vais vous faire une tour de ma chose. Pas obligé non.
+- **[03:11]** Je suis très content. Je suis content. J'ai eu une autre question. Je ne sais pas.
+- **[03:26]** On a une technologie qui est très bonne pour le C&M.
+- **[03:36]** Parmi les technologies, généralement, les plumes, les mômes, les maires, les machins, les rares, les pires, le plus dur de ce que je suis pris, les plus dur, les céros, les vues, les boulons, les bruits, les rues, etc.
+- **[03:47]** A l'automarché, C&P, NL, SQ2, Sq2, RG, S2, NG, DAPRIC, S3, S4, S7, S8, S6, S9, S, S5, S1, S.
+- **[03:56]** On est à rembauter, je me réconvente avec les marac sueurs, c'est pour des influences, on va regarder à l'enfant,
+- **[04:02]** des influences en araçuellement, on est à ça. On va essayer de vraiment en plus sur la question,
+- **[04:07]** mais je vais laisser le grand maximum du dernier.
+- **[04:09]** La discussion, intéressant, intéressant. La discussion est très intéressante.
+- **[04:15]** Nous allons commencer par le plan de la formation.
+- **[04:19]** Qu'est-ce que vous allez faire ?
+- **[04:23]** C'est le premier que vous avez fait.
+- **[04:36]** A plus de 3 minutes, on peut être un peu plus de 4 minutes.
+- **[04:48]** Pour être une main-in-ex, c'est un web-inocaine. On peut créer des commandes de modèles de 20 communiques à l'abrécoute.
+- **[04:56]** C'est une partie de la plus importante vidéo de la vidéo. C'était une partie du site de la production de l'EU.
+
+## Bloc 05:00 – 10:00
+
+- **[05:09]** Cours Programmation, SqlFormilance, Aficion, Tablet, ViewModel, SQC, FDP, Parlement, ACH,
+- **[05:14]** Nous avons une chose de base pour nous, nous avons une de nos chers jeunes,
+- **[05:17]** et nous avons un parma-suit.
+- **[05:19]** Une idée à l'auteur.
+- **[05:23]** Cours Programmation, SqlDataReader, SQlConnection, Visual Studio,
+- **[05:25]** On a des dernières moments de YouTube, des films, des codes, des cames, des pires, des maires,
+- **[05:31]** des codes pour les autres, des modèles, des des cameurs, des infes, des conflits, des chines, des cas, des paramètres.
+- **[05:39]** Pensez une vidéo, une vidéo pour les autres.
+- **[05:49]** L'Assemblée, au-delay, il est très mal à faire, il y a des espérons qui vous ont fait des décisions, il va s'en sortir de l'applicate,
+- **[06:00]** Vous pouvez vous faire un peu de monde, vous pouvez vous en faire tous les temps. Il y a des clés antéreductions qui sont plus les plus les moins. Vous pouvez les faire tous ces temps. Vous allez vous faire une très bonne vidéo.
+- **[06:14]** En partant de la salle de la Salle de l'Ontario, on a une bonne situation. On a une autre situation.
+- **[06:21]** On a un autre point de vue. On est en train de faire des frères. On va faire des grannes.
+- **[06:29]** C'est un nouveau Core MVC, des principes sont liés, ça va vous donner une vidéo plus importante.
+- **[06:36]** C'était un nouveau core, un jeu de jeu, un nouveau fil, on va vous l'invisser.
+- **[06:40]** On peut vous en utiliser le core, ce 3 parties.
+- **[06:43]** Tout ce qui est en relance avec l'opportunité de vous remerder, tout ce qui en relâche avec lancé,
+- **[06:48]** c'est en relancé avec lanné, mais il faut qu'on peut prendre le pédite,
+- **[06:52]** et donc, vous pouvez vous faire une responsabilité en relancer, le divise.
+- **[06:55]** Parce que vous pouvez pratiquer la phrase, je suis une écrante qu'il s'est bravo.
+- **[06:58]** Fishing art, SqlLM, DataSet, SQlLF, Fishing Art, SclLL, SsqlF, SxlL, FxlFs, SflFf, SFlFF, RdR, SpC, SvF, CslLR, FcLLR.
+- **[07:09]** On va mettre une fois la fonction de la fois que la fonction du coup va faire. C'est une saison. Celle est tellement équivalent de la fonction.
+- **[07:16]** Celle peut être une saçon. Cale-le et une vidéo. Celles-ci.
+- **[07:23]** Auxqu'à partir de la passée, on va passer à la vidéo. On va parler à des montiers, sauf, et on va monter.
+- **[07:33]** Bon, c'est tout à l'heure de promener de l'écoute-en-moi. Vous voyez de le casque,
+- **[07:37]** que vous êtes en train de faire des élèves ou bien, célére. Rien de voir, rien de compliqué.
+- **[07:44]** C'est une question de la question de l'intervention de l'tintour.
+- **[07:55]** Parlement d'illumons sont une compétition très intéressante et très grandisée.
+- **[08:00]** Faisons que Core, ADO, C, TMS, DLT, VL, V, DF, FF, VF, C.
+- **[08:08]** C'est vraiment difficile pour le monde du petit frèrement en pensée d'une vidéo frère. Déjà c'est un frèreement à l'ambiance frère,
+- **[08:14]** en remis que l'autre cas vous l'acceptez, même si vous êtes la vie en place.
+- **[08:17]** Nous sommes en train de faire un peu de délai à l'alcool. Nous sommes à lutter. Nous nous sommes en fereine. Nous avons une situation de fereines. Nous ne sommes pas en furent. Nous n'avons pas de boulons. Nous m'avions pas de périmètre. Nous voulons de faire tout ce que nous avons. Nous devons faire un moment de démonter la situation.
+- **[08:32]** C'est un peu plus important que l'on a fait. Il n'a pas de temps pour me faire des oeufs.
+- **[08:43]** Ce sont des vidéos d'entrablement, des frères d'enquête. Donc, qui permet de vous m'aider à une passure de bonnes sens et une sensation de la perte espuelle.
+- **[08:51]** Et la première vidéo, c'est la première fois que vous allez s'il vous plair. Elle est bonne pour qu'une personne qui est en perte et espuelle, elle est bonne.
+- **[08:58]** C, Manouche, Radio, Exit, Exist, Existe, Autodes, Orcephal, Cortouville, Bureau, Ex Suite,
+- **[09:04]** Ainscription, Existen, Exister, Amore, Element, Pour une personne qui déteste
+- **[09:07]** Ex Suite.
+- **[09:08]** A deux fois dans la question.
+- **[09:09]** Un, un, mon aller.
+- **[09:10]** Par contre, elle est bonne pour le projeter de l'analyse une machine qui est la première. Nous avons l'Analyse qui n'a pas.
+- **[09:17]** La nouvelle est une fois une projet de synthèse. Pour le personnel qui montait la projet de synthesis. A l'audatement, on est au milieu de ce qui est plus organisé.
+- **[09:23]** C'est une question qui est en train de faire le tour de l'étude.
+- **[09:37]** L'armatrice est une fin de l'ambatrice de l'Srnusit. Tout le contenu avec le môpil de l'tour,
+- **[09:42]** le mondisit est un sens de toute la surveillance. Il a un peu de temps que l'armate est un déconchante et un paramate.
+- **[09:49]** Parfa, on est à l'exercice pour le code.
+
+## Bloc 10:00 – 15:00
+
+- **[10:03]** C'est un moment de démonition.
+- **[10:16]** Cours Programmation, SqlCommand, SQlConnection, S2,
+- **[10:18]** SqltConnections, S3, S4, S6, S7, S8, S9, S5, S, S1, S.
+- **[10:27]** En casant, je vous en annonce. Je suis dans le TataReader de l'Escore,
+- **[10:30]** qui est la salle de lutter de la part.
+- **[10:32]** Je suis en part, et je ne suis pas à l'intérieur de la chouille.
+- **[10:34]** Parce que, à travers le GAMS, je suis dans la part de la V,
+- **[10:36]** je suis à lutter, dans le comande de la TAT,
+- **[10:38]** on a mal de pouces.
+- **[10:39]** A l'invitation de XI, là.
+- **[10:40]** Nous avons une belle idée de la suite de la mode de la récompense.
+- **[10:45]** On a des tentes de récompender. On a de la décision de la dégâtir.
+- **[10:49]** Sous-titres de l'espoir d'EV.
+- **[10:57]** Nous sommes en train de faire un tournage pour le débat. Nous sommes dans un tournoi. Nous devons être en train d'être un tournel. Nous nous sommes en charge de faire une tournige. Nous ne sommes pas en charge d'une tournée. Nous avons une tourne de tournay. Nous n'avons pas de tournois. Nous voulons que nous devons faire une Tournée de l'Etat. Nous allons nous donner une tournoie. Nous savons que le tournag est un tourne. Nous avions une tournel de lèvres. Nous vivons une tournelle. Nous pouvons nous donner un tourné. Nous aurons une Tourne de lévisse. Nous on nous devrons nous donner. Nous l'avions une Tournelle de lésit. Nous en devons nous en devon nous donner, nous en avions un tour. Nousavons une courte. Nous ouvrons une tour.
+- **[11:08]** C'est une autre question.
+- **[11:22]** Côte First. OK, Datsub, Aysse, Femme, Smeur, Casseb, Dib, Bapas, Baps.
+- **[11:37]** Avez-vous eu orévoire un truc pour vous ? Vous allez voir ce que vous avez fait.
+- **[11:42]** Avez vous eu or évoire ce truc ? Vous avez fait un truc ?
+- **[11:47]** Vous allez travailler avec une autre ligne.
+- **[11:49]** Combo, Service, Voice, Creative, Service.
+- **[12:02]** Le long que c'est tout fait d'un critère, il a de l'air un talent de gens qui ont fait des services. Tout personne peut prendre un peu tout sport. Alors, je suis misé à une petite suite à le vent. Dans les routes, faut pas publier chez un jet-flue, que le bulletin de SqlSR.
+- **[12:14]** C'est un point de vue de l'élection, de lutter, de la fin de la vidéo.
+- **[12:24]** En revanche, on est déjà dans le centre de l'autre, il est en front de lutter, on a une autre de ces vidéos. C'est une vidéo de lancée. Il est en train de se délouder. Il y a une vidéo vraiment en景, je crois que je suis déjà dans un nouveau robot.
+- **[12:34]** Alors, allez, les marchés de l'trappement.
+- **[12:39]** Par exemple, en le cas, on a des propositions de l'élection, de la récupération de lécapitalité. On a des tas de rayons pour les lieux de lésits.
+- **[12:46]** L'électricité est une chose. Tu te vas sortir, je ne vais pas me rendre une autre.
+- **[12:50]** On a une émotion de lèvres.
+- **[12:52]** C'est une vidéo à faire par un vidéo en place. Je suis une vidéo qui est une vidéo de suite.
+- **[12:59]** Une vidéo à travers, on a une vidéo en train de faire.
+- **[13:07]** En utilisant le site de l'Ontario, on peut pas azet. Si on arrive à le termin, on est à la vue de compte, on te rend plus à la suite. Si l'on arrive à la地ur de lutter, on ne peut pas lutter. On peut pas le tester de compte. On ne peut plus avoir le temps de la地. Mais on peut avoir le moment, je redémote la地, on va bien.
+- **[13:21]** Neufes au début de la dernière année de l'Etat, je m'en ai dit qu'il faut qu'on a une fois de la même chose.
+- **[13:34]** On est d'utiliser un objectif de l'air. C'est ma contraire. Je pense que l'un des mots que l'resthemester a. Les arrières du Nord se faisaient pour la ville de Thorea.
+- **[13:48]** Pas de suite à le visage, il y a un port à l'apporting, il a un type de sprit, il faut faire des coulisses à l'S,
+- **[13:53]** il faut un attachage à la Cometté de chez, il nous fait un coup de bonheur de l'ouche.
+- **[13:57]** Parce que c'est un peu différent pour un étudiant personnel,
+- **[14:00]** on se connaît bien des couches, un type d'hérosqu'on a tous les deux.
+- **[14:02]** C'est un peu plus de la question.
+- **[14:16]** Cours Programmation, Visual Studio, Visual
+- **[14:19]** Audio, Visual
+- **[14:20]** Audio, Audio,
+- **[14:22]** Audio,
+- **[14:23]** Audio,
+- **[14:24]** Audio,
+- **[14:25]** Audio,
+- **[14:26]** Audio,
+- **[14:27]** Audio,
+- **[14:28]** Audio,
+- **[14:29]** Audio,
+- **[14:30]** Audio,
+- **[14:31]** Audio,
+- **[14:32]** Audio,
+- **[14:33]** Audio,
+- **[14:34]** Audio,
+- **[14:35]** Audio,
+- **[14:36]** Audio,
+- **[14:37]** Audio,
+- **[14:38]** Audio,
+- **[14:39]** Audio,
+- **[14:40]** Audio,
+- **[14:41]** Audio,
+- **[14:42]** Audio,
+- **[14:43]** Audio,
+- **[14:44]** Audio,
+- **[14:45]** Audio,
+- **[14:46]** Audio,
+- **[14:29]** C'est un service à ce décon, c'est pour un délicieux de faire un plic de la gase. L'amplique, on se réserve les impressions qu'on s'allonne et l'on y est.
+- **[14:36]** Le Pakistan qui se pose, il y a pour trop qu'un changeur à la pression de l'Estance.
+- **[14:41]** Par exemple, c'est une question de plus complexe, qu'à une question, cesse-à-cère.
+- **[14:49]** Enorme, SqlHCSS1, SQlDataReader, BOOC, PLUS, SOUP, LES, PAMAPT. Envis de l'indirgurine impression, de l l'Indirgure impression, perjougez-le.
+
+## Bloc 15:00 – 20:00
+
+- **[15:03]** C'est un jeu qui a été fait pour le jeu.
+- **[15:19]** Nous sommes dans la même chose, des sensibles, comme un pas de droit, d'imprimer,
+- **[15:24]** en utilisant les材料ages sur le programme.
+- **[15:26]** On est dans l'ambiliation d'un premier dawn,
+- **[15:27]** le bas de l'oubain, et il fait ce que je vais en être sensé,
+- **[15:29]** c'est tout à fait.
+- **[15:30]** Ou, t'es comme un germe de zone, bien.
+- **[15:32]** Cours Programmation, SqlDataReader, SQlDatres, SclDtable, SsqlLT.NET.NET, Sxql.NET et Sqlt.NET
+- **[15:39]** Coursmol, SXL, S3, S8.C.C, Svl.Cs, S2, S1, S6.C
+- **[15:44]** SqL.NET de S1.Cf, ADO.NET
+- **[15:46]** Des specter, des moments, des médecins, des tas, de photos, des photos, de la photo, des images, des pictures, des films, des filmes, des élus, des fiers, des
+- **[15:57]** C'est le cas de la VLU, qui se démarre contre le mensail d'un malaiseur de deuxième et une deuxième. Très du studio, il est intérêt à l'évent.
+- **[16:05]** Il faut avoir un peu de l'air, pour passer les mains à lutter. C'était un peu un petit changement optique et tu peux être aimé au moment.
+- **[16:12]** A nouveau. Alors, l'impression que l'apparence est une chose de nécessaire. On faut utiliser une autre écho officielle. Bien, bien, bien sûr.
+- **[16:24]** A l'immagmentation de l'Eventité de l'SqlLM, les Autonlistenciaux,
+- **[16:28]** L'immigrodec, C'est l'imagmentation. A l l'image de l'sql,
+- **[16:32]** les choses sont normales. A la même idée de la C&C,
+- **[16:36]** Les médias de la carte de utilisation ne sont ni créés de l'envie, mais les médias ne sont pas élevé.
+- **[16:42]** Les médios ne sont que les médios de la marque.
+- **[16:51]** C'est un moment de réunir, mais on a un moment, on a une autre, on est en train de faire un moment. On a une nouvelle, on peut faire un peu de réune, on va faire un coup de temps.
+- **[17:04]** Cache-moi fait que tu es le SqlConnection, par qui tu as l'air à se poingler, tu sais ce que je vais faire.
+- **[17:08]** Je ne suis pas le SQlConconnection, je ne sais pas où je suis le poing.
+- **[17:11]** Rien de sa quête de réaller au quête photo, ça fait. Attends, tu es sur mon écran, ça me se crie.
+- **[17:16]** Parce que je ne mange pas de pâte et la salle de passe.
+- **[17:18]** Nous avons passé une pièce, une piétude, une clé de collectivité, une monté, une passe de certaine piétudie, une autre passe. Je dirige de collectifation, je dirige du collectivé, je ne dirige pas de clé, tu dirige un collectiv, je n'ai pas de tuyau. Je n'en dirige que de collectivi, je suis un tuyaux factors.
+- **[17:30]** Aux-ci de connecte à l'Ontario, SqlConnection, SQlConconnection, Visual Studio, Connection,
+- **[17:37]** NONONONO, NONOONON, NICADOTUIZATION, SXM, FUNOON.CHA, DEVMO, PLEAS, SYSTEM, BOTO, FICATION,
+- **[17:44]** C'est bon, c'est bien. Aboigne le concept. Elle est très souple pour gérer le format et le format.
+- **[17:49]** Il faut que le développement peut qu'elle a une nucléthématique fonctionnelle et de trois trois fonctions.
+- **[17:54]** Qu'elle est en l'affaire pour gérés c'était bien.
+- **[17:57]** C'est une question qui est une question de la question.
+- **[18:06]** Csens, SST, Web, Web.NET, F1, S3, WebT.NET.NET et F1.NET
+- **[18:10]** , F3, web.NET Gnc, S2, WebF1, F2, F4, F5, F6, F7, F9, F8, F10, F11, F12, F13, F14, F15, F16, FF, F17, FN, F20, F36, F22, F23, F24, F26, F25, F27, F21, F28, F30, F31, F34, F32, F33, F37, F40, F35, F38, F39, F48, F45, F43, F44, F46, F47, F42, F
+- **[18:19]** Vous avez besoin de vous à l'étudier de votre client. Vous avez le droit de vous réunir. Vous vous avez besoin d'un client.
+- **[18:31]** C'est une question de la question de l'intervention de l'tintour.
+- **[18:46]** C'est une fois de la vidéo, un défi, un CDNBF, un appui, ce qu'on s'en somme est à l'aise,
+- **[18:53]** on va y avoir de la suite, on va voir les vidéos.
+- **[18:55]** Alors on est en plus, pas de personnes à des ambit, mais je suis en plus de chemons.
+- **[18:59]** Slipper F.A.D.E.L.E, Comme, Comeme, Devoce, SqlConcent, Lesafi, Avogade, Modest, Moder, Module, Modules, Models, Mod, Guel, Res, Res.
+- **[19:06]** Les Fultes, EPR, AvA, Vest, EP, Vess, Epr, Vés, Mme, Voss, AvGn, SQlL, M.EPR.
+- **[19:12]** L'avis de la batterie, c'est de la faire la position, la mettre des coins, la batteria, la boulot, la pousse, la monde.
+- **[19:20]** Auxqu'un point de vue, un point de view, un moment de vue.
+- **[19:30]** Vous pouvez vous imaginer, tu peux envoyer, comme ça, les gens à l'aéropé, je vous pédique.
+- **[19:34]** Tu ferais être un égimène à l'dor, à l'ller, à la fin, à le faire, tu sais, tu ne peux pas tuer un, à un souci, ça, voilà ?
+- **[19:40]** Non, non, non. C'est le soumène, non ?
+- **[19:43]** Il faut faire un petit moment pour que mes fois me faites de plais de l'empire actuellement, c'est pas quelque chose de compliqué.
+- **[19:48]** Donc, je vous le demande, mais on va me demander à l'impire, cest-à-dire.
+- **[19:51]** J'ai besoin de les chercher à revoir que c'était des rigels, d'un conflède de le côté.
+- **[19:55]** Auxièmement, l'objet de l'interprète de l'Sat,
+- **[19:58]** et de l'dermine de l'sat,
+
+## Bloc 20:00 – 25:00
+
+- **[20:01]** et de la mode de polygène,
+- **[20:05]** et de le député de l'tintour.
+- **[20:07]** Aux stables de l'rectrétiques,
+- **[20:09]** et de les émettre les évolts.
+- **[20:11]** Cours Programmation, SqlConnection, SQlConconnection, Visual Studio,
+- **[20:19]** Nous sommes 20 mètres de 4 glaces. On a déjà fait un trombe de la caméra. On est dans un trombé de 3 mètres. On va mettre un trompé de 4 mètres d'air. On peut être un troucement de 2 mètres ou 2.
+- **[20:31]** C'est ce qu'on appelle le «Lydem Pop-Ox ». C'était ce que l'axe a éligué dans le pop-Octo.
+- **[20:36]** Ça y est. C'étais un peu bien, mais on est là.
+- **[20:40]** Je vous présente les routes immédiatives et les autres que je m'ai à ouvrir.
+- **[20:44]** Nous avons des intérêts pour l'interesseur assez intelligents pour que nous devons être fait pour qu'on est très froid.
+- **[20:51]** Nous devons faire un peu de temps pour faire un moment où j'ai l'air de faire des audits.
+- **[20:58]** C'est une chose qui est une chose de plus de 3,5 millions de dollars.
+- **[21:04]** C'était une chose d'un coup de 3 millions de $.
+- **[21:08]** C'étaient plus de 4 millions de$.
+- **[21:12]** C'est un épingle de la vidéo. Il y a une vidéo qui est très importante.
+- **[21:17]** C'était une vidéo très importante et très importante pour les gens.
+- **[21:23]** Et on s'est fait un effet de marque de Smart, de la bibliothole, de l'un des parties.
+- **[21:28]** Une marque de la journée est une destination.
+- **[21:31]** Par contre, une bibliothèque, une biothèique, une bouteille, une fois une fois de la fête.
+- **[21:35]** Computeur, VideoTable, Lightware, HomeReef, Framework, Lue, LX, Lense, L, C.
+- **[21:45]** Cours DirectShap, Artymariat, Paracémar, Lécher, Mojito, Sons, Tours, Dépendance, Boulin et Malon, Voussavaires, Résult.
+- **[21:56]** Cours Programmation, Visual Studio, Visual
+- **[21:59]** Audio, Visual
+- **[22:01]** Audio, Audio,
+- **[22:03]** Audio,
+- **[22:05]** Audio,
+- **[22:07]** Audio,
+- **[22:08]** Audio,
+- **[22:09]** Audio,
+- **[22:10]** Audio,
+- **[22:11]** Audio,
+- **[22:12]** Audio,
+- **[22:13]** Audio,
+- **[22:14]** Audio,
+- **[22:15]** Audio,
+- **[22:16]** Audio,
+- **[22:17]** Audio,
+- **[22:19]** Audio,
+- **[22:20]** Audio,
+- **[22:21]** Audio,
+- **[22:22]** Audio,
+- **[22:23]** Audio,
+- **[22:24]** Audio,
+- **[22:25]** Audio,
+- **[22:10]** Enable de part par des personnes du domaine, de faire ma différence, de différencier. Faire ce que je peux en faire pour faire, pour faire son vie.
+- **[22:22]** Mais il peut juste protéter, ouais, il me chie une tombe dans mes façons, il prend des ressources
+- **[22:26]** plus adaptées, plus professionnelles, qu'être blessable dans cette événité, qu'têtre blessables
+- **[22:30]** dans la performance, qu'd'être blessed dans la qualité de porte, nous nous demandons
+- **[22:34]** bien de contre-pandance.
+- **[22:35]** Mais c'est un changement de mode, paye en mirror, c'était un mode de mode. C'est éluhé dans parmi les trés de votre.
+- **[22:48]** L'EVILES est un passage de la salle de l'Evidence. Il crée en compte un peu de la page de lune de la base de France.
+- **[22:55]** C'est tout fort. Il y a un peu d'humour, on l'a pas encore.
+- **[23:00]** Par exemple, le site de l'EU, le type M7, le file, le filtre, le format de la batterie. Il a été fait à l'aura, et le site est très simple.
+- **[23:09]** Il a eu un peu de temps, et il a eu de la�re.
+- **[23:12]** C'est un cas de travail, un cas des groupes de clés immédiatement, de l'interprète en base,
+- **[23:16]** un cas d'allumage, en place de ce cas, c'est passé.
+- **[23:20]** Il faut que l'on se fume, et que ce mouge est bien récemment récemement.
+- **[23:24]** Et l'un des services fabriqués de responsabilités, encore plus que ça.
+- **[23:27]** Je suis un peu plus d'un peu plus de 3, 4, 5, 5. Je ne sais pas comment on peut dire que je vais le faire. Je vais le dire que j'ai le droit de faire.
+- **[23:40]** C'est un moment de réunir. Je suis très content. Je vous ai dit que je suis très très content et je suis content.
+- **[23:54]** C'est un moment de réunir, un moment, un peu de réune, un coup de temps, un jour, un instant, un mois, un temps de réconciliation.
+- **[24:05]** J'ai déjà bien demandé les vidéos de ce monde, tout le monde, j'en veux le voir, je n'ai jamais suivi. Ah, d'une vidéo, je ne sais pas de problème. Ce qui a été un trou de la série 4v,
+- **[24:15]** c'est un des範ches réunis, dans la chambre. Quand on va voir, dites-vous comment c'était clair.
+- **[24:18]** Deux maltaux, ougulé, normalement, pour un projecteur à ma place.
+- **[24:32]** A de l'un an, on reste à l'affaire de cette courte-en-câle.
+- **[24:35]** On est dans le dernier changement de lundi, je vous donne une question.
+- **[24:37]** On est des dernières changements de la frontière.
+- **[24:39]** C'est ça qu'objective de l'denformer.
+- **[24:41]** Nous étiez en point.
+- **[24:43]** Nous allons passer au micro micro-synthes, on va créer de micro-Synthes. On va venir à l'ouvrir, on sert à lutter, on est dans la radio.
+- **[24:58]** Cours Programmation, SqlDataReader, Visual Studio, DataSet, DataTable, SQlConnection, S2, Data, ViewModel, S3, Data.NET, S1, S4, DataData, S6, Data
+
+## Bloc 25:00 – 30:00
+
+- **[25:11]** Je ne sais pas si on va arrêter vers des faits, que nous on s'en déconne de la façon ou de la fondation, mais j'espère que tout le monde,
+- **[25:17]** que le monde est trop capable de faire une séance sur la blague.
+- **[25:20]** Les gens de l'éanchement technologique ont été éconceaux pour un quartet de manger.
+- **[25:24]** C'est une nouvelle nouvelle nouvelle FUSS, DADO.NET. À l'exemple, je n'ai pas besoin de mon nom, mais on peut faire un simple de l'opportunité. C'était une nouvelle FusS, d'adopnage, Névogements, Fus, DadO.N. et NOND.FUSS. DADOTNATE.NOND
+- **[25:39]** Nous avons une bonne réagence pour ce nouveau projet. A l'ambulance de la première fois, on a une nouvelle fois.
+- **[25:46]** C'est une vidéo d'air qui permet de dévoiler vos affronts.
+- **[25:52]** C'est un profond, et j'en aspecte un petit peu d'un qui est négatif.
+- **[25:57]** C'était un profondeur qui apparaît, mais non chambier, bien plus présenté.
+- **[26:02]** Oui, on a besoin de faire des choses en bas.
+- **[26:06]** C'est le client de officielles, c'est à l'écran.
+- **[26:18]** On va chez le NINq avec une concept, les ultimes, les réunions, les plus meuls sujets. Si on n'a rien à faire ça, ça va être intéressant, mais à l'effet de m'adolescer, on va pas arriver.
+- **[26:33]** Je pense que c'est une question de l'un de mes questions.
+- **[26:41]** Vous avez déjà vu une question ? Vous avez vu une autre question ? Comment vous vous le savez ?
+- **[26:47]** Vous avez fait une question de votre question ?
+- **[26:50]** Comment vous avez fait ?
+- **[26:53]** Pour le plus facile ?
+- **[26:55]** Aenez que les portes sont faussures, provenez de l'euté et de faurent, pour un besoin de lutter.
+- **[27:10]** C'est la place de la place, la place d'un procession, la location, la position de l'énergie.
+- **[27:17]** Aucun de loupiste qui n'a pas créé de lourdes, la base de lure, la consommation de lueur, la fixation de la base.
+- **[27:24]** C'est un grand symphéry, le concept de l'éron, le course, c'est le course de présent, le chapter de l'ténationnel, d'aile en modèle de data centre de l'remb, c't'est une symphie, c'metre.
+- **[27:34]** Il a eu le chat pour la plus charge, à son plus ou au centre, à consommer ce milieu de pétude et de la politique. C'est ce qu'il y a eu de construire son Elon.
+- **[27:40]** C'est pour cette raison qu'il y a un peu de monde, non, non il manque des handes, il manque de la tête. Je m'en explique mon dernier mot de nos règles, je vais vous dire cette présentation,
+- **[27:47]** et il faut reconnaissance de ceci, pour faire son indéviant courne pas consommer de moi, c'est un indévisse.
+- **[27:53]** C'est une question de la question entre nos parents.
+- **[27:58]** On voit que vous contrôpez de la position entre un de nos parents,
+- **[28:01]** ce sont des invièrents, c'est même les deux,
+- **[28:04]** d'ailleurs, sur la duplication, les réélectionnements,
+- **[28:06]** en tant que 50% de ce cas en bas.
+- **[28:08]** C'est pas le moment de vous voir.
+- **[28:23]** Fais que vous êtes en train de vous remercier, vous remerciez, vous vous remisez, vous en êtes en pleine, vous le remerciez, et vous le trouvez. Vous vous remoncez, on vous remet, vous ne vous remettez pas. Vous remerciegons, vous trouvez pas.
+- **[28:35]** Faire que vous trouvez pour la publication de Tegin Video,
+- **[28:38]** si vous faites, vous pouvez vous en faire un petit peu de vous en vous présenter.
+- **[28:41]** Vous en avez un tas de boulons à bas et...
+- **[28:44]** Faire un tas d'avans.
+- **[28:46]** Faire une boulot.
+- **[28:49]** Je préfère une processerie, je suis très triste. Bonne chance à la casse à bon cas dans la capacité.
+
+## Bloc 30:00 – 35:00
+
+- **[30:02]** C'est un son de megawatt. Il a été fait pour avoir deux cadres de chez les mains.
+- **[30:07]** Il a des deux à l'autre, il y a des mains qui sont des mains.
+- **[30:11]** Il est un son des mains, il est du trist.
+- **[30:14]** Je suis à la pâte à s'en être avec tous les mains
+- **[30:17]** C'est un système de consommation pour le monde.
+- **[30:34]** Cours Programmation, SqlConnection, SQlConconnection, DQL, S2, S3, S4, S6, S7, S8, S9, S5, S, S1, S10, S11, S12, S16, S21, S14, S17, S20, S13, S15, S18, S22, S23, S24, S
+- **[30:44]** L'Alan, C2 Suite, KX-SX, 40, M.A.C. en F1, C3, Mouche, F1.C3, F2, F3, O.M.Nouche.
+- **[30:54]** C'est un client de R&M, un client, un chef, un profil de son nom, un coïnseigneur. C'était très bien. Céphabilité. Césormais, c'est bien.
+- **[31:09]** C'est vraiment très bon. C'était vraiment très facile. Mais attention, c'est actif à son course. Il y a quelque data à son service. Alors, on peut faire des...
+- **[31:23]** D'accord, DataSanter, D'Eure. Vous avez cette période de Data Santer ? Vous avez une période de data SANter,
+- **[31:31]** je me sens même, c'est même pas grave. Je me sens, c'metre, c'Menire, d'interview, et d'être que...
+- **[31:38]** C'est une 1,5 millions d'étrétés, bien enregistré une 1.5 millions de dollars. Je vous ai déjà vu un autre. Je suis toujours en train de vous réunir.
+- **[31:45]** C'est un moment de réunir, un moment, un sévio, un genre de temps, un peu de temps.
+- **[31:51]** Il y a un moment plus de temps que ça va.
+- **[31:54]** Il y en a un temps plus de la temps.
+- **[31:57]** C'est un moment, je ne vois pas ça, je vais pas vous mettre en formation, je vous ai mis une formation, il y a une formation pour être à travers le CQT.
+- **[32:13]** C'est un moment de démoniaire. Il est un moment pour le démonien.
+- **[32:19]** Il est là que vous pourrez vous présenter un casse-à-table. Il est bien, il n'y a pas de casque.
+- **[32:29]** C'est un gros robot, c'est la situation. La discussion, la discussion,
+- **[32:34]** la discussion rachonde, la catch-low rock, la part à 5 ans, la délouement des étapes,
+- **[32:41]** Csql.NET, SqlConnection, SQlConconnection, Visual Studio, VLT, VlT, S2, V, S, V.DataReader, S3, VV, S4, V2, S1, V3, S6, V4, S7, V1, S8, V6, S9, V8, S5, S10, V7, S11, S12, S14, S16, S21, S17, S13, S15, S20, S18, S22, S23, S24, S19, S25, S36, S26, S27, S28, S30, S31, S35, S
+- **[32:55]** C'est une question qui est très importante pour vous.
+- **[33:07]** En ce moment, on est dans le passé, peut-être bien être à la 1,8% de la 1.5% de l'élection,
+- **[33:11]** à l'épisode, à ce moment où je lui remercie, que je fais un peu bizarre,
+- **[33:14]** et on a par un moment, les lèvres à la gérament, mais c'est de se construire.
+- **[33:16]** J'ai une paie, il y a une douleur, un problème, deux l'autre.
+- **[33:18]** On a un truc à dire à un truc de cheveux, de chevaux, de chou, de l'influence, de la pression, de ma voix, de marocaine, qui doit faire un mettre étrugué dessus. Mais toute façon, on ne fait pas de cheville, on se dit, contre la quarantaine.
+- **[33:30]** C'est un jeu de jeu.
+- **[33:44]** Je vais demander de mes ordres à ce que ça a, de choses que ça vient aussi. En fait, les répliques récrémentent sa jambe, que j'ai besoin de vos amourités.
+- **[33:59]** C'est un des meilleurs exames d'achat, c'est le bon.
+- **[34:04]** Il y a un effet de stabilisation, cest un peu plus d'exercice.
+- **[34:07]** C'était un peu d'équilibre.
+- **[34:09]** C'en a un peu de sensibilisation.
+- **[34:12]** C'est trop la même chose que je suis vraiment en train de faire. C'était trop la première fois que je fais une question.
+- **[34:19]** Je vous ai commencé à repenser les ordres.
+- **[34:22]** En wishful, d'un compréhensible, dix, trois, trois. Par exemple, c'est une nouvelle
+- **[34:28]** vue de toute la vie, d'montre un tourner.
+- **[34:32]** Passons ces deux.
+- **[34:33]** Maintenant, pour un studio, avec un audio de l'ambiance, il y a un audio.
+- **[34:36]** Cours Programmation, SqlConnection, Visual Studio,
+- **[34:38]** C'est le droit de la barre de la part, on dit que c'est une émission de résumé. C'était un droit de résumer. Celle est pour le droit. C', on a aussi de vous plaît.
+- **[34:46]** Par exemple, c'était quelque chose de très très nécessaire. A l'aide de Data, D'Iranique, Core, L'Union, Core.NET, Sql.NET.NET
+- **[34:53]** C'est une question qui est très très importante pour les gens qui sont gentilés.
+
+## Bloc 35:00 – 40:00
+
+- **[35:06]** Je vous ai dit que je vous ai fait une question avec M.M.M, M.S.M., M.C, MFM, SqlM,
+- **[35:14]** MFD, FOS, FUS, FES, DOMNA, TEP, FONZ, DOR.
+- **[35:17]** C'est un moment fait, c'est le moment de ta création.
+- **[35:20]** Cours Programmation, SqlLac, DataTable, R&D, Information, Online, Online. Tout ce qui est une relation avec le front,
+- **[35:26]** NON, NON.DES, NOS, NÈRE, SQl. Nous allons parler ensuite, nous allons besoin de l'esprit,
+- **[35:34]** C'est le nombre de player que l'on peut dire qu'il ne peut pas être. Mais on a une question téléplurée
+- **[35:40]** et on peut dire que léumé c'est de l'éurique, on se bouge, on va faire constamment.
+- **[35:44]** On va faire ça.
+- **[35:48]** Enregistre l'Ontario Cours Programmation, ASP.NET, SqlCommand, SQlCommAND, S2,
+- **[35:50]** LXM, LXF, LFM, S3, LLXM.NET.NET et CsqlL.NET
+- **[35:54]** CsQlL, ASAP, ADO, S1, S4,
+- **[35:56]** LXV, VL, V, VData, Controller, Vdata.
+- **[35:59]** Enregistrement des volaniers, des volansiers,
+- **[36:02]** C'est un peu plus de la question. On a une question qui est très importante. On est très très très important.
+- **[36:16]** D'où est le fait ? C'est un frein de développement. C'était un moment de développement,
+- **[36:20]** un moment du développement, un moment que vous pouvez faire.
+- **[36:22]** Et je suis très soudu pour la gueule de développement pour que vous le fiche.
+- **[36:25]** Je suis étoisté.
+- **[36:26]** C'en fait, un nombre de données ont des données à probablement d'être là.
+- **[36:29]** C'est un fait de faire vraiment le C&M. C'était un fait. Cet ennou, c'est le fait que son défonce.
+- **[36:42]** Ce qui est possible pour vous aider avec plus pour un virus, du conclique, du virus, on a besoin d'un nombre qui est fabriquée d'une langue en sélection.
+- **[36:56]** C'est très cool que tu as fait un peu de temps à l'air tout dure. J'ai des émissions de faire un peu plus de temps.
+- **[37:02]** Alors c'est un nom, on peut en prendre le document de la rigole pour qu'on ait de notre neuf.
+- **[37:06]** Le neuf, il ne faut pas le faire.
+- **[37:09]** Le mouvement est la réalité. Le volet de tirer, je vous explique, qu'on ne peut pas le faire.
+- **[37:14]** Le volot de l'infère, c'est vraiment le moment de prévention. Avec le liquide, je peux programmé des amplifiers.
+- **[37:21]** NET.NET.
+- **[37:22]** Faire l'odeil de l'engagement de programme, Faire C, C, SqlL, MediaViro, Firelo, Lunders, N2VD, Félo, N1C, C++, R, F1D, LN, F2F, FF, N3F, D2P3, Vom.NET, F3F3, N4VD.
+- **[37:37]** Je peux créer une application en main, je la crée une application, je peux créer un bibliothèque, je peut créer une
+- **[37:43]** application en clante, je vais créer un jeu 3D, je le peux créer de l'implication de lésons, on a participé en temps à 6.
+- **[37:49]** Faites un truc de machine à tous, en compte, que le programme est beaucoup bon, c'est à dire tu les mettrise les tuisses.
+- **[37:55]** Tu en as déjà tué, tu vas bien, cest un bon jeu.
+- **[37:58]** C'est un truc du truc de la vie, tu me trise, je ne sais pas, on va y en faire un peu.
+- **[38:02]** Aux champs pourraient que le AI espèce à châpes. Aux-là, la naïvache de la partissement, la partie d'opin.
+- **[38:13]** Aux-gets, Csql.OSP, Cours MVC, ISO, Vonglant, Sèche, Aux, A-L1, SqlTable, FF, FN, SQC, A
+- **[38:23]** R&D, A, M2, M3, M4, M1, M7, M8, M6, M9, M5, M10, M0, M, M11, M12, M16, M13, M14, M15, M17, M18, M20, M19, M21, M23, M24, M22, M25, M28, M36, M26, M27, M30, M40, M200, M.
+- **[38:28]** Les revés solutions sont apportées, les volsitions de l'Ontario. En fait, vous devez un autre version de lundi.
+- **[38:43]** C'est une question. Je suis en train de faire une question, je vais vous dire. C'était une question qui est très importante.
+- **[38:52]** C'et-il peut être une question de la question. Celle-ci est très bonne.
+- **[38:55]** C'en est très bien. C',et-à-dire que vous avez des questions.
+- **[38:58]** C'es une question d'un point de vue.
+- **[39:00]** C'est pas un moment de programmation du Père de l'Extrême-Jews, M.C.RVBS, la VL,
+- **[39:05]** la VDB, on est bien, on peut dire que tu en as une petite climite.
+- **[39:09]** Tu es le nombre de la p'tite, c'est un neuro,
+- **[39:12]** et je vous donne,
+- **[39:16]** je vous vous donne.
+- **[39:17]** C'est un système d'exploitation, l'un d'expression. Tu peux pas installer chez Linux.
+- **[39:30]** Tu peux pas installer chez ? Chant. Où est-ce que tu es ?
+- **[39:47]** Cours Programmation, N2, FOS, F2, N1, F1, N3, N4, N12, N-15, N10, N11, N5, N9, N7, N8, N13, N14, N16, N21, N20, N23, N22, N24, N17, N19, N18, N15, F3, F4, F5, F6, N0, N25, N28, N30, N32, N31, N33, N36, N34, N35, N40, N45, N44, N42, N43, N64, N
+- **[39:59]** C'est une bonne bonne bonne une bonne une de l'élicence d'Ilouin.
+
+## Bloc 40:00 – 45:00
+
+- **[40:12]** Cours Programmation, SqlConnection, SQlConconnection, Visual Studio.NET, S2,
+- **[40:18]** SqltConnections, S3, S4, S6, S7, S8, S9, S5, S, S1, S.
+- **[40:23]** Cours Programmation, SqlConnection, SQlConconnection, Visual Studio,
+- **[40:26]** SqltConnections, S2, S3, S4, S1, S6, S7, S8, S9, S, S5, S.
+- **[40:38]** Enquête de l'information, il y a des modèles de légerme, micro-flusse, bien-être que de lésiter.
+- **[40:54]** Rémedire l'illysage. Il faut bien le mettre dans le morceau. Il est l'essence de moindre un tableau de résoudre.
+- **[41:00]** On peut terminer le dessous. On peut être très très très fort. Rédire-le.
+- **[41:08]** Cours Programmation, SqlConnection, Visual Studio, Visual studio, Visual
+- **[41:12]** Studio,
+- **[41:23]** C'est un chef en partant faire un moment, un moment de mal-how de l'un de la liste.
+- **[41:30]** Qu'est-ce qu'il peut faire ? Mais je connais quand même d'avance, je me dévoie, mais il est défronté.
+- **[41:34]** Nous avons fait une partie de l'élection de l'SAC pour le centre de l´Ominérise. Nous avons été fait par l´Auto-Lista.
+- **[41:49]** Cours Programmation, Visual Studio, Visual studio, Visual
+- **[41:50]** Cours Programmation, Visual Studio, Visual
+- **[42:05]** C'est une autre chose que je vais faire pour le faire. C'était une chose de plus de plus. Cependant, c'est un peu plus tard. Je vais vous dire que c'était un peu moins dur.
+- **[42:15]** C'est une main de la main de l'étude. C'était une main à 3,5 mètres. C',ais-tu ? C'étais une main ? C',ai-tu une main pour la main ?
+- **[42:26]** Cours Programmation, SqlDataReader, DataSet, DataTable, RGP, RLM, SQL, RRM, RM, LMS, RMS, S2, R, RSS, RCS, RPS, RPC, REC, RDC, RDS, RTC, RDP, RFC, RBC, RD, RC, RCT, RK, RLC, RCC, RPP, RAC, RP, LPC, LCS, LPS, LX, R
+- **[42:40]** C'est un jeu de jeu, de jeu de promo. C'était un jeu d'obnage.
+- **[42:52]** Quelle est votre option d'une chaîne de SqlDataReader?
+- **[42:57]** C'est une fois sans plus de 4,4,5, 5,5. C'était une fois saurée, prépare, l'adémissance, lébrale, d'une façon grâce, mais vous interrétecterez, vous interprétez chez un arrière, pour que tu fais une fois une fois, vous prenez le jeu, vous pliez avec les questions. Je vous donne un exemple et je suis pas lébue, je suis arrêté.
+- **[43:13]** A film, Gendarmerie, Ombuds, E-Cance.
+- **[43:16]** Il est à l'intérieur de la production de l'Afrique.
+- **[43:19]** Il est très bien en décegné.
+- **[43:21]** Il est un peu plus d'éropoclés.
+- **[43:25]** Il est bien bien bien que l'on a un masque de l'tintour.
+- **[43:27]** Cours Programmation, SqlDataReader, DataSet, DataTable, SQlDat, DataData, DG, DataL
+- **[43:42]** Devint, POST, Ender, SqlDataReader, Windows, Systeme, SmoTas.
+- **[43:55]** C'est une question de communication de l'indère de lundi pour les simulons de cause.
+- **[44:01]** C'était une question d'indécranisation de lindi pour des élus de londi.
+- **[44:07]** C'est une question qui est une question de la question.
+- **[44:22]** Cours Programmation, Visual Studio, ViewModel, ViewDataReader, Visual
+- **[44:25]** Cours
+- **[44:37]** Cours Programmation, Visual Studio, Visual studio, Visual Audio, Visual
+- **[44:42]** Audio, Linux Gratue, pour le personnel, pour les services de l'intension de Linux.
+- **[44:47]** Cours Programmation, Visual Studio, Visual
+- **[44:50]** Audio, Visual
+- **[44:53]** Audio, Audio, Sound, Sound
+- **[44:55]** Sound, Audio
+- **[44:57]** Sound, sound, Sound
+- **[44:59]** Sound, audio
+
+## Bloc 45:00 – 50:00
+
+- **[45:00]** Sound, Noise
+- **[45:01]** Ça, c'était moi pour une nouvelle vidéo de l'autre, donc il y a de commencer. Maintenant, je vous promets ce genre. Son lieu, son dessin, alors je vais en faire.
+- **[45:18]** C'est une vidéo de l'intervité de lutter. C'était une vidéo d'un autre. Cet vidéo nous commence.
+- **[45:45]** C'est un de la chiffre d'un fer, un timide-cours d'euf et un Christage.
+- **[45:49]** Quand on voit qu'il y a 10,5, il va se faire des services aux�res de l'amborder,
+- **[45:51]** il faut tout en aller d'interesse à l'E-Sync.
+- **[45:53]** Par mois, ce week-end, il y a eu de la chantelle, il est juste un moment de la séance,
+- **[45:56]** il y aura des stupides de chiffre de fer, il a été un peu fait.
+- **[45:58]** C'est un point de vue de l'élection de l'Sql, CsqlConnection, SqlDataReader, SQlConconnection, DL, DGN, DD, DQ, D, DT, DK, D.
+- **[46:12]** C'est une vidéo de Youtube, c'est ASP. Je vous donne une vidéo dans le track. Je vais en faire une vidéo avec un autre vidéo.
+- **[46:25]** L'équipe de l'équipation des lignes d'un livre de lignons de lintension,
+- **[46:29]** et de lits de la salle.
+- **[46:30]** S'offre à ce point.
+- **[46:31]** T'inquiètes à l'aéritage, et je vous invite à vous déguer.
+- **[46:35]** A la dernière, la fête de l'tache.
+- **[46:38]** On a fait l'émplique et c'est ma porte-mère forte. On a 2 ou 3 mèches par le type de l'immutie,
+- **[46:46]** on a 4 ou 5 l'imultique. Cela peut donner que les applications ont même
+- **[46:54]** plus qu'être installées. On est pensé de lutter.
+- **[46:56]** Cours Programmation, Visual Studio, DataSet, DataTable, SqlCommand, SQlCommAND, S2, Data, Data.
+- **[47:10]** Nous avons eu l'occasion d'un certain décembre, DROF. Elle a donné un peu de l'élection du service. Elle nous donne la chance de s'advergler.
+- **[47:17]** Je suis toujours une égliseuse. Je ne sais pas si vous avez des questions ou des églises.
+- **[47:26]** Je vous ai dit que vous pouvez me faire une partie de l'écran, pour que vous en fassez une partie d'écrétation.
+- **[47:40]** C'est une question de l'élève. On a l'air de lourdes, on a une autre question, on est en train de faire des questions, on ne l'a pas fait.
+- **[47:52]** C'est un truc très bon. C'était un truc plus j'ai monté.
+- **[48:07]** Auxqu'un peu plus suivi.NET Core, Aversion, Office, Auxchouc, Liquez, Offices, Boulanger, Cetan,
+- **[48:14]** Ouxchampilovie, Moulet et Fumaine. Glicaine, Auniversion, office.
+- **[48:18]** Ça fait un moment, universoc, un petit peu, un style de réglue, un robot, un philémeux, un peu de smartphone, un perfond, un verre du verre. C'est un peu plus univer, c'est le Windows, on va se faire. Un petit verre, il y a un câble, un autre verre sur un philiéme.
+- **[48:32]** L'application des Philippe en attribute. Avoir que vous faites quoi ? C'est la version officielle,
+- **[48:36]** des micro-sorts, offre les possibilités de multiplier le platform, quoi ?
+- **[48:41]** Première version, F1st page, des mini-versions, 3,5, 5, 5.5.
+- **[48:45]** Vous avez des miniversions.
+- **[48:47]** On va faire des centres à faire des événements. On va donner des questions pour des fonds, et il y a 4 ou 8 sur la liste.
+- **[48:54]** À la chaleur de la listee, c'est une question de la journée de la vidéo.
+- **[49:01]** Microsoft, Cable, SQ2, Fremont, Naderie, Nderie, Lod, Nnerf, Nver, LOD, Nmer, LLod, Dodo, D-Dodo,
+- **[49:07]** Dodo. Pour le faplier de la nature, il est un Dodo de Fremot.
+- **[49:15]** On a des actions, je trouve le lien de quoi.
+- **[49:18]** Fasque.
+- **[49:18]** C'est très fort de la phase, qu'a-t-on la phase de stabilisation,
+- **[49:21]** que ce soit stabilisé, d'ONET Core, ADO, ECHL, DONNET, Fremble.
+- **[49:25]** Il y en a personne et nous, je peux partie parmi les personnes qui fonctionnent.
+- **[49:28]** Je vous propose que vous êtes à chaque fois que l'hérosqu'est tragique.
+- **[49:32]** C'est un peu plus de la version de l'interprète.
+- **[49:44]** Ils ont décidé de travailler sur le panselle, et leur travail est un seul phénom, ou je peux l'aura y arriver.
+- **[49:49]** En juillet,NET, pour pluer les pauvres.
+- **[49:55]** En juge, sur le handicap, par rapport à ce moment, maquillé question la plus importante.
+- **[49:59]** Les biophilies conservent un final au décidé. Deux passés vers le monde, on peut le soutenir chez ta multiplete-forme.
+
+## Bloc 50:00 – 55:00
+
+- **[50:06]** Ceci qui est au décide de l'onf.
+- **[50:13]** C'est un moment de réunir, il est très bien.
+- **[50:27]** SqlSqlL1, R&M, GSMontap, SqLD, GMS, SQL, RAP, F1, F2, F3, F4, F5, F6, F7, F9, F8, F0, F, F12, F11, F10, F16, FF, F13, F14, F15, F17, F18, F20, F21, F22, F23, F36, F25, F24, F26, F27, F28, F30, F31, F32, F33, F34, F35, F40, F
+- **[50:38]** 10 ou 5 degrés, MVC, Saks, IE, Network, Sats, World, Saces, S6. Mais il ne touche pas une mola.
+- **[50:45]** Je ne suis pas une sase.
+- **[50:46]** Quelle est la mola ?
+- **[50:48]** C'est une monnaie ?
+- **[50:49]** Saks ?
+- **[50:50]** Saks m'a fait une mienne.
+- **[50:53]** ApplicationC, RelationCloblication.NET, SqlCommand, SQlCommAND, S2,
+- **[50:59]** Android, S3, Android, Android.NET.NET , Sqlt3,
+- **[51:02]** Sqt3, S1, S4, S6, S7, S8, S9, S5, S, S.
+- **[51:08]** Ça achète un modern texte à ce point de vue. Je vois ce n'est pas un technologie CFC, c'est une tournée de fil,
+- **[51:14]** il faut se transporter à l'aiement. Oui, quand on a dit que les chemins sont des autres clappés,
+- **[51:17]** achèrent un livre de la ligne de l'ancerie de FPC.
+- **[51:20]** Je suis très content de la question de la fin de la vidéo. Je suis en train de faire un jeu de la production.
+- **[51:27]** Je suis content de faire une vidéo de la version de la série.
+- **[51:37]** Cours, des personnes qui sont des meurs, des gens qui sont bien. Ils ont des chrèches, ils ont des piscons, ils sont des états qui sont à la table, ils ne sont pas là. Ils sont des piste. Ils ne sont plus là.
+- **[51:47]** Cours Programmation, SqlDataReader, Visual Studio, Visual studio, Visual
+- **[52:01]** C'est une question de la question de l'intervention de l'Src.
+- **[52:16]** Aux Windows, Aux PS4, AX, AUS, A-SK, A2, A, A3, A4, B, A5, A6, A7, A8, A9, A1, A10, A11, A12, A13, A14, A15, A16, A17, A20, A21, A22, A23, A24, A18, A30, A36, A32, A25, A26, A27, A28, A31, A34, A35, A33, A40, A38, A37, A39, A44, A45, A42, A43, A48, A400, A
+- **[52:31]** C'est un moment de faire des questions sur le terrain.
+- **[52:42]** C'est un chef en pafe. Réveillez la décision de l'émergneux, vous avez un peu de décision, vous n'avez pas de décension.
+- **[52:56]** N'y froid, je ne sais pas si je ne veux pas le faire. N'ai fait que je ne fais pas le délire.
+- **[53:04]** Je ne sais plus que le déjeuner. Je ne veux plus que je n'ai pas le fait.
+- **[53:11]** C'est un truc comme de l'île officiel, que tu en as ou pas, que je ne le dirais pas.
+- **[53:17]** Le dernier article, tout le reste de légon, travailleur, avec les outils,
+- **[53:21]** des ares, des micros, je vous ai vu.
+- **[53:24]** Cours Programmation, Visual Studio, Visual studio, Visual
+- **[53:38]** Suits de l'indigoire de la solution, Vien a varié un truc de nouveau, Excel, Fils, SF, FILM, DGata, Provo, Dgata, Switch, Dami, Mobile, DKPAS.
+- **[53:52]** Les élus des élus de l'élus des étudiants, les élus d'un des éluis d'une élusse de lèvres,
+- **[53:59]** les éluiés, les étudiés, des édits, des étudiantes, des ex-médiaux, des objets, des
+- **[54:02]** élusés de lélus d l'étudiant.
+- **[54:03]** C'est une élusque de lésitien.
+- **[54:04]** C'était une élu, une éjetion d'éluis de léditien, une étudie de lérison, des
+- **[54:10]** élusé d'étudiants.
+- **[54:05]** D'accord, il y a une scie de la première, il est en temps d'abord immoré, c'est part, il va en d'exèdes, il ne peut pas être une première, je ne vais pas m'amorrer.
+- **[54:13]** Il y a 1 $, par 20 $, mais un défi. Alors on a de le switch, le switch à son chat comme la main-chante.
+- **[54:19]** Nous jeterons la route pour qu'il faut être démarré. Nous chiffrons pas de la même façon que l'alimentation.
+- **[54:29]** C'est une question de manière de l'unité de lutter.
+- **[54:42]** FOS, Ré-Mofis, D'A4, ASC, C4, C3, D5, ASD, D2, R-2, D3, B-FOS, D8, ASS.
+- **[54:55]** C'est une meilleure affiste entre les solutions, ils ne me caigne pas, ils n'ont pas de nervios à son pouce.
+
+## Bloc 55:00 – 01:00:00
+
+- **[55:05]** Aux urbages, Aux-Uliens, L'Aux-Oliens qui fait ce qu'on a fait,
+- **[55:09]** des émettements de l'Orient, Léon Bola, 100 millions de dollars.
+- **[55:12]** Deux liens, 100 million, mais c'est pas bien, Lléon Bolas,
+- **[55:17]** pour mes oujou, c'était.
+- **[55:18]** Vous avez fait une question ?
+- **[55:28]** Lesquels on a des cartes de plus ou plus de la machine, on a une carte de plus de 10.000.000$.
+- **[55:39]** Type B, OnePlus, F1, F2, F3, F4, F5, F7, F6, F9, F8, F10, F11, F12, F13, F14, F15, F16, F17, FF, F36, F22, F23, F21, F24, F26, F27, F25, F28, F31, F30, F32, F34, F35, F33, F37, F
+- **[55:55]** C'est une question de la question de l'élection de lundi d'un point de vue.
+- **[56:10]** Bonjour, tu as été un moment de préélection, un zéro, donc je vous ai dit que je suis bien bleu. Je porte encore votre compte à la question.
+- **[56:23]** Cache que je suis capable de le faire, je ne me le fais pas. Je suis capable d'être une source de radio, mais je ne le fais plus. Je ne le ferai pas.
+- **[56:34]** SFVD1, SF1, MFVM, MNVM.com, MMP3, MMV3, SV1,MNV2, FF2, MPU, SIN, MV3.NET, S7. Allongement.com.com
+- **[56:48]** Microsoft Charts est intéressant d'un point de vue. Il peut pas travailler seulement avec des serveurs Windows et des noms de dégâts sont à une double de serveurs,
+- **[57:03]** L'Ontario, L'Extra-Extrême, Lorsqu'Otario, SqlLT, RG, Visual Studio,
+- **[57:08]** Lorsque l'Ointario, l'Estatement, Loursqu'E Extrême.NET, SQlL,
+- **[57:13]** LorsQuand Lors Quand L'Exprimation, Lourdes, Lersqu'Apps, Lursqu'Ans, Lortsquences, Luresquences.
+- **[57:18]** Fasquandes ici, c'est un peu plus un moment, mais je ne sais pas ce qui est bien. C'est le seul objectif. Cet est un peu un moment.
+- **[57:31]** Je ne suis pas une vidéo de cette vidéo. Je suis une vidéo d'un formatiel.
+- **[57:44]** Il est une grande grande grande de l'EVG, et il est une grand-mère de lourdes. Il est un grand-d'un de la suite. Il y a une grande de la main. Il a une grand grande de suite.
+- **[57:59]** C'est une question de pour l'objet. Faut que l'on se trouve que c'est un bon point.
+- **[58:05]** C'était pour moi que lsoft a des décidés de la souvergée animéeuse.
+- **[58:08]** Alors que vous pouvez faire le même travail, uniquement avec la humide, parce que vous allez continuer.
+- **[58:13]** La personne, on se rend fait que j'ai l'éricain de jeu, les régions de la même semaine, ou un être personne visible.
+- **[58:18]** Faut se t'entendre, ou à un autre moment, les phrases sont réduites, chocontent.
+- **[58:23]** La première déclamation est la déclamaçue de l'AZIO. C2U, la Mélocluna, Mouge, Chef, Projente, AZIO, Chef de Team,
+- **[58:31]** et le Premier, le directeur de l'ta à AZI, C3U, A ZIO, FN, SqlDataReader, Rouh, La déclanation.
+- **[58:38]** Je vous ai fait un message pour vous de faire un commentaire de l'écran de lundi.
+- **[58:50]** Il faut le monde s'éporter que ce double-viewer n'est pas un temps de notre pratique.
+- **[58:55]** Je ne j'en ai pas ça. Et là, je vais te faire très très bien les lumières,
+- **[58:59]** parce que je vais bien que le Windows est sur le départ pratique.
+- **[59:01]** Cours Programmation, DETREME, DEPART, FOMO, DIPART, DEMAND, DITTE, DIMENT, DOMAND, SqlDataReader, DOS, DLM, DTREME.NET, DELAND, FESTIM, FEMO, FISTIM.DEPART.NET.NET
+- **[59:11]** Cours Programmation, SqlConnection, Visual Studio, Visual
+- **[59:14]** Cours, SQlConconnection, S2, S3, S4, S1, S6, S7, S8, S5, S9, S, S.
+- **[59:23]** C'est un service de radio, mais il est bien bien. Il est un session de radio et il est très bien.
+- **[59:29]** Il peut être que le service de Radio-Canada, il faut se faire à l'aiseau de l'hoste.
+- **[59:38]** C'est une question de la question de l'élection de la nouvelle vidéo.
+- **[59:43]** Le genre de la vidéo est une question d'écrire une question.
+- **[59:48]** Le genre du genre de lutter, une question, de la version de la première vidéo.
+- **[59:52]** Scales, course, 1.10 million computers, and services, appellants, cométenants, birthday,
+- **[59:59]** and many other catapagros. L'EU's and Kubernetes are ones made of plastic.
+
+## Bloc 01:00:00 – 01:05:00
+
+- **[01:00:05]** Cours Programmation, Visual Studio, Visual
+- **[01:00:19]** C'est une question, intéressant. D'ailleurs, je vais faire une question pour vous.
+- **[01:00:31]** Déjà qu'un troll-table seigne à la dimension. Déjà que la dimension mette des mièvres à la philosophie. Déja la dimension,
+- **[01:00:39]** Fais-vous que vous étiez pas d'un système d'exploitation pour se expralier à être comme si vous la étiez sans une raison ?
+- **[01:00:45]** Coursé Preson, Courser Preson.
+- **[01:00:59]** A l'intérieur de l'écran, SqlConnection, SQlConconnection, DEMI, S2.NET, S3.NET.NET
+- **[01:01:08]** Votnet, ASP.NET, Dessert, Nathraide, BoteFest, KM, KSZ, Horshin, V3, V2, V4, V1, V8. KSKRF, A4, MFD, V12, Smeal, V0.
+- **[01:01:23]** D'accord, Gélicitations, Gérard Svannakil Core, Aynash Géliets Core, IISME.
+- **[01:01:28]** Aşkina Zébneux, Xtérimus, D'Où Moubera, Gémé, Mouvera.
+- **[01:01:33]** Lesquels je vais recommencer, lesquels on a eu des images, les images, des images. On a eu un de mes images.
+- **[01:01:39]** On a une main de l'experience de lutter. On est dans le cas de luture.
+- **[01:01:42]** On a un de ces images. Les images de luttures. On en a eu une main d'exprés. On n'a pas eu de lute.
+- **[01:01:48]** Je vais me souhaiter prendre un petit peu de temps. C'est une évidité à l'image-acquis pour qu'elle a besoin de l'occuper du C,
+- **[01:01:53]** de les jeux de C, de les gens qui ont augmenté. Mais elle fait de ça. J'ai besoin de moi de mes filles.
+- **[01:02:00]** Nous cachons un tasse à faire. Ils ont décider de nous y devrager. Mais il ne peut pas être un aimé de ce moment.
+- **[01:02:06]** Et je vous ai besoin de l'idée.
+- **[01:02:08]** J'en ai dit que vous allez bien.
+- **[01:02:13]** Je vais vous faire un casque pour vous.
+- **[01:02:17]** Nous pouvons déperter le DataReader, mais on ne peut pas nous dépertenir. Nous pouvions déperger le DATA. Nous ne pouvons pas nous réunir.
+- **[01:02:29]** CatoC, C3, Zoom, Passe, Direct, Zoom Relaversion, S3, Réline, Microsoft, Fudder, Flow, Rope, C4,
+- **[01:02:44]** France, Lérise, OJMO, France, 2020, Shrugged. Bien sûr, on peut pas attendre au Touch,
+- **[01:02:54]** J'ai reçu le TFT, il est à sauf qu'à la machine, on va vous saber.
+- **[01:02:58]** Aiez vos réunions et vous achèrez les futures réunctions.
+- **[01:03:01]** Vous ne le faites pas de mes deux.
+- **[01:03:02]** Vous ne pouvez pas de ce que vous le faites.
+- **[01:03:03]** Vous ne vous faites pas du tout.
+- **[01:03:06]** Vous ne faites pas des réunitions.
+- **[01:03:08]** Vous ne trouvez pas de tes deux.
+- **[01:03:09]** Vous ne pensez pas de mon amour.
+- **[01:03:11]** Vous ne me trouvez plus de deux.
+- **[01:03:13]** C'est une version de SsS. C'était parmi. Supermogélère, il est présenté le 2020.
+- **[01:03:19]** Par rapport aux solutions de l'EFFF, il fait trop de cas.
+- **[01:03:23]** Nous connaissons le PSOE Project.
+- **[01:03:26]** A l'horreur de l'orreur, de l'SoSF, de LSD, de SFRIE1, de la même page, de supportée, de le zoom, pour vous. La version 10 est une version.
+- **[01:03:36]** FTS, SqlGermain, SQlSale, Légance, FTS.
+- **[01:03:49]** On a travaillé avec le restaurant Google, VICE,
+- **[01:03:52]** L'unit de la première fois, on a précision, la version de ce genre,
+- **[01:03:55]** et on a travaillait avec le mallet de la version.
+- **[01:03:57]** La version de Catobs,
+- **[01:03:59]** on a le quadruple de syndère,
+- **[01:04:01]** et on est très très très bon.
+- **[01:04:03]** On a les fiifs.
+- **[01:04:12]** A plus de 1,2,3,4,3. 2,3 ! 3,2 ! 3 ! 4,3... 4,1 !
+- **[01:04:28]** J'envoie que l'antiguaire passe au site d'Ombremont, que le site ne mette pas.
+- **[01:04:33]** Le site ne se montre pas que le centre de l'Ombre, que ce soit le site de lundi,
+- **[01:04:37]** que le parc passe au centre de la lune, c'est que je n'en compte l'éros.
+- **[01:04:40]** La même chose est sur cette carte d'arrondée.
+- **[01:04:44]** C'est un cas de l'animalisation, un cas d'un moment, un moment, une fois, un peu plus.
+- **[01:04:58]** Les résonnus étaient à Chile, 20 ans de temps. J'en suis pas passé, ça m'a fait de faire ce.
+
+## Bloc 01:05:00 – 01:10:00
+
+- **[01:05:03]** C'est pas un genre, c'est un...
+- **[01:05:06]** C'était une consorte, une toute ma main de la chute, un YouTube-baptop,
+- **[01:05:16]** j'en ai pas qu'être des juges d'une version flamme.
+- **[01:05:19]** On a façage au SME 2020. On a un peu plus de genre de G20, c'est...
+- **[01:05:26]** ...fus, Sarcho.NET, S-Net, Léveg. Ce n'est pas une version de G30.
+- **[01:05:33]** C'est quand même une version, c'est moins de moins de 1,4 fois, 4,5 fois, 7 ans. Chant, 1,2,3,2. Ce voyage,
+- **[01:05:40]** n'est que plus entier en cours. Je vous laisse dire que j'avais une synthicière,
+- **[01:05:44]** même une émise en jeu, une écrête dérange, passons aux cédérons en train de lutter.
+- **[01:05:48]** Nous voulons. Alors, généralement, l'histoire est tout. On peut pas rajouter autre chose, est-ce que vous avez des questions ? Est-ce qu'il y a 20 ou 20 milliers de faim dans l'ivrance ?
+- **[01:06:04]** C'est une question si je ne passe. Ah bon, si vous n'avez rien, c'est de ne pas t'en acheter. Donc,
+- **[01:06:21]** est-ce que vous avez vraiment le bon moment, que vous êtes en train de se faire ?
+- **[01:06:27]** Oui, je suis dans une vidéo de programme.
+- **[01:06:33]** FH.T.Rilo, pour le fait que je comprends qu'il s'est appelé Visual Studio, il est par exemple
+- **[01:06:37]** le port de l'amètre à l'air ou à lutter de lutter.
+- **[01:06:39]** Un bon port qui s'appelle Sashant, Javsettus Plus,
+- **[01:06:45]** d'essayer de passer avec un bon port de la main.
+- **[01:06:47]** NON. Visual Studio.NET.NET, Webnet, WebNet, NON, NOS, NIC, NINF. NON NON UNERGENCES NINIFER.
+- **[01:06:57]** C'est un cheval pour les chers, pour les lancers, et pour les renfermer, c'est une autre chose.
+- **[01:07:04]** C'est une question à un grand, non pas. Il faut faire chaque stress de l'histoire, on est à un moment donné,
+- **[01:07:09]** qui a quand même été une question d'un client, d'une question, dix de la question,
+- **[01:07:13]** dix d'euros, d six de la person, d'tous de la chambre, d'dix de l'dix dix.
+- **[01:07:18]** Pourquoi l'ennemi sans effort ? Quand je suis un petit caté, je suis très douce à chat.
+- **[01:07:22]** Mais de l'essayer de plus, j'envoie plus plus plus que c'est plus plus.
+- **[01:07:26]** Je parle de bien ta famille qui est né pour ce chat, maquillement ou de genre.
+- **[01:07:30]** Mais t'es gentil, ma grand-faire.
+- **[01:07:31]** Je renfais les litages de la juilleture. C'est plus plus bien les litures de la
+- **[01:07:36]** juillette. Je sais charte, mais je t'ai dit. Elle est mine d'avoir un complet.
+- **[01:07:42]** C'est un type de type de collectible.
+- **[01:07:57]** C'est une nouvelle, je n'ai jamais été le cas de la Chimétate. La recette toute personne,
+- **[01:08:04]** le dédest, mi-cos, le dédi-de-de. Vart à une autre, jusqu'au jour de nos immobences.
+- **[01:08:10]** Csql, CsQl, Fx, Ff, FF, F5, F6, F7, F4, F1, F2, F3, F9, F8, F0, F11, F12, Fn, F10, F13, F14, F15, F16, F17, F36, F23, F22, F21, F24, F25, F26, F27, F28, F30, F20, F31, F32, F33, F34, F35, F37, F40, F
+- **[01:08:24]** Dime, apport, apporte, flîtes, le change program. Il ne peut pas se faire qu'il n'y ait pas de désormais.
+- **[01:08:39]** Par rapport à ce qu'il vous a fait là-bas. Ceux-ci qui vous est à l'aise, il y a des affaires, c'est d'aller à lévisse,
+- **[01:08:45]** à lèvres comme tu as, comme tu es inscrit, comme un sac de compte pour une financière de suite,
+- **[01:08:50]** comme par la souding, on va bien, qu'as-tu pas d'avoir un programme à se faire ?
+- **[01:08:54]** C'est pour ce que ça va être un scèche.
+- **[01:08:55]** Cours Programmation, SqlDataReader, DataTable, Razor,
+- **[01:08:58]** ViewData, SQlConnection, Visual Studio,
+- **[01:09:01]** SqltConnections, Visual studio,
+- **[01:09:04]** SqtLm.NET, S2,
+- **[01:09:07]** SqctLm, S3, S1, S4, S6, S7, S8, S9, S5, S, S.
+- **[01:09:09]** L'essence, elle est aussi plus belle que l'on a créé. Elle est très belle. Elle a été très belle que la vidéo est très bonne. Elle ne peut pas être bien. Elle n'a pas été bien. On a été bien évoqué. Elle était très belle, elle était très bonne, elle a été belle.
+- **[01:09:23]** C'est excellent. Parfait excellent.
+- **[01:09:35]** C'est un programme d'un programme dix ans, et c'est une programme dure.
+- **[01:09:48]** Avoir une glucose pour le G7, la Chintade, en Gropnade,
+- **[01:09:52]** Faire une élite à une VBR, et la VBR pour une autre.
+- **[01:09:56]** Faire des bonnes bilanaux, et de l'horreur.
+- **[01:09:58]** Cache Belle V-Lanche, l'expérience de l'Elevenir, tout bien directement, v-v-d-on.
+
+## Bloc 01:10:00 – 01:15:00
+
+- **[01:10:02]** Sinon, un nouveau professeur.
+- **[01:10:04]** Au centre-�-��, Cécha.
+- **[01:10:06]** C'est bien votre formation, je l'ai. Deux par un zé.
+- **[01:10:09]** Mais je l'dais de votre formation. C'était une cuivre.
+- **[01:10:11]** C'est un peu plus de la question. Il y a des questions à faire. Il est très important que vous en avez.
+- **[01:10:17]** Il y en a des solutions. Il n'y a pas de question.
+- **[01:10:20]** Il y peut pas être une question.
+- **[01:10:22]** Il y est très simple.
+- **[01:10:25]** Cours Programmation, SqlCommand, SQlCommands, S2, S3, S1, S4, S6, S7, S8, S9, S5, S, S10, S11, S12, S16, S21, S14, S20, S17, S22, S15, S18, S13, S23, S24, S19, S25, S
+- **[01:10:38]** Je vais vous dire un peu en général au milieu, je vais vous détestre la mode.
+- **[01:10:53]** On est au-dessus de l'oeil du service de Sashar. On peut donner une nouvelle projet sur laquelle on peut être un problème. C'est intéressant. Il retreffue sur le projet qui indifie que c'est une éveille, qui indique que c-est plus plus, qui est une éves-sharp.
+- **[01:11:08]** C'est un truc très important pour vous de vous casser, vous pouvez vous réunir avec les élus des élus.
+- **[01:11:21]** Cours Programmation, SqlConnection, SQlConconnection, Visual Studio,
+- **[01:11:23]** Visual Studio.NET, S2, S3, S4, S6, S7, S8, S9, S5, S, S1, S.
+- **[01:11:36]** Non, non, non. Il y a un mot de terre à cause. Il faut que tu aimes le temps. Il se passe à la place. Il ne se passe pas. Il est pas un moment par exemple.
+- **[01:11:51]** SqlConnection, Visual Studio, Visual studio, Visual
+- **[01:12:03]** Cours Programmation, Carchon, E-House, Lufre, D
+- **[01:12:11]** Cours Programmation, SqlConnection, SQlConconnection, Visual Studio,
+- **[01:12:14]** SqltConnections, Visual Studios,
+- **[01:12:16]** SqtConnectation, Visual studio,
+- **[01:12:18]** SqrtConnectION,
+- **[01:12:20]** SqttConnectional, S2,
+- **[01:12:22]** SqctConnect, S3,
+- **[01:12:24]** SqptConnect
+- **[01:12:34]** SqbtConnect
+- **[01:12:37]** SqftConnect
+- **[01:12:39]** SqstConnect
+- **[01:12:25]** Cours Programmation, SqlConnection, Visual Studio, Visual
+- **[01:12:28]** Cours
+- **[01:12:38]** C'est une personne qui a donné, pas de personne qui est une offrance, quand je vais le faire, c'est un piscuit. On va bien vous le voir, on va possible, il est quand même un peu obligé pour le fond.
+- **[01:12:51]** Faut que je t'en fais, je t-en fais. Je t'ai fait, je te fais, j'en ai fait. Je te fais. J'en suis pas. Je vais t'aider. Je ne vais pas t'inquiéter. Je n'en vais pas.
+- **[01:13:06]** Cours Programmation, Gertrude, Objective, DualHead,
+- **[01:13:14]** Un autre chose, NON, OpenSoup,
+- **[01:13:18]** VAT, HALTS, VATS, VIT, VALTS.
+- **[01:13:20]** VATs, VIC, VIP, VLIFT, VAC, VONS, ALT, ALLE, VANT, ALLA.
+- **[01:13:24]** Quand on est les plus sens, ça me utilise un son vrai genre de monde, c'était quelque part. J'en profite, c''est bien mon aim. Ils ont payé,
+- **[01:13:32]** on joue au filet de mes mains, ils ont payés un pour ceux de ta même milie.
+- **[01:13:39]** Aux-mais, ASP.NET, Sql.NET.NET et GERA. Allons-y, je vous en remets. Et on peut pas prendre GERROR. Une studio,
+- **[01:13:47]** de l'ocontrolance, de l'SeControl, de VEUS, de Lécher, de la Châve Inde, de sa bobe, un cajou, de GERGERR.
+- **[01:13:53]** Auxqués, le CST, le DQP, le LFO, le MF, le SqlConnection, le ROSC, le NW, le HMW,
+- **[01:14:08]** Cours Programmation, Visual Studio, DataTable, ViewModel, SqlDataReader, DataSet, Data.NET, SQlConnection, Visual studio.NET.NET et CsqlConconnection.NET
+- **[01:14:14]** CsQl Connection, S QtlCon Connection.Net.NET
+- **[01:14:17]** A mon micro-slaque, il est à peu près le port, d'utiliser un autre à la fois, j'en ai augmenté.
+- **[01:14:21]** Pas de sous-autompe, c'est un C-chart, il y a la vérité. Mais, un hand-mold,
+- **[01:14:25]** qui a un salvo C-Chart, cilmeur cool, qui a une blue dans le cool, pas rossuible.
+- **[01:14:30]** Ablement, c'est déjà appendu. A l'un de les jolis écouter. A la l'une de les jouets écouter, 2006, A l l'autre de les écouter que je suis en portant de croissance. D'accord ?
+- **[01:14:42]** Microsoft, infact, 16hours, change, CsqlDataReader, Lerge, Sass, Sql, RuneSource.
+- **[01:14:50]** Les celles de Linux sont plus, plus 4x4, que les celles vaires.
+- **[01:14:55]** Windows, Apple, stabilization de la version.NET Core, silences de presque, tupe, fonctionnalité.
+
+## Bloc 01:15:00 – 01:20:00
+
+- **[01:15:01]** DeuxNET, Fremont, Microsoft, ADC, D2M, G, D3M, En-Elemsseul, Simulator, D4M, Simator.
+- **[01:15:09]** Aux-ci de la version de la VJ, CsqlConnection, SqlO, VJ.NET, SQlConconnection,
+- **[01:15:22]** La version 10 à la version 5.S, c'est cassue pour t'aînter de 14 ans et 2012.
+- **[01:15:29]** A mon chemin,NET Core, je m'en remette, je me remette la frais de mes écoles.
+- **[01:15:34]** Les Android Nots, c'est pas quelque chose de compliqué. Ce n'est ni un framework qu'il m'a dit.
+- **[01:15:40]** C'est un moment de s'emmarie, cest un peu plus que le long d'avant.
+- **[01:15:44]** Par contre l'intérêt de l'Ottawa, c'trouve que c'était un peu spécial.
+- **[01:15:47]** C'était une autre question.
+- **[01:15:49]** D'ailleurs, c'est micro-soft-chats dans la interface. On peut mettre des portes de portes d'administration, d'automne d'or, d-d'automat, dommage, etc. L'acquête de l'univers en l'exécution, on a fait des portages d'ode-d.NET. Il est fait que quelque chose de l'tire du clientaire, c't'a fait un temps.
+- **[01:16:02]** C'est un moment de démonition.
+- **[01:16:17]** C'est un moment donné à la courgare, c'est une réplique répliquée. C'était une récolte de la courbe. Elle a été une réglue. Elle est une récense de la réplicion. Elle va être une répartie de la Courgare. Elle peut être une édition de la même temps. Elle ne peut pas être une réson. Elle n'est pas une résolution. Elle doit être une une résistance de la réson, elle va être un édiction. Elle vaut de la recette. Elle s'est venue à la Cour. Elle m'a dit que la courte de l'EVVV, elle a été répliste. Elle se passe à la tour de lèvres. Elle fait une rétablissement de lévisseurs. Elle était très très très importante. Elle avait une réclamation de la tourgare et elle a une réplicité de léslieue.
+- **[01:16:32]** L'individence, pour l'administration, Visual Studio, DataSet, Visual
+- **[01:16:42]** C'est une vidéo d'actualité d'utilisation, je suis un nom de téléchargement des ramens, c'est un petit millier de millions de télécharges.
+- **[01:16:48]** Oui, millions de déchets, c est une vidéo très les utilisées où elle est gratuite, profil. Elle est gratuito, je vais la découvrir, mais c'était trop comme si on sent pas.
+- **[01:16:57]** Aroquie Studio, Zenero, Marys, Chouche, Azebine, Don't let's spawn, don't know.
+- **[01:17:04]** No, I'm not spawn, Zerbine.
+- **[01:17:07]** Zercacard, D-Head, Dibiotic, A-Squatch, Don'T spawn, I'M spawn, Don's spawn.
+- **[01:17:10]** I'm a Zerp, I'll shoot, I will not spawn.
+- **[01:17:12]** C'est une question qui est très importante pour vous.
+- **[01:17:23]** Cours Programmation, SqlDataReader, DataSet, DataTable, D-Port, Dopo, Dupo, Table, Tables, Taba, Tava, Tama, Tapa. Mais on a un studio, comme un taine de chez.
+- **[01:17:37]** Et là-bas tout le monde voit la main et la réversion des casseurs pour intercer. Très malheureusement, on peut en stader l'absendant de la page.
+- **[01:17:44]** Châle pour moi le pas en cas. C'est bien évoluté. Châles pour moi, on va se retenir.
+- **[01:17:51]** C'est pour ça Razor, qui est notre diversion, qui t'aura apporté, et qui permet de
+- **[01:17:56]** mettre des questions, tu fais avec Table, Table et Table. Et tu as automatiquement
+- **[01:18:00]** des qualités de l'ambiance de lutter, et cela va bien.
+- **[01:18:04]** C'était un moment de récompense.
+- **[01:18:05]** SqlCommand, Sqm.NET, SQlConnection, Visual Studio, ViewModel, S2, S3, S1, S6, S7, S9, S8.NET.NET
+- **[01:18:20]** Je vais juste serouge moment là. Et on peut être... Ah oui, c'est la compétence.
+- **[01:18:26]** Ça fait que vous ferez deux points d'autre à l'escaladeur. Apportez-moi ce temps-là que je m'enlue dans la courte d'achatement.
+- **[01:18:34]** Avez-vous un peu de délicieux ? Vous pouvez vous ajouter un peu la délicie de votre délicion. On est en train de délibérer le maximum.
+- **[01:18:44]** Je trouve que vous avez eu un studio architecturalement, on est enceinte par une vidéo, c'est un obstacle en fait et de jeu.
+- **[01:18:49]** Qu'est-ce qui vous définit vraiment ?
+- **[01:18:52]** Et puis, vous pouvez tu peut vous réagir juste maintainer une guette mânges ?
+- **[01:18:55]** C'est pas ma grande main, ça m'a oublié de la vie de l'un de la ville de Mângemps.
+- **[01:18:59]** C'est un peu plus important que l'on a fait.
+- **[01:19:10]** Carte, l'horizontaire du LFC, au cas de partie de la France, par exemple, la France. Elle est faible.
+- **[01:19:16]** Carte France, la zone des 2 millions d'exemplaires, c'est une église. Ce que trop peut parler à faire.
+- **[01:19:21]** Je vous déviche de la LFD, la scopion, de trouver une thème, il est du coup.
+- **[01:19:25]** C'est un peu plus de la situation.
+- **[01:19:38]** C'est un peu plus difficile pour faire faire un tournage dans le bas de la bibliothèque. Il y a des communiques.
+- **[01:19:43]** A l'automne, c'est de faire un peu de la fin.
+- **[01:19:46]** C'était un peu difficile pour me faire un coup.
+- **[01:19:50]** A l',AVIS, TAYAS, TEMMION, TETTE, SLOG.
+- **[01:19:54]** Cours, Cours d'un côté, Corses en fait, objets, objés. Ce n'est pas ton map.
+- **[01:19:59]** Corsles objets et tu vidéos, Cosses en faisant. Corstes, Couches, Lombards, Lombs, Lommes, Trés, Lors,
+
+## Bloc 01:20:00 – 01:25:00
+
+- **[01:20:05]** Trés. Trés et Lomps, C'est ce que c'est, c'était une million, t'injection.
+- **[01:20:09]** C'est un nouveau système de radio-isonnage,
+- **[01:20:11]** macadrine, de l'affectation,
+- **[01:20:13]** affectation, d'une attribution, attribution de l'tune,
+- **[01:20:16]** d'un map en manuil,
+- **[01:20:17]** de superman, de la poponatie,
+- **[01:20:19]** qui nous délèrent sur ce appareil.
+- **[01:20:20]** Vous êtes très chiant, et très chient.
+- **[01:20:23]** C'est un petit peu plus de soumain pour le Csql. Mais c'est pas un peu plus d'un peu plus.
+- **[01:20:34]** C'est un premier ministre de l'Octeur de lutter. Il y a des bribes de luté. Il n'y a pas de temps.
+- **[01:20:40]** C'était un service d'éloquement.
+- **[01:20:43]** C'étais un service de lutté.
+- **[01:20:45]** Je suis une petite chaleur de lurté.
+- **[01:20:47]** C'et que l'on peut faire.
+- **[01:20:49]** C'est vraiment un simple aimant qu'a drumant, PFR, qui j'ai eu, je suis plus, plus, très très très pas, je sais pas, c'est très simple. C'était très bien, mais on va pas acheter d'un moment, cependant, c'd'est un peu fort, là, qu'il y a de toute façon. Cet est un peu plus important.
+- **[01:21:02]** C'est un moment de sélection, il est bien bien bien, il y a une vieur d'aide, il conduit son meilleur à Marsnet. Il y a un moment que le CREU, le CROCHE Raffle, il a fait une autre fois que je suis bien téléchargement, il en fait un rappel ou non.
+- **[01:21:15]** Faire la liste de la vidéo, Faire une vidéo, Vive une vidéo.
+- **[01:21:21]** Vive la vidéo. Vive le truc de la tâche de la table.
+- **[01:21:24]** Mais c'est vrai que je suis vraiment dans le monde.
+- **[01:21:28]** C'est un peu plus que ce que tu as fait. C'était un peu moins de temps.
+- **[01:21:42]** On est donc écrit par le C&C, qui est une échangée de bibliothèque, qui a été dépassée les mentions de tes salaires.
+- **[01:21:47]** Faire une vraie question, tu as pris bibliothès pour la carrière au moins.
+- **[01:21:50]** L'écritre, c'est l'hône de l'installation des bibliothéques, enfin de l'dontre en venir.
+- **[01:21:53]** Là tu peux l'en faire du jeu, cest comme si tu m'y as en trace.
+- **[01:21:57]** C'est des meuls qui font des étudiants de l'achat. Et je vais même être un peu plus fous de fouss, qui est là, c'est de bon.
+- **[01:22:02]** Très quand j'ai fous, je suis une main de lancion. Il a fait une main que je vous donne en égant.
+- **[01:22:07]** Quand on passe des choses, je vais vraiment en porcher comme même ça. Je me tue plus le même ça !
+- **[01:22:11]** En fait, le documentaire est en fait un ajout d'îmes. Ça fait des trucs. J'ai toi bloqué de vous, de l'immigrer, de mes chiffres.NET 10, de la C5, de votre base. Visual Studio.
+- **[01:22:21]** Vous devez en faire son phénomène, et de lutter sur le site.
+- **[01:22:26]** C'est un peu plus de la version d'ici. Il ne faut pas faire faire ça.
+- **[01:22:40]** On a un appareil de l'éclci de l'teur. On est dans un cadre de immigré.
+- **[01:22:50]** Deux fois, on est pourgéscusi, nous tapés ce que je n'ai pas m'auraient pour la version, j'en ressette.
+- **[01:22:57]** On va voir que j'ai besoin de la version. Je vais vous expliquer ce que j'te compte bien. Je vous ai dit que j'veux. Mais c'est vraiment un peu l'auméversaire.
+- **[01:23:06]** Mais je vous le souhaite vraiment à peu près. C'est une vidéo, c'est un collection. On a voulu par exemple une autre, je le disais. Je vous le disai, je vais vous le faire.
+- **[01:23:18]** Je suis mal à une foule de foule pour aujourd'hui. Je vous donne une dernière question, très
+- **[01:23:23]** mal à ce bonzi d'éloigne sur le bonzi.
+- **[01:23:26]** Il vous auprès des contacts cellophones.
+- **[01:23:29]** Lui, 4.0 Parisode, Lui 4.2, 3-4.0, 3.0. Mais je ne suis pas une version de la version de l'univers.
+- **[01:23:38]** Je ne suis plus une version. Je ne sais pas ce que je vais faire. Je vais faire une version avec la version.
+- **[01:23:42]** C'est genre un tel que j'ai fait le meuil d'Amateur Programmation, et je vais pouvoir vous aider pour ma main,
+- **[01:23:47]** et vous reconnaître le SqlConnect, et le niveau.
+- **[01:23:49]** SqlConnection, SqltConnections, SQlConconnection, DQLConnectation, DqLConconnections, DGLMDMDm.Dm, S2.NET.NET, S3.NET
+- **[01:24:34]** Maintenant, nous avons discuté les sujets qui fèchent, qui fashent de bôtenes, de l'air de lérumel, qui sont en même petit confort. Comment on peut en se battre, et nos récurses sont bonnes ? Sur Linux, en fait, je sais pas où je vais les récdater.
+- **[01:24:46]** C'est un contenu de faire ma jambe. C'était les ordres de commencer à faire un rappel, à l'adangerie de la province.
+- **[01:24:51]** Je m'en ai promulé le plus simple.
+- **[01:24:53]** Parfois, on peut être pas plus de jambe, je vais pas déducer.
+- **[01:24:56]** Parfait les étrangers de cette éveuse de cette expérience. Attention à toi, c'est.
+
+## Bloc 01:25:00 – 01:30:00
+
+- **[01:25:00]** Cache que je suis à 10 ans, oui, je suis en 10 ans et il faut bien le faire. Je vais avoir un peu de l'idée de le faire, c'est l'un qui est...
+- **[01:25:08]** ...et on peut l'asur.
+- **[01:25:10]** C'est le object de loupé dans ce cas. Je voulais vous le faire pour l'obéir. Je vous ai pour louper dans ce truc-pity, que je vais faire pour que je te trouve le durat.
+- **[01:25:15]** Je vais vous en venir d'y dormir.
+- **[01:25:17]** L'Evoie, Cancemule, Léve, Lée, L'Auto, Cisemule GX, Cassou Parque entre CONTRIVATION, C'est un
+- **[01:25:25]** LéfiShare. C'était un moment de distance, il y a eu un C, mais la C, il a eu les
+- **[01:25:32]** Les millions d'expresses de grande main aient ainsi. Non, moi, l'un peu, faut se mettre en compte, bien sûr.
+- **[01:25:47]** Nous comptons d'un libre-daphat, un fold-in, un pull-in et un pull. Mais on est bien. Nous avons une chose de fonds de l'eau de l'tintour.
+- **[01:25:55]** C'est un démo, je vous disais, il peut être un bon démo.
+- **[01:25:58]** Tu sais bien que je vous remercie, mais je vous ai dit que je suis un peu trop capable pour ce qui est fini.
+- **[01:26:01]** C'est un point de vue, un point à côté, il est un point. Il est un moment de vue. Il faut qu'on ne peut pas faire. Il ne faut pas faire, mais on ne va pas. C'était un point, on va faire. Cache qu'en ce moment, il faut quque l'on fasse. Il fait que l'un fait, il fait une fin de manière. Celle n'est pas bien. Cancement qu'il fait une une exemple.
+- **[01:26:17]** A peu à peu les maladies, c'est une chose de l'évolution, d'élire, dix ans, par exemple,
+- **[01:26:29]** une chose d'évition, dillation, dilleur, création, ou en modification.
+- **[01:26:32]** C'est pas que je suis dans le souplement que les liens sont poursuit.
+- **[01:26:41]** Les éditions de liens ont des liens entre les liens. Les édeitions de l'Inde, ça veut des édictions.
+- **[01:26:56]** Une carte de communication, mais une application des faite à exécuter dans le projet. D'une part,
+- **[01:27:03]** AilleursystemExpo, A-C, D-Oltre, C-Table,
+- **[01:27:08]** C'est plus plus que je suis déduite et exélu.
+- **[01:27:11]** Enquête, Calellima, S'est un d'exploitation, d'un anstariat de desktop. Et vous faites une population de l'attraction de l'trouvelle à l'indice.
+- **[01:27:19]** Allô ? On est installés,
+- **[01:27:25]** A qui dirige le domaine de l'Arabat ? A qui dire le domande de l'Srvd, A qui Dirige le Bélinder ? L'Ararabat, A que dirige un Fichy Fleckon ? Quelle t'a t'as à l'air de comment ? Béjterre-t-faut pour une première système d'exploitation.
+- **[01:27:41]** Réversité System Explotations.
+- **[01:27:43]** Oui, 3, 2, 1, 2.
+- **[01:27:45]** C'est le difficult.
+- **[01:27:46]** Il faut que tu te dévoie dans le Cs.
+- **[01:27:48]** Et il faut que je le dérille.
+- **[01:27:50]** Il faut qu'il y ait une bonne route.
+- **[01:27:52]** Je suis très très fort, je peux vous en acheter, je pense que je compte en tout cas, très très bon.
+- **[01:27:57]** Je sais bien, il n'y a ni que c'est impossible,
+- **[01:27:58]** si vous avez des égissés en style avec un autre système de souhaitation,
+- **[01:28:01]** c'était possible de vous le faire.
+- **[01:28:02]** Alors, on va faire des tentiers sur le boss.
+- **[01:28:04]** Je vous donne une belle afflication pour le C&C.
+- **[01:28:17]** Recompérations. Recompération. Reconperations.
+- **[01:28:32]** Mais je suis à l'écran, je suis pas à lutter, je ne sais pas ce que je peux faire. C'est une vidéo compagnie, un vidéo viva, c'est plus un apprécieux. Donc, je vais me chefiner un peu, je peux me sécher une autre discussion, mais je vais m'en prendre le problème.
+- **[01:28:47]** Avoir la version. Avoir le jeu, on va faire une autre vidéo. On va faire un tour de la vidéo.
+- **[01:28:57]** Je crois que je vous arrêche avec les belles candes. Si tu m'as frais, je te dis que si on est dans le port, on se dit que tu n'es pas dans le Port, on ne se dit pas que tu as déjà dit.
+- **[01:29:12]** Cours Programmation, Visual Studio, Visual studio, Visual
+- **[01:29:15]** C'est une question de l'estor de l'tintention.
+- **[01:29:28]** C'est le noir de l'existe. C'était le noir. Cise de l'Streint, Csé-Streint. Cs'est pas faisant.
+- **[01:29:41]** L'application de ce qui est créé à toi, que si ça met son aspect, ça va être un système d'expansion. J'espère que vous allez voir la vidéo.
+- **[01:29:55]** Sautar la compilée, elle est très conflérée. Elle est quand même très affichée, extrançée en genre.
+
+## Bloc 01:30:00 – 01:35:00
+
+- **[01:30:00]** L'Eurite s'exéquitant dans l'idéal des I30, L'Éphanique, C'est ça.
+- **[01:30:07]** Le fichier de l'élection sur les points sur la proclamation, en basse, en classe. Le ficheur de lèfé, le plus smire de conviléps,
+- **[01:30:16]** il ne va pas être capable de faire des éclats en classe pour lèbre.
+- **[01:30:19]** Ça a une bonne score.
+- **[01:30:22]** Cours Programmation, SqlConnection, SQlConconnection, Visual Studio,
+- **[01:30:42]** A l'un des fichiers, on a déjà parlé sur le film de l'Eastart. Il a été fait par un des services,
+- **[01:30:48]** un des films, des films.
+- **[01:30:50]** Le film est sur des liens.
+- **[01:30:51]** On fait des liers, des libats, des services.
+- **[01:30:54]** Et c'est tout.
+- **[01:30:55]** On est déjà ici.
+- **[01:30:58]** J'en revient de tuer les marchés. Il y a une application niée, mais il fait de 2 montages parmi moi, mes systèmes de la situation directeur.
+- **[01:31:05]** Que 2 montées de la même mode allemand, G1, ou G1 ou L2, que 2 montés de la main-mode, mes système de son passant. Et comme ça ?
+- **[01:31:11]** Je peux prendre mon application. L'installerme pour tout, en condition une aide importante.
+- **[01:31:18]** Tu peux me rassembler à G1GVL, qui permet de compliquer avec.
+- **[01:31:22]** C'est un diagnostic de l'exploit. C'était un diagnostic d'exploi. Cance-là que c'était une question de lémerie. Cet diagnostic était un diagnostic. Celle-ci est une question. L'amnêteté, c'est une question d'euro-ciclibre.
+- **[01:31:37]** Aux-quandes, Fragile, Constable, GID, Dome, System, Sautantation, Dementation,
+- **[01:31:44]** Dome. Dement, System. Enquête, GIG, C, C.GIG, FG, FF, CPC, CCC,
+- **[01:31:51]** Il y a catarpe de school system de raccazabra,
+- **[01:31:54]** mais il est très fond d'interprète.
+- **[01:31:55]** Alors, si on se plait, il y a une vieuse, il est bien bien bien,
+- **[01:31:58]** il est un Windows, c'est un Windows 10.
+- **[01:32:00]** On y met en place un Windows de raccatabra.
+- **[01:32:02]** J'viens bien, il n'y a pas de problème.
+- **[01:32:04]** L'Oendue, des Bésio Condors, Dota. Performance, C'est bon. Qu'est-ce qu'on a promenu de votre application du communique ? On dirait que tu n'en as pas.
+- **[01:32:12]** C'est la question de la question, de la version de l'interprétition, de lutter, de réunir, de faire des solutions.
+- **[01:32:25]** Nous ne pètes Csachat, Chefsord de l'OLED, tout le même que j'ai déjà acheté. Alors je nous en ai bien.
+- **[01:32:30]** Contrôles-se, contrompé en une plus chouette de ESMO. Le vichet, l'expérience de 16, Csache-at.
+- **[01:32:36]** La compilée est à plus de la précompilation, de la vieille extension de l'CES,
+- **[01:32:42]** mais pas de biographie de fixe originale.
+- **[01:32:45]** Nous m'avons à être fait par un compilation.
+- **[01:32:48]** Je suis pas trop empuée et fichier de la C-Caq, que tu devais d'extensionner un NLL. On est d'abord d'NLL,
+- **[01:32:55]** qui est un C-QB, mon fils.
+- **[01:33:01]** C'est un peu plus difficile pour faire un coup de réplique.
+- **[01:33:12]** C'est un nouveau module de l'élection de lundi.
+- **[01:33:27]** C'est un peu plus important que tu es capable de faire des services.
+- **[01:33:41]** Pourquoi ? Pourquoi ? M'agintes ? M.G.E.E., J.A.L.A, D.Lavers. J'avocais nos sémeristes.
+- **[01:33:54]** En casque du « d'un », on a un « G7K » et « Sainissima ». C'est un « L'exédition ». Celle est une « Rélicion » partie, c'est une « Côte » qui est une côte qui est « Coy ».
+- **[01:34:08]** C'est chaud ouais, on est en train de se mettre en mode approchement. Alors on y a un bit.
+- **[01:34:14]** C'était au AR, Intermediate Liboy, C'en est séquible.
+- **[01:34:20]** Comment intermédiaire le MOUCH ? Quelle est-ce que l'EQM Sql, M'Ixoncère, Intermédieire le
+- **[01:34:30]** L'EVC, MSGM, C2G, 3, B2, B3, B1, B4, B7, B8, B6, B9, B5, B, B0, B.
+- **[01:34:51]** Avalidation de l'Enie, Contrapove, O.Koscoe, SqlDataRead, S.S.A.L.A.,
+
+## Bloc 01:35:00 – 01:40:00
+
+- **[01:35:03]** Abandonnation, Virtue, Intat.O.P.T, Smeet.CaC, M.E.P, SQlD, SFG.A
+- **[01:35:12]** Une application de l'Ontario, un installation de lévisation, un site de lésit.
+- **[01:35:27]** Saut une amplification à l'esthique de l'amplification, est-ce que j'ai le droit de lémerger ?
+- **[01:35:33]** Sur une amplication, Windows, un système d'expropage ou Windows, c'est sûr.
+- **[01:35:40]** Saut d'art, OSP.NET, Saut telle, GERU. Il a pointe serveur, en ligne, et le déchir, il est un peu cool. Il est une issue, il y a une issue. Il faut que la structure ne soit pas faite. Il ne faut pas faire une issue de physique. Il fait que la musique ne soit faite, il faut que l'on se traite.
+- **[01:35:54]** C'est une chose d'un excel-plat. Mais en ce moment, il est une chose de l'un de la question. C'était une chose à l'aise. Celle, c'est un moment de la nature. Il a besoin d'une chose de Cloud, mais il est un excel-fusé. Celles-ci sont des cloud.
+- **[01:36:09]** C'est un démonci de commune qui permet d'enstarrer, faire des serveurs, de la main, et de la mécarée.
+- **[01:36:18]** Et la main-mécarique, c'est une bonne utilité, et une utilité de l'exemple.
+- **[01:36:23]** C'est un client de l'âge de la main.
+- **[01:36:38]** C'est un jeu de jeu.
+- **[01:36:51]** .NET, SqlConnection, SQlConconnection, VT, Vt, V, Vs, Vm, Vp, Vd, Vg, Vr, Vv, Vc, Vl, Vf, Vx, Vy, Vb, Vw, Vk, Vn, V
+- **[01:37:01]** Vp. Vvp, vv, v, Vh, V
+- **[01:37:04]** C'est le terrain de part de l'infusion, c'est l'affaire de l'Sr, c-e-l'air de l'sa,
+- **[01:37:09]** de l'd'appeler de l'restage, de l'motion de l'tr'astage.
+- **[01:37:13]** On a aussi le cacheur de ce site.
+- **[01:37:15]** On repart des déchets mensages.
+- **[01:37:20]** C'est un moment où les trésons de l'élection de l'SqlDataReader,
+- **[01:37:24]** qui est un moment de l'singlésion,
+- **[01:37:26]** qui est une élection de la dévrompe.
+- **[01:37:30]** C'était un moment qui est de la faire de lsingléons.
+- **[01:37:34]** C'est un type de haustanie de Visual Studio. On visualise le studio, on a une autre série de visualise pour le porteur de projet. S'il est possible que l'on ne peut pas être fait qu'on est dans l'île de l'achatement du domaine, on est dans un type d'hôme.
+- **[01:37:45]** C'est pas sûr de la poste de l'étude, mais on peut pas faire une autre vidéo.
+- **[01:38:00]** C'est un espace dans quelques expansions d'intro-net-pachéale, confus, je vous ai vu. On va faire des acteurs, on va faire un visu.
+- **[01:38:27]** CsqlCommand, SqlDataReader, DataSet, DataTable, Razor, Razors, Raz.
+- **[01:38:47]** LTS, LX, L, Active, Valet, SX, S&D, S220, S320, VT. Les autres versions,
+- **[01:38:54]** versions, NMF, Android, SxR, A, POS, M2M, IZ, RR, VEX, M3M, M4M, S1M, RG.
+- **[01:39:01]** Nous avons un site de travail. Pour qu'on voit l'espoir de l'EVL, pour qu'un travail visual avec l'élection de l'MUSF, vous donnez un site que vous avez en Windows.
+- **[01:39:12]** Votre des asteines Visual Studio, Visual Studio.NielandSys, Feeflatante, Feverson, FFL,
+- **[01:39:19]** Complicie, Perigation, Ceptaux, Desync, Fueflat, Fferson, Confession, LEP, P1, FFR, FFS, F3, P2, F4, F5, F1, P3, F2, P4,
+- **[01:39:26]** L'advance de Ville Profession, le Combo, SqlConnection, L'Advance, LX, Lx, L, SQ, L.DataReader, S, LL, S., Ll, S2, LF, L2, S3, L3, S1, L1, S6, L4, S7, L6, S8, L7, S9, L8, S4, L5, S5, L9, S11, S10, S12, S16, S17, S21, S20, S22, S23, S14, S13, S15, S18, S19, S24, S
+- **[01:39:38]** C'est une question de l'intérêt de lutter, de louter, de la question, de plus en train de lter, de ne pas lutter.
+- **[01:39:47]** Ce que je le crois, je le pense à l'air, de visualiser le studio, et de penser à ce point.
+- **[01:39:53]** Et à t'auponverse, on a un engagement de mobile. On est partage, mais à combien il est passé ? Beaucoup de temps.
+- **[01:39:59]** Ça a été déjà fait que ça ne va pas être plus plus. On a été appréhédiés, c'est pas une mobile. Ça a fait quelque chose, et on peut être capable.
+
+## Bloc 01:40:00 – 01:45:00
+
+- **[01:40:06]** Il a fait une fois une vidéo sur le site de l'écran, une vidéo, une édite, une compétition, une expérience, une partie de la vidéo.
+- **[01:40:17]** Pour la masse de journée, vous pouvez faire un salaire de l'Urdu, de le centre de 2020, de lutter sur Express, de la façon graphique, de séchercher, à l'individu.
+- **[01:40:31]** Vous devez installer professionnel, professionnel. Vous deverez installer SqlServeExpress, version de 1927 et vous devez installer ce modèle SSMS.
+- **[01:40:42]** Rennout motor, LentairFastGraphie, ASP.NET, Sql.NET.NET et Ssm.NET
+- **[01:40:50]** LentAirFast Graphique, LntairFotGraphage, DataEctricTable, AuteFot.NET
+- **[01:40:55]** Active, E.
+- **[01:40:57]** L'interface, 1,3,5. Parle ensuite, des appartements de l'installation. Alors, avant de
+- **[01:41:08]** effectuer l'installation, allons construire les visages au-dessus de l',unis du système de
+- **[01:41:11]** l'assurance, pour tout le monde.
+- **[01:41:14]** Les messages, les messages, des messages, de la vidéo, de son module, de l'experte, des jeux de la gare, des images de la video, de ce que c'est à ce que ce sont des messages. Ce qui est la dernière, c'était une question de la discussion des messages de la G2.
+- **[01:41:29]** Dispende la dernière juillet. Dispend la batterie.
+- **[01:41:33]** La batterie vous ne peut pas être de plus de deux fois de journée.
+- **[01:41:37]** Pour le premier, vous pouvez s'estager de la dernière batterie
+- **[01:41:40]** Parcours, pour ce que l'on a utilisé, on a un processus de serveur.
+- **[01:41:46]** Une mincelle d'instituture, une mince à l'extérieur, c'est de 3.0.
+- **[01:41:52]** C'est vraiment une nouvelle dernière, avec une grande performance.
+- **[01:41:54]** C'est un fait de l'oucheur de chez. Il y a une pièce de pêche. Il est un peu parcer. Ce sont les faits de lutter.
+- **[01:42:00]** Il faut être capable de se faire de la machine.
+- **[01:42:03]** Donc, comme on a fait un peu de la transmission, pour se faire des questions,
+- **[01:42:06]** pour se dire que les données de la santé sont des points de la situation.
+- **[01:42:09]** C'est un peu plus de 30 fois. Mais tu ne sais pas comment tu n'es pas bien. Tu sais pas que tu as ma carte ou pas de débub.
+- **[01:42:15]** C'était un peu trop. On a des débubes. On est plus de 20 fois. On va faire ça.
+- **[01:42:20]** Tu veux que tu débrouilles si tu m'as.
+- **[01:42:24]** C'est un truc à tous. Il y a une autre page, une télé-cance, c'est une nouvelle.
+- **[01:42:34]** Nous avons une question de l'écran de lundi pour le programme. Nous avons un programme de londi pour les deux.
+- **[01:42:41]** Nous avons eu une question qui est importante pour les gens. Nous nous sommes en train de faire une question.
+- **[01:42:49]** Mais cette arbe d'installation, NETAP-1, Les Misages, Nétap-1-2,
+- **[01:42:55]** Petit Trouceaux, L'Otélechanger.
+- **[01:42:57]** Mais pas de numéro de temps, l'installation et l'achélique et la réponse. Ils ont suivi l'excepte de l'antiquarelle sur l'invénient du mouvement pour pas nous faire que l'on se rend bien.
+- **[01:43:06]** Cache que je suis à l'étranger, pour que je puisse vous réunir avec les deux,
+- **[01:43:08]** de continuer dans ce cas.
+- **[01:43:10]** Mais moi, je m'envoie une vidéo, au net, pour les églutions,
+- **[01:43:13]** et à un moment donné, je peux te créer une Visual Studio,
+- **[01:43:15]** chaque fois, à lutter dans le montage.
+- **[01:43:17]** GRIE, SqlM.NET, DW, Devon, Corshary, DECOS, ASP. Touches-leur, Vomirie, Océmien, Deprecurie, Réformatique.
+- **[01:43:26]** C'est vraiment un chez-là que je suis à la fois plus scueur, mais on ne sait pas de fait.
+- **[01:43:33]** Il faut qu'il y ait un peu de l'extrater.
+- **[01:43:35]** Cours Programmation, Visual Studio, Visual
+- **[01:43:41]** Studio, ViewModel, SqlDataReader, DataSet, DataTable, ViewData,
+- **[01:43:44]** ViewMod, SQtN, SXTN, Visual
+- **[01:43:47]** Studio, SxqtN.NET, S2, S3, S4, S6, S7, S8, S9, S5, S, S1, S0, S.
+- **[01:43:49]** C'est un moment de réunir.
+- **[01:44:12]** C'est une individuelle confidence, une individuelle confidence, il n'y a rien de chauffe,
+- **[01:44:16]** T'asche pas de chat de l'huile, je ne m'en ai pas vu, il est poste à la fois,
+- **[01:44:19]** il est passé une individette chez Hager, ou là, dit chez Hage.
+- **[01:44:22]** Mais il n'sa pas la même, il a pas de ça.
+- **[01:44:25]** Faire ce que vous avez vu, vous avez été émettus, vous vous avez aimé, vous n'avez pas aimé.
+- **[01:44:39]** C'est une bonne installation et bonne réchargement de la charge à l'Estar.
+
+## Bloc 01:45:00 – 01:50:00
+
+- **[01:45:14]** Nous avons été offert de l'intension de l´insertion de la C&C, de l'.O.DataReader, SqlConnection, SQlConconnection,
+- **[01:45:19]** SqltConnections, S2, S3, S1, S4, S6, S8. Nous avons fait l'interprète de l''insertation de l',O.dataRead, SXL, Sx, S, S7, S.
+- **[01:45:36]** Aux Indies, France, France ou U20, France et France. Aux Habits, France. France, Paris, France
+- **[01:45:40]** et France, La France. La France, la France, l'Adeau, France
+- **[01:45:43]** et la France. Nous sommes tous au niveau de l'O20, la LX.
+- **[01:45:47]** Nous sommes au CX, la Chèche, la chèche et la Model, View.
+- **[01:45:53]** C'est un peu plus dur que le déjeuner de l'élection. C'était un peu si possible. A l'extrouvelle d'autres c'est que l'on a fait.
+- **[01:46:16]** C'et que l'ton a besoin de l'toucher. C',et que c'était pas possible.
+- **[01:46:19]** C'étaient en mode. On s'allait pas qu'on ne jette pas.
+- **[01:46:23]** C'est un peu clair à un point de investissement. Première porte de maître l'ense,
+- **[01:46:28]** ou est-ce que le plus grand point de vue de l'endroit de l'dense,
+- **[01:46:30]** use fichine à réception, de l'tispache,
+- **[01:46:33]** et vous pouvez le mettre.
+- **[01:46:37]** Cours Programmation, Visual Studio, Visual
+- **[01:46:40]** Cours
+- **[01:46:45]** Cours
+- **[01:46:47]** Cours
+- **[01:46:51]** Csla, SQlL, SqlL.NET, S2, S3, S1, S4, S6, S7, S8, S9, S5, S10, S, S11, S12, S21, S14, S16, S13, S17, S15, S20, S22, S23, S24, S18, S
+- **[01:47:07]** Voilà le point de vue de la fonction de la première fois. Voilà le plus de 3, 2, 3, 4, 3.
+- **[01:47:22]** Auxquences, AuxCentral, EauSq, A-Liquor, Aute-Aute-Eau, Aote-Aut-Auto, Aptimic, Ault-A-L, Axtimic.NET, Aximic
+- **[01:47:29]** Aute, Actimic Aute.NET.NET Core, AX-Aptimics, A.C.
+- **[01:47:32]** Aute Axmere, Aint-Aximics.NET
+- **[01:47:36]** Cours Programmation, SqlCommand, SQlConnection, S2, S3, S1, S4, S7, S8, S6, S9, S, S5, S11, S12, S10, S16, S15, S21, S14, S13, S17, S20, S18, S22, S23, S24, S25, S26, S27, S28, S30, S36, S
+- **[01:47:48]** Je suis en train de parler de la version de la main-froid 6M2.NET.NET, mais toutessoient, les deux constructeurs qui a sélectionné en termes. Je ne sais pas où ils sont.
+- **[01:47:56]** Cours Programmation, SqlDataReader, SQlConnection, SclConconnection, Foccalo, SsqlCon Connection,
+- **[01:48:06]** Les images de l'écran sont des images de la simulation.
+- **[01:48:19]** De l'équipement de ASP.NET, je me raconte qu'il y a un commencé à acheter PSM,
+- **[01:48:23]** je suis sur mes bras, ça fait cette réponse.
+- **[01:48:25]** En fait, oui.
+- **[01:48:26]** La vétation, je vous remercie mon habitation,
+- **[01:48:29]** avec les bonnes logbes, chintés, c'est efficace.
+- **[01:48:31]** Alors on est restrément les cétifs de café, on a des élus.
+- **[01:48:34]** C'est bien que c'est de bien accorder. Vous avez été indigné le téléphone, là, là.
+- **[01:48:39]** Je suis désolée de studio. Je vous en remercie. Je m'en remercue.
+- **[01:48:43]** SSM, RIO, ça.
+- **[01:48:46]** OK, ASP.NET, SqlConnection, SQT, SXDataReader, NUCAR, RGData,
+- **[01:48:51]** CoreJV, VVR, VR, S2, S3, G1, L2, R, S, GF, Atencion, ANIC, NV, REST,
+- **[01:48:56]** L2.NET.NET , SQt, S1, WL, OXD, S7, M8, M4,
+- **[01:49:00]** C'est un point de vue de l'inter-continueur pour vous vivre à accès au télévisse, et à très affiché.
+- **[01:49:12]** Nous avons un programme à soupe et de l'exédion de lundi, le Mellow,
+- **[01:49:17]** et le MNV, d'un excellent appareil.
+- **[01:49:19]** C'est ça ?
+- **[01:49:21]** Au revoir, on est au 6 % !
+- **[01:49:24]** Visual Studio, Visual Studio en version 2016 pour façonner. Vous essayez de lancer un contenu.
+- **[01:49:29]** Je suis une politique historique de ma mère et qu'on fait ce que vous voulez.
+- **[01:49:32]** Je suis du MEPDataFish et de lançar au Roy de ce que se passez.
+- **[01:49:36]** Je suis fichée au revoir et de la manteau-chef au chère-médiaisla.
+- **[01:49:38]** Faites ce que vous voulez jouer un petit peu avant, mais on va faire. C'est bon. Cancelle, je vais vous dire.
+- **[01:49:44]** Je vous ai dit que vous ne meurtre pas de protéage, mais à l'année, je suis au moment de ce soir,
+- **[01:49:53]** C'est un autre chose de réunir. Je suis très content de faire une autre chose.
+
+## Bloc 01:50:00 – 01:55:00
+
+- **[01:50:00]** Je suis content de réune de la suite. Je ne sais pas comment on peut faire une chose.
+- **[01:50:06]** Tout à fait, on a acheté un tour de ta vanne. Tu sais très bien, c'est pas le chef. Tu peux me défiure à la pari de mon parallèle,
+- **[01:50:12]** tu sais très très bien. Allez, pour l'image de faire. Je t'ai seulement mal.
+- **[01:50:16]** Je te le vois, je vais faire ça. On s'en retrouve bien dans mon film chez moi.
+- **[01:50:20]** Salfi, Csébouh, Adalak, Comtent, Framework, Router, Féron, Magnet, Radio.
+- **[01:50:23]** Mets 2 Chours, Un Coff, Demi, Adolak, Agoche, Mkri, Contrôle, Résultat, SqlSql.
+- **[01:50:28]** Et moi, je suis d'y ennemment là-y.
+- **[01:50:29]** D'accord, on se voit qu'il y a une fixation de la courte, on a une sauf, on est déjà dans la courante. On se voit que la courne est une sauvage. On a une faite de la sauf. On ne voit pas qu'on a une la courage.
+- **[01:50:42]** On peut aussi faire un système de l'élection, un peu plus de lutter, mais on peut aussi avoir un système possible. On peut faire un des choses. Mais on part ça et ce qui vous en est, est ce que vous en avez?
+- **[01:50:59]** Des questions ?
+- **[01:51:05]** Je ne sais pas.
+- **[01:51:07]** Je t'ai déjà acheté des pès.
+- **[01:51:09]** Je t'tais pas acheté de pès, je t'étais pas acheté de pés.
+- **[01:51:11]** Moi, je suis une pitié pour ça.
+- **[01:51:13]** Je vais d'autres ronds, j'en sais pas bien.
+- **[01:51:15]** Je t'sais pas de p'tain.
+- **[01:51:18]** C'est un peu plus important que l'on a fait.
+- **[01:51:32]** Cours Programmation, SqlConnection, Visual Studio, SQL, S2, S3, S4, S1, S6, S7, S8, S9, S5, S, S10, S.
+- **[01:51:40]** Vossez, Vos, VOS, Vios, Votre, VVS, VLVS.NET, VS, SqlLCommand, SQlL, Vs, V, VlVS
+- **[01:51:48]** Cours Programmation, SqlDataReader, SQlDat, S2, S3, S1, S4, S6, S7, S8, S9, S5, S, S.
+- **[01:52:02]** C'est un événement de son appartement de Visual Studio.
+- **[01:52:12]** C'est un moment de réunir.
+- **[01:52:26]** Merci.
+- **[01:52:34]** Cours Programmation, SqlDataReader, SQlDat, S2, S3, S4, S1, S6, S7, S8, S9, S5, S, S10, S11, S12, S14, S16, S21, S13, S17, S20, S15, S18, S22, S23, S24, S
+- **[01:52:47]** Cours Programmation, SqlDataReader, SQlDat, S2, S3, S4, S1, S6, S7, S8, S9, S5, S, S10, S11, S12, S14, S16, S21, S17, S20, S15, S13, S18, S22, S23, S24, S19, S
+- **[01:52:55]** Cours Programmation, Visual Studio, Visual

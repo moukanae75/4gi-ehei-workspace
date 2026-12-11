@@ -1,0 +1,45 @@
+# Audio & heavy media recordings (exceed GitHub 100MB limit)
+*.m4a
+*.mp3
+*.wav
+*.mp4
+*.mkv
+*.avi
+
+# .NET / C# build outputs
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Java / Maven build outputs
+target/
+*.class
+*.jar
+*.war
+*.ear
+!**/mvnw/wrapper/maven-wrapper.jar
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Node / PHP / Symfony
+node_modules/
+vendor/
+
+# SQLite temporary journal files
+*.db-wal
+*.db-shm
+*.sqlite-journal
+
+# IDE & OS files
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.log

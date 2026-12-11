@@ -1,0 +1,7 @@
+@model todo_tp.ViewModels.TodoAddVM
+<form method="post" asp-action="Add">
+<label for="">Labelle</label>
+<input type="text" asp-for="Libelle">
+<span asp-validation-for="Libelle"></span>
+<button type="submit">Valider</button>
+</form>

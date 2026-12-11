@@ -1,0 +1,919 @@
+{
+  "categories": [
+    {
+      "id": "verbes-consigne",
+      "title_ar": "أفعال التعليمات والأسئلة الامتحانية (Verbes de Consigne)",
+      "title_fr": "Verbes de Consigne & d'Action",
+      "entries": [
+        {
+          "fr": "Échouer",
+          "ar": "يفشل / يرسب",
+          "en": "To fail",
+          "module": "s1-devops-usine",
+          "example_fr": "Si la commande mvn package échoue durant la phase package...",
+          "example_ar": "إذا فشل تنفيذ أمر mvn package أثناء مرحلة الحزم..."
+        },
+        {
+          "fr": "S'exécuter",
+          "ar": "يُنفّذ / يشتغل",
+          "en": "To execute / run",
+          "module": "s1-devops-usine",
+          "example_fr": "La méthode @AfterEach s'exécute toujours après chaque test.",
+          "example_ar": "تُنفّذ دالة @AfterEach دائماً بعد كل اختبار."
+        },
+        {
+          "fr": "Engendrer / Provoquer",
+          "ar": "يولّد / يُسبّب",
+          "en": "To cause / generate",
+          "module": "s1-devops-usine",
+          "example_fr": "Une dépendance transitive peut engendrer des conflits de versions.",
+          "example_ar": "قد تسبّب التبعية التعدية تضارباً في الإصدارات."
+        },
+        {
+          "fr": "Embarquer",
+          "ar": "يُضمّن / يحزم داخلياً",
+          "en": "To bundle / embed",
+          "module": "s1-devops-usine",
+          "example_fr": "Avec le scope provided, la bibliothèque n'est pas embarquée dans le WAR.",
+          "example_ar": "مع نطاق provided، لا تُحزم المكتبة داخل ملف WAR."
+        },
+        {
+          "fr": "Fournir",
+          "ar": "يوفّر / يزوّد",
+          "en": "To provide / supply",
+          "module": "s1-devops-usine",
+          "example_fr": "L'API Servlet est fournie par le conteneur Tomcat.",
+          "example_ar": "واجهة Servlet مزوّدة من طرف حاوية Tomcat."
+        },
+        {
+          "fr": "Déclencher",
+          "ar": "يُطلق / يُشغّل تلقائياً",
+          "en": "To trigger",
+          "module": "s1-devops-usine",
+          "example_fr": "La pipeline CI est déclenchée par un événement git push.",
+          "example_ar": "تُشغَّل قناة CI تلقائياً بواسطة حدث git push."
+        },
+        {
+          "fr": "Lever (une exception)",
+          "ar": "يرمي / يُطلق استثناءً",
+          "en": "To throw (an exception)",
+          "module": "s1-devops-usine",
+          "example_fr": "Le service doit lever IllegalArgumentException si le prix est négatif.",
+          "example_ar": "يجب أن يرمي الخدمة استثناء IllegalArgumentException إذا كان السعر سالباً."
+        },
+        {
+          "fr": "Prévenir",
+          "ar": "يمنع / يتفادى مسبقاً",
+          "en": "To prevent",
+          "module": "s1-devops-usine",
+          "example_fr": "Les TNR permettent de prévenir les régressions.",
+          "example_ar": "تتيح اختبارات عدم التراجع تفادي التراجعات مسبقاً."
+        },
+        {
+          "fr": "Fusionner",
+          "ar": "يدمج (فروع Git)",
+          "en": "To merge",
+          "module": "s1-devops-usine",
+          "example_fr": "Fusionner la branche release dans la branche master.",
+          "example_ar": "دمج فرع release داخل فرع master."
+        },
+        {
+          "fr": "Prôner / Préconiser",
+          "ar": "يوصي بـ / يحبّذ",
+          "en": "To advocate / recommend",
+          "module": "s1-dotnet-ado",
+          "example_fr": "L'architecture MVC préconise la séparation des responsabilités.",
+          "example_ar": "توصي معمارية MVC بفصل المسؤوليات."
+        },
+        {
+          "fr": "Élaborer / Concevoir",
+          "ar": "يصمم / يُعدّ",
+          "en": "To design / elaborate",
+          "module": "s1-parallel-dist",
+          "example_fr": "Élaborez une application RPC en C calculant 2^n + 2^m.",
+          "example_ar": "صمّم تطبيق RPC بلغة C يحسب 2^n + 2^m."
+        },
+        {
+          "fr": "Hériter de / Implémenter",
+          "ar": "يرث من / يطبّق واجهة",
+          "en": "To inherit from / implement",
+          "module": "s1-parallel-dist",
+          "example_fr": "Une interface RMI doit hériter de java.rmi.Remote.",
+          "example_ar": "يجب أن ترث واجهة RMI من java.rmi.Remote."
+        },
+        {
+          "fr": "Enregistrer / Lier",
+          "ar": "يسجّل / يربط",
+          "en": "To register / bind",
+          "module": "s1-parallel-dist",
+          "example_fr": "Le serveur enregistre l'objet distant via Naming.bind().",
+          "example_ar": "يسجّل الخادم الكائن البعيد عبر Naming.bind()."
+        },
+        {
+          "fr": "Renvoyer / Retourner",
+          "ar": "يُرجع / يعيد قيمة",
+          "en": "To return",
+          "module": "s1-bd-nosql",
+          "example_fr": "Que renvoie la requête db.posts.find(...) ?",
+          "example_ar": "ماذا يُرجع الاستعلام db.posts.find(...)؟"
+        },
+        {
+          "fr": "Échapper (XSS / caractères)",
+          "ar": "يُرمّز / يحمي من الحقن",
+          "en": "To escape",
+          "module": "s1-symfony",
+          "example_fr": "Twig échappe automatiquement les variables affichées avec {{ }}.",
+          "example_ar": "يرمّز Twig المتغيرات تلقائياً لحمايتها من XSS."
+        },
+        {
+          "fr": "Sérialiser / Désérialiser",
+          "ar": "يسلسل إلى نص/ثنائي ويعكسه",
+          "en": "To serialize / deserialize",
+          "module": "s1-dotnet-ado",
+          "example_fr": "Il faut sérialiser la liste en JSON avant de la stocker en Session.",
+          "example_ar": "يجب تسلسل القائمة إلى JSON قبل تخزينها في الجلسة."
+        }
+      ]
+    },
+    {
+      "id": "connecteurs-logiques",
+      "title_ar": "الكلمات المنطقية والزمنية (Connecteurs Logiques & Temporels)",
+      "title_fr": "Connecteurs Logiques & Temporels",
+      "entries": [
+        {
+          "fr": "Simultanément",
+          "ar": "في آنٍ واحد / معاً",
+          "en": "Simultaneously",
+          "module": "s1-bd-nosql",
+          "example_fr": "Impossible de garantir simultanément les trois propriétés CAP.",
+          "example_ar": "يستحيل ضمان خصائص CAP الثلاث في آنٍ واحد."
+        },
+        {
+          "fr": "Au plus tôt",
+          "ar": "في أقرب وقت ممكن (Fail Fast)",
+          "en": "As early as possible",
+          "module": "s1-devops-usine",
+          "example_fr": "L'intégration continue détecte les bugs au plus tôt.",
+          "example_ar": "يكتشف التكامل المستمر الأخطاء في أقرب وقت ممكن."
+        },
+        {
+          "fr": "Auparavant / Préalable",
+          "ar": "مسبقاً / في وقت سابق",
+          "en": "Previously / Prerequisite",
+          "module": "s1-devops-usine",
+          "example_fr": "Une régression casse une fonctionnalité qui marchait auparavant.",
+          "example_ar": "التراجع يكسر ميزة كانت تعمل مسبقاً."
+        },
+        {
+          "fr": "Tandis que / Alors que",
+          "ar": "بينما / في المقابل",
+          "en": "Whereas",
+          "module": "s1-devops-usine",
+          "example_fr": "L'image est statique tandis que le conteneur est une instance active.",
+          "example_ar": "الصورة قالب ثابت بينما الحاوية نسخة نشطة."
+        },
+        {
+          "fr": "Strictement / Exclusif",
+          "ar": "قطعي (> 0) / حصري",
+          "en": "Strictly / Exclusive",
+          "module": "s1-devops-usine",
+          "example_fr": "Le prix d'un produit doit être strictement positif.",
+          "example_ar": "يجب أن يكون سعر المنتج موجباً قطعياً (> 0)."
+        },
+        {
+          "fr": "Immuable",
+          "ar": "غير قابل للتغيير / ثابت",
+          "en": "Immutable",
+          "module": "s1-devops-usine",
+          "example_fr": "Une image Docker est immuable en lecture seule.",
+          "example_ar": "صورة Docker ثابتة وغير قابلة للتعديل."
+        },
+        {
+          "fr": "Éphémère / Volatile",
+          "ar": "زائل / مؤقت",
+          "en": "Ephemeral / Volatile",
+          "module": "s1-devops-usine",
+          "example_fr": "Les conteneurs sont éphémères sans volume monté.",
+          "example_ar": "الحاويات زائلة بدون ربط Volume."
+        },
+        {
+          "fr": "Respectivement",
+          "ar": "على التوالي",
+          "en": "Respectively",
+          "module": "s1-dotnet-ado",
+          "example_fr": "Les valeurs par défaut sont Home et Index respectivement.",
+          "example_ar": "القيم الافتراضية هي Home و Index على التوالي."
+        },
+        {
+          "fr": "Uniquement / Exclusivement",
+          "ar": "حصراً / فقط",
+          "en": "Only / Exclusively",
+          "module": "s1-bd-nosql",
+          "example_fr": "L'application accède aux données uniquement via une vue.",
+          "example_ar": "يصل التطبيق للبيانات حصراً عبر عرض (Vue)."
+        },
+        {
+          "fr": "Séquentiellement",
+          "ar": "بالتتابع / تسلسلياً",
+          "en": "Sequentially",
+          "module": "s1-bd-nosql",
+          "example_fr": "Le pipeline applique des étapes séquentiellement.",
+          "example_ar": "يطبق الأنبوب المراحل بالتتابع."
+        },
+        {
+          "fr": "À tour de rôle",
+          "ar": "بالتناوب",
+          "en": "In turn / alternately",
+          "module": "s1-parallel-dist",
+          "example_fr": "En P2P, chaque nœud joue tour à tour client et serveur.",
+          "example_ar": "في الند للند تلعب كل عقدة دور العميل والخادم بالتناوب."
+        },
+        {
+          "fr": "En outre / Par ailleurs",
+          "ar": "علاوة على ذلك / من جهة أخرى",
+          "en": "Furthermore / Moreover",
+          "module": "s2-langues",
+          "example_fr": "Par ailleurs, la sérialisation JSON améliore l'interopérabilité.",
+          "example_ar": "من جهة أخرى، يحسن تسلسل JSON قابلية التشغيل البيني."
+        }
+      ]
+    },
+    {
+      "id": "devops-git-maven",
+      "title_ar": "مصطلحات المصنع البرمجي و DevOps (Maven / JUnit / Git / Docker)",
+      "title_fr": "Ingénierie Logicielle & DevOps",
+      "entries": [
+        {
+          "fr": "Livrable (ou Artefact)",
+          "ar": "المنتج النهائي القابل للتسليم (.jar/.war)",
+          "en": "Deliverable / Artifact",
+          "module": "s1-devops-usine",
+          "example_fr": "La phase package génère le livrable JAR.",
+          "example_ar": "تنتج مرحلة package المنتج النهائي JAR."
+        },
+        {
+          "fr": "Transitivité",
+          "ar": "التعدي في التبعيات",
+          "en": "Transitivity",
+          "module": "s1-devops-usine",
+          "example_fr": "La transitivité peut provoquer le conflit du diamant.",
+          "example_ar": "قد يسبّب التعدي صراع الماسة."
+        },
+        {
+          "fr": "Portée (Scope)",
+          "ar": "نطاق صلاحية التبعية",
+          "en": "Dependency Scope",
+          "module": "s1-devops-usine",
+          "example_fr": "La portée test limite la dépendance à src/test.",
+          "example_ar": "نطاق test يحصر التبعية في مجلد الاختبارات."
+        },
+        {
+          "fr": "Régression",
+          "ar": "عيب يعود في ميزة قديمة بعد تعديل",
+          "en": "Regression",
+          "module": "s1-devops-usine",
+          "example_fr": "Une modification récente a introduit une régression.",
+          "example_ar": "أدخل التعديل الأخير تراجعاً في ميزة قديمة."
+        },
+        {
+          "fr": "TNR (Tests Non Régressifs)",
+          "ar": "اختبارات عدم التراجع",
+          "en": "Regression Test Suite",
+          "module": "s1-devops-usine",
+          "example_fr": "Exécuter les TNR avant chaque release.",
+          "example_ar": "تشغيل اختبارات عدم التراجع قبل كل إصدار."
+        },
+        {
+          "fr": "Boîte Blanche / Noire",
+          "ar": "الصندوق الأبيض (رؤية الكود) / الأسود",
+          "en": "White-box / Black-box",
+          "module": "s1-devops-usine",
+          "example_fr": "Le test unitaire avec couverture de code est en boîte blanche.",
+          "example_ar": "الاختبار الوحدوي مع تغطية الكود هو صندوق أبيض."
+        },
+        {
+          "fr": "Dépôt (Local / Distant)",
+          "ar": "المستودع المحلي (~/.m2) أو البعيد",
+          "en": "Local / Remote Repository",
+          "module": "s1-devops-usine",
+          "example_fr": "Maven vérifie d'abord le dépôt local.",
+          "example_ar": "يفحص Maven أولاً المستودع المحلي."
+        },
+        {
+          "fr": "Chaîne outillée (Toolchain)",
+          "ar": "سلسلة الأدوات البرمجية (المصنع)",
+          "en": "Toolchain",
+          "module": "s1-devops-usine",
+          "example_fr": "L'usine logicielle repose sur une chaîne outillée automatisée.",
+          "example_ar": "يرتكز المصنع البرمجي على سلسلة أدوات مؤتمتة."
+        },
+        {
+          "fr": "Machine Hôte (Host)",
+          "ar": "الجهاز المضيف للحاويات",
+          "en": "Host Machine",
+          "module": "s1-devops-usine",
+          "example_fr": "Partager un dossier entre la machine hôte et le conteneur.",
+          "example_ar": "مشاركة مجلد بين الجهاز المضيف والحاوية."
+        },
+        {
+          "fr": "Zone de stage (Index)",
+          "ar": "منطقة التحضير في Git",
+          "en": "Staging Area",
+          "module": "s1-devops-usine",
+          "example_fr": "git add place la capture actuelle dans la zone de stage.",
+          "example_ar": "يضع git add اللقطة الحالية في منطقة التحضير."
+        },
+        {
+          "fr": "Non suivi (Untracked)",
+          "ar": "ملف جديد غير متتبع في Git",
+          "en": "Untracked file",
+          "module": "s1-devops-usine",
+          "example_fr": "Un fichier nouvellement créé est à l'état Untracked.",
+          "example_ar": "الملف المنشأ حديثاً يكون في حالة غير متتبع."
+        },
+        {
+          "fr": "Assertion",
+          "ar": "تأكيد شرط الاختبار في JUnit",
+          "en": "Test Assertion",
+          "module": "s1-devops-usine",
+          "example_fr": "L'échec d'une assertion arrête la méthode de test.",
+          "example_ar": "فشل التأكيد يوقف دالة الاختبار فوراً."
+        }
+      ]
+    },
+    {
+      "id": "bd-nosql",
+      "title_ar": "قواعد البيانات المتقدمة و NoSQL",
+      "title_fr": "Bases de Données Avancées & NoSQL",
+      "entries": [
+        {
+          "fr": "Dictionnaire de données",
+          "ar": "قاموس البيانات (البيانات الوصفية)",
+          "en": "Data Dictionary / Catalog",
+          "module": "s1-bd-nosql",
+          "example_fr": "Le dictionnaire stocke les métadonnées des tables et index.",
+          "example_ar": "يخزن القاموس البيانات الوصفية للجداول والفهارس."
+        },
+        {
+          "fr": "Table imbriquée (NESTED TABLE)",
+          "ar": "جدول متداخل غير محدود الحجم (SQL3)",
+          "en": "Nested Table",
+          "module": "s1-bd-nosql",
+          "example_fr": "Une nested table est une collection de taille variable dans une colonne.",
+          "example_ar": "الجدول المتداخل تجميعة متغيرة الحجم داخل عمود."
+        },
+        {
+          "fr": "Déclencheur (Trigger)",
+          "ar": "مشغّل تلقائي (E-C-A)",
+          "en": "Database Trigger",
+          "module": "s1-bd-nosql",
+          "example_fr": "Le trigger suit le mécanisme Événement-Condition-Action.",
+          "example_ar": "يتبع المشغّل آلية حدث-شرط-إجراء."
+        },
+        {
+          "fr": "Requête récursive (CTE)",
+          "ar": "استعلام تكراري (WITH RECURSIVE)",
+          "en": "Recursive CTE",
+          "module": "s1-bd-nosql",
+          "example_fr": "Une CTE récursive parcourt une hiérarchie parent-enfant.",
+          "example_ar": "تجتاز CTE التكرارية هيكلاً شجرياً أب-ابن."
+        },
+        {
+          "fr": "Fragmentation horizontale / verticale",
+          "ar": "تجزئة الصفوف مقابل تجزئة الأعمدة",
+          "en": "Horizontal / Vertical Sharding",
+          "module": "s1-bd-nosql",
+          "example_fr": "La fragmentation horizontale découpe les enregistrements.",
+          "example_ar": "التجزئة الأفقية تقسم السجلات."
+        },
+        {
+          "fr": "Réplication",
+          "ar": "النسخ المتماثل عبر العقد",
+          "en": "Replication",
+          "module": "s1-bd-nosql",
+          "example_fr": "La réplication améliore la disponibilité et la tolérance aux pannes.",
+          "example_ar": "يحسّن النسخ المتماثل التوافر وتحمل الأعطال."
+        },
+        {
+          "fr": "Cohérence finale",
+          "ar": "الاتساق النهائي",
+          "en": "Eventual Consistency",
+          "module": "s1-bd-nosql",
+          "example_fr": "En cohérence finale, les réplicas convergent après une fenêtre d'incohérence.",
+          "example_ar": "في الاتساق النهائي تتزامن النسخ بعد مهلة مؤقتة."
+        },
+        {
+          "fr": "Validation en deux phases (2PC)",
+          "ar": "بروتوكول المصادقة على مرحلتين",
+          "en": "Two-Phase Commit",
+          "module": "s1-bd-nosql",
+          "example_fr": "2PC garantit l'atomicité des transactions distribuées.",
+          "example_ar": "يضمن 2PC ذرية المعاملات الموزعة."
+        },
+        {
+          "fr": "Mise à l'échelle horizontale / verticale",
+          "ar": "التوسع بإضافة خوادم مقابل ترقية خادم",
+          "en": "Horizontal / Vertical Scaling",
+          "module": "s1-bd-nosql",
+          "example_fr": "Le scaling horizontal ajoute plusieurs serveurs.",
+          "example_ar": "التوسع الأفقي يضيف خوادم جديدة."
+        },
+        {
+          "fr": "Enchâssement (Embedding)",
+          "ar": "تضمين الوثائق الفرعية (NoSQL)",
+          "en": "Document Embedding",
+          "module": "s1-bd-nosql",
+          "example_fr": "L'embedding évite les jointures coûteuses dans MongoDB.",
+          "example_ar": "التضمين يتفادى عمليات الربط المكلفة في MongoDB."
+        },
+        {
+          "fr": "Déplier ($unwind)",
+          "ar": "تفكيك المصفوفة إلى وثائق مستقلة",
+          "en": "Unwind array stage",
+          "module": "s1-bd-nosql",
+          "example_fr": "L'opérateur $unwind déplie un tableau en documents distincts.",
+          "example_ar": "المؤثر $unwind يفكك المصفوفة لوثائق مستقلة."
+        },
+        {
+          "fr": "Clé de partition",
+          "ar": "مفتاح تقسيم البيانات (Cassandra)",
+          "en": "Partition Key",
+          "module": "s1-bd-nosql",
+          "example_fr": "Cassandra exige une clé de partition pour localiser les nœuds.",
+          "example_ar": "تتطلب Cassandra مفتاح تقسيم لتحديد العقد."
+        }
+      ]
+    },
+    {
+      "id": "dotnet-symfony-web",
+      "title_ar": "تطوير الويب و .NET و Symfony",
+      "title_fr": "Développement Web, .NET & Symfony",
+      "entries": [
+        {
+          "fr": "Code intermédiaire (IL / MSIL)",
+          "ar": "اللغة الوسيطة في .NET",
+          "en": "Intermediate Language",
+          "module": "s1-dotnet-ado",
+          "example_fr": "Le compilateur C# génère du code IL exécuté par le CLR.",
+          "example_ar": "ينتج مترجم C# كود IL ينفذه الـ CLR."
+        },
+        {
+          "fr": "Moteur de template",
+          "ar": "محرك القوالب (Razor / Twig)",
+          "en": "Template Engine",
+          "module": "s1-dotnet-ado",
+          "example_fr": "Razor et Twig séparent la présentation du code métier.",
+          "example_ar": "يفصل Razor و Twig العرض عن منطق الأعمال."
+        },
+        {
+          "fr": "Intergiciel (Middleware)",
+          "ar": "برمجية وسيطة في خط HTTP",
+          "en": "HTTP Middleware",
+          "module": "s1-dotnet-ado",
+          "example_fr": "Les middlewares forment un pipeline dans Program.cs.",
+          "example_ar": "تشكل البرمجيات الوسيطة أنبوب معالجة في Program.cs."
+        },
+        {
+          "fr": "Injection de dépendances (DI)",
+          "ar": "حقن التبعيات لفك الاقتران",
+          "en": "Dependency Injection",
+          "module": "s1-symfony",
+          "example_fr": "L'injection de dépendances réduit le couplage et facilite les tests.",
+          "example_ar": "يقلل حقن التبعيات الترابط ويسهل الاختبار."
+        },
+        {
+          "fr": "Falsification de requête (CSRF)",
+          "ar": "تزوير الطلبات عبر المواقع",
+          "en": "Cross-Site Request Forgery",
+          "module": "s1-dotnet-ado",
+          "example_fr": "Le jeton anti-falsification protège les formulaires POST contre le CSRF.",
+          "example_ar": "يحمي الرمز المضاد للتزوير نماذج POST من CSRF."
+        },
+        {
+          "fr": "Persistance / Hydratation (ORM)",
+          "ar": "حفظ الكائنات وملؤها من القاعدة",
+          "en": "ORM Persistence",
+          "module": "s1-symfony",
+          "example_fr": "Doctrine utilise persist() puis flush() pour persister l'entité.",
+          "example_ar": "يستعمل Doctrine دالتي persist ثم flush لحفظ الكيان."
+        },
+        {
+          "fr": "Sans état (Stateless)",
+          "ar": "عديم الحالة (بروتوكول HTTP / REST)",
+          "en": "Stateless",
+          "module": "s1-dotnet-ado",
+          "example_fr": "HTTP étant stateless, on utilise les sessions ou JWT.",
+          "example_ar": "لأن HTTP عديم الحالة نستخدم الجلسات أو JWT."
+        },
+        {
+          "fr": "Requête scalaire",
+          "ar": "استعلام يُرجع قيمة وحيدة",
+          "en": "Scalar Query",
+          "module": "s1-dotnet-ado",
+          "example_fr": "SELECT COUNT(*) s'exécute avec ExecuteScalar().",
+          "example_ar": "ينفذ SELECT COUNT(*) عبر ExecuteScalar()."
+        },
+        {
+          "fr": "Libération des ressources (using)",
+          "ar": "إغلاق الموارد والاتصال تلقائياً",
+          "en": "Resource Disposal",
+          "module": "s1-dotnet-ado",
+          "example_fr": "Le bloc using ferme automatiquement SqlConnection.",
+          "example_ar": "تغلق كتلة using اتصال SqlConnection تلقائياً."
+        },
+        {
+          "fr": "Contrôleur frontal (Front Controller)",
+          "ar": "نقطة الدخول الوحيدة للتطبيق",
+          "en": "Front Controller",
+          "module": "s1-symfony",
+          "example_fr": "public/index.php joue le rôle de Front Controller.",
+          "example_ar": "يلعب public/index.php دور المتحكم الأمامي."
+        }
+      ]
+    },
+    {
+      "id": "parallel-reseaux-sec",
+      "title_ar": "الأنظمة الموزعة والشبكات والأمن السيبراني",
+      "title_fr": "Systèmes Répartis, Réseaux & Cybersécurité",
+      "entries": [
+        {
+          "fr": "Descripteur de socket",
+          "ar": "واصف المقبس الشبكي (int في C)",
+          "en": "Socket Descriptor",
+          "module": "s1-parallel-dist",
+          "example_fr": "socket() retourne un descripteur entier positif ou -1.",
+          "example_ar": "تُرجع socket() واصفاً صحيحاً أو -1 عند الخطأ."
+        },
+        {
+          "fr": "Mode connecté / non connecté",
+          "ar": "الوضع المتصل (TCP) مقابل غير المتصل (UDP)",
+          "en": "Connection-oriented / Connectionless",
+          "module": "s1-parallel-dist",
+          "example_fr": "SOCK_STREAM fonctionne en mode connecté via TCP.",
+          "example_ar": "يعمل SOCK_STREAM في الوضع المتصل عبر TCP."
+        },
+        {
+          "fr": "Talon (Stub / Skeleton)",
+          "ar": "وكيل النداء البعيد (RPC/RMI)",
+          "en": "Client Stub / Server Skeleton",
+          "module": "s1-parallel-dist",
+          "example_fr": "Le stub serveur contient la logique de communication réseau.",
+          "example_ar": "يحتوي وكيل الخادم منطق التواصل الشبكي."
+        },
+        {
+          "fr": "Appel bloquant (Synchrone)",
+          "ar": "نداء حاجز ينتظر الاستجابة",
+          "en": "Blocking Call",
+          "module": "s1-parallel-dist",
+          "example_fr": "La méthode accept() est bloquante jusqu'à la connexion d'un client.",
+          "example_ar": "الدالة accept() حاجزة حتى يتصل عميل."
+        },
+        {
+          "fr": "Masque de sous-réseau (CIDR)",
+          "ar": "قناع الشبكة الفرعية",
+          "en": "Subnet Mask",
+          "module": "s1-reseaux-sec",
+          "example_fr": "Un masque /26 offre 62 adresses hôtes utilisables.",
+          "example_ar": "يوفر القناع /26 عدد 62 عنواناً للأجهزة."
+        },
+        {
+          "fr": "Passerelle par défaut",
+          "ar": "البوابة الافتراضية للخروج من الشبكة",
+          "en": "Default Gateway",
+          "module": "s1-reseaux-sec",
+          "example_fr": "Tout trafic hors sous-réseau est envoyé à la passerelle.",
+          "example_ar": "يُرسل كل مرور خارج الشبكة الفرعية إلى البوابة."
+        },
+        {
+          "fr": "Trame vs Paquet vs Segment",
+          "ar": "إطار (L2) مقابل حزمة (L3) مقابل قطعة (L4)",
+          "en": "Frame / Packet / Segment",
+          "module": "s1-reseaux-sec",
+          "example_fr": "Le routeur traite les paquets IP de la couche 3.",
+          "example_ar": "يعالج الموجه حزم IP في الطبقة 3."
+        },
+        {
+          "fr": "Chiffrement symétrique / asymétrique",
+          "ar": "تشفير بمفتاح واحد مقابل زوج مفاتيح",
+          "en": "Symmetric / Asymmetric Encryption",
+          "module": "s1-reseaux-sec",
+          "example_fr": "TLS négocie une clé symétrique grâce au chiffrement asymétrique.",
+          "example_ar": "يتفاوض TLS على مفتاح متماثل عبر التشفير غير المتماثل."
+        },
+        {
+          "fr": "Hachage (Hashing)",
+          "ar": "تجزئة أحادية الاتجاه (لا تُعكس)",
+          "en": "Cryptographic Hashing",
+          "module": "s1-reseaux-sec",
+          "example_fr": "Les mots de passe sont hachés avec Argon2 ou bcrypt.",
+          "example_ar": "تُجزّأ كلمات المرور عبر Argon2 أو bcrypt."
+        },
+        {
+          "fr": "Détection / Prévention d'intrusion (IDS/IPS)",
+          "ar": "كشف التسلل مقابل منعه فورياً",
+          "en": "IDS / IPS",
+          "module": "s1-reseaux-sec",
+          "example_fr": "L'IPS bloque activement le trafic malveillant en coupure.",
+          "example_ar": "يمنع IPS الترافيك الخبيث بشكل نشط في المسار."
+        },
+        {
+          "fr": "Moindre privilège (Least Privilege)",
+          "ar": "مبدأ أقل امتياز/صلاحية ممكنة",
+          "en": "Principle of Least Privilege",
+          "module": "s1-reseaux-sec",
+          "example_fr": "Zero Trust applique strictement le moindre privilège.",
+          "example_ar": "يطبق نموذج Zero Trust مبدأ أقل امتياز بصرامة."
+        }
+      ]
+    },
+    {
+      "id": "ia-ml-pfa",
+      "title_ar": "الذكاء الاصطناعي وتعلم الآلة ومنهجية المشاريع (IA / PFA / Langues)",
+      "title_fr": "Intelligence Artificielle, ML & Gestion de Projet",
+      "entries": [
+        {
+          "fr": "Apprentissage supervisé",
+          "ar": "التعلم الخاضع للإشراف (بيانات موسومة)",
+          "en": "Supervised Learning",
+          "module": "s1-tech-ia",
+          "example_fr": "La régression et la classification relèvent de l'apprentissage supervisé.",
+          "example_ar": "يندرج الانحدار والتصنيف ضمن التعلم الخاضع للإشراف."
+        },
+        {
+          "fr": "Surapprentissage (Overfitting)",
+          "ar": "فرط التوافق (حفظ بيانات التدريب)",
+          "en": "Overfitting",
+          "module": "s1-tech-ia",
+          "example_fr": "Un polynôme de degré 20 provoque du surapprentissage.",
+          "example_ar": "يسبب متعدد الحدود من الدرجة 20 فرط التوافق."
+        },
+        {
+          "fr": "Sous-apprentissage (Underfitting)",
+          "ar": "نقص التوافق (نموذج أبسط من اللازم)",
+          "en": "Underfitting",
+          "module": "s1-tech-ia",
+          "example_fr": "Une droite simple sur des données cubiques souffre d'underfitting.",
+          "example_ar": "تعاني المستقيمة على بيانات تكعيبية من نقص التوافق."
+        },
+        {
+          "fr": "Fonction coût (Loss) & Résidu",
+          "ar": "دالة التكلفة والباقي (الخطأ)",
+          "en": "Loss Function & Residual",
+          "module": "s1-tech-ia",
+          "example_fr": "La descente de gradient minimise la fonction coût MSE.",
+          "example_ar": "يصغّر الانحدار التدريجي دالة التكلفة MSE."
+        },
+        {
+          "fr": "Valeur aberrante (Outlier)",
+          "ar": "قيمة شاذة متطرفة",
+          "en": "Outlier",
+          "module": "s1-tech-ia",
+          "example_fr": "La métrique MAE est plus robuste face aux valeurs aberrantes.",
+          "example_ar": "مقياس MAE أمتن أمام القيم الشاذة."
+        },
+        {
+          "fr": "Fuite de données (Data Leakage)",
+          "ar": "تسرب بيانات الاختبار للتدريب",
+          "en": "Data Leakage",
+          "module": "s1-tech-ia",
+          "example_fr": "Le Pipeline scikit-learn prévient les fuites de données.",
+          "example_ar": "يمنع خط Pipeline في scikit-learn تسرب البيانات."
+        },
+        {
+          "fr": "Standardisation",
+          "ar": "توحيد المقياس (متوسط 0 وانحراف 1)",
+          "en": "Standardization (Z-score)",
+          "module": "s1-tech-ia",
+          "example_fr": "StandardScaler centre et réduit chaque caractéristique.",
+          "example_ar": "يقوم StandardScaler بتوسيط واختزال كل ميزة."
+        },
+        {
+          "fr": "Entropie & Gain d'information",
+          "ar": "مقياس الفوضى وكسب المعلومات (ID3)",
+          "en": "Entropy & Information Gain",
+          "module": "s1-tech-ia",
+          "example_fr": "ID3 choisit l'attribut maximisant le gain d'information.",
+          "example_ar": "يختار ID3 السمة التي تعظم كسب المعلومات."
+        },
+        {
+          "fr": "Indépendance conditionnelle",
+          "ar": "الاستقلال الشرطي (Naive Bayes)",
+          "en": "Conditional Independence",
+          "module": "s1-tech-ia",
+          "example_fr": "Naive Bayes suppose l'indépendance conditionnelle des attributs.",
+          "example_ar": "يفترض Naive Bayes الاستقلال الشرطي للخصائص."
+        },
+        {
+          "fr": "Cahier des charges",
+          "ar": "دفتر التحملات (مواصفات المشروع)",
+          "en": "Requirements Specification",
+          "module": "s1-pfa",
+          "example_fr": "Rédiger le cahier des charges avant l'implémentation.",
+          "example_ar": "تحرير دفتر التحملات قبل التنفيذ."
+        },
+        {
+          "fr": "Besoins fonctionnels / non fonctionnels",
+          "ar": "المتطلبات الوظيفية مقابل غير الوظيفية",
+          "en": "Functional / Non-Functional Requirements",
+          "module": "s1-pfa",
+          "example_fr": "La latence < 200ms est un besoin non fonctionnel.",
+          "example_ar": "زمن استجابة أقل من 200ms متطلب غير وظيفي."
+        },
+        {
+          "fr": "Résilience / Tolérance aux pannes",
+          "ar": "الصمود وتحمل الأعطال",
+          "en": "Resilience / Fault Tolerance",
+          "module": "s2-langues",
+          "example_fr": "Le pattern Circuit Breaker renforce la résilience d'une architecture.",
+          "example_ar": "يعزز نمط Circuit Breaker صمود المعمارية."
+        },
+        {
+          "fr": "Goulot d'étranglement (Bottleneck)",
+          "ar": "عنق الزجاجة (موضع الاختناق)",
+          "en": "Bottleneck",
+          "module": "s2-langues",
+          "example_fr": "Identifier le goulot d'étranglement SQL avant d'optimiser.",
+          "example_ar": "تحديد موضع الاختناق في SQL قبل التحسين."
+        },
+        {
+          "fr": "Maintenabilité / Couplage",
+          "ar": "قابلية الصيانة ودرجة الاقتران",
+          "en": "Maintainability / Coupling",
+          "module": "s2-langues",
+          "example_fr": "Les principes SOLID réduisent le couplage entre classes.",
+          "example_ar": "تقلل مبادئ SOLID الاقتران بين الفئات."
+        },
+        {
+          "fr": "Haute disponibilité (HA)",
+          "ar": "التوافر العالي للخدمة",
+          "en": "High Availability",
+          "module": "s2-langues",
+          "example_fr": "La redondance multi-zone assure la haute disponibilité.",
+          "example_ar": "يضمن التكرار متعدد المناطق التوافر العالي."
+        }
+      ]
+    }
+  ],
+  "decoder_drills": [
+    {
+      "id": "dec-1",
+      "module": "s1-devops-usine",
+      "question_fr": "Si l'exécution de la commande `mvn package -DskipTests` échoue durant la phase `package`, quelles phases se sont terminées avec succès ?",
+      "verbe": "se sont terminées (avec succès) / échoue",
+      "entite": "commande mvn package -DskipTests",
+      "condition": "Si l'exécution échoue durant la phase package",
+      "translation_ar": "إذا فشل تنفيذ `mvn package -DskipTests` أثناء مرحلة `package`، فما المراحل التي انتهت بنجاح قبل الفشل؟ (الجواب: validate, compile, test-compile).",
+      "trap_warning_ar": "فخ `-DskipTests`: يجمع اختبارات `test-compile` ولكنه يتخطى تشغيل `test` فقط!"
+    },
+    {
+      "id": "dec-2",
+      "module": "s1-devops-usine",
+      "question_fr": "Une dépendance Maven JUnit a un scope `runtime`. Des tests JUnit sont présents. Quelles commandes peuvent s'exécuter avec succès ?",
+      "verbe": "peuvent s'exécuter avec succès",
+      "entite": "dépendance JUnit avec scope runtime",
+      "condition": "des tests JUnit sont présents dans src/test/java",
+      "translation_ar": "تبعية JUnit مضبوطة على نطاق `runtime` وهناك اختبارات موجودة؛ أي أوامر Maven ستنجح؟ (الجواب: `mvn compile` فقط).",
+      "trap_warning_ar": "فخ `runtime`: غير متاح لترجمة `src/test/java` في مرحلة `test-compile`، فينجح `compile` ويفشل ما بعده!"
+    },
+    {
+      "id": "dec-3",
+      "module": "s1-devops-usine",
+      "question_fr": "Une modification est apportée à un fichier déjà Staged dans Git sans relancer `git add`. Que prendra le prochain `git commit` ?",
+      "verbe": "est apportée / prendra",
+      "entite": "fichier déjà Staged + prochain git commit",
+      "condition": "sans relancer git add",
+      "translation_ar": "أُجري تعديل على ملف سبق وضعه في Stage دون إعادة `git add`؛ ما الذي سيسجله الـ `commit` القادم؟",
+      "trap_warning_ar": "الملف يظهر Staged و Unstaged في آنٍ واحد (Simultanément)، والـ commit يحفظ النسخة الأولى فقط!"
+    },
+    {
+      "id": "dec-4",
+      "module": "s1-devops-usine",
+      "question_fr": "Pour fusionner les modifications de la branche `feature-auth` dans `develop`, quelles commandes devez-vous lancer ?",
+      "verbe": "devez-vous lancer / fusionner",
+      "entite": "branche feature-auth dans branche develop",
+      "condition": "fusion de feature-auth vers develop",
+      "translation_ar": "لدمج تعديلات الفرع `feature-auth` داخل الفرع `develop`، ما الأوامر الواجب تنفيذها؟",
+      "trap_warning_ar": "انتبه لاتجاه الدمج: يجب الانتقال أولاً إلى الفرع المستقبِل (`git switch develop`) ثم `git merge feature-auth`."
+    },
+    {
+      "id": "dec-5",
+      "module": "s1-devops-usine",
+      "question_fr": "Si une assertion JUnit échoue dans `src/main/java/AppTest2.java` (sans erreur de compilation), quelles phases Maven réussissent ?",
+      "verbe": "échoue / réussissent",
+      "entite": "assertion JUnit dans src/main/java",
+      "condition": "sans erreur de compilation",
+      "translation_ar": "إذا فشلت assertion داخل ملف في `src/main/java` دون خطأ ترجمة، فأي مراحل Maven تنجح؟",
+      "trap_warning_ar": "فخ حادوتي 2025-2026: Maven لا يشغّل اختبارات موجودة في `src/main/java`، فتنجح جميع المراحل بما فيها `test` و `package`!"
+    },
+    {
+      "id": "dec-6",
+      "module": "s1-bd-nosql",
+      "question_fr": "Que renvoie la commande MongoDB `db.posts.find({ likes: { $gt: 100 }, likes: { $lt: 200 } })` ?",
+      "verbe": "renvoie",
+      "entite": "requête MongoDB find avec clé likes dupliquée",
+      "condition": "deux conditions sur la même clé dans le même objet",
+      "translation_ar": "ماذا ترجع التعليمة السابقة في MongoDB؟",
+      "trap_warning_ar": "فخ بنقداد: المفتاح الثاني `likes: {$lt: 200}` يمسح المفتاح الأول، فترجع المنشورات ذات `likes < 200` فقط!"
+    },
+    {
+      "id": "dec-7",
+      "module": "s1-bd-nosql",
+      "question_fr": "Quelle fonction SQL3 permet de compter le nombre d'éléments présents dans une collection de type VARRAY ?",
+      "verbe": "permet de compter",
+      "entite": "éléments d'une collection VARRAY (SQL3)",
+      "condition": "fonction SQL3 standard",
+      "translation_ar": "أي دالة SQL3 تحسب عدد العناصر الموجودة في مجموعة من نوع VARRAY؟",
+      "trap_warning_ar": "لا تختر `LENGTH()` أو `COUNT()` أو `SUM()`! الإجابة الدقيقة في SQL3 هي `CARDINALITY()`."
+    },
+    {
+      "id": "dec-8",
+      "module": "s1-bd-nosql",
+      "question_fr": "Proposez un mécanisme de contrôle d'accès temporel à base de vue restreignant les commandes uniquement du lundi au vendredi entre 09h et 16h sans modifier l'application.",
+      "verbe": "proposez / restreignant",
+      "entite": "contrôle d'accès à base de vue (Vue SQL)",
+      "condition": "uniquement lundi-vendredi 09h-16h sans modifier l'application",
+      "translation_ar": "اقترح آلية تحكم في الوصول الزمني باستعمال `VIEW` تقصر رؤية الطلبات على الإثنين-الجمعة من 09h إلى 16h دون تعديل كود التطبيق.",
+      "trap_warning_ar": "استعمل `EXTRACT(DOW FROM CURRENT_TIMESTAMP) BETWEEN 1 AND 5` مع `EXTRACT(HOUR ...)` داخل `WHERE` في `CREATE VIEW`."
+    },
+    {
+      "id": "dec-9",
+      "module": "s1-dotnet-ado",
+      "question_fr": "Pourquoi recommande-t-on de séparer le ViewModel du Model métier, et comment protéger une action `[HttpPost]` contre les attaques CSRF ?",
+      "verbe": "recommande-t-on / protéger",
+      "entite": "ViewModel vs Model & action [HttpPost]",
+      "condition": "respect de SOLID et protection CSRF",
+      "translation_ar": "لماذا يُنصح بفصل ViewModel عن Model، وكيف نحمي دالة `[HttpPost]` من هجمات CSRF؟",
+      "trap_warning_ar": "اذكر مبدأ **S** من SOLID للـ ViewModel، والسمة `[ValidateAntiForgeryToken]` مع `asp-action` ضد CSRF."
+    },
+    {
+      "id": "dec-10",
+      "module": "s1-dotnet-ado",
+      "question_fr": "Quelle différence existe-t-il entre `IdleTimeout` et `Cookie.MaxAge` lors de la configuration d'une session dans `Program.cs` ?",
+      "verbe": "existe-t-il (différence)",
+      "entite": "IdleTimeout vs Cookie.MaxAge",
+      "condition": "configuration AddSession dans Program.cs",
+      "translation_ar": "ما الفرق بين `IdleTimeout` و `Cookie.MaxAge` عند إعداد الجلسات في `Program.cs`؟",
+      "trap_warning_ar": "`IdleTimeout` مدة خمول متجددة (Sliding)، بينما `MaxAge` مدة مطلقة منذ الإنشاء؛ ويجب أن يكون `MaxAge > IdleTimeout`."
+    },
+    {
+      "id": "dec-11",
+      "module": "s1-parallel-dist",
+      "question_fr": "Quel appel UDP en C permet de recevoir une structure de données tout en récupérant l'adresse source de l'émetteur ?",
+      "verbe": "permet de recevoir",
+      "entite": "données + adresse source (socket UDP en C)",
+      "condition": "mode non connecté datagramme",
+      "translation_ar": "أي دالة في مقابس UDP بلغة C تستقبل البيانات مع عنوان المصدر؟",
+      "trap_warning_ar": "لا تختر `recv()` (التي لا تعيد عنوان المصدر)! الصحيح هو `recvfrom()`."
+    },
+    {
+      "id": "dec-12",
+      "module": "s1-parallel-dist",
+      "question_fr": "En RPC (`rpcgen`), pourquoi doit-on déclarer la variable de retour en `static` dans la fonction serveur `*_1_svc` ?",
+      "verbe": "doit-on déclarer",
+      "entite": "variable de retour en static dans *_1_svc",
+      "condition": "génération serveur RPC",
+      "translation_ar": "في RPC (`rpcgen`)، لماذا يجب التصريح بمتغير الإرجاع كـ `static` داخل دالة الخادم `*_1_svc`؟",
+      "trap_warning_ar": "لأن الدالة تعيد عنوان المتغير (`return &result;`)؛ لو كان محلياً عادياً لتدمّر من الـ Stack قبل قراءة النتيجة!"
+    },
+    {
+      "id": "dec-13",
+      "module": "s1-tech-ia",
+      "question_fr": "Pourquoi intègre-t-on `StandardScaler()` dans un `Pipeline` scikit-learn avant `train_test_split` ou `cross_val_score` ?",
+      "verbe": "intègre-t-on",
+      "entite": "StandardScaler dans un Pipeline",
+      "condition": "évaluation sur données de test / validation croisée",
+      "translation_ar": "لماذا نضع `StandardScaler()` داخل `Pipeline` في scikit-learn عند التقسيم أو التحقق المتقاطع؟",
+      "trap_warning_ar": "لمنع **تسرب البيانات (Data Leakage)**: يجب حساب المتوسط والانحراف المعياري على بيانات التدريب فقط."
+    },
+    {
+      "id": "dec-14",
+      "module": "s1-tech-ia",
+      "question_fr": "Dans l'algorithme ID3, comment sélectionne-t-on l'attribut racine et quand un nœud devient-il une feuille ?",
+      "verbe": "sélectionne-t-on / devient-il",
+      "entite": "attribut racine & feuille ID3",
+      "condition": "calcul d'entropie et gain d'information",
+      "translation_ar": "في خوارزمية ID3، كيف نختار سمة الجذر ومتى تصبح العقدة ورقة؟",
+      "trap_warning_ar": "الجذر هو صاحب **أكبر Gain**؛ وتصبح العقدة ورقة عندما تساوي **الإنتروبيا 0** (عينة نقية)."
+    },
+    {
+      "id": "dec-15",
+      "module": "s1-reseaux-sec",
+      "question_fr": "Dans une ACL sur routeur, qu'advient-il d'un paquet qui ne satisfait aucune règle explicite, et pourquoi place-t-on une ACL étendue près de la source ?",
+      "verbe": "qu'advient-il / place-t-on",
+      "entite": "paquet hors règles & ACL étendue",
+      "condition": "filtrage sur routeur",
+      "translation_ar": "في ACL، ما مصير الحزمة التي لا تطابق أي سطر مكتوب، ولماذا نضع ACL الموسعة قرب المصدر؟",
+      "trap_warning_ar": "تُسقط الحزمة بالـ `deny any` الضمني؛ ونضعها قرب المصدر لمنع الحزم المرفوضة من استهلاك عرض النطاق عبر الشبكة."
+    },
+    {
+      "id": "dec-16",
+      "module": "s1-symfony",
+      "question_fr": "Dans Symfony Doctrine, pourquoi l'appel à `$em->persist($objet)` seul ne suffit-il pas à insérer la ligne dans MySQL ?",
+      "verbe": "ne suffit-il pas à insérer",
+      "entite": "Doctrine $em->persist()",
+      "condition": "avant $em->flush()",
+      "translation_ar": "في Doctrine بـ Symfony، لماذا لا يكفي استدعاء `$em->persist($objet)` وحده لإدراج السجل في قاعدة البيانات؟",
+      "trap_warning_ar": "`persist()` تضع الكائن تحت المراقبة فقط في الذاكرة؛ ولا تُنفذ استعلامات SQL إلا عند استدعاء `$em->flush()`."
+    }
+  ]
+}

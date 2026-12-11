@@ -1,0 +1,5230 @@
+{
+  "module_id": "s1-dotnet-ado",
+  "audio_rel_path": "4GI-ehei/S1/Programation.NET et ADO.NET/audio/dotnet-1er-seance.m4a",
+  "audio_name": "dotnet-1er-seance.m4a",
+  "duration_sec": 6785.94,
+  "language": "fr",
+  "model": "base",
+  "segments": [
+    {
+      "start": 24.69,
+      "end": 35.71,
+      "text": "C'est une relédezrie. C'était un bon jeu. Il est un bon élec. Il a une élecu."
+    },
+    {
+      "start": 35.71,
+      "end": 44.65,
+      "text": "C'EST FIX. On est un tardier. On y est. On se trouve à un moment de temps."
+    },
+    {
+      "start": 44.65,
+      "end": 47.65,
+      "text": "C'et-il est un moment. On a un moment d'érevoir."
+    },
+    {
+      "start": 47.66,
+      "end": 100.15,
+      "text": "C'est le premier moment de l'exemple de la France."
+    },
+    {
+      "start": 102.13,
+      "end": 114.9,
+      "text": "C'est un peu plus de la main."
+    },
+    {
+      "start": 114.9,
+      "end": 117.94,
+      "text": "Cours Programmation, Visual Studio, Visual"
+    },
+    {
+      "start": 117.94,
+      "end": 137.3,
+      "text": "Cours"
+    },
+    {
+      "start": 126.7,
+      "end": 129.18,
+      "text": "Cours Programmation, SqlDataReader, Visual Studio,"
+    },
+    {
+      "start": 129.18,
+      "end": 144.06,
+      "text": "SqltConnection, SQlConnections, S2, S3, S1, S4, S6, S7, S8, S9, S5, S, S."
+    },
+    {
+      "start": 144.05,
+      "end": 146.53,
+      "text": "Cours Programmation, SqlDataReader, Visual Studio,"
+    },
+    {
+      "start": 146.53,
+      "end": 149.33,
+      "text": "ViewData, Middleware,"
+    },
+    {
+      "start": 149.33,
+      "end": 150.97,
+      "text": "SqklDataWoodle,"
+    },
+    {
+      "start": 150.97,
+      "end": 152.93,
+      "text": "DataTable,"
+    },
+    {
+      "start": 152.93,
+      "end": 155.68,
+      "text": "ViewDat,"
+    },
+    {
+      "start": 155.68,
+      "end": 158.26,
+      "text": "Fertile,"
+    },
+    {
+      "start": 158.26,
+      "end": 161.46,
+      "text": "Fertilist,"
+    },
+    {
+      "start": 158.72,
+      "end": 175.79,
+      "text": "Cours Programmation, Visual Studio, ViewModel, SqlLM, SQL, S2, S3, S4, S6, S7, S8, S9, S5, S1, S, S."
+    },
+    {
+      "start": 176.69,
+      "end": 186.81,
+      "text": "C'est lequel, ASP. Je vais vous faire une tour de ma chose. Pas obligé non."
+    },
+    {
+      "start": 191.98,
+      "end": 205.06,
+      "text": "Je suis très content. Je suis content. J'ai eu une autre question. Je ne sais pas."
+    },
+    {
+      "start": 206.13,
+      "end": 216.93,
+      "text": "On a une technologie qui est très bonne pour le C&M."
+    },
+    {
+      "start": 216.93,
+      "end": 226.93,
+      "text": "Parmi les technologies, généralement, les plumes, les mômes, les maires, les machins, les rares, les pires, le plus dur de ce que je suis pris, les plus dur, les céros, les vues, les boulons, les bruits, les rues, etc."
+    },
+    {
+      "start": 227.09,
+      "end": 236.7,
+      "text": "A l'automarché, C&P, NL, SQ2, Sq2, RG, S2, NG, DAPRIC, S3, S4, S7, S8, S6, S9, S, S5, S1, S."
+    },
+    {
+      "start": 236.7,
+      "end": 242.7,
+      "text": "On est à rembauter, je me réconvente avec les marac sueurs, c'est pour des influences, on va regarder à l'enfant,"
+    },
+    {
+      "start": 242.7,
+      "end": 247.7,
+      "text": "des influences en araçuellement, on est à ça. On va essayer de vraiment en plus sur la question,"
+    },
+    {
+      "start": 247.7,
+      "end": 249.7,
+      "text": "mais je vais laisser le grand maximum du dernier."
+    },
+    {
+      "start": 249.84,
+      "end": 255.84,
+      "text": "La discussion, intéressant, intéressant. La discussion est très intéressante."
+    },
+    {
+      "start": 255.84,
+      "end": 259.84,
+      "text": "Nous allons commencer par le plan de la formation."
+    },
+    {
+      "start": 259.84,
+      "end": 261.84,
+      "text": "Qu'est-ce que vous allez faire ?"
+    },
+    {
+      "start": 263.9,
+      "end": 276.64,
+      "text": "C'est le premier que vous avez fait."
+    },
+    {
+      "start": 276.64,
+      "end": 288.7,
+      "text": "A plus de 3 minutes, on peut être un peu plus de 4 minutes."
+    },
+    {
+      "start": 288.7,
+      "end": 295.7,
+      "text": "Pour être une main-in-ex, c'est un web-inocaine. On peut créer des commandes de modèles de 20 communiques à l'abrécoute."
+    },
+    {
+      "start": 296.77,
+      "end": 306.77,
+      "text": "C'est une partie de la plus importante vidéo de la vidéo. C'était une partie du site de la production de l'EU."
+    },
+    {
+      "start": 309.28,
+      "end": 314.2,
+      "text": "Cours Programmation, SqlFormilance, Aficion, Tablet, ViewModel, SQC, FDP, Parlement, ACH,"
+    },
+    {
+      "start": 314.2,
+      "end": 317.28,
+      "text": "Nous avons une chose de base pour nous, nous avons une de nos chers jeunes,"
+    },
+    {
+      "start": 317.28,
+      "end": 319.28,
+      "text": "et nous avons un parma-suit."
+    },
+    {
+      "start": 319.28,
+      "end": 323.63,
+      "text": "Une idée à l'auteur."
+    },
+    {
+      "start": 323.39,
+      "end": 325.81,
+      "text": "Cours Programmation, SqlDataReader, SQlConnection, Visual Studio,"
+    },
+    {
+      "start": 325.81,
+      "end": 331.81,
+      "text": "On a des dernières moments de YouTube, des films, des codes, des cames, des pires, des maires,"
+    },
+    {
+      "start": 331.81,
+      "end": 339.81,
+      "text": "des codes pour les autres, des modèles, des des cameurs, des infes, des conflits, des chines, des cas, des paramètres."
+    },
+    {
+      "start": 339.82,
+      "end": 349.95,
+      "text": "Pensez une vidéo, une vidéo pour les autres."
+    },
+    {
+      "start": 349.95,
+      "end": 354.95,
+      "text": "L'Assemblée, au-delay, il est très mal à faire, il y a des espérons qui vous ont fait des décisions, il va s'en sortir de l'applicate,"
+    },
+    {
+      "start": 360.8,
+      "end": 373.8,
+      "text": "Vous pouvez vous faire un peu de monde, vous pouvez vous en faire tous les temps. Il y a des clés antéreductions qui sont plus les plus les moins. Vous pouvez les faire tous ces temps. Vous allez vous faire une très bonne vidéo."
+    },
+    {
+      "start": 374.54,
+      "end": 381.54,
+      "text": "En partant de la salle de la Salle de l'Ontario, on a une bonne situation. On a une autre situation."
+    },
+    {
+      "start": 381.54,
+      "end": 389.95,
+      "text": "On a un autre point de vue. On est en train de faire des frères. On va faire des grannes."
+    },
+    {
+      "start": 389.71,
+      "end": 396.71,
+      "text": "C'est un nouveau Core MVC, des principes sont liés, ça va vous donner une vidéo plus importante."
+    },
+    {
+      "start": 396.71,
+      "end": 400.71,
+      "text": "C'était un nouveau core, un jeu de jeu, un nouveau fil, on va vous l'invisser."
+    },
+    {
+      "start": 400.71,
+      "end": 403.71,
+      "text": "On peut vous en utiliser le core, ce 3 parties."
+    },
+    {
+      "start": 403.15,
+      "end": 408.15,
+      "text": "Tout ce qui est en relance avec l'opportunité de vous remerder, tout ce qui en relâche avec lancé,"
+    },
+    {
+      "start": 408.15,
+      "end": 412.15,
+      "text": "c'est en relancé avec lanné, mais il faut qu'on peut prendre le pédite,"
+    },
+    {
+      "start": 412.15,
+      "end": 415.15,
+      "text": "et donc, vous pouvez vous faire une responsabilité en relancer, le divise."
+    },
+    {
+      "start": 415.15,
+      "end": 418.15,
+      "text": "Parce que vous pouvez pratiquer la phrase, je suis une écrante qu'il s'est bravo."
+    },
+    {
+      "start": 418.1,
+      "end": 429.78,
+      "text": "Fishing art, SqlLM, DataSet, SQlLF, Fishing Art, SclLL, SsqlF, SxlL, FxlFs, SflFf, SFlFF, RdR, SpC, SvF, CslLR, FcLLR."
+    },
+    {
+      "start": 429.78,
+      "end": 436.86,
+      "text": "On va mettre une fois la fonction de la fois que la fonction du coup va faire. C'est une saison. Celle est tellement équivalent de la fonction."
+    },
+    {
+      "start": 436.86,
+      "end": 443.1,
+      "text": "Celle peut être une saçon. Cale-le et une vidéo. Celles-ci."
+    },
+    {
+      "start": 443.41,
+      "end": 449.41,
+      "text": "Auxqu'à partir de la passée, on va passer à la vidéo. On va parler à des montiers, sauf, et on va monter."
+    },
+    {
+      "start": 453.87,
+      "end": 457.95,
+      "text": "Bon, c'est tout à l'heure de promener de l'écoute-en-moi. Vous voyez de le casque,"
+    },
+    {
+      "start": 457.95,
+      "end": 464.11,
+      "text": "que vous êtes en train de faire des élèves ou bien, célére. Rien de voir, rien de compliqué."
+    },
+    {
+      "start": 464.43,
+      "end": 475.65,
+      "text": "C'est une question de la question de l'intervention de l'tintour."
+    },
+    {
+      "start": 475.65,
+      "end": 480.65,
+      "text": "Parlement d'illumons sont une compétition très intéressante et très grandisée."
+    },
+    {
+      "start": 480.65,
+      "end": 488.65,
+      "text": "Faisons que Core, ADO, C, TMS, DLT, VL, V, DF, FF, VF, C."
+    },
+    {
+      "start": 488.58,
+      "end": 494.06,
+      "text": "C'est vraiment difficile pour le monde du petit frèrement en pensée d'une vidéo frère. Déjà c'est un frèreement à l'ambiance frère,"
+    },
+    {
+      "start": 494.06,
+      "end": 497.3,
+      "text": "en remis que l'autre cas vous l'acceptez, même si vous êtes la vie en place."
+    },
+    {
+      "start": 497.3,
+      "end": 512.21,
+      "text": "Nous sommes en train de faire un peu de délai à l'alcool. Nous sommes à lutter. Nous nous sommes en fereine. Nous avons une situation de fereines. Nous ne sommes pas en furent. Nous n'avons pas de boulons. Nous m'avions pas de périmètre. Nous voulons de faire tout ce que nous avons. Nous devons faire un moment de démonter la situation."
+    },
+    {
+      "start": 512.21,
+      "end": 523.26,
+      "text": "C'est un peu plus important que l'on a fait. Il n'a pas de temps pour me faire des oeufs."
+    },
+    {
+      "start": 523.52,
+      "end": 531.81,
+      "text": "Ce sont des vidéos d'entrablement, des frères d'enquête. Donc, qui permet de vous m'aider à une passure de bonnes sens et une sensation de la perte espuelle."
+    },
+    {
+      "start": 531.81,
+      "end": 538.81,
+      "text": "Et la première vidéo, c'est la première fois que vous allez s'il vous plair. Elle est bonne pour qu'une personne qui est en perte et espuelle, elle est bonne."
+    },
+    {
+      "start": 538.74,
+      "end": 544.14,
+      "text": "C, Manouche, Radio, Exit, Exist, Existe, Autodes, Orcephal, Cortouville, Bureau, Ex Suite,"
+    },
+    {
+      "start": 544.14,
+      "end": 547.38,
+      "text": "Ainscription, Existen, Exister, Amore, Element, Pour une personne qui déteste"
+    },
+    {
+      "start": 547.38,
+      "end": 548.38,
+      "text": "Ex Suite."
+    },
+    {
+      "start": 548.38,
+      "end": 549.38,
+      "text": "A deux fois dans la question."
+    },
+    {
+      "start": 549.38,
+      "end": 550.38,
+      "text": "Un, un, mon aller."
+    },
+    {
+      "start": 550.7,
+      "end": 557.7,
+      "text": "Par contre, elle est bonne pour le projeter de l'analyse une machine qui est la première. Nous avons l'Analyse qui n'a pas."
+    },
+    {
+      "start": 557.7,
+      "end": 562.7,
+      "text": "La nouvelle est une fois une projet de synthèse. Pour le personnel qui montait la projet de synthesis. A l'audatement, on est au milieu de ce qui est plus organisé."
+    },
+    {
+      "start": 563.17,
+      "end": 577.66,
+      "text": "C'est une question qui est en train de faire le tour de l'étude."
+    },
+    {
+      "start": 577.66,
+      "end": 582.46,
+      "text": "L'armatrice est une fin de l'ambatrice de l'Srnusit. Tout le contenu avec le môpil de l'tour,"
+    },
+    {
+      "start": 582.46,
+      "end": 589.26,
+      "text": "le mondisit est un sens de toute la surveillance. Il a un peu de temps que l'armate est un déconchante et un paramate."
+    },
+    {
+      "start": 589.31,
+      "end": 603.7,
+      "text": "Parfa, on est à l'exercice pour le code."
+    },
+    {
+      "start": 603.7,
+      "end": 616.11,
+      "text": "C'est un moment de démonition."
+    },
+    {
+      "start": 616.11,
+      "end": 618.59,
+      "text": "Cours Programmation, SqlCommand, SQlConnection, S2,"
+    },
+    {
+      "start": 618.59,
+      "end": 624.99,
+      "text": "SqltConnections, S3, S4, S6, S7, S8, S9, S5, S, S1, S."
+    },
+    {
+      "start": 627.18,
+      "end": 630.16,
+      "text": "En casant, je vous en annonce. Je suis dans le TataReader de l'Escore,"
+    },
+    {
+      "start": 630.16,
+      "end": 632.18,
+      "text": "qui est la salle de lutter de la part."
+    },
+    {
+      "start": 632.18,
+      "end": 634.18,
+      "text": "Je suis en part, et je ne suis pas à l'intérieur de la chouille."
+    },
+    {
+      "start": 634.18,
+      "end": 636.18,
+      "text": "Parce que, à travers le GAMS, je suis dans la part de la V,"
+    },
+    {
+      "start": 636.18,
+      "end": 638.18,
+      "text": "je suis à lutter, dans le comande de la TAT,"
+    },
+    {
+      "start": 638.18,
+      "end": 639.18,
+      "text": "on a mal de pouces."
+    },
+    {
+      "start": 639.18,
+      "end": 640.18,
+      "text": "A l'invitation de XI, là."
+    },
+    {
+      "start": 640.11,
+      "end": 645.11,
+      "text": "Nous avons une belle idée de la suite de la mode de la récompense."
+    },
+    {
+      "start": 645.11,
+      "end": 649.11,
+      "text": "On a des tentes de récompender. On a de la décision de la dégâtir."
+    },
+    {
+      "start": 649.62,
+      "end": 657.02,
+      "text": "Sous-titres de l'espoir d'EV."
+    },
+    {
+      "start": 657.02,
+      "end": 668.64,
+      "text": "Nous sommes en train de faire un tournage pour le débat. Nous sommes dans un tournoi. Nous devons être en train d'être un tournel. Nous nous sommes en charge de faire une tournige. Nous ne sommes pas en charge d'une tournée. Nous avons une tourne de tournay. Nous n'avons pas de tournois. Nous voulons que nous devons faire une Tournée de l'Etat. Nous allons nous donner une tournoie. Nous savons que le tournag est un tourne. Nous avions une tournel de lèvres. Nous vivons une tournelle. Nous pouvons nous donner un tourné. Nous aurons une Tourne de lévisse. Nous on nous devrons nous donner. Nous l'avions une Tournelle de lésit. Nous en devons nous en devon nous donner, nous en avions un tour. Nousavons une courte. Nous ouvrons une tour."
+    },
+    {
+      "start": 668.64,
+      "end": 682.64,
+      "text": "C'est une autre question."
+    },
+    {
+      "start": 682.64,
+      "end": 697.14,
+      "text": "Côte First. OK, Datsub, Aysse, Femme, Smeur, Casseb, Dib, Bapas, Baps."
+    },
+    {
+      "start": 697.3,
+      "end": 702.3,
+      "text": "Avez-vous eu orévoire un truc pour vous ? Vous allez voir ce que vous avez fait."
+    },
+    {
+      "start": 702.3,
+      "end": 707.3,
+      "text": "Avez vous eu or évoire ce truc ? Vous avez fait un truc ?"
+    },
+    {
+      "start": 707.3,
+      "end": 709.3,
+      "text": "Vous allez travailler avec une autre ligne."
+    },
+    {
+      "start": 709.2,
+      "end": 733.0,
+      "text": "Combo, Service, Voice, Creative, Service."
+    },
+    {
+      "start": 722.11,
+      "end": 734.62,
+      "text": "Le long que c'est tout fait d'un critère, il a de l'air un talent de gens qui ont fait des services. Tout personne peut prendre un peu tout sport. Alors, je suis misé à une petite suite à le vent. Dans les routes, faut pas publier chez un jet-flue, que le bulletin de SqlSR."
+    },
+    {
+      "start": 734.62,
+      "end": 744.62,
+      "text": "C'est un point de vue de l'élection, de lutter, de la fin de la vidéo."
+    },
+    {
+      "start": 744.54,
+      "end": 754.54,
+      "text": "En revanche, on est déjà dans le centre de l'autre, il est en front de lutter, on a une autre de ces vidéos. C'est une vidéo de lancée. Il est en train de se délouder. Il y a une vidéo vraiment en景, je crois que je suis déjà dans un nouveau robot."
+    },
+    {
+      "start": 754.54,
+      "end": 757.54,
+      "text": "Alors, allez, les marchés de l'trappement."
+    },
+    {
+      "start": 759.22,
+      "end": 766.22,
+      "text": "Par exemple, en le cas, on a des propositions de l'élection, de la récupération de lécapitalité. On a des tas de rayons pour les lieux de lésits."
+    },
+    {
+      "start": 766.22,
+      "end": 770.22,
+      "text": "L'électricité est une chose. Tu te vas sortir, je ne vais pas me rendre une autre."
+    },
+    {
+      "start": 770.22,
+      "end": 773.22,
+      "text": "On a une émotion de lèvres."
+    },
+    {
+      "start": 772.83,
+      "end": 779.83,
+      "text": "C'est une vidéo à faire par un vidéo en place. Je suis une vidéo qui est une vidéo de suite."
+    },
+    {
+      "start": 779.83,
+      "end": 787.33,
+      "text": "Une vidéo à travers, on a une vidéo en train de faire."
+    },
+    {
+      "start": 787.31,
+      "end": 801.7,
+      "text": "En utilisant le site de l'Ontario, on peut pas azet. Si on arrive à le termin, on est à la vue de compte, on te rend plus à la suite. Si l'on arrive à la地ur de lutter, on ne peut pas lutter. On peut pas le tester de compte. On ne peut plus avoir le temps de la地. Mais on peut avoir le moment, je redémote la地, on va bien."
+    },
+    {
+      "start": 801.7,
+      "end": 806.7,
+      "text": "Neufes au début de la dernière année de l'Etat, je m'en ai dit qu'il faut qu'on a une fois de la même chose."
+    },
+    {
+      "start": 814.24,
+      "end": 822.26,
+      "text": "On est d'utiliser un objectif de l'air. C'est ma contraire. Je pense que l'un des mots que l'resthemester a. Les arrières du Nord se faisaient pour la ville de Thorea."
+    },
+    {
+      "start": 828.53,
+      "end": 833.13,
+      "text": "Pas de suite à le visage, il y a un port à l'apporting, il a un type de sprit, il faut faire des coulisses à l'S,"
+    },
+    {
+      "start": 833.13,
+      "end": 837.26,
+      "text": "il faut un attachage à la Cometté de chez, il nous fait un coup de bonheur de l'ouche."
+    },
+    {
+      "start": 837.26,
+      "end": 840.26,
+      "text": "Parce que c'est un peu différent pour un étudiant personnel,"
+    },
+    {
+      "start": 840.26,
+      "end": 842.76,
+      "text": "on se connaît bien des couches, un type d'hérosqu'on a tous les deux."
+    },
+    {
+      "start": 842.54,
+      "end": 856.91,
+      "text": "C'est un peu plus de la question."
+    },
+    {
+      "start": 856.91,
+      "end": 859.95,
+      "text": "Cours Programmation, Visual Studio, Visual"
+    },
+    {
+      "start": 859.95,
+      "end": 860.75,
+      "text": "Audio, Visual"
+    },
+    {
+      "start": 860.75,
+      "end": 862.19,
+      "text": "Audio, Audio,"
+    },
+    {
+      "start": 862.19,
+      "end": 863.19,
+      "text": "Audio,"
+    },
+    {
+      "start": 863.19,
+      "end": 864.19,
+      "text": "Audio,"
+    },
+    {
+      "start": 864.19,
+      "end": 865.19,
+      "text": "Audio,"
+    },
+    {
+      "start": 865.19,
+      "end": 866.19,
+      "text": "Audio,"
+    },
+    {
+      "start": 866.19,
+      "end": 867.19,
+      "text": "Audio,"
+    },
+    {
+      "start": 867.19,
+      "end": 868.19,
+      "text": "Audio,"
+    },
+    {
+      "start": 868.19,
+      "end": 869.19,
+      "text": "Audio,"
+    },
+    {
+      "start": 869.19,
+      "end": 870.32,
+      "text": "Audio,"
+    },
+    {
+      "start": 870.32,
+      "end": 871.32,
+      "text": "Audio,"
+    },
+    {
+      "start": 871.32,
+      "end": 872.32,
+      "text": "Audio,"
+    },
+    {
+      "start": 872.32,
+      "end": 873.32,
+      "text": "Audio,"
+    },
+    {
+      "start": 873.32,
+      "end": 874.32,
+      "text": "Audio,"
+    },
+    {
+      "start": 874.32,
+      "end": 875.32,
+      "text": "Audio,"
+    },
+    {
+      "start": 875.32,
+      "end": 876.32,
+      "text": "Audio,"
+    },
+    {
+      "start": 876.32,
+      "end": 877.32,
+      "text": "Audio,"
+    },
+    {
+      "start": 877.32,
+      "end": 878.32,
+      "text": "Audio,"
+    },
+    {
+      "start": 878.32,
+      "end": 879.32,
+      "text": "Audio,"
+    },
+    {
+      "start": 879.32,
+      "end": 880.32,
+      "text": "Audio,"
+    },
+    {
+      "start": 880.32,
+      "end": 881.86,
+      "text": "Audio,"
+    },
+    {
+      "start": 881.86,
+      "end": 882.86,
+      "text": "Audio,"
+    },
+    {
+      "start": 882.86,
+      "end": 883.86,
+      "text": "Audio,"
+    },
+    {
+      "start": 883.86,
+      "end": 884.86,
+      "text": "Audio,"
+    },
+    {
+      "start": 884.86,
+      "end": 885.86,
+      "text": "Audio,"
+    },
+    {
+      "start": 885.86,
+      "end": 886.86,
+      "text": "Audio,"
+    },
+    {
+      "start": 886.86,
+      "end": 887.36,
+      "text": "Audio,"
+    },
+    {
+      "start": 869.46,
+      "end": 876.46,
+      "text": "C'est un service à ce décon, c'est pour un délicieux de faire un plic de la gase. L'amplique, on se réserve les impressions qu'on s'allonne et l'on y est."
+    },
+    {
+      "start": 876.46,
+      "end": 880.46,
+      "text": "Le Pakistan qui se pose, il y a pour trop qu'un changeur à la pression de l'Estance."
+    },
+    {
+      "start": 881.2,
+      "end": 889.66,
+      "text": "Par exemple, c'est une question de plus complexe, qu'à une question, cesse-à-cère."
+    },
+    {
+      "start": 889.66,
+      "end": 897.66,
+      "text": "Enorme, SqlHCSS1, SQlDataReader, BOOC, PLUS, SOUP, LES, PAMAPT. Envis de l'indirgurine impression, de l l'Indirgure impression, perjougez-le."
+    },
+    {
+      "start": 903.49,
+      "end": 919.26,
+      "text": "C'est un jeu qui a été fait pour le jeu."
+    },
+    {
+      "start": 919.26,
+      "end": 924.06,
+      "text": "Nous sommes dans la même chose, des sensibles, comme un pas de droit, d'imprimer,"
+    },
+    {
+      "start": 924.06,
+      "end": 926.22,
+      "text": "en utilisant les材料ages sur le programme."
+    },
+    {
+      "start": 926.22,
+      "end": 927.9,
+      "text": "On est dans l'ambiliation d'un premier dawn,"
+    },
+    {
+      "start": 927.9,
+      "end": 929.74,
+      "text": "le bas de l'oubain, et il fait ce que je vais en être sensé,"
+    },
+    {
+      "start": 929.74,
+      "end": 930.74,
+      "text": "c'est tout à fait."
+    },
+    {
+      "start": 930.74,
+      "end": 932.26,
+      "text": "Ou, t'es comme un germe de zone, bien."
+    },
+    {
+      "start": 932.35,
+      "end": 939.27,
+      "text": "Cours Programmation, SqlDataReader, SQlDatres, SclDtable, SsqlLT.NET.NET, Sxql.NET et Sqlt.NET"
+    },
+    {
+      "start": 939.27,
+      "end": 944.67,
+      "text": "Coursmol, SXL, S3, S8.C.C, Svl.Cs, S2, S1, S6.C"
+    },
+    {
+      "start": 944.67,
+      "end": 946.67,
+      "text": "SqL.NET de S1.Cf, ADO.NET"
+    },
+    {
+      "start": 946.96,
+      "end": 973.86,
+      "text": "Des specter, des moments, des médecins, des tas, de photos, des photos, de la photo, des images, des pictures, des films, des filmes, des élus, des fiers, des"
+    },
+    {
+      "start": 957.94,
+      "end": 965.94,
+      "text": "C'est le cas de la VLU, qui se démarre contre le mensail d'un malaiseur de deuxième et une deuxième. Très du studio, il est intérêt à l'évent."
+    },
+    {
+      "start": 965.94,
+      "end": 971.94,
+      "text": "Il faut avoir un peu de l'air, pour passer les mains à lutter. C'était un peu un petit changement optique et tu peux être aimé au moment."
+    },
+    {
+      "start": 972.21,
+      "end": 979.21,
+      "text": "A nouveau. Alors, l'impression que l'apparence est une chose de nécessaire. On faut utiliser une autre écho officielle. Bien, bien, bien sûr."
+    },
+    {
+      "start": 984.93,
+      "end": 988.93,
+      "text": "A l'immagmentation de l'Eventité de l'SqlLM, les Autonlistenciaux,"
+    },
+    {
+      "start": 988.93,
+      "end": 992.93,
+      "text": "L'immigrodec, C'est l'imagmentation. A l l'image de l'sql,"
+    },
+    {
+      "start": 992.93,
+      "end": 995.93,
+      "text": "les choses sont normales. A la même idée de la C&C,"
+    },
+    {
+      "start": 996.98,
+      "end": 1002.98,
+      "text": "Les médias de la carte de utilisation ne sont ni créés de l'envie, mais les médias ne sont pas élevé."
+    },
+    {
+      "start": 1002.98,
+      "end": 1005.98,
+      "text": "Les médios ne sont que les médios de la marque."
+    },
+    {
+      "start": 1011.97,
+      "end": 1024.14,
+      "text": "C'est un moment de réunir, mais on a un moment, on a une autre, on est en train de faire un moment. On a une nouvelle, on peut faire un peu de réune, on va faire un coup de temps."
+    },
+    {
+      "start": 1024.14,
+      "end": 1028.14,
+      "text": "Cache-moi fait que tu es le SqlConnection, par qui tu as l'air à se poingler, tu sais ce que je vais faire."
+    },
+    {
+      "start": 1028.14,
+      "end": 1030.14,
+      "text": "Je ne suis pas le SQlConconnection, je ne sais pas où je suis le poing."
+    },
+    {
+      "start": 1031.18,
+      "end": 1036.07,
+      "text": "Rien de sa quête de réaller au quête photo, ça fait. Attends, tu es sur mon écran, ça me se crie."
+    },
+    {
+      "start": 1036.07,
+      "end": 1038.07,
+      "text": "Parce que je ne mange pas de pâte et la salle de passe."
+    },
+    {
+      "start": 1038.42,
+      "end": 1050.51,
+      "text": "Nous avons passé une pièce, une piétude, une clé de collectivité, une monté, une passe de certaine piétudie, une autre passe. Je dirige de collectifation, je dirige du collectivé, je ne dirige pas de clé, tu dirige un collectiv, je n'ai pas de tuyau. Je n'en dirige que de collectivi, je suis un tuyaux factors."
+    },
+    {
+      "start": 1050.51,
+      "end": 1057.27,
+      "text": "Aux-ci de connecte à l'Ontario, SqlConnection, SQlConconnection, Visual Studio, Connection,"
+    },
+    {
+      "start": 1057.27,
+      "end": 1062.87,
+      "text": "NONONONO, NONOONON, NICADOTUIZATION, SXM, FUNOON.CHA, DEVMO, PLEAS, SYSTEM, BOTO, FICATION,"
+    },
+    {
+      "start": 1064.67,
+      "end": 1069.67,
+      "text": "C'est bon, c'est bien. Aboigne le concept. Elle est très souple pour gérer le format et le format."
+    },
+    {
+      "start": 1069.67,
+      "end": 1074.67,
+      "text": "Il faut que le développement peut qu'elle a une nucléthématique fonctionnelle et de trois trois fonctions."
+    },
+    {
+      "start": 1074.67,
+      "end": 1076.67,
+      "text": "Qu'elle est en l'affaire pour gérés c'était bien."
+    },
+    {
+      "start": 1077.06,
+      "end": 1086.22,
+      "text": "C'est une question qui est une question de la question."
+    },
+    {
+      "start": 1086.22,
+      "end": 1090.14,
+      "text": "Csens, SST, Web, Web.NET, F1, S3, WebT.NET.NET et F1.NET"
+    },
+    {
+      "start": 1090.14,
+      "end": 1115.5,
+      "text": ", F3, web.NET Gnc, S2, WebF1, F2, F4, F5, F6, F7, F9, F8, F10, F11, F12, F13, F14, F15, F16, FF, F17, FN, F20, F36, F22, F23, F24, F26, F25, F27, F21, F28, F30, F31, F34, F32, F33, F37, F40, F35, F38, F39, F48, F45, F43, F44, F46, F47, F42, F"
+    },
+    {
+      "start": 1099.02,
+      "end": 1111.79,
+      "text": "Vous avez besoin de vous à l'étudier de votre client. Vous avez le droit de vous réunir. Vous vous avez besoin d'un client."
+    },
+    {
+      "start": 1111.79,
+      "end": 1126.48,
+      "text": "C'est une question de la question de l'intervention de l'tintour."
+    },
+    {
+      "start": 1126.48,
+      "end": 1133.48,
+      "text": "C'est une fois de la vidéo, un défi, un CDNBF, un appui, ce qu'on s'en somme est à l'aise,"
+    },
+    {
+      "start": 1133.48,
+      "end": 1135.48,
+      "text": "on va y avoir de la suite, on va voir les vidéos."
+    },
+    {
+      "start": 1135.48,
+      "end": 1139.48,
+      "text": "Alors on est en plus, pas de personnes à des ambit, mais je suis en plus de chemons."
+    },
+    {
+      "start": 1139.46,
+      "end": 1146.78,
+      "text": "Slipper F.A.D.E.L.E, Comme, Comeme, Devoce, SqlConcent, Lesafi, Avogade, Modest, Moder, Module, Modules, Models, Mod, Guel, Res, Res."
+    },
+    {
+      "start": 1146.78,
+      "end": 1152.78,
+      "text": "Les Fultes, EPR, AvA, Vest, EP, Vess, Epr, Vés, Mme, Voss, AvGn, SQlL, M.EPR."
+    },
+    {
+      "start": 1152.96,
+      "end": 1159.96,
+      "text": "L'avis de la batterie, c'est de la faire la position, la mettre des coins, la batteria, la boulot, la pousse, la monde."
+    },
+    {
+      "start": 1160.26,
+      "end": 1165.26,
+      "text": "Auxqu'un point de vue, un point de view, un moment de vue."
+    },
+    {
+      "start": 1170.82,
+      "end": 1174.9,
+      "text": "Vous pouvez vous imaginer, tu peux envoyer, comme ça, les gens à l'aéropé, je vous pédique."
+    },
+    {
+      "start": 1174.9,
+      "end": 1180.1,
+      "text": "Tu ferais être un égimène à l'dor, à l'ller, à la fin, à le faire, tu sais, tu ne peux pas tuer un, à un souci, ça, voilà ?"
+    },
+    {
+      "start": 1180.1,
+      "end": 1183.3,
+      "text": "Non, non, non. C'est le soumène, non ?"
+    },
+    {
+      "start": 1183.36,
+      "end": 1188.16,
+      "text": "Il faut faire un petit moment pour que mes fois me faites de plais de l'empire actuellement, c'est pas quelque chose de compliqué."
+    },
+    {
+      "start": 1188.16,
+      "end": 1191.46,
+      "text": "Donc, je vous le demande, mais on va me demander à l'impire, cest-à-dire."
+    },
+    {
+      "start": 1191.46,
+      "end": 1195.46,
+      "text": "J'ai besoin de les chercher à revoir que c'était des rigels, d'un conflède de le côté."
+    },
+    {
+      "start": 1195.63,
+      "end": 1198.35,
+      "text": "Auxièmement, l'objet de l'interprète de l'Sat,"
+    },
+    {
+      "start": 1198.35,
+      "end": 1201.66,
+      "text": "et de l'dermine de l'sat,"
+    },
+    {
+      "start": 1201.66,
+      "end": 1205.2,
+      "text": "et de la mode de polygène,"
+    },
+    {
+      "start": 1205.2,
+      "end": 1207.2,
+      "text": "et de le député de l'tintour."
+    },
+    {
+      "start": 1207.2,
+      "end": 1209.12,
+      "text": "Aux stables de l'rectrétiques,"
+    },
+    {
+      "start": 1209.12,
+      "end": 1211.36,
+      "text": "et de les émettre les évolts."
+    },
+    {
+      "start": 1211.79,
+      "end": 1219.26,
+      "text": "Cours Programmation, SqlConnection, SQlConconnection, Visual Studio,"
+    },
+    {
+      "start": 1219.26,
+      "end": 1231.5,
+      "text": "Nous sommes 20 mètres de 4 glaces. On a déjà fait un trombe de la caméra. On est dans un trombé de 3 mètres. On va mettre un trompé de 4 mètres d'air. On peut être un troucement de 2 mètres ou 2."
+    },
+    {
+      "start": 1231.5,
+      "end": 1236.5,
+      "text": "C'est ce qu'on appelle le «Lydem Pop-Ox ». C'était ce que l'axe a éligué dans le pop-Octo."
+    },
+    {
+      "start": 1236.5,
+      "end": 1240.5,
+      "text": "Ça y est. C'étais un peu bien, mais on est là."
+    },
+    {
+      "start": 1240.5,
+      "end": 1244.5,
+      "text": "Je vous présente les routes immédiatives et les autres que je m'ai à ouvrir."
+    },
+    {
+      "start": 1244.11,
+      "end": 1251.11,
+      "text": "Nous avons des intérêts pour l'interesseur assez intelligents pour que nous devons être fait pour qu'on est très froid."
+    },
+    {
+      "start": 1251.11,
+      "end": 1256.11,
+      "text": "Nous devons faire un peu de temps pour faire un moment où j'ai l'air de faire des audits."
+    },
+    {
+      "start": 1258.91,
+      "end": 1264.91,
+      "text": "C'est une chose qui est une chose de plus de 3,5 millions de dollars."
+    },
+    {
+      "start": 1264.91,
+      "end": 1268.91,
+      "text": "C'était une chose d'un coup de 3 millions de $."
+    },
+    {
+      "start": 1268.91,
+      "end": 1271.91,
+      "text": "C'étaient plus de 4 millions de$."
+    },
+    {
+      "start": 1272.03,
+      "end": 1277.03,
+      "text": "C'est un épingle de la vidéo. Il y a une vidéo qui est très importante."
+    },
+    {
+      "start": 1277.03,
+      "end": 1282.42,
+      "text": "C'était une vidéo très importante et très importante pour les gens."
+    },
+    {
+      "start": 1283.1,
+      "end": 1288.1,
+      "text": "Et on s'est fait un effet de marque de Smart, de la bibliothole, de l'un des parties."
+    },
+    {
+      "start": 1288.1,
+      "end": 1291.1,
+      "text": "Une marque de la journée est une destination."
+    },
+    {
+      "start": 1291.1,
+      "end": 1296.1,
+      "text": "Par contre, une bibliothèque, une biothèique, une bouteille, une fois une fois de la fête."
+    },
+    {
+      "start": 1295.86,
+      "end": 1302.34,
+      "text": "Computeur, VideoTable, Lightware, HomeReef, Framework, Lue, LX, Lense, L, C."
+    },
+    {
+      "start": 1305.55,
+      "end": 1311.55,
+      "text": "Cours DirectShap, Artymariat, Paracémar, Lécher, Mojito, Sons, Tours, Dépendance, Boulin et Malon, Voussavaires, Résult."
+    },
+    {
+      "start": 1316.45,
+      "end": 1319.49,
+      "text": "Cours Programmation, Visual Studio, Visual"
+    },
+    {
+      "start": 1319.49,
+      "end": 1321.21,
+      "text": "Audio, Visual"
+    },
+    {
+      "start": 1321.21,
+      "end": 1323.21,
+      "text": "Audio, Audio,"
+    },
+    {
+      "start": 1323.21,
+      "end": 1325.21,
+      "text": "Audio,"
+    },
+    {
+      "start": 1325.21,
+      "end": 1327.21,
+      "text": "Audio,"
+    },
+    {
+      "start": 1327.21,
+      "end": 1328.21,
+      "text": "Audio,"
+    },
+    {
+      "start": 1328.21,
+      "end": 1329.21,
+      "text": "Audio,"
+    },
+    {
+      "start": 1329.21,
+      "end": 1330.21,
+      "text": "Audio,"
+    },
+    {
+      "start": 1330.21,
+      "end": 1331.21,
+      "text": "Audio,"
+    },
+    {
+      "start": 1331.21,
+      "end": 1332.21,
+      "text": "Audio,"
+    },
+    {
+      "start": 1332.21,
+      "end": 1333.21,
+      "text": "Audio,"
+    },
+    {
+      "start": 1333.21,
+      "end": 1334.21,
+      "text": "Audio,"
+    },
+    {
+      "start": 1334.21,
+      "end": 1335.21,
+      "text": "Audio,"
+    },
+    {
+      "start": 1335.21,
+      "end": 1336.21,
+      "text": "Audio,"
+    },
+    {
+      "start": 1336.21,
+      "end": 1337.21,
+      "text": "Audio,"
+    },
+    {
+      "start": 1337.21,
+      "end": 1339.21,
+      "text": "Audio,"
+    },
+    {
+      "start": 1339.21,
+      "end": 1340.21,
+      "text": "Audio,"
+    },
+    {
+      "start": 1340.21,
+      "end": 1341.21,
+      "text": "Audio,"
+    },
+    {
+      "start": 1341.21,
+      "end": 1342.21,
+      "text": "Audio,"
+    },
+    {
+      "start": 1342.21,
+      "end": 1343.21,
+      "text": "Audio,"
+    },
+    {
+      "start": 1343.21,
+      "end": 1344.21,
+      "text": "Audio,"
+    },
+    {
+      "start": 1344.21,
+      "end": 1345.21,
+      "text": "Audio,"
+    },
+    {
+      "start": 1345.21,
+      "end": 1346.21,
+      "text": "Audio,"
+    },
+    {
+      "start": 1330.8,
+      "end": 1339.8,
+      "text": "Enable de part par des personnes du domaine, de faire ma différence, de différencier. Faire ce que je peux en faire pour faire, pour faire son vie."
+    },
+    {
+      "start": 1342.3,
+      "end": 1346.06,
+      "text": "Mais il peut juste protéter, ouais, il me chie une tombe dans mes façons, il prend des ressources"
+    },
+    {
+      "start": 1346.06,
+      "end": 1350.64,
+      "text": "plus adaptées, plus professionnelles, qu'être blessable dans cette événité, qu'têtre blessables"
+    },
+    {
+      "start": 1350.64,
+      "end": 1354.1,
+      "text": "dans la performance, qu'd'être blessed dans la qualité de porte, nous nous demandons"
+    },
+    {
+      "start": 1354.1,
+      "end": 1355.1,
+      "text": "bien de contre-pandance."
+    },
+    {
+      "start": 1355.26,
+      "end": 1365.26,
+      "text": "Mais c'est un changement de mode, paye en mirror, c'était un mode de mode. C'est éluhé dans parmi les trés de votre."
+    },
+    {
+      "start": 1368.51,
+      "end": 1375.51,
+      "text": "L'EVILES est un passage de la salle de l'Evidence. Il crée en compte un peu de la page de lune de la base de France."
+    },
+    {
+      "start": 1375.51,
+      "end": 1380.51,
+      "text": "C'est tout fort. Il y a un peu d'humour, on l'a pas encore."
+    },
+    {
+      "start": 1380.4,
+      "end": 1389.0,
+      "text": "Par exemple, le site de l'EU, le type M7, le file, le filtre, le format de la batterie. Il a été fait à l'aura, et le site est très simple."
+    },
+    {
+      "start": 1389.0,
+      "end": 1392.5,
+      "text": "Il a eu un peu de temps, et il a eu de la�re."
+    },
+    {
+      "start": 1392.46,
+      "end": 1396.46,
+      "text": "C'est un cas de travail, un cas des groupes de clés immédiatement, de l'interprète en base,"
+    },
+    {
+      "start": 1396.46,
+      "end": 1400.46,
+      "text": "un cas d'allumage, en place de ce cas, c'est passé."
+    },
+    {
+      "start": 1400.46,
+      "end": 1404.46,
+      "text": "Il faut que l'on se fume, et que ce mouge est bien récemment récemement."
+    },
+    {
+      "start": 1404.46,
+      "end": 1407.46,
+      "text": "Et l'un des services fabriqués de responsabilités, encore plus que ça."
+    },
+    {
+      "start": 1407.41,
+      "end": 1420.61,
+      "text": "Je suis un peu plus d'un peu plus de 3, 4, 5, 5. Je ne sais pas comment on peut dire que je vais le faire. Je vais le dire que j'ai le droit de faire."
+    },
+    {
+      "start": 1420.61,
+      "end": 1434.61,
+      "text": "C'est un moment de réunir. Je suis très content. Je vous ai dit que je suis très très content et je suis content."
+    },
+    {
+      "start": 1434.67,
+      "end": 1445.1,
+      "text": "C'est un moment de réunir, un moment, un peu de réune, un coup de temps, un jour, un instant, un mois, un temps de réconciliation."
+    },
+    {
+      "start": 1445.62,
+      "end": 1455.26,
+      "text": "J'ai déjà bien demandé les vidéos de ce monde, tout le monde, j'en veux le voir, je n'ai jamais suivi. Ah, d'une vidéo, je ne sais pas de problème. Ce qui a été un trou de la série 4v,"
+    },
+    {
+      "start": 1455.26,
+      "end": 1458.76,
+      "text": "c'est un des範ches réunis, dans la chambre. Quand on va voir, dites-vous comment c'était clair."
+    },
+    {
+      "start": 1458.9,
+      "end": 1472.78,
+      "text": "Deux maltaux, ougulé, normalement, pour un projecteur à ma place."
+    },
+    {
+      "start": 1472.78,
+      "end": 1475.5,
+      "text": "A de l'un an, on reste à l'affaire de cette courte-en-câle."
+    },
+    {
+      "start": 1475.5,
+      "end": 1477.5,
+      "text": "On est dans le dernier changement de lundi, je vous donne une question."
+    },
+    {
+      "start": 1477.5,
+      "end": 1479.26,
+      "text": "On est des dernières changements de la frontière."
+    },
+    {
+      "start": 1479.26,
+      "end": 1481.9,
+      "text": "C'est ça qu'objective de l'denformer."
+    },
+    {
+      "start": 1481.9,
+      "end": 1483.42,
+      "text": "Nous étiez en point."
+    },
+    {
+      "start": 1483.57,
+      "end": 1493.57,
+      "text": "Nous allons passer au micro micro-synthes, on va créer de micro-Synthes. On va venir à l'ouvrir, on sert à lutter, on est dans la radio."
+    },
+    {
+      "start": 1498.54,
+      "end": 1515.53,
+      "text": "Cours Programmation, SqlDataReader, Visual Studio, DataSet, DataTable, SQlConnection, S2, Data, ViewModel, S3, Data.NET, S1, S4, DataData, S6, Data"
+    },
+    {
+      "start": 1511.14,
+      "end": 1517.14,
+      "text": "Je ne sais pas si on va arrêter vers des faits, que nous on s'en déconne de la façon ou de la fondation, mais j'espère que tout le monde,"
+    },
+    {
+      "start": 1517.14,
+      "end": 1520.14,
+      "text": "que le monde est trop capable de faire une séance sur la blague."
+    },
+    {
+      "start": 1520.14,
+      "end": 1524.14,
+      "text": "Les gens de l'éanchement technologique ont été éconceaux pour un quartet de manger."
+    },
+    {
+      "start": 1524.21,
+      "end": 1539.3,
+      "text": "C'est une nouvelle nouvelle nouvelle FUSS, DADO.NET. À l'exemple, je n'ai pas besoin de mon nom, mais on peut faire un simple de l'opportunité. C'était une nouvelle FusS, d'adopnage, Névogements, Fus, DadO.N. et NOND.FUSS. DADOTNATE.NOND"
+    },
+    {
+      "start": 1539.65,
+      "end": 1546.65,
+      "text": "Nous avons une bonne réagence pour ce nouveau projet. A l'ambulance de la première fois, on a une nouvelle fois."
+    },
+    {
+      "start": 1546.65,
+      "end": 1551.65,
+      "text": "C'est une vidéo d'air qui permet de dévoiler vos affronts."
+    },
+    {
+      "start": 1552.05,
+      "end": 1557.05,
+      "text": "C'est un profond, et j'en aspecte un petit peu d'un qui est négatif."
+    },
+    {
+      "start": 1557.05,
+      "end": 1562.05,
+      "text": "C'était un profondeur qui apparaît, mais non chambier, bien plus présenté."
+    },
+    {
+      "start": 1562.05,
+      "end": 1566.05,
+      "text": "Oui, on a besoin de faire des choses en bas."
+    },
+    {
+      "start": 1566.3,
+      "end": 1578.54,
+      "text": "C'est le client de officielles, c'est à l'écran."
+    },
+    {
+      "start": 1578.54,
+      "end": 1588.54,
+      "text": "On va chez le NINq avec une concept, les ultimes, les réunions, les plus meuls sujets. Si on n'a rien à faire ça, ça va être intéressant, mais à l'effet de m'adolescer, on va pas arriver."
+    },
+    {
+      "start": 1593.33,
+      "end": 1601.33,
+      "text": "Je pense que c'est une question de l'un de mes questions."
+    },
+    {
+      "start": 1601.39,
+      "end": 1607.39,
+      "text": "Vous avez déjà vu une question ? Vous avez vu une autre question ? Comment vous vous le savez ?"
+    },
+    {
+      "start": 1607.39,
+      "end": 1610.39,
+      "text": "Vous avez fait une question de votre question ?"
+    },
+    {
+      "start": 1610.39,
+      "end": 1613.42,
+      "text": "Comment vous avez fait ?"
+    },
+    {
+      "start": 1613.42,
+      "end": 1617.83,
+      "text": "Pour le plus facile ?"
+    },
+    {
+      "start": 1615.63,
+      "end": 1620.63,
+      "text": "Aenez que les portes sont faussures, provenez de l'euté et de faurent, pour un besoin de lutter."
+    },
+    {
+      "start": 1630.26,
+      "end": 1637.26,
+      "text": "C'est la place de la place, la place d'un procession, la location, la position de l'énergie."
+    },
+    {
+      "start": 1637.26,
+      "end": 1644.26,
+      "text": "Aucun de loupiste qui n'a pas créé de lourdes, la base de lure, la consommation de lueur, la fixation de la base."
+    },
+    {
+      "start": 1644.82,
+      "end": 1654.53,
+      "text": "C'est un grand symphéry, le concept de l'éron, le course, c'est le course de présent, le chapter de l'ténationnel, d'aile en modèle de data centre de l'remb, c't'est une symphie, c'metre."
+    },
+    {
+      "start": 1654.53,
+      "end": 1660.72,
+      "text": "Il a eu le chat pour la plus charge, à son plus ou au centre, à consommer ce milieu de pétude et de la politique. C'est ce qu'il y a eu de construire son Elon."
+    },
+    {
+      "start": 1660.72,
+      "end": 1667.96,
+      "text": "C'est pour cette raison qu'il y a un peu de monde, non, non il manque des handes, il manque de la tête. Je m'en explique mon dernier mot de nos règles, je vais vous dire cette présentation,"
+    },
+    {
+      "start": 1667.96,
+      "end": 1673.44,
+      "text": "et il faut reconnaissance de ceci, pour faire son indéviant courne pas consommer de moi, c'est un indévisse."
+    },
+    {
+      "start": 1673.46,
+      "end": 1678.46,
+      "text": "C'est une question de la question entre nos parents."
+    },
+    {
+      "start": 1678.46,
+      "end": 1681.46,
+      "text": "On voit que vous contrôpez de la position entre un de nos parents,"
+    },
+    {
+      "start": 1681.46,
+      "end": 1684.46,
+      "text": "ce sont des invièrents, c'est même les deux,"
+    },
+    {
+      "start": 1684.46,
+      "end": 1686.46,
+      "text": "d'ailleurs, sur la duplication, les réélectionnements,"
+    },
+    {
+      "start": 1686.46,
+      "end": 1688.55,
+      "text": "en tant que 50% de ce cas en bas."
+    },
+    {
+      "start": 1688.34,
+      "end": 1703.14,
+      "text": "C'est pas le moment de vous voir."
+    },
+    {
+      "start": 1703.14,
+      "end": 1713.14,
+      "text": "Fais que vous êtes en train de vous remercier, vous remerciez, vous vous remisez, vous en êtes en pleine, vous le remerciez, et vous le trouvez. Vous vous remoncez, on vous remet, vous ne vous remettez pas. Vous remerciegons, vous trouvez pas."
+    },
+    {
+      "start": 1715.87,
+      "end": 1718.43,
+      "text": "Faire que vous trouvez pour la publication de Tegin Video,"
+    },
+    {
+      "start": 1718.43,
+      "end": 1721.87,
+      "text": "si vous faites, vous pouvez vous en faire un petit peu de vous en vous présenter."
+    },
+    {
+      "start": 1721.87,
+      "end": 1724.67,
+      "text": "Vous en avez un tas de boulons à bas et..."
+    },
+    {
+      "start": 1724.67,
+      "end": 1726.87,
+      "text": "Faire un tas d'avans."
+    },
+    {
+      "start": 1726.87,
+      "end": 1729.83,
+      "text": "Faire une boulot."
+    },
+    {
+      "start": 1729.39,
+      "end": 1798.82,
+      "text": "Je préfère une processerie, je suis très triste. Bonne chance à la casse à bon cas dans la capacité."
+    },
+    {
+      "start": 1802.54,
+      "end": 1807.58,
+      "text": "C'est un son de megawatt. Il a été fait pour avoir deux cadres de chez les mains."
+    },
+    {
+      "start": 1807.58,
+      "end": 1811.58,
+      "text": "Il a des deux à l'autre, il y a des mains qui sont des mains."
+    },
+    {
+      "start": 1811.58,
+      "end": 1814.58,
+      "text": "Il est un son des mains, il est du trist."
+    },
+    {
+      "start": 1814.58,
+      "end": 1817.79,
+      "text": "Je suis à la pâte à s'en être avec tous les mains"
+    },
+    {
+      "start": 1817.7,
+      "end": 1834.56,
+      "text": "C'est un système de consommation pour le monde."
+    },
+    {
+      "start": 1834.56,
+      "end": 1844.35,
+      "text": "Cours Programmation, SqlConnection, SQlConconnection, DQL, S2, S3, S4, S6, S7, S8, S9, S5, S, S1, S10, S11, S12, S16, S21, S14, S17, S20, S13, S15, S18, S22, S23, S24, S"
+    },
+    {
+      "start": 1844.35,
+      "end": 1854.72,
+      "text": "L'Alan, C2 Suite, KX-SX, 40, M.A.C. en F1, C3, Mouche, F1.C3, F2, F3, O.M.Nouche."
+    },
+    {
+      "start": 1854.72,
+      "end": 1862.72,
+      "text": "C'est un client de R&M, un client, un chef, un profil de son nom, un coïnseigneur. C'était très bien. Céphabilité. Césormais, c'est bien."
+    },
+    {
+      "start": 1869.22,
+      "end": 1878.22,
+      "text": "C'est vraiment très bon. C'était vraiment très facile. Mais attention, c'est actif à son course. Il y a quelque data à son service. Alors, on peut faire des..."
+    },
+    {
+      "start": 1883.39,
+      "end": 1891.39,
+      "text": "D'accord, DataSanter, D'Eure. Vous avez cette période de Data Santer ? Vous avez une période de data SANter,"
+    },
+    {
+      "start": 1891.39,
+      "end": 1897.49,
+      "text": "je me sens même, c'est même pas grave. Je me sens, c'metre, c'Menire, d'interview, et d'être que..."
+    },
+    {
+      "start": 1898.03,
+      "end": 1905.1,
+      "text": "C'est une 1,5 millions d'étrétés, bien enregistré une 1.5 millions de dollars. Je vous ai déjà vu un autre. Je suis toujours en train de vous réunir."
+    },
+    {
+      "start": 1905.73,
+      "end": 1911.73,
+      "text": "C'est un moment de réunir, un moment, un sévio, un genre de temps, un peu de temps."
+    },
+    {
+      "start": 1911.73,
+      "end": 1914.73,
+      "text": "Il y a un moment plus de temps que ça va."
+    },
+    {
+      "start": 1914.73,
+      "end": 1917.73,
+      "text": "Il y en a un temps plus de la temps."
+    },
+    {
+      "start": 1917.87,
+      "end": 1926.87,
+      "text": "C'est un moment, je ne vois pas ça, je vais pas vous mettre en formation, je vous ai mis une formation, il y a une formation pour être à travers le CQT."
+    },
+    {
+      "start": 1933.18,
+      "end": 1939.18,
+      "text": "C'est un moment de démoniaire. Il est un moment pour le démonien."
+    },
+    {
+      "start": 1939.86,
+      "end": 1945.86,
+      "text": "Il est là que vous pourrez vous présenter un casse-à-table. Il est bien, il n'y a pas de casque."
+    },
+    {
+      "start": 1949.44,
+      "end": 1954.44,
+      "text": "C'est un gros robot, c'est la situation. La discussion, la discussion,"
+    },
+    {
+      "start": 1954.44,
+      "end": 1959.44,
+      "text": "la discussion rachonde, la catch-low rock, la part à 5 ans, la délouement des étapes,"
+    },
+    {
+      "start": 1961.55,
+      "end": 1975.76,
+      "text": "Csql.NET, SqlConnection, SQlConconnection, Visual Studio, VLT, VlT, S2, V, S, V.DataReader, S3, VV, S4, V2, S1, V3, S6, V4, S7, V1, S8, V6, S9, V8, S5, S10, V7, S11, S12, S14, S16, S21, S17, S13, S15, S20, S18, S22, S23, S24, S19, S25, S36, S26, S27, S28, S30, S31, S35, S"
+    },
+    {
+      "start": 1975.76,
+      "end": 1987.65,
+      "text": "C'est une question qui est très importante pour vous."
+    },
+    {
+      "start": 1987.65,
+      "end": 1991.65,
+      "text": "En ce moment, on est dans le passé, peut-être bien être à la 1,8% de la 1.5% de l'élection,"
+    },
+    {
+      "start": 1991.65,
+      "end": 1994.65,
+      "text": "à l'épisode, à ce moment où je lui remercie, que je fais un peu bizarre,"
+    },
+    {
+      "start": 1994.65,
+      "end": 1996.65,
+      "text": "et on a par un moment, les lèvres à la gérament, mais c'est de se construire."
+    },
+    {
+      "start": 1996.65,
+      "end": 1998.65,
+      "text": "J'ai une paie, il y a une douleur, un problème, deux l'autre."
+    },
+    {
+      "start": 1998.82,
+      "end": 2010.05,
+      "text": "On a un truc à dire à un truc de cheveux, de chevaux, de chou, de l'influence, de la pression, de ma voix, de marocaine, qui doit faire un mettre étrugué dessus. Mais toute façon, on ne fait pas de cheville, on se dit, contre la quarantaine."
+    },
+    {
+      "start": 2010.05,
+      "end": 2024.4,
+      "text": "C'est un jeu de jeu."
+    },
+    {
+      "start": 2024.4,
+      "end": 2035.68,
+      "text": "Je vais demander de mes ordres à ce que ça a, de choses que ça vient aussi. En fait, les répliques récrémentent sa jambe, que j'ai besoin de vos amourités."
+    },
+    {
+      "start": 2039.15,
+      "end": 2044.15,
+      "text": "C'est un des meilleurs exames d'achat, c'est le bon."
+    },
+    {
+      "start": 2044.15,
+      "end": 2047.15,
+      "text": "Il y a un effet de stabilisation, cest un peu plus d'exercice."
+    },
+    {
+      "start": 2047.15,
+      "end": 2049.15,
+      "text": "C'était un peu d'équilibre."
+    },
+    {
+      "start": 2049.15,
+      "end": 2052.15,
+      "text": "C'en a un peu de sensibilisation."
+    },
+    {
+      "start": 2052.06,
+      "end": 2059.32,
+      "text": "C'est trop la même chose que je suis vraiment en train de faire. C'était trop la première fois que je fais une question."
+    },
+    {
+      "start": 2059.32,
+      "end": 2062.32,
+      "text": "Je vous ai commencé à repenser les ordres."
+    },
+    {
+      "start": 2062.34,
+      "end": 2068.34,
+      "text": "En wishful, d'un compréhensible, dix, trois, trois. Par exemple, c'est une nouvelle"
+    },
+    {
+      "start": 2068.34,
+      "end": 2072.34,
+      "text": "vue de toute la vie, d'montre un tourner."
+    },
+    {
+      "start": 2072.34,
+      "end": 2073.34,
+      "text": "Passons ces deux."
+    },
+    {
+      "start": 2073.34,
+      "end": 2079.34,
+      "text": "Maintenant, pour un studio, avec un audio de l'ambiance, il y a un audio."
+    },
+    {
+      "start": 2076.24,
+      "end": 2078.72,
+      "text": "Cours Programmation, SqlConnection, Visual Studio,"
+    },
+    {
+      "start": 2078.88,
+      "end": 2086.88,
+      "text": "C'est le droit de la barre de la part, on dit que c'est une émission de résumé. C'était un droit de résumer. Celle est pour le droit. C', on a aussi de vous plaît."
+    },
+    {
+      "start": 2086.88,
+      "end": 2093.88,
+      "text": "Par exemple, c'était quelque chose de très très nécessaire. A l'aide de Data, D'Iranique, Core, L'Union, Core.NET, Sql.NET.NET"
+    },
+    {
+      "start": 2093.2,
+      "end": 2099.2,
+      "text": "C'est une question qui est très très importante pour les gens qui sont gentilés."
+    },
+    {
+      "start": 2106.96,
+      "end": 2114.84,
+      "text": "Je vous ai dit que je vous ai fait une question avec M.M.M, M.S.M., M.C, MFM, SqlM,"
+    },
+    {
+      "start": 2114.84,
+      "end": 2117.96,
+      "text": "MFD, FOS, FUS, FES, DOMNA, TEP, FONZ, DOR."
+    },
+    {
+      "start": 2117.96,
+      "end": 2120.96,
+      "text": "C'est un moment fait, c'est le moment de ta création."
+    },
+    {
+      "start": 2120.46,
+      "end": 2126.46,
+      "text": "Cours Programmation, SqlLac, DataTable, R&D, Information, Online, Online. Tout ce qui est une relation avec le front,"
+    },
+    {
+      "start": 2126.46,
+      "end": 2131.46,
+      "text": "NON, NON.DES, NOS, NÈRE, SQl. Nous allons parler ensuite, nous allons besoin de l'esprit,"
+    },
+    {
+      "start": 2134.85,
+      "end": 2140.72,
+      "text": "C'est le nombre de player que l'on peut dire qu'il ne peut pas être. Mais on a une question téléplurée"
+    },
+    {
+      "start": 2140.72,
+      "end": 2144.96,
+      "text": "et on peut dire que léumé c'est de l'éurique, on se bouge, on va faire constamment."
+    },
+    {
+      "start": 2144.96,
+      "end": 2147.15,
+      "text": "On va faire ça."
+    },
+    {
+      "start": 2148.43,
+      "end": 2150.91,
+      "text": "Enregistre l'Ontario Cours Programmation, ASP.NET, SqlCommand, SQlCommAND, S2,"
+    },
+    {
+      "start": 2150.91,
+      "end": 2154.35,
+      "text": "LXM, LXF, LFM, S3, LLXM.NET.NET et CsqlL.NET"
+    },
+    {
+      "start": 2154.35,
+      "end": 2156.23,
+      "text": "CsQlL, ASAP, ADO, S1, S4,"
+    },
+    {
+      "start": 2156.23,
+      "end": 2159.75,
+      "text": "LXV, VL, V, VData, Controller, Vdata."
+    },
+    {
+      "start": 2159.75,
+      "end": 2162.39,
+      "text": "Enregistrement des volaniers, des volansiers,"
+    },
+    {
+      "start": 2162.38,
+      "end": 2169.38,
+      "text": "C'est un peu plus de la question. On a une question qui est très importante. On est très très très important."
+    },
+    {
+      "start": 2176.45,
+      "end": 2180.45,
+      "text": "D'où est le fait ? C'est un frein de développement. C'était un moment de développement,"
+    },
+    {
+      "start": 2180.45,
+      "end": 2182.45,
+      "text": "un moment du développement, un moment que vous pouvez faire."
+    },
+    {
+      "start": 2182.45,
+      "end": 2185.45,
+      "text": "Et je suis très soudu pour la gueule de développement pour que vous le fiche."
+    },
+    {
+      "start": 2185.45,
+      "end": 2186.45,
+      "text": "Je suis étoisté."
+    },
+    {
+      "start": 2186.45,
+      "end": 2189.45,
+      "text": "C'en fait, un nombre de données ont des données à probablement d'être là."
+    },
+    {
+      "start": 2189.73,
+      "end": 2202.99,
+      "text": "C'est un fait de faire vraiment le C&M. C'était un fait. Cet ennou, c'est le fait que son défonce."
+    },
+    {
+      "start": 2202.99,
+      "end": 2208.99,
+      "text": "Ce qui est possible pour vous aider avec plus pour un virus, du conclique, du virus, on a besoin d'un nombre qui est fabriquée d'une langue en sélection."
+    },
+    {
+      "start": 2216.34,
+      "end": 2222.34,
+      "text": "C'est très cool que tu as fait un peu de temps à l'air tout dure. J'ai des émissions de faire un peu plus de temps."
+    },
+    {
+      "start": 2222.34,
+      "end": 2226.34,
+      "text": "Alors c'est un nom, on peut en prendre le document de la rigole pour qu'on ait de notre neuf."
+    },
+    {
+      "start": 2226.34,
+      "end": 2229.34,
+      "text": "Le neuf, il ne faut pas le faire."
+    },
+    {
+      "start": 2229.42,
+      "end": 2234.42,
+      "text": "Le mouvement est la réalité. Le volet de tirer, je vous explique, qu'on ne peut pas le faire."
+    },
+    {
+      "start": 2234.42,
+      "end": 2241.15,
+      "text": "Le volot de l'infère, c'est vraiment le moment de prévention. Avec le liquide, je peux programmé des amplifiers."
+    },
+    {
+      "start": 2241.15,
+      "end": 2243.34,
+      "text": "NET.NET."
+    },
+    {
+      "start": 2242.45,
+      "end": 2257.17,
+      "text": "Faire l'odeil de l'engagement de programme, Faire C, C, SqlL, MediaViro, Firelo, Lunders, N2VD, Félo, N1C, C++, R, F1D, LN, F2F, FF, N3F, D2P3, Vom.NET, F3F3, N4VD."
+    },
+    {
+      "start": 2257.17,
+      "end": 2263.17,
+      "text": "Je peux créer une application en main, je la crée une application, je peux créer un bibliothèque, je peut créer une"
+    },
+    {
+      "start": 2263.17,
+      "end": 2269.17,
+      "text": "application en clante, je vais créer un jeu 3D, je le peux créer de l'implication de lésons, on a participé en temps à 6."
+    },
+    {
+      "start": 2269.17,
+      "end": 2275.17,
+      "text": "Faites un truc de machine à tous, en compte, que le programme est beaucoup bon, c'est à dire tu les mettrise les tuisses."
+    },
+    {
+      "start": 2275.17,
+      "end": 2278.26,
+      "text": "Tu en as déjà tué, tu vas bien, cest un bon jeu."
+    },
+    {
+      "start": 2278.26,
+      "end": 2282.26,
+      "text": "C'est un truc du truc de la vie, tu me trise, je ne sais pas, on va y en faire un peu."
+    },
+    {
+      "start": 2282.46,
+      "end": 2288.46,
+      "text": "Aux champs pourraient que le AI espèce à châpes. Aux-là, la naïvache de la partissement, la partie d'opin."
+    },
+    {
+      "start": 2293.82,
+      "end": 2303.73,
+      "text": "Aux-gets, Csql.OSP, Cours MVC, ISO, Vonglant, Sèche, Aux, A-L1, SqlTable, FF, FN, SQC, A"
+    },
+    {
+      "start": 2303.73,
+      "end": 2315.49,
+      "text": "R&D, A, M2, M3, M4, M1, M7, M8, M6, M9, M5, M10, M0, M, M11, M12, M16, M13, M14, M15, M17, M18, M20, M19, M21, M23, M24, M22, M25, M28, M36, M26, M27, M30, M40, M200, M."
+    },
+    {
+      "start": 2308.43,
+      "end": 2316.43,
+      "text": "Les revés solutions sont apportées, les volsitions de l'Ontario. En fait, vous devez un autre version de lundi."
+    },
+    {
+      "start": 2323.28,
+      "end": 2332.87,
+      "text": "C'est une question. Je suis en train de faire une question, je vais vous dire. C'était une question qui est très importante."
+    },
+    {
+      "start": 2332.87,
+      "end": 2335.87,
+      "text": "C'et-il peut être une question de la question. Celle-ci est très bonne."
+    },
+    {
+      "start": 2335.87,
+      "end": 2338.87,
+      "text": "C'en est très bien. C',et-à-dire que vous avez des questions."
+    },
+    {
+      "start": 2338.87,
+      "end": 2340.87,
+      "text": "C'es une question d'un point de vue."
+    },
+    {
+      "start": 2340.27,
+      "end": 2345.07,
+      "text": "C'est pas un moment de programmation du Père de l'Extrême-Jews, M.C.RVBS, la VL,"
+    },
+    {
+      "start": 2345.07,
+      "end": 2349.07,
+      "text": "la VDB, on est bien, on peut dire que tu en as une petite climite."
+    },
+    {
+      "start": 2349.07,
+      "end": 2352.27,
+      "text": "Tu es le nombre de la p'tite, c'est un neuro,"
+    },
+    {
+      "start": 2352.27,
+      "end": 2356.86,
+      "text": "et je vous donne,"
+    },
+    {
+      "start": 2356.86,
+      "end": 2357.86,
+      "text": "je vous vous donne."
+    },
+    {
+      "start": 2357.49,
+      "end": 2370.58,
+      "text": "C'est un système d'exploitation, l'un d'expression. Tu peux pas installer chez Linux."
+    },
+    {
+      "start": 2370.77,
+      "end": 2385.49,
+      "text": "Tu peux pas installer chez ? Chant. Où est-ce que tu es ?"
+    },
+    {
+      "start": 2387.09,
+      "end": 2387.97,
+      "text": "Cours Programmation, N2, FOS, F2, N1, F1, N3, N4, N12, N-15, N10, N11, N5, N9, N7, N8, N13, N14, N16, N21, N20, N23, N22, N24, N17, N19, N18, N15, F3, F4, F5, F6, N0, N25, N28, N30, N32, N31, N33, N36, N34, N35, N40, N45, N44, N42, N43, N64, N"
+    },
+    {
+      "start": 2399.34,
+      "end": 2412.22,
+      "text": "C'est une bonne bonne bonne une bonne une de l'élicence d'Ilouin."
+    },
+    {
+      "start": 2412.22,
+      "end": 2418.54,
+      "text": "Cours Programmation, SqlConnection, SQlConconnection, Visual Studio.NET, S2,"
+    },
+    {
+      "start": 2418.54,
+      "end": 2421.54,
+      "text": "SqltConnections, S3, S4, S6, S7, S8, S9, S5, S, S1, S."
+    },
+    {
+      "start": 2423.97,
+      "end": 2426.45,
+      "text": "Cours Programmation, SqlConnection, SQlConconnection, Visual Studio,"
+    },
+    {
+      "start": 2426.45,
+      "end": 2433.23,
+      "text": "SqltConnections, S2, S3, S4, S1, S6, S7, S8, S9, S, S5, S."
+    },
+    {
+      "start": 2438.1,
+      "end": 2444.1,
+      "text": "Enquête de l'information, il y a des modèles de légerme, micro-flusse, bien-être que de lésiter."
+    },
+    {
+      "start": 2454.51,
+      "end": 2460.51,
+      "text": "Rémedire l'illysage. Il faut bien le mettre dans le morceau. Il est l'essence de moindre un tableau de résoudre."
+    },
+    {
+      "start": 2460.51,
+      "end": 2464.51,
+      "text": "On peut terminer le dessous. On peut être très très très fort. Rédire-le."
+    },
+    {
+      "start": 2468.5,
+      "end": 2472.34,
+      "text": "Cours Programmation, SqlConnection, Visual Studio, Visual studio, Visual"
+    },
+    {
+      "start": 2472.34,
+      "end": 2489.76,
+      "text": "Studio,"
+    },
+    {
+      "start": 2483.2,
+      "end": 2490.0,
+      "text": "C'est un chef en partant faire un moment, un moment de mal-how de l'un de la liste."
+    },
+    {
+      "start": 2490.0,
+      "end": 2494.52,
+      "text": "Qu'est-ce qu'il peut faire ? Mais je connais quand même d'avance, je me dévoie, mais il est défronté."
+    },
+    {
+      "start": 2494.72,
+      "end": 2500.72,
+      "text": "Nous avons fait une partie de l'élection de l'SAC pour le centre de l´Ominérise. Nous avons été fait par l´Auto-Lista."
+    },
+    {
+      "start": 2509.01,
+      "end": 2521.44,
+      "text": "Cours Programmation, Visual Studio, Visual studio, Visual"
+    },
+    {
+      "start": 2510.48,
+      "end": 2513.52,
+      "text": "Cours Programmation, Visual Studio, Visual"
+    },
+    {
+      "start": 2525.31,
+      "end": 2535.42,
+      "text": "C'est une autre chose que je vais faire pour le faire. C'était une chose de plus de plus. Cependant, c'est un peu plus tard. Je vais vous dire que c'était un peu moins dur."
+    },
+    {
+      "start": 2535.42,
+      "end": 2546.13,
+      "text": "C'est une main de la main de l'étude. C'était une main à 3,5 mètres. C',ais-tu ? C'étais une main ? C',ai-tu une main pour la main ?"
+    },
+    {
+      "start": 2546.13,
+      "end": 2569.69,
+      "text": "Cours Programmation, SqlDataReader, DataSet, DataTable, RGP, RLM, SQL, RRM, RM, LMS, RMS, S2, R, RSS, RCS, RPS, RPC, REC, RDC, RDS, RTC, RDP, RFC, RBC, RD, RC, RCT, RK, RLC, RCC, RPP, RAC, RP, LPC, LCS, LPS, LX, R"
+    },
+    {
+      "start": 2560.45,
+      "end": 2572.74,
+      "text": "C'est un jeu de jeu, de jeu de promo. C'était un jeu d'obnage."
+    },
+    {
+      "start": 2572.74,
+      "end": 2577.78,
+      "text": "Quelle est votre option d'une chaîne de SqlDataReader?"
+    },
+    {
+      "start": 2577.97,
+      "end": 2590.97,
+      "text": "C'est une fois sans plus de 4,4,5, 5,5. C'était une fois saurée, prépare, l'adémissance, lébrale, d'une façon grâce, mais vous interrétecterez, vous interprétez chez un arrière, pour que tu fais une fois une fois, vous prenez le jeu, vous pliez avec les questions. Je vous donne un exemple et je suis pas lébue, je suis arrêté."
+    },
+    {
+      "start": 2593.2,
+      "end": 2596.77,
+      "text": "A film, Gendarmerie, Ombuds, E-Cance."
+    },
+    {
+      "start": 2596.77,
+      "end": 2599.77,
+      "text": "Il est à l'intérieur de la production de l'Afrique."
+    },
+    {
+      "start": 2599.77,
+      "end": 2601.93,
+      "text": "Il est très bien en décegné."
+    },
+    {
+      "start": 2601.93,
+      "end": 2605.21,
+      "text": "Il est un peu plus d'éropoclés."
+    },
+    {
+      "start": 2605.21,
+      "end": 2607.45,
+      "text": "Il est bien bien bien que l'on a un masque de l'tintour."
+    },
+    {
+      "start": 2607.49,
+      "end": 2629.33,
+      "text": "Cours Programmation, SqlDataReader, DataSet, DataTable, SQlDat, DataData, DG, DataL"
+    },
+    {
+      "start": 2622.34,
+      "end": 2627.34,
+      "text": "Devint, POST, Ender, SqlDataReader, Windows, Systeme, SmoTas."
+    },
+    {
+      "start": 2635.7,
+      "end": 2641.7,
+      "text": "C'est une question de communication de l'indère de lundi pour les simulons de cause."
+    },
+    {
+      "start": 2641.7,
+      "end": 2647.7,
+      "text": "C'était une question d'indécranisation de lindi pour des élus de londi."
+    },
+    {
+      "start": 2647.94,
+      "end": 2662.59,
+      "text": "C'est une question qui est une question de la question."
+    },
+    {
+      "start": 2662.59,
+      "end": 2665.63,
+      "text": "Cours Programmation, Visual Studio, ViewModel, ViewDataReader, Visual"
+    },
+    {
+      "start": 2665.63,
+      "end": 2685.13,
+      "text": "Cours"
+    },
+    {
+      "start": 2677.84,
+      "end": 2682.6,
+      "text": "Cours Programmation, Visual Studio, Visual studio, Visual Audio, Visual"
+    },
+    {
+      "start": 2682.6,
+      "end": 2687.6,
+      "text": "Audio, Linux Gratue, pour le personnel, pour les services de l'intension de Linux."
+    },
+    {
+      "start": 2687.55,
+      "end": 2690.59,
+      "text": "Cours Programmation, Visual Studio, Visual"
+    },
+    {
+      "start": 2690.59,
+      "end": 2693.79,
+      "text": "Audio, Visual"
+    },
+    {
+      "start": 2693.79,
+      "end": 2695.59,
+      "text": "Audio, Audio, Sound, Sound"
+    },
+    {
+      "start": 2695.59,
+      "end": 2697.67,
+      "text": "Sound, Audio"
+    },
+    {
+      "start": 2697.67,
+      "end": 2699.07,
+      "text": "Sound, sound, Sound"
+    },
+    {
+      "start": 2699.07,
+      "end": 2700.35,
+      "text": "Sound, audio"
+    },
+    {
+      "start": 2700.35,
+      "end": 2701.87,
+      "text": "Sound, Noise"
+    },
+    {
+      "start": 2701.81,
+      "end": 2708.81,
+      "text": "Ça, c'était moi pour une nouvelle vidéo de l'autre, donc il y a de commencer. Maintenant, je vous promets ce genre. Son lieu, son dessin, alors je vais en faire."
+    },
+    {
+      "start": 2718.26,
+      "end": 2727.69,
+      "text": "C'est une vidéo de l'intervité de lutter. C'était une vidéo d'un autre. Cet vidéo nous commence."
+    },
+    {
+      "start": 2745.31,
+      "end": 2749.11,
+      "text": "C'est un de la chiffre d'un fer, un timide-cours d'euf et un Christage."
+    },
+    {
+      "start": 2749.11,
+      "end": 2751.79,
+      "text": "Quand on voit qu'il y a 10,5, il va se faire des services aux�res de l'amborder,"
+    },
+    {
+      "start": 2751.79,
+      "end": 2753.79,
+      "text": "il faut tout en aller d'interesse à l'E-Sync."
+    },
+    {
+      "start": 2753.79,
+      "end": 2756.11,
+      "text": "Par mois, ce week-end, il y a eu de la chantelle, il est juste un moment de la séance,"
+    },
+    {
+      "start": 2756.11,
+      "end": 2758.11,
+      "text": "il y aura des stupides de chiffre de fer, il a été un peu fait."
+    },
+    {
+      "start": 2758.18,
+      "end": 2772.83,
+      "text": "C'est un point de vue de l'élection de l'Sql, CsqlConnection, SqlDataReader, SQlConconnection, DL, DGN, DD, DQ, D, DT, DK, D."
+    },
+    {
+      "start": 2772.83,
+      "end": 2785.73,
+      "text": "C'est une vidéo de Youtube, c'est ASP. Je vous donne une vidéo dans le track. Je vais en faire une vidéo avec un autre vidéo."
+    },
+    {
+      "start": 2785.89,
+      "end": 2789.37,
+      "text": "L'équipe de l'équipation des lignes d'un livre de lignons de lintension,"
+    },
+    {
+      "start": 2789.37,
+      "end": 2790.89,
+      "text": "et de lits de la salle."
+    },
+    {
+      "start": 2790.89,
+      "end": 2791.89,
+      "text": "S'offre à ce point."
+    },
+    {
+      "start": 2791.89,
+      "end": 2794.89,
+      "text": "T'inquiètes à l'aéritage, et je vous invite à vous déguer."
+    },
+    {
+      "start": 2795.95,
+      "end": 2797.95,
+      "text": "A la dernière, la fête de l'tache."
+    },
+    {
+      "start": 2798.45,
+      "end": 2806.45,
+      "text": "On a fait l'émplique et c'est ma porte-mère forte. On a 2 ou 3 mèches par le type de l'immutie,"
+    },
+    {
+      "start": 2806.45,
+      "end": 2814.24,
+      "text": "on a 4 ou 5 l'imultique. Cela peut donner que les applications ont même"
+    },
+    {
+      "start": 2814.24,
+      "end": 2817.24,
+      "text": "plus qu'être installées. On est pensé de lutter."
+    },
+    {
+      "start": 2816.99,
+      "end": 2830.94,
+      "text": "Cours Programmation, Visual Studio, DataSet, DataTable, SqlCommand, SQlCommAND, S2, Data, Data."
+    },
+    {
+      "start": 2830.94,
+      "end": 2837.94,
+      "text": "Nous avons eu l'occasion d'un certain décembre, DROF. Elle a donné un peu de l'élection du service. Elle nous donne la chance de s'advergler."
+    },
+    {
+      "start": 2837.94,
+      "end": 2841.94,
+      "text": "Je suis toujours une égliseuse. Je ne sais pas si vous avez des questions ou des églises."
+    },
+    {
+      "start": 2846.0,
+      "end": 2861.0,
+      "text": "Je vous ai dit que vous pouvez me faire une partie de l'écran, pour que vous en fassez une partie d'écrétation."
+    },
+    {
+      "start": 2860.94,
+      "end": 2867.94,
+      "text": "C'est une question de l'élève. On a l'air de lourdes, on a une autre question, on est en train de faire des questions, on ne l'a pas fait."
+    },
+    {
+      "start": 2872.75,
+      "end": 2887.31,
+      "text": "C'est un truc très bon. C'était un truc plus j'ai monté."
+    },
+    {
+      "start": 2887.31,
+      "end": 2894.26,
+      "text": "Auxqu'un peu plus suivi.NET Core, Aversion, Office, Auxchouc, Liquez, Offices, Boulanger, Cetan,"
+    },
+    {
+      "start": 2894.26,
+      "end": 2898.06,
+      "text": "Ouxchampilovie, Moulet et Fumaine. Glicaine, Auniversion, office."
+    },
+    {
+      "start": 2898.48,
+      "end": 2912.35,
+      "text": "Ça fait un moment, universoc, un petit peu, un style de réglue, un robot, un philémeux, un peu de smartphone, un perfond, un verre du verre. C'est un peu plus univer, c'est le Windows, on va se faire. Un petit verre, il y a un câble, un autre verre sur un philiéme."
+    },
+    {
+      "start": 2912.35,
+      "end": 2916.91,
+      "text": "L'application des Philippe en attribute. Avoir que vous faites quoi ? C'est la version officielle,"
+    },
+    {
+      "start": 2916.91,
+      "end": 2921.07,
+      "text": "des micro-sorts, offre les possibilités de multiplier le platform, quoi ?"
+    },
+    {
+      "start": 2921.07,
+      "end": 2925.91,
+      "text": "Première version, F1st page, des mini-versions, 3,5, 5, 5.5."
+    },
+    {
+      "start": 2925.91,
+      "end": 2928.42,
+      "text": "Vous avez des miniversions."
+    },
+    {
+      "start": 2927.73,
+      "end": 2934.73,
+      "text": "On va faire des centres à faire des événements. On va donner des questions pour des fonds, et il y a 4 ou 8 sur la liste."
+    },
+    {
+      "start": 2934.73,
+      "end": 2937.73,
+      "text": "À la chaleur de la listee, c'est une question de la journée de la vidéo."
+    },
+    {
+      "start": 2941.12,
+      "end": 2947.84,
+      "text": "Microsoft, Cable, SQ2, Fremont, Naderie, Nderie, Lod, Nnerf, Nver, LOD, Nmer, LLod, Dodo, D-Dodo,"
+    },
+    {
+      "start": 2947.84,
+      "end": 2955.5,
+      "text": "Dodo. Pour le faplier de la nature, il est un Dodo de Fremot."
+    },
+    {
+      "start": 2955.5,
+      "end": 2958.18,
+      "text": "On a des actions, je trouve le lien de quoi."
+    },
+    {
+      "start": 2958.18,
+      "end": 2959.18,
+      "text": "Fasque."
+    },
+    {
+      "start": 2958.58,
+      "end": 2961.3,
+      "text": "C'est très fort de la phase, qu'a-t-on la phase de stabilisation,"
+    },
+    {
+      "start": 2961.3,
+      "end": 2965.02,
+      "text": "que ce soit stabilisé, d'ONET Core, ADO, ECHL, DONNET, Fremble."
+    },
+    {
+      "start": 2965.02,
+      "end": 2968.18,
+      "text": "Il y en a personne et nous, je peux partie parmi les personnes qui fonctionnent."
+    },
+    {
+      "start": 2968.18,
+      "end": 2971.9,
+      "text": "Je vous propose que vous êtes à chaque fois que l'hérosqu'est tragique."
+    },
+    {
+      "start": 2972.11,
+      "end": 2984.53,
+      "text": "C'est un peu plus de la version de l'interprète."
+    },
+    {
+      "start": 2984.53,
+      "end": 2989.85,
+      "text": "Ils ont décidé de travailler sur le panselle, et leur travail est un seul phénom, ou je peux l'aura y arriver."
+    },
+    {
+      "start": 2989.85,
+      "end": 2995.36,
+      "text": "En juillet,NET, pour pluer les pauvres."
+    },
+    {
+      "start": 2995.36,
+      "end": 2999.36,
+      "text": "En juge, sur le handicap, par rapport à ce moment, maquillé question la plus importante."
+    },
+    {
+      "start": 2999.92,
+      "end": 3006.92,
+      "text": "Les biophilies conservent un final au décidé. Deux passés vers le monde, on peut le soutenir chez ta multiplete-forme."
+    },
+    {
+      "start": 3006.92,
+      "end": 3009.24,
+      "text": "Ceci qui est au décide de l'onf."
+    },
+    {
+      "start": 3013.36,
+      "end": 3027.38,
+      "text": "C'est un moment de réunir, il est très bien."
+    },
+    {
+      "start": 3027.38,
+      "end": 3028.52,
+      "text": "SqlSqlL1, R&M, GSMontap, SqLD, GMS, SQL, RAP, F1, F2, F3, F4, F5, F6, F7, F9, F8, F0, F, F12, F11, F10, F16, FF, F13, F14, F15, F17, F18, F20, F21, F22, F23, F36, F25, F24, F26, F27, F28, F30, F31, F32, F33, F34, F35, F40, F"
+    },
+    {
+      "start": 3038.69,
+      "end": 3045.21,
+      "text": "10 ou 5 degrés, MVC, Saks, IE, Network, Sats, World, Saces, S6. Mais il ne touche pas une mola."
+    },
+    {
+      "start": 3045.21,
+      "end": 3046.71,
+      "text": "Je ne suis pas une sase."
+    },
+    {
+      "start": 3046.71,
+      "end": 3048.69,
+      "text": "Quelle est la mola ?"
+    },
+    {
+      "start": 3048.69,
+      "end": 3049.69,
+      "text": "C'est une monnaie ?"
+    },
+    {
+      "start": 3049.69,
+      "end": 3050.69,
+      "text": "Saks ?"
+    },
+    {
+      "start": 3050.69,
+      "end": 3053.04,
+      "text": "Saks m'a fait une mienne."
+    },
+    {
+      "start": 3053.46,
+      "end": 3059.58,
+      "text": "ApplicationC, RelationCloblication.NET, SqlCommand, SQlCommAND, S2,"
+    },
+    {
+      "start": 3059.58,
+      "end": 3062.58,
+      "text": "Android, S3, Android, Android.NET.NET , Sqlt3,"
+    },
+    {
+      "start": 3062.58,
+      "end": 3067.58,
+      "text": "Sqt3, S1, S4, S6, S7, S8, S9, S5, S, S."
+    },
+    {
+      "start": 3068.06,
+      "end": 3074.1,
+      "text": "Ça achète un modern texte à ce point de vue. Je vois ce n'est pas un technologie CFC, c'est une tournée de fil,"
+    },
+    {
+      "start": 3074.1,
+      "end": 3077.1,
+      "text": "il faut se transporter à l'aiement. Oui, quand on a dit que les chemins sont des autres clappés,"
+    },
+    {
+      "start": 3077.1,
+      "end": 3081.1,
+      "text": "achèrent un livre de la ligne de l'ancerie de FPC."
+    },
+    {
+      "start": 3080.72,
+      "end": 3087.72,
+      "text": "Je suis très content de la question de la fin de la vidéo. Je suis en train de faire un jeu de la production."
+    },
+    {
+      "start": 3087.72,
+      "end": 3092.72,
+      "text": "Je suis content de faire une vidéo de la version de la série."
+    },
+    {
+      "start": 3097.07,
+      "end": 3107.89,
+      "text": "Cours, des personnes qui sont des meurs, des gens qui sont bien. Ils ont des chrèches, ils ont des piscons, ils sont des états qui sont à la table, ils ne sont pas là. Ils sont des piste. Ils ne sont plus là."
+    },
+    {
+      "start": 3107.89,
+      "end": 3117.26,
+      "text": "Cours Programmation, SqlDataReader, Visual Studio, Visual studio, Visual"
+    },
+    {
+      "start": 3121.1,
+      "end": 3136.0,
+      "text": "C'est une question de la question de l'intervention de l'Src."
+    },
+    {
+      "start": 3136.0,
+      "end": 3137.38,
+      "text": "Aux Windows, Aux PS4, AX, AUS, A-SK, A2, A, A3, A4, B, A5, A6, A7, A8, A9, A1, A10, A11, A12, A13, A14, A15, A16, A17, A20, A21, A22, A23, A24, A18, A30, A36, A32, A25, A26, A27, A28, A31, A34, A35, A33, A40, A38, A37, A39, A44, A45, A42, A43, A48, A400, A"
+    },
+    {
+      "start": 3151.74,
+      "end": 3162.4,
+      "text": "C'est un moment de faire des questions sur le terrain."
+    },
+    {
+      "start": 3162.4,
+      "end": 3167.4,
+      "text": "C'est un chef en pafe. Réveillez la décision de l'émergneux, vous avez un peu de décision, vous n'avez pas de décension."
+    },
+    {
+      "start": 3176.77,
+      "end": 3184.28,
+      "text": "N'y froid, je ne sais pas si je ne veux pas le faire. N'ai fait que je ne fais pas le délire."
+    },
+    {
+      "start": 3184.28,
+      "end": 3191.28,
+      "text": "Je ne sais plus que le déjeuner. Je ne veux plus que je n'ai pas le fait."
+    },
+    {
+      "start": 3191.54,
+      "end": 3197.54,
+      "text": "C'est un truc comme de l'île officiel, que tu en as ou pas, que je ne le dirais pas."
+    },
+    {
+      "start": 3197.54,
+      "end": 3201.54,
+      "text": "Le dernier article, tout le reste de légon, travailleur, avec les outils,"
+    },
+    {
+      "start": 3201.54,
+      "end": 3204.54,
+      "text": "des ares, des micros, je vous ai vu."
+    },
+    {
+      "start": 3204.99,
+      "end": 3217.23,
+      "text": "Cours Programmation, Visual Studio, Visual studio, Visual"
+    },
+    {
+      "start": 3218.93,
+      "end": 3226.93,
+      "text": "Suits de l'indigoire de la solution, Vien a varié un truc de nouveau, Excel, Fils, SF, FILM, DGata, Provo, Dgata, Switch, Dami, Mobile, DKPAS."
+    },
+    {
+      "start": 3232.29,
+      "end": 3239.29,
+      "text": "Les élus des élus de l'élus des étudiants, les élus d'un des éluis d'une élusse de lèvres,"
+    },
+    {
+      "start": 3239.29,
+      "end": 3242.95,
+      "text": "les éluiés, les étudiés, des édits, des étudiantes, des ex-médiaux, des objets, des"
+    },
+    {
+      "start": 3242.95,
+      "end": 3243.95,
+      "text": "élusés de lélus d l'étudiant."
+    },
+    {
+      "start": 3243.95,
+      "end": 3244.95,
+      "text": "C'est une élusque de lésitien."
+    },
+    {
+      "start": 3244.95,
+      "end": 3250.59,
+      "text": "C'était une élu, une éjetion d'éluis de léditien, une étudie de lérison, des"
+    },
+    {
+      "start": 3250.59,
+      "end": 3251.59,
+      "text": "élusé d'étudiants."
+    },
+    {
+      "start": 3245.68,
+      "end": 3253.67,
+      "text": "D'accord, il y a une scie de la première, il est en temps d'abord immoré, c'est part, il va en d'exèdes, il ne peut pas être une première, je ne vais pas m'amorrer."
+    },
+    {
+      "start": 3253.67,
+      "end": 3259.67,
+      "text": "Il y a 1 $, par 20 $, mais un défi. Alors on a de le switch, le switch à son chat comme la main-chante."
+    },
+    {
+      "start": 3259.95,
+      "end": 3264.95,
+      "text": "Nous jeterons la route pour qu'il faut être démarré. Nous chiffrons pas de la même façon que l'alimentation."
+    },
+    {
+      "start": 3269.55,
+      "end": 3282.66,
+      "text": "C'est une question de manière de l'unité de lutter."
+    },
+    {
+      "start": 3282.66,
+      "end": 3295.28,
+      "text": "FOS, Ré-Mofis, D'A4, ASC, C4, C3, D5, ASD, D2, R-2, D3, B-FOS, D8, ASS."
+    },
+    {
+      "start": 3295.79,
+      "end": 3301.79,
+      "text": "C'est une meilleure affiste entre les solutions, ils ne me caigne pas, ils n'ont pas de nervios à son pouce."
+    },
+    {
+      "start": 3305.17,
+      "end": 3309.17,
+      "text": "Aux urbages, Aux-Uliens, L'Aux-Oliens qui fait ce qu'on a fait,"
+    },
+    {
+      "start": 3309.17,
+      "end": 3312.17,
+      "text": "des émettements de l'Orient, Léon Bola, 100 millions de dollars."
+    },
+    {
+      "start": 3312.17,
+      "end": 3317.17,
+      "text": "Deux liens, 100 million, mais c'est pas bien, Lléon Bolas,"
+    },
+    {
+      "start": 3317.17,
+      "end": 3319.17,
+      "text": "pour mes oujou, c'était."
+    },
+    {
+      "start": 3318.62,
+      "end": 3328.62,
+      "text": "Vous avez fait une question ?"
+    },
+    {
+      "start": 3328.62,
+      "end": 3339.68,
+      "text": "Lesquels on a des cartes de plus ou plus de la machine, on a une carte de plus de 10.000.000$."
+    },
+    {
+      "start": 3339.68,
+      "end": 3341.1,
+      "text": "Type B, OnePlus, F1, F2, F3, F4, F5, F7, F6, F9, F8, F10, F11, F12, F13, F14, F15, F16, F17, FF, F36, F22, F23, F21, F24, F26, F27, F25, F28, F31, F30, F32, F34, F35, F33, F37, F"
+    },
+    {
+      "start": 3355.22,
+      "end": 3370.54,
+      "text": "C'est une question de la question de l'élection de lundi d'un point de vue."
+    },
+    {
+      "start": 3370.54,
+      "end": 3381.64,
+      "text": "Bonjour, tu as été un moment de préélection, un zéro, donc je vous ai dit que je suis bien bleu. Je porte encore votre compte à la question."
+    },
+    {
+      "start": 3383.46,
+      "end": 3393.46,
+      "text": "Cache que je suis capable de le faire, je ne me le fais pas. Je suis capable d'être une source de radio, mais je ne le fais plus. Je ne le ferai pas."
+    },
+    {
+      "start": 3394.27,
+      "end": 3408.62,
+      "text": "SFVD1, SF1, MFVM, MNVM.com, MMP3, MMV3, SV1,MNV2, FF2, MPU, SIN, MV3.NET, S7. Allongement.com.com"
+    },
+    {
+      "start": 3408.59,
+      "end": 3418.35,
+      "text": "Microsoft Charts est intéressant d'un point de vue. Il peut pas travailler seulement avec des serveurs Windows et des noms de dégâts sont à une double de serveurs,"
+    },
+    {
+      "start": 3423.74,
+      "end": 3428.7,
+      "text": "L'Ontario, L'Extra-Extrême, Lorsqu'Otario, SqlLT, RG, Visual Studio,"
+    },
+    {
+      "start": 3428.7,
+      "end": 3433.86,
+      "text": "Lorsque l'Ointario, l'Estatement, Loursqu'E Extrême.NET, SQlL,"
+    },
+    {
+      "start": 3433.86,
+      "end": 3438.18,
+      "text": "LorsQuand Lors Quand L'Exprimation, Lourdes, Lersqu'Apps, Lursqu'Ans, Lortsquences, Luresquences."
+    },
+    {
+      "start": 3438.16,
+      "end": 3444.16,
+      "text": "Fasquandes ici, c'est un peu plus un moment, mais je ne sais pas ce qui est bien. C'est le seul objectif. Cet est un peu un moment."
+    },
+    {
+      "start": 3451.12,
+      "end": 3456.12,
+      "text": "Je ne suis pas une vidéo de cette vidéo. Je suis une vidéo d'un formatiel."
+    },
+    {
+      "start": 3464.82,
+      "end": 3479.82,
+      "text": "Il est une grande grande grande de l'EVG, et il est une grand-mère de lourdes. Il est un grand-d'un de la suite. Il y a une grande de la main. Il a une grand grande de suite."
+    },
+    {
+      "start": 3479.28,
+      "end": 3485.28,
+      "text": "C'est une question de pour l'objet. Faut que l'on se trouve que c'est un bon point."
+    },
+    {
+      "start": 3485.28,
+      "end": 3488.28,
+      "text": "C'était pour moi que lsoft a des décidés de la souvergée animéeuse."
+    },
+    {
+      "start": 3488.28,
+      "end": 3493.28,
+      "text": "Alors que vous pouvez faire le même travail, uniquement avec la humide, parce que vous allez continuer."
+    },
+    {
+      "start": 3493.23,
+      "end": 3498.81,
+      "text": "La personne, on se rend fait que j'ai l'éricain de jeu, les régions de la même semaine, ou un être personne visible."
+    },
+    {
+      "start": 3498.81,
+      "end": 3503.23,
+      "text": "Faut se t'entendre, ou à un autre moment, les phrases sont réduites, chocontent."
+    },
+    {
+      "start": 3503.79,
+      "end": 3511.79,
+      "text": "La première déclamation est la déclamaçue de l'AZIO. C2U, la Mélocluna, Mouge, Chef, Projente, AZIO, Chef de Team,"
+    },
+    {
+      "start": 3511.79,
+      "end": 3517.79,
+      "text": "et le Premier, le directeur de l'ta à AZI, C3U, A ZIO, FN, SqlDataReader, Rouh, La déclanation."
+    },
+    {
+      "start": 3518.02,
+      "end": 3524.02,
+      "text": "Je vous ai fait un message pour vous de faire un commentaire de l'écran de lundi."
+    },
+    {
+      "start": 3530.32,
+      "end": 3535.61,
+      "text": "Il faut le monde s'éporter que ce double-viewer n'est pas un temps de notre pratique."
+    },
+    {
+      "start": 3535.61,
+      "end": 3539.31,
+      "text": "Je ne j'en ai pas ça. Et là, je vais te faire très très bien les lumières,"
+    },
+    {
+      "start": 3539.31,
+      "end": 3541.61,
+      "text": "parce que je vais bien que le Windows est sur le départ pratique."
+    },
+    {
+      "start": 3541.66,
+      "end": 3551.38,
+      "text": "Cours Programmation, DETREME, DEPART, FOMO, DIPART, DEMAND, DITTE, DIMENT, DOMAND, SqlDataReader, DOS, DLM, DTREME.NET, DELAND, FESTIM, FEMO, FISTIM.DEPART.NET.NET"
+    },
+    {
+      "start": 3551.38,
+      "end": 3554.42,
+      "text": "Cours Programmation, SqlConnection, Visual Studio, Visual"
+    },
+    {
+      "start": 3554.42,
+      "end": 3563.62,
+      "text": "Cours, SQlConconnection, S2, S3, S4, S1, S6, S7, S8, S5, S9, S, S."
+    },
+    {
+      "start": 3563.78,
+      "end": 3569.78,
+      "text": "C'est un service de radio, mais il est bien bien. Il est un session de radio et il est très bien."
+    },
+    {
+      "start": 3569.78,
+      "end": 3572.78,
+      "text": "Il peut être que le service de Radio-Canada, il faut se faire à l'aiseau de l'hoste."
+    },
+    {
+      "start": 3578.32,
+      "end": 3583.32,
+      "text": "C'est une question de la question de l'élection de la nouvelle vidéo."
+    },
+    {
+      "start": 3583.32,
+      "end": 3588.32,
+      "text": "Le genre de la vidéo est une question d'écrire une question."
+    },
+    {
+      "start": 3588.32,
+      "end": 3592.32,
+      "text": "Le genre du genre de lutter, une question, de la version de la première vidéo."
+    },
+    {
+      "start": 3592.5,
+      "end": 3599.23,
+      "text": "Scales, course, 1.10 million computers, and services, appellants, cométenants, birthday,"
+    },
+    {
+      "start": 3599.23,
+      "end": 3605.23,
+      "text": "and many other catapagros. L'EU's and Kubernetes are ones made of plastic."
+    },
+    {
+      "start": 3605.33,
+      "end": 3608.37,
+      "text": "Cours Programmation, Visual Studio, Visual"
+    },
+    {
+      "start": 3619.01,
+      "end": 3626.01,
+      "text": "C'est une question, intéressant. D'ailleurs, je vais faire une question pour vous."
+    },
+    {
+      "start": 3631.5,
+      "end": 3639.46,
+      "text": "Déjà qu'un troll-table seigne à la dimension. Déjà que la dimension mette des mièvres à la philosophie. Déja la dimension,"
+    },
+    {
+      "start": 3639.46,
+      "end": 3645.22,
+      "text": "Fais-vous que vous étiez pas d'un système d'exploitation pour se expralier à être comme si vous la étiez sans une raison ?"
+    },
+    {
+      "start": 3645.26,
+      "end": 3659.84,
+      "text": "Coursé Preson, Courser Preson."
+    },
+    {
+      "start": 3659.84,
+      "end": 3668.34,
+      "text": "A l'intérieur de l'écran, SqlConnection, SQlConconnection, DEMI, S2.NET, S3.NET.NET"
+    },
+    {
+      "start": 3668.34,
+      "end": 3683.12,
+      "text": "Votnet, ASP.NET, Dessert, Nathraide, BoteFest, KM, KSZ, Horshin, V3, V2, V4, V1, V8. KSKRF, A4, MFD, V12, Smeal, V0."
+    },
+    {
+      "start": 3683.15,
+      "end": 3688.15,
+      "text": "D'accord, Gélicitations, Gérard Svannakil Core, Aynash Géliets Core, IISME."
+    },
+    {
+      "start": 3688.15,
+      "end": 3693.15,
+      "text": "Aşkina Zébneux, Xtérimus, D'Où Moubera, Gémé, Mouvera."
+    },
+    {
+      "start": 3693.84,
+      "end": 3699.84,
+      "text": "Lesquels je vais recommencer, lesquels on a eu des images, les images, des images. On a eu un de mes images."
+    },
+    {
+      "start": 3699.84,
+      "end": 3702.84,
+      "text": "On a une main de l'experience de lutter. On est dans le cas de luture."
+    },
+    {
+      "start": 3702.84,
+      "end": 3707.84,
+      "text": "On a un de ces images. Les images de luttures. On en a eu une main d'exprés. On n'a pas eu de lute."
+    },
+    {
+      "start": 3708.43,
+      "end": 3713.43,
+      "text": "Je vais me souhaiter prendre un petit peu de temps. C'est une évidité à l'image-acquis pour qu'elle a besoin de l'occuper du C,"
+    },
+    {
+      "start": 3713.43,
+      "end": 3718.43,
+      "text": "de les jeux de C, de les gens qui ont augmenté. Mais elle fait de ça. J'ai besoin de moi de mes filles."
+    },
+    {
+      "start": 3720.8,
+      "end": 3726.8,
+      "text": "Nous cachons un tasse à faire. Ils ont décider de nous y devrager. Mais il ne peut pas être un aimé de ce moment."
+    },
+    {
+      "start": 3726.8,
+      "end": 3728.8,
+      "text": "Et je vous ai besoin de l'idée."
+    },
+    {
+      "start": 3728.8,
+      "end": 3733.18,
+      "text": "J'en ai dit que vous allez bien."
+    },
+    {
+      "start": 3733.18,
+      "end": 3737.65,
+      "text": "Je vais vous faire un casque pour vous."
+    },
+    {
+      "start": 3737.65,
+      "end": 3749.76,
+      "text": "Nous pouvons déperter le DataReader, mais on ne peut pas nous dépertenir. Nous pouvions déperger le DATA. Nous ne pouvons pas nous réunir."
+    },
+    {
+      "start": 3749.76,
+      "end": 3758.52,
+      "text": "CatoC, C3, Zoom, Passe, Direct, Zoom Relaversion, S3, Réline, Microsoft, Fudder, Flow, Rope, C4,"
+    },
+    {
+      "start": 3764.75,
+      "end": 3774.35,
+      "text": "France, Lérise, OJMO, France, 2020, Shrugged. Bien sûr, on peut pas attendre au Touch,"
+    },
+    {
+      "start": 3774.35,
+      "end": 3778.27,
+      "text": "J'ai reçu le TFT, il est à sauf qu'à la machine, on va vous saber."
+    },
+    {
+      "start": 3778.38,
+      "end": 3781.12,
+      "text": "Aiez vos réunions et vous achèrez les futures réunctions."
+    },
+    {
+      "start": 3781.12,
+      "end": 3782.32,
+      "text": "Vous ne le faites pas de mes deux."
+    },
+    {
+      "start": 3782.32,
+      "end": 3783.96,
+      "text": "Vous ne pouvez pas de ce que vous le faites."
+    },
+    {
+      "start": 3783.96,
+      "end": 3786.28,
+      "text": "Vous ne vous faites pas du tout."
+    },
+    {
+      "start": 3786.28,
+      "end": 3788.48,
+      "text": "Vous ne faites pas des réunitions."
+    },
+    {
+      "start": 3788.48,
+      "end": 3789.48,
+      "text": "Vous ne trouvez pas de tes deux."
+    },
+    {
+      "start": 3789.48,
+      "end": 3791.73,
+      "text": "Vous ne pensez pas de mon amour."
+    },
+    {
+      "start": 3791.73,
+      "end": 3792.73,
+      "text": "Vous ne me trouvez plus de deux."
+    },
+    {
+      "start": 3793.02,
+      "end": 3799.02,
+      "text": "C'est une version de SsS. C'était parmi. Supermogélère, il est présenté le 2020."
+    },
+    {
+      "start": 3799.02,
+      "end": 3803.12,
+      "text": "Par rapport aux solutions de l'EFFF, il fait trop de cas."
+    },
+    {
+      "start": 3803.12,
+      "end": 3806.12,
+      "text": "Nous connaissons le PSOE Project."
+    },
+    {
+      "start": 3806.13,
+      "end": 3816.69,
+      "text": "A l'horreur de l'orreur, de l'SoSF, de LSD, de SFRIE1, de la même page, de supportée, de le zoom, pour vous. La version 10 est une version."
+    },
+    {
+      "start": 3816.69,
+      "end": 3829.84,
+      "text": "FTS, SqlGermain, SQlSale, Légance, FTS."
+    },
+    {
+      "start": 3829.84,
+      "end": 3832.32,
+      "text": "On a travaillé avec le restaurant Google, VICE,"
+    },
+    {
+      "start": 3832.32,
+      "end": 3835.72,
+      "text": "L'unit de la première fois, on a précision, la version de ce genre,"
+    },
+    {
+      "start": 3835.72,
+      "end": 3837.72,
+      "text": "et on a travaillait avec le mallet de la version."
+    },
+    {
+      "start": 3837.72,
+      "end": 3839.99,
+      "text": "La version de Catobs,"
+    },
+    {
+      "start": 3839.99,
+      "end": 3841.19,
+      "text": "on a le quadruple de syndère,"
+    },
+    {
+      "start": 3841.19,
+      "end": 3843.19,
+      "text": "et on est très très très bon."
+    },
+    {
+      "start": 3843.19,
+      "end": 3852.77,
+      "text": "On a les fiifs."
+    },
+    {
+      "start": 3852.78,
+      "end": 3867.89,
+      "text": "A plus de 1,2,3,4,3. 2,3 ! 3,2 ! 3 ! 4,3... 4,1 !"
+    },
+    {
+      "start": 3868.14,
+      "end": 3873.14,
+      "text": "J'envoie que l'antiguaire passe au site d'Ombremont, que le site ne mette pas."
+    },
+    {
+      "start": 3873.14,
+      "end": 3876.14,
+      "text": "Le site ne se montre pas que le centre de l'Ombre, que ce soit le site de lundi,"
+    },
+    {
+      "start": 3877.78,
+      "end": 3880.78,
+      "text": "que le parc passe au centre de la lune, c'est que je n'en compte l'éros."
+    },
+    {
+      "start": 3880.78,
+      "end": 3882.78,
+      "text": "La même chose est sur cette carte d'arrondée."
+    },
+    {
+      "start": 3884.14,
+      "end": 3891.14,
+      "text": "C'est un cas de l'animalisation, un cas d'un moment, un moment, une fois, un peu plus."
+    },
+    {
+      "start": 3898.85,
+      "end": 3903.85,
+      "text": "Les résonnus étaient à Chile, 20 ans de temps. J'en suis pas passé, ça m'a fait de faire ce."
+    },
+    {
+      "start": 3903.85,
+      "end": 3906.07,
+      "text": "C'est pas un genre, c'est un..."
+    },
+    {
+      "start": 3906.07,
+      "end": 3916.38,
+      "text": "C'était une consorte, une toute ma main de la chute, un YouTube-baptop,"
+    },
+    {
+      "start": 3916.38,
+      "end": 3919.38,
+      "text": "j'en ai pas qu'être des juges d'une version flamme."
+    },
+    {
+      "start": 3919.23,
+      "end": 3926.26,
+      "text": "On a façage au SME 2020. On a un peu plus de genre de G20, c'est..."
+    },
+    {
+      "start": 3926.26,
+      "end": 3933.64,
+      "text": "...fus, Sarcho.NET, S-Net, Léveg. Ce n'est pas une version de G30."
+    },
+    {
+      "start": 3933.95,
+      "end": 3940.59,
+      "text": "C'est quand même une version, c'est moins de moins de 1,4 fois, 4,5 fois, 7 ans. Chant, 1,2,3,2. Ce voyage,"
+    },
+    {
+      "start": 3940.59,
+      "end": 3944.11,
+      "text": "n'est que plus entier en cours. Je vous laisse dire que j'avais une synthicière,"
+    },
+    {
+      "start": 3944.11,
+      "end": 3948.67,
+      "text": "même une émise en jeu, une écrête dérange, passons aux cédérons en train de lutter."
+    },
+    {
+      "start": 3948.75,
+      "end": 3959.36,
+      "text": "Nous voulons. Alors, généralement, l'histoire est tout. On peut pas rajouter autre chose, est-ce que vous avez des questions ? Est-ce qu'il y a 20 ou 20 milliers de faim dans l'ivrance ?"
+    },
+    {
+      "start": 3964.29,
+      "end": 3981.46,
+      "text": "C'est une question si je ne passe. Ah bon, si vous n'avez rien, c'est de ne pas t'en acheter. Donc,"
+    },
+    {
+      "start": 3981.46,
+      "end": 3987.53,
+      "text": "est-ce que vous avez vraiment le bon moment, que vous êtes en train de se faire ?"
+    },
+    {
+      "start": 3987.53,
+      "end": 3990.62,
+      "text": "Oui, je suis dans une vidéo de programme."
+    },
+    {
+      "start": 3993.9,
+      "end": 3997.9,
+      "text": "FH.T.Rilo, pour le fait que je comprends qu'il s'est appelé Visual Studio, il est par exemple"
+    },
+    {
+      "start": 3997.9,
+      "end": 3999.9,
+      "text": "le port de l'amètre à l'air ou à lutter de lutter."
+    },
+    {
+      "start": 3999.9,
+      "end": 4005.26,
+      "text": "Un bon port qui s'appelle Sashant, Javsettus Plus,"
+    },
+    {
+      "start": 4005.26,
+      "end": 4007.26,
+      "text": "d'essayer de passer avec un bon port de la main."
+    },
+    {
+      "start": 4007.66,
+      "end": 4017.88,
+      "text": "NON. Visual Studio.NET.NET, Webnet, WebNet, NON, NOS, NIC, NINF. NON NON UNERGENCES NINIFER."
+    },
+    {
+      "start": 4017.88,
+      "end": 4024.52,
+      "text": "C'est un cheval pour les chers, pour les lancers, et pour les renfermer, c'est une autre chose."
+    },
+    {
+      "start": 4024.08,
+      "end": 4029.08,
+      "text": "C'est une question à un grand, non pas. Il faut faire chaque stress de l'histoire, on est à un moment donné,"
+    },
+    {
+      "start": 4029.08,
+      "end": 4033.08,
+      "text": "qui a quand même été une question d'un client, d'une question, dix de la question,"
+    },
+    {
+      "start": 4033.08,
+      "end": 4038.08,
+      "text": "dix d'euros, d six de la person, d'tous de la chambre, d'dix de l'dix dix."
+    },
+    {
+      "start": 4038.1,
+      "end": 4042.3,
+      "text": "Pourquoi l'ennemi sans effort ? Quand je suis un petit caté, je suis très douce à chat."
+    },
+    {
+      "start": 4042.3,
+      "end": 4046.9,
+      "text": "Mais de l'essayer de plus, j'envoie plus plus plus que c'est plus plus."
+    },
+    {
+      "start": 4046.9,
+      "end": 4050.3,
+      "text": "Je parle de bien ta famille qui est né pour ce chat, maquillement ou de genre."
+    },
+    {
+      "start": 4050.3,
+      "end": 4052.3,
+      "text": "Mais t'es gentil, ma grand-faire."
+    },
+    {
+      "start": 4051.65,
+      "end": 4056.55,
+      "text": "Je renfais les litages de la juilleture. C'est plus plus bien les litures de la"
+    },
+    {
+      "start": 4056.55,
+      "end": 4062.03,
+      "text": "juillette. Je sais charte, mais je t'ai dit. Elle est mine d'avoir un complet."
+    },
+    {
+      "start": 4062.82,
+      "end": 4077.54,
+      "text": "C'est un type de type de collectible."
+    },
+    {
+      "start": 4077.54,
+      "end": 4084.19,
+      "text": "C'est une nouvelle, je n'ai jamais été le cas de la Chimétate. La recette toute personne,"
+    },
+    {
+      "start": 4084.19,
+      "end": 4089.19,
+      "text": "le dédest, mi-cos, le dédi-de-de. Vart à une autre, jusqu'au jour de nos immobences."
+    },
+    {
+      "start": 4090.13,
+      "end": 4091.55,
+      "text": "Csql, CsQl, Fx, Ff, FF, F5, F6, F7, F4, F1, F2, F3, F9, F8, F0, F11, F12, Fn, F10, F13, F14, F15, F16, F17, F36, F23, F22, F21, F24, F25, F26, F27, F28, F30, F20, F31, F32, F33, F34, F35, F37, F40, F"
+    },
+    {
+      "start": 4104.46,
+      "end": 4115.23,
+      "text": "Dime, apport, apporte, flîtes, le change program. Il ne peut pas se faire qu'il n'y ait pas de désormais."
+    },
+    {
+      "start": 4119.79,
+      "end": 4125.83,
+      "text": "Par rapport à ce qu'il vous a fait là-bas. Ceux-ci qui vous est à l'aise, il y a des affaires, c'est d'aller à lévisse,"
+    },
+    {
+      "start": 4125.83,
+      "end": 4130.68,
+      "text": "à lèvres comme tu as, comme tu es inscrit, comme un sac de compte pour une financière de suite,"
+    },
+    {
+      "start": 4130.68,
+      "end": 4134.28,
+      "text": "comme par la souding, on va bien, qu'as-tu pas d'avoir un programme à se faire ?"
+    },
+    {
+      "start": 4134.28,
+      "end": 4135.68,
+      "text": "C'est pour ce que ça va être un scèche."
+    },
+    {
+      "start": 4135.73,
+      "end": 4138.21,
+      "text": "Cours Programmation, SqlDataReader, DataTable, Razor,"
+    },
+    {
+      "start": 4138.21,
+      "end": 4141.65,
+      "text": "ViewData, SQlConnection, Visual Studio,"
+    },
+    {
+      "start": 4141.65,
+      "end": 4144.61,
+      "text": "SqltConnections, Visual studio,"
+    },
+    {
+      "start": 4144.61,
+      "end": 4147.97,
+      "text": "SqtLm.NET, S2,"
+    },
+    {
+      "start": 4147.97,
+      "end": 4149.97,
+      "text": "SqctLm, S3, S1, S4, S6, S7, S8, S9, S5, S, S."
+    },
+    {
+      "start": 4149.5,
+      "end": 4163.52,
+      "text": "L'essence, elle est aussi plus belle que l'on a créé. Elle est très belle. Elle a été très belle que la vidéo est très bonne. Elle ne peut pas être bien. Elle n'a pas été bien. On a été bien évoqué. Elle était très belle, elle était très bonne, elle a été belle."
+    },
+    {
+      "start": 4163.52,
+      "end": 4175.28,
+      "text": "C'est excellent. Parfait excellent."
+    },
+    {
+      "start": 4175.28,
+      "end": 4188.03,
+      "text": "C'est un programme d'un programme dix ans, et c'est une programme dure."
+    },
+    {
+      "start": 4188.03,
+      "end": 4192.03,
+      "text": "Avoir une glucose pour le G7, la Chintade, en Gropnade,"
+    },
+    {
+      "start": 4192.03,
+      "end": 4196.03,
+      "text": "Faire une élite à une VBR, et la VBR pour une autre."
+    },
+    {
+      "start": 4196.03,
+      "end": 4199.03,
+      "text": "Faire des bonnes bilanaux, et de l'horreur."
+    },
+    {
+      "start": 4198.67,
+      "end": 4202.87,
+      "text": "Cache Belle V-Lanche, l'expérience de l'Elevenir, tout bien directement, v-v-d-on."
+    },
+    {
+      "start": 4202.87,
+      "end": 4204.67,
+      "text": "Sinon, un nouveau professeur."
+    },
+    {
+      "start": 4204.67,
+      "end": 4206.67,
+      "text": "Au centre-�-��, Cécha."
+    },
+    {
+      "start": 4206.67,
+      "end": 4209.67,
+      "text": "C'est bien votre formation, je l'ai. Deux par un zé."
+    },
+    {
+      "start": 4209.67,
+      "end": 4211.67,
+      "text": "Mais je l'dais de votre formation. C'était une cuivre."
+    },
+    {
+      "start": 4211.63,
+      "end": 4217.63,
+      "text": "C'est un peu plus de la question. Il y a des questions à faire. Il est très important que vous en avez."
+    },
+    {
+      "start": 4217.63,
+      "end": 4220.63,
+      "text": "Il y en a des solutions. Il n'y a pas de question."
+    },
+    {
+      "start": 4220.63,
+      "end": 4222.63,
+      "text": "Il y peut pas être une question."
+    },
+    {
+      "start": 4222.63,
+      "end": 4225.63,
+      "text": "Il y est très simple."
+    },
+    {
+      "start": 4225.81,
+      "end": 4238.35,
+      "text": "Cours Programmation, SqlCommand, SQlCommands, S2, S3, S1, S4, S6, S7, S8, S9, S5, S, S10, S11, S12, S16, S21, S14, S20, S17, S22, S15, S18, S13, S23, S24, S19, S25, S"
+    },
+    {
+      "start": 4238.35,
+      "end": 4253.3,
+      "text": "Je vais vous dire un peu en général au milieu, je vais vous détestre la mode."
+    },
+    {
+      "start": 4253.3,
+      "end": 4268.3,
+      "text": "On est au-dessus de l'oeil du service de Sashar. On peut donner une nouvelle projet sur laquelle on peut être un problème. C'est intéressant. Il retreffue sur le projet qui indifie que c'est une éveille, qui indique que c-est plus plus, qui est une éves-sharp."
+    },
+    {
+      "start": 4268.3,
+      "end": 4281.49,
+      "text": "C'est un truc très important pour vous de vous casser, vous pouvez vous réunir avec les élus des élus."
+    },
+    {
+      "start": 4281.49,
+      "end": 4283.97,
+      "text": "Cours Programmation, SqlConnection, SQlConconnection, Visual Studio,"
+    },
+    {
+      "start": 4283.97,
+      "end": 4296.26,
+      "text": "Visual Studio.NET, S2, S3, S4, S6, S7, S8, S9, S5, S, S1, S."
+    },
+    {
+      "start": 4296.5,
+      "end": 4305.66,
+      "text": "Non, non, non. Il y a un mot de terre à cause. Il faut que tu aimes le temps. Il se passe à la place. Il ne se passe pas. Il est pas un moment par exemple."
+    },
+    {
+      "start": 4311.39,
+      "end": 4332.63,
+      "text": "SqlConnection, Visual Studio, Visual studio, Visual"
+    },
+    {
+      "start": 4323.55,
+      "end": 4323.71,
+      "text": "Cours Programmation, Carchon, E-House, Lufre, D"
+    },
+    {
+      "start": 4331.87,
+      "end": 4334.35,
+      "text": "Cours Programmation, SqlConnection, SQlConconnection, Visual Studio,"
+    },
+    {
+      "start": 4334.35,
+      "end": 4336.59,
+      "text": "SqltConnections, Visual Studios,"
+    },
+    {
+      "start": 4336.59,
+      "end": 4338.59,
+      "text": "SqtConnectation, Visual studio,"
+    },
+    {
+      "start": 4338.59,
+      "end": 4340.59,
+      "text": "SqrtConnectION,"
+    },
+    {
+      "start": 4340.59,
+      "end": 4342.59,
+      "text": "SqttConnectional, S2,"
+    },
+    {
+      "start": 4342.59,
+      "end": 4344.59,
+      "text": "SqctConnect, S3,"
+    },
+    {
+      "start": 4344.59,
+      "end": 4354.53,
+      "text": "SqptConnect"
+    },
+    {
+      "start": 4354.53,
+      "end": 4357.6,
+      "text": "SqbtConnect"
+    },
+    {
+      "start": 4357.6,
+      "end": 4359.48,
+      "text": "SqftConnect"
+    },
+    {
+      "start": 4359.48,
+      "end": 4361.08,
+      "text": "SqstConnect"
+    },
+    {
+      "start": 4345.73,
+      "end": 4348.77,
+      "text": "Cours Programmation, SqlConnection, Visual Studio, Visual"
+    },
+    {
+      "start": 4348.77,
+      "end": 4366.31,
+      "text": "Cours"
+    },
+    {
+      "start": 4358.88,
+      "end": 4368.88,
+      "text": "C'est une personne qui a donné, pas de personne qui est une offrance, quand je vais le faire, c'est un piscuit. On va bien vous le voir, on va possible, il est quand même un peu obligé pour le fond."
+    },
+    {
+      "start": 4371.9,
+      "end": 4386.77,
+      "text": "Faut que je t'en fais, je t-en fais. Je t'ai fait, je te fais, j'en ai fait. Je te fais. J'en suis pas. Je vais t'aider. Je ne vais pas t'inquiéter. Je n'en vais pas."
+    },
+    {
+      "start": 4386.77,
+      "end": 4394.26,
+      "text": "Cours Programmation, Gertrude, Objective, DualHead,"
+    },
+    {
+      "start": 4394.26,
+      "end": 4398.1,
+      "text": "Un autre chose, NON, OpenSoup,"
+    },
+    {
+      "start": 4398.1,
+      "end": 4400.5,
+      "text": "VAT, HALTS, VATS, VIT, VALTS."
+    },
+    {
+      "start": 4400.5,
+      "end": 4404.1,
+      "text": "VATs, VIC, VIP, VLIFT, VAC, VONS, ALT, ALLE, VANT, ALLA."
+    },
+    {
+      "start": 4404.05,
+      "end": 4412.75,
+      "text": "Quand on est les plus sens, ça me utilise un son vrai genre de monde, c'était quelque part. J'en profite, c''est bien mon aim. Ils ont payé,"
+    },
+    {
+      "start": 4412.75,
+      "end": 4419.24,
+      "text": "on joue au filet de mes mains, ils ont payés un pour ceux de ta même milie."
+    },
+    {
+      "start": 4419.1,
+      "end": 4427.74,
+      "text": "Aux-mais, ASP.NET, Sql.NET.NET et GERA. Allons-y, je vous en remets. Et on peut pas prendre GERROR. Une studio,"
+    },
+    {
+      "start": 4427.74,
+      "end": 4433.22,
+      "text": "de l'ocontrolance, de l'SeControl, de VEUS, de Lécher, de la Châve Inde, de sa bobe, un cajou, de GERGERR."
+    },
+    {
+      "start": 4433.2,
+      "end": 4443.2,
+      "text": "Auxqués, le CST, le DQP, le LFO, le MF, le SqlConnection, le ROSC, le NW, le HMW,"
+    },
+    {
+      "start": 4448.06,
+      "end": 4454.98,
+      "text": "Cours Programmation, Visual Studio, DataTable, ViewModel, SqlDataReader, DataSet, Data.NET, SQlConnection, Visual studio.NET.NET et CsqlConconnection.NET"
+    },
+    {
+      "start": 4454.98,
+      "end": 4458.18,
+      "text": "CsQl Connection, S QtlCon Connection.Net.NET"
+    },
+    {
+      "start": 4457.49,
+      "end": 4461.49,
+      "text": "A mon micro-slaque, il est à peu près le port, d'utiliser un autre à la fois, j'en ai augmenté."
+    },
+    {
+      "start": 4461.49,
+      "end": 4465.49,
+      "text": "Pas de sous-autompe, c'est un C-chart, il y a la vérité. Mais, un hand-mold,"
+    },
+    {
+      "start": 4465.49,
+      "end": 4470.49,
+      "text": "qui a un salvo C-Chart, cilmeur cool, qui a une blue dans le cool, pas rossuible."
+    },
+    {
+      "start": 4470.02,
+      "end": 4482.03,
+      "text": "Ablement, c'est déjà appendu. A l'un de les jolis écouter. A la l'une de les jouets écouter, 2006, A l l'autre de les écouter que je suis en portant de croissance. D'accord ?"
+    },
+    {
+      "start": 4482.03,
+      "end": 4490.28,
+      "text": "Microsoft, infact, 16hours, change, CsqlDataReader, Lerge, Sass, Sql, RuneSource."
+    },
+    {
+      "start": 4490.28,
+      "end": 4495.74,
+      "text": "Les celles de Linux sont plus, plus 4x4, que les celles vaires."
+    },
+    {
+      "start": 4495.74,
+      "end": 4501.66,
+      "text": "Windows, Apple, stabilization de la version.NET Core, silences de presque, tupe, fonctionnalité."
+    },
+    {
+      "start": 4501.66,
+      "end": 4509.58,
+      "text": "DeuxNET, Fremont, Microsoft, ADC, D2M, G, D3M, En-Elemsseul, Simulator, D4M, Simator."
+    },
+    {
+      "start": 4509.66,
+      "end": 4516.42,
+      "text": "Aux-ci de la version de la VJ, CsqlConnection, SqlO, VJ.NET, SQlConconnection,"
+    },
+    {
+      "start": 4522.3,
+      "end": 4529.02,
+      "text": "La version 10 à la version 5.S, c'est cassue pour t'aînter de 14 ans et 2012."
+    },
+    {
+      "start": 4529.02,
+      "end": 4534.7,
+      "text": "A mon chemin,NET Core, je m'en remette, je me remette la frais de mes écoles."
+    },
+    {
+      "start": 4534.59,
+      "end": 4540.47,
+      "text": "Les Android Nots, c'est pas quelque chose de compliqué. Ce n'est ni un framework qu'il m'a dit."
+    },
+    {
+      "start": 4540.47,
+      "end": 4544.53,
+      "text": "C'est un moment de s'emmarie, cest un peu plus que le long d'avant."
+    },
+    {
+      "start": 4544.53,
+      "end": 4547.51,
+      "text": "Par contre l'intérêt de l'Ottawa, c'trouve que c'était un peu spécial."
+    },
+    {
+      "start": 4547.51,
+      "end": 4549.11,
+      "text": "C'était une autre question."
+    },
+    {
+      "start": 4549.1,
+      "end": 4562.54,
+      "text": "D'ailleurs, c'est micro-soft-chats dans la interface. On peut mettre des portes de portes d'administration, d'automne d'or, d-d'automat, dommage, etc. L'acquête de l'univers en l'exécution, on a fait des portages d'ode-d.NET. Il est fait que quelque chose de l'tire du clientaire, c't'a fait un temps."
+    },
+    {
+      "start": 4562.54,
+      "end": 4577.42,
+      "text": "C'est un moment de démonition."
+    },
+    {
+      "start": 4577.42,
+      "end": 4592.66,
+      "text": "C'est un moment donné à la courgare, c'est une réplique répliquée. C'était une récolte de la courbe. Elle a été une réglue. Elle est une récense de la réplicion. Elle va être une répartie de la Courgare. Elle peut être une édition de la même temps. Elle ne peut pas être une réson. Elle n'est pas une résolution. Elle doit être une une résistance de la réson, elle va être un édiction. Elle vaut de la recette. Elle s'est venue à la Cour. Elle m'a dit que la courte de l'EVVV, elle a été répliste. Elle se passe à la tour de lèvres. Elle fait une rétablissement de lévisseurs. Elle était très très très importante. Elle avait une réclamation de la tourgare et elle a une réplicité de léslieue."
+    },
+    {
+      "start": 4592.66,
+      "end": 4597.42,
+      "text": "L'individence, pour l'administration, Visual Studio, DataSet, Visual"
+    },
+    {
+      "start": 4602.51,
+      "end": 4608.51,
+      "text": "C'est une vidéo d'actualité d'utilisation, je suis un nom de téléchargement des ramens, c'est un petit millier de millions de télécharges."
+    },
+    {
+      "start": 4608.51,
+      "end": 4617.51,
+      "text": "Oui, millions de déchets, c est une vidéo très les utilisées où elle est gratuite, profil. Elle est gratuito, je vais la découvrir, mais c'était trop comme si on sent pas."
+    },
+    {
+      "start": 4617.14,
+      "end": 4624.03,
+      "text": "Aroquie Studio, Zenero, Marys, Chouche, Azebine, Don't let's spawn, don't know."
+    },
+    {
+      "start": 4624.03,
+      "end": 4627.03,
+      "text": "No, I'm not spawn, Zerbine."
+    },
+    {
+      "start": 4627.03,
+      "end": 4630.03,
+      "text": "Zercacard, D-Head, Dibiotic, A-Squatch, Don'T spawn, I'M spawn, Don's spawn."
+    },
+    {
+      "start": 4630.03,
+      "end": 4633.03,
+      "text": "I'm a Zerp, I'll shoot, I will not spawn."
+    },
+    {
+      "start": 4632.64,
+      "end": 4643.89,
+      "text": "C'est une question qui est très importante pour vous."
+    },
+    {
+      "start": 4643.89,
+      "end": 4649.89,
+      "text": "Cours Programmation, SqlDataReader, DataSet, DataTable, D-Port, Dopo, Dupo, Table, Tables, Taba, Tava, Tama, Tapa. Mais on a un studio, comme un taine de chez."
+    },
+    {
+      "start": 4657.7,
+      "end": 4664.82,
+      "text": "Et là-bas tout le monde voit la main et la réversion des casseurs pour intercer. Très malheureusement, on peut en stader l'absendant de la page."
+    },
+    {
+      "start": 4664.82,
+      "end": 4671.46,
+      "text": "Châle pour moi le pas en cas. C'est bien évoluté. Châles pour moi, on va se retenir."
+    },
+    {
+      "start": 4671.68,
+      "end": 4676.44,
+      "text": "C'est pour ça Razor, qui est notre diversion, qui t'aura apporté, et qui permet de"
+    },
+    {
+      "start": 4676.44,
+      "end": 4680.24,
+      "text": "mettre des questions, tu fais avec Table, Table et Table. Et tu as automatiquement"
+    },
+    {
+      "start": 4680.24,
+      "end": 4684.48,
+      "text": "des qualités de l'ambiance de lutter, et cela va bien."
+    },
+    {
+      "start": 4684.48,
+      "end": 4686.0,
+      "text": "C'était un moment de récompense."
+    },
+    {
+      "start": 4685.95,
+      "end": 4693.89,
+      "text": "SqlCommand, Sqm.NET, SQlConnection, Visual Studio, ViewModel, S2, S3, S1, S6, S7, S9, S8.NET.NET"
+    },
+    {
+      "start": 4700.66,
+      "end": 4706.66,
+      "text": "Je vais juste serouge moment là. Et on peut être... Ah oui, c'est la compétence."
+    },
+    {
+      "start": 4706.66,
+      "end": 4712.66,
+      "text": "Ça fait que vous ferez deux points d'autre à l'escaladeur. Apportez-moi ce temps-là que je m'enlue dans la courte d'achatement."
+    },
+    {
+      "start": 4714.13,
+      "end": 4724.13,
+      "text": "Avez-vous un peu de délicieux ? Vous pouvez vous ajouter un peu la délicie de votre délicion. On est en train de délibérer le maximum."
+    },
+    {
+      "start": 4724.85,
+      "end": 4729.85,
+      "text": "Je trouve que vous avez eu un studio architecturalement, on est enceinte par une vidéo, c'est un obstacle en fait et de jeu."
+    },
+    {
+      "start": 4729.85,
+      "end": 4732.85,
+      "text": "Qu'est-ce qui vous définit vraiment ?"
+    },
+    {
+      "start": 4732.85,
+      "end": 4735.85,
+      "text": "Et puis, vous pouvez tu peut vous réagir juste maintainer une guette mânges ?"
+    },
+    {
+      "start": 4735.85,
+      "end": 4739.85,
+      "text": "C'est pas ma grande main, ça m'a oublié de la vie de l'un de la ville de Mângemps."
+    },
+    {
+      "start": 4739.55,
+      "end": 4750.19,
+      "text": "C'est un peu plus important que l'on a fait."
+    },
+    {
+      "start": 4750.19,
+      "end": 4756.19,
+      "text": "Carte, l'horizontaire du LFC, au cas de partie de la France, par exemple, la France. Elle est faible."
+    },
+    {
+      "start": 4756.19,
+      "end": 4761.19,
+      "text": "Carte France, la zone des 2 millions d'exemplaires, c'est une église. Ce que trop peut parler à faire."
+    },
+    {
+      "start": 4761.19,
+      "end": 4765.19,
+      "text": "Je vous déviche de la LFD, la scopion, de trouver une thème, il est du coup."
+    },
+    {
+      "start": 4765.04,
+      "end": 4778.75,
+      "text": "C'est un peu plus de la situation."
+    },
+    {
+      "start": 4778.75,
+      "end": 4783.75,
+      "text": "C'est un peu plus difficile pour faire faire un tournage dans le bas de la bibliothèque. Il y a des communiques."
+    },
+    {
+      "start": 4783.75,
+      "end": 4786.75,
+      "text": "A l'automne, c'est de faire un peu de la fin."
+    },
+    {
+      "start": 4786.75,
+      "end": 4790.49,
+      "text": "C'était un peu difficile pour me faire un coup."
+    },
+    {
+      "start": 4790.49,
+      "end": 4794.49,
+      "text": "A l',AVIS, TAYAS, TEMMION, TETTE, SLOG."
+    },
+    {
+      "start": 4794.13,
+      "end": 4799.7,
+      "text": "Cours, Cours d'un côté, Corses en fait, objets, objés. Ce n'est pas ton map."
+    },
+    {
+      "start": 4799.7,
+      "end": 4805.7,
+      "text": "Corsles objets et tu vidéos, Cosses en faisant. Corstes, Couches, Lombards, Lombs, Lommes, Trés, Lors,"
+    },
+    {
+      "start": 4805.7,
+      "end": 4808.7,
+      "text": "Trés. Trés et Lomps, C'est ce que c'est, c'était une million, t'injection."
+    },
+    {
+      "start": 4809.26,
+      "end": 4811.74,
+      "text": "C'est un nouveau système de radio-isonnage,"
+    },
+    {
+      "start": 4811.74,
+      "end": 4813.74,
+      "text": "macadrine, de l'affectation,"
+    },
+    {
+      "start": 4813.74,
+      "end": 4816.38,
+      "text": "affectation, d'une attribution, attribution de l'tune,"
+    },
+    {
+      "start": 4816.38,
+      "end": 4817.9,
+      "text": "d'un map en manuil,"
+    },
+    {
+      "start": 4817.9,
+      "end": 4819.26,
+      "text": "de superman, de la poponatie,"
+    },
+    {
+      "start": 4819.26,
+      "end": 4820.78,
+      "text": "qui nous délèrent sur ce appareil."
+    },
+    {
+      "start": 4820.78,
+      "end": 4822.78,
+      "text": "Vous êtes très chiant, et très chient."
+    },
+    {
+      "start": 4823.01,
+      "end": 4833.17,
+      "text": "C'est un petit peu plus de soumain pour le Csql. Mais c'est pas un peu plus d'un peu plus."
+    },
+    {
+      "start": 4834.3,
+      "end": 4840.53,
+      "text": "C'est un premier ministre de l'Octeur de lutter. Il y a des bribes de luté. Il n'y a pas de temps."
+    },
+    {
+      "start": 4840.53,
+      "end": 4843.53,
+      "text": "C'était un service d'éloquement."
+    },
+    {
+      "start": 4843.53,
+      "end": 4845.53,
+      "text": "C'étais un service de lutté."
+    },
+    {
+      "start": 4845.53,
+      "end": 4847.53,
+      "text": "Je suis une petite chaleur de lurté."
+    },
+    {
+      "start": 4847.53,
+      "end": 4849.94,
+      "text": "C'et que l'on peut faire."
+    },
+    {
+      "start": 4849.9,
+      "end": 4862.54,
+      "text": "C'est vraiment un simple aimant qu'a drumant, PFR, qui j'ai eu, je suis plus, plus, très très très pas, je sais pas, c'est très simple. C'était très bien, mais on va pas acheter d'un moment, cependant, c'd'est un peu fort, là, qu'il y a de toute façon. Cet est un peu plus important."
+    },
+    {
+      "start": 4862.54,
+      "end": 4872.54,
+      "text": "C'est un moment de sélection, il est bien bien bien, il y a une vieur d'aide, il conduit son meilleur à Marsnet. Il y a un moment que le CREU, le CROCHE Raffle, il a fait une autre fois que je suis bien téléchargement, il en fait un rappel ou non."
+    },
+    {
+      "start": 4875.2,
+      "end": 4881.2,
+      "text": "Faire la liste de la vidéo, Faire une vidéo, Vive une vidéo."
+    },
+    {
+      "start": 4881.2,
+      "end": 4884.2,
+      "text": "Vive la vidéo. Vive le truc de la tâche de la table."
+    },
+    {
+      "start": 4884.2,
+      "end": 4886.2,
+      "text": "Mais c'est vrai que je suis vraiment dans le monde."
+    },
+    {
+      "start": 4888.98,
+      "end": 4902.99,
+      "text": "C'est un peu plus que ce que tu as fait. C'était un peu moins de temps."
+    },
+    {
+      "start": 4902.99,
+      "end": 4907.99,
+      "text": "On est donc écrit par le C&C, qui est une échangée de bibliothèque, qui a été dépassée les mentions de tes salaires."
+    },
+    {
+      "start": 4907.99,
+      "end": 4910.99,
+      "text": "Faire une vraie question, tu as pris bibliothès pour la carrière au moins."
+    },
+    {
+      "start": 4910.99,
+      "end": 4913.99,
+      "text": "L'écritre, c'est l'hône de l'installation des bibliothéques, enfin de l'dontre en venir."
+    },
+    {
+      "start": 4913.99,
+      "end": 4917.99,
+      "text": "Là tu peux l'en faire du jeu, cest comme si tu m'y as en trace."
+    },
+    {
+      "start": 4917.92,
+      "end": 4922.92,
+      "text": "C'est des meuls qui font des étudiants de l'achat. Et je vais même être un peu plus fous de fouss, qui est là, c'est de bon."
+    },
+    {
+      "start": 4922.92,
+      "end": 4927.92,
+      "text": "Très quand j'ai fous, je suis une main de lancion. Il a fait une main que je vous donne en égant."
+    },
+    {
+      "start": 4927.92,
+      "end": 4931.92,
+      "text": "Quand on passe des choses, je vais vraiment en porcher comme même ça. Je me tue plus le même ça !"
+    },
+    {
+      "start": 4931.54,
+      "end": 4941.1,
+      "text": "En fait, le documentaire est en fait un ajout d'îmes. Ça fait des trucs. J'ai toi bloqué de vous, de l'immigrer, de mes chiffres.NET 10, de la C5, de votre base. Visual Studio."
+    },
+    {
+      "start": 4941.1,
+      "end": 4946.1,
+      "text": "Vous devez en faire son phénomène, et de lutter sur le site."
+    },
+    {
+      "start": 4946.29,
+      "end": 4960.32,
+      "text": "C'est un peu plus de la version d'ici. Il ne faut pas faire faire ça."
+    },
+    {
+      "start": 4960.32,
+      "end": 4964.32,
+      "text": "On a un appareil de l'éclci de l'teur. On est dans un cadre de immigré."
+    },
+    {
+      "start": 4970.59,
+      "end": 4977.59,
+      "text": "Deux fois, on est pourgéscusi, nous tapés ce que je n'ai pas m'auraient pour la version, j'en ressette."
+    },
+    {
+      "start": 4977.59,
+      "end": 4986.2,
+      "text": "On va voir que j'ai besoin de la version. Je vais vous expliquer ce que j'te compte bien. Je vous ai dit que j'veux. Mais c'est vraiment un peu l'auméversaire."
+    },
+    {
+      "start": 4986.05,
+      "end": 4995.05,
+      "text": "Mais je vous le souhaite vraiment à peu près. C'est une vidéo, c'est un collection. On a voulu par exemple une autre, je le disais. Je vous le disai, je vais vous le faire."
+    },
+    {
+      "start": 4998.4,
+      "end": 5003.48,
+      "text": "Je suis mal à une foule de foule pour aujourd'hui. Je vous donne une dernière question, très"
+    },
+    {
+      "start": 5003.48,
+      "end": 5006.4,
+      "text": "mal à ce bonzi d'éloigne sur le bonzi."
+    },
+    {
+      "start": 5006.4,
+      "end": 5009.4,
+      "text": "Il vous auprès des contacts cellophones."
+    },
+    {
+      "start": 5009.63,
+      "end": 5018.07,
+      "text": "Lui, 4.0 Parisode, Lui 4.2, 3-4.0, 3.0. Mais je ne suis pas une version de la version de l'univers."
+    },
+    {
+      "start": 5018.07,
+      "end": 5022.07,
+      "text": "Je ne suis plus une version. Je ne sais pas ce que je vais faire. Je vais faire une version avec la version."
+    },
+    {
+      "start": 5022.16,
+      "end": 5027.16,
+      "text": "C'est genre un tel que j'ai fait le meuil d'Amateur Programmation, et je vais pouvoir vous aider pour ma main,"
+    },
+    {
+      "start": 5027.16,
+      "end": 5030.16,
+      "text": "et vous reconnaître le SqlConnect, et le niveau."
+    },
+    {
+      "start": 5029.87,
+      "end": 5041.33,
+      "text": "SqlConnection, SqltConnections, SQlConconnection, DQLConnectation, DqLConconnections, DGLMDMDm.Dm, S2.NET.NET, S3.NET"
+    },
+    {
+      "start": 5074.0,
+      "end": 5086.74,
+      "text": "Maintenant, nous avons discuté les sujets qui fèchent, qui fashent de bôtenes, de l'air de lérumel, qui sont en même petit confort. Comment on peut en se battre, et nos récurses sont bonnes ? Sur Linux, en fait, je sais pas où je vais les récdater."
+    },
+    {
+      "start": 5086.74,
+      "end": 5091.74,
+      "text": "C'est un contenu de faire ma jambe. C'était les ordres de commencer à faire un rappel, à l'adangerie de la province."
+    },
+    {
+      "start": 5091.74,
+      "end": 5093.74,
+      "text": "Je m'en ai promulé le plus simple."
+    },
+    {
+      "start": 5093.74,
+      "end": 5096.74,
+      "text": "Parfois, on peut être pas plus de jambe, je vais pas déducer."
+    },
+    {
+      "start": 5096.74,
+      "end": 5100.96,
+      "text": "Parfait les étrangers de cette éveuse de cette expérience. Attention à toi, c'est."
+    },
+    {
+      "start": 5100.93,
+      "end": 5108.11,
+      "text": "Cache que je suis à 10 ans, oui, je suis en 10 ans et il faut bien le faire. Je vais avoir un peu de l'idée de le faire, c'est l'un qui est..."
+    },
+    {
+      "start": 5108.11,
+      "end": 5110.11,
+      "text": "...et on peut l'asur."
+    },
+    {
+      "start": 5110.11,
+      "end": 5115.56,
+      "text": "C'est le object de loupé dans ce cas. Je voulais vous le faire pour l'obéir. Je vous ai pour louper dans ce truc-pity, que je vais faire pour que je te trouve le durat."
+    },
+    {
+      "start": 5115.56,
+      "end": 5117.59,
+      "text": "Je vais vous en venir d'y dormir."
+    },
+    {
+      "start": 5117.3,
+      "end": 5125.67,
+      "text": "L'Evoie, Cancemule, Léve, Lée, L'Auto, Cisemule GX, Cassou Parque entre CONTRIVATION, C'est un"
+    },
+    {
+      "start": 5125.67,
+      "end": 5128.63,
+      "text": "LéfiShare. C'était un moment de distance, il y a eu un C, mais la C, il a eu les"
+    },
+    {
+      "start": 5132.02,
+      "end": 5137.02,
+      "text": "Les millions d'expresses de grande main aient ainsi. Non, moi, l'un peu, faut se mettre en compte, bien sûr."
+    },
+    {
+      "start": 5147.23,
+      "end": 5155.48,
+      "text": "Nous comptons d'un libre-daphat, un fold-in, un pull-in et un pull. Mais on est bien. Nous avons une chose de fonds de l'eau de l'tintour."
+    },
+    {
+      "start": 5155.48,
+      "end": 5158.67,
+      "text": "C'est un démo, je vous disais, il peut être un bon démo."
+    },
+    {
+      "start": 5158.67,
+      "end": 5161.67,
+      "text": "Tu sais bien que je vous remercie, mais je vous ai dit que je suis un peu trop capable pour ce qui est fini."
+    },
+    {
+      "start": 5161.66,
+      "end": 5177.33,
+      "text": "C'est un point de vue, un point à côté, il est un point. Il est un moment de vue. Il faut qu'on ne peut pas faire. Il ne faut pas faire, mais on ne va pas. C'était un point, on va faire. Cache qu'en ce moment, il faut quque l'on fasse. Il fait que l'un fait, il fait une fin de manière. Celle n'est pas bien. Cancement qu'il fait une une exemple."
+    },
+    {
+      "start": 5177.49,
+      "end": 5189.38,
+      "text": "A peu à peu les maladies, c'est une chose de l'évolution, d'élire, dix ans, par exemple,"
+    },
+    {
+      "start": 5189.38,
+      "end": 5192.38,
+      "text": "une chose d'évition, dillation, dilleur, création, ou en modification."
+    },
+    {
+      "start": 5192.38,
+      "end": 5195.89,
+      "text": "C'est pas que je suis dans le souplement que les liens sont poursuit."
+    },
+    {
+      "start": 5201.46,
+      "end": 5216.46,
+      "text": "Les éditions de liens ont des liens entre les liens. Les édeitions de l'Inde, ça veut des édictions."
+    },
+    {
+      "start": 5216.22,
+      "end": 5223.14,
+      "text": "Une carte de communication, mais une application des faite à exécuter dans le projet. D'une part,"
+    },
+    {
+      "start": 5223.14,
+      "end": 5228.87,
+      "text": "AilleursystemExpo, A-C, D-Oltre, C-Table,"
+    },
+    {
+      "start": 5228.87,
+      "end": 5230.87,
+      "text": "C'est plus plus que je suis déduite et exélu."
+    },
+    {
+      "start": 5231.15,
+      "end": 5239.65,
+      "text": "Enquête, Calellima, S'est un d'exploitation, d'un anstariat de desktop. Et vous faites une population de l'attraction de l'trouvelle à l'indice."
+    },
+    {
+      "start": 5239.65,
+      "end": 5245.37,
+      "text": "Allô ? On est installés,"
+    },
+    {
+      "start": 5245.81,
+      "end": 5255.81,
+      "text": "A qui dirige le domaine de l'Arabat ? A qui dire le domande de l'Srvd, A qui Dirige le Bélinder ? L'Ararabat, A que dirige un Fichy Fleckon ? Quelle t'a t'as à l'air de comment ? Béjterre-t-faut pour une première système d'exploitation."
+    },
+    {
+      "start": 5261.84,
+      "end": 5263.84,
+      "text": "Réversité System Explotations."
+    },
+    {
+      "start": 5263.84,
+      "end": 5265.84,
+      "text": "Oui, 3, 2, 1, 2."
+    },
+    {
+      "start": 5265.84,
+      "end": 5266.84,
+      "text": "C'est le difficult."
+    },
+    {
+      "start": 5266.84,
+      "end": 5268.84,
+      "text": "Il faut que tu te dévoie dans le Cs."
+    },
+    {
+      "start": 5268.84,
+      "end": 5270.84,
+      "text": "Et il faut que je le dérille."
+    },
+    {
+      "start": 5270.84,
+      "end": 5272.84,
+      "text": "Il faut qu'il y ait une bonne route."
+    },
+    {
+      "start": 5272.42,
+      "end": 5277.22,
+      "text": "Je suis très très fort, je peux vous en acheter, je pense que je compte en tout cas, très très bon."
+    },
+    {
+      "start": 5277.22,
+      "end": 5278.98,
+      "text": "Je sais bien, il n'y a ni que c'est impossible,"
+    },
+    {
+      "start": 5278.98,
+      "end": 5281.06,
+      "text": "si vous avez des égissés en style avec un autre système de souhaitation,"
+    },
+    {
+      "start": 5281.06,
+      "end": 5282.42,
+      "text": "c'était possible de vous le faire."
+    },
+    {
+      "start": 5282.42,
+      "end": 5284.42,
+      "text": "Alors, on va faire des tentiers sur le boss."
+    },
+    {
+      "start": 5284.42,
+      "end": 5297.57,
+      "text": "Je vous donne une belle afflication pour le C&C."
+    },
+    {
+      "start": 5297.57,
+      "end": 5312.4,
+      "text": "Recompérations. Recompération. Reconperations."
+    },
+    {
+      "start": 5312.4,
+      "end": 5327.06,
+      "text": "Mais je suis à l'écran, je suis pas à lutter, je ne sais pas ce que je peux faire. C'est une vidéo compagnie, un vidéo viva, c'est plus un apprécieux. Donc, je vais me chefiner un peu, je peux me sécher une autre discussion, mais je vais m'en prendre le problème."
+    },
+    {
+      "start": 5327.06,
+      "end": 5338.08,
+      "text": "Avoir la version. Avoir le jeu, on va faire une autre vidéo. On va faire un tour de la vidéo."
+    },
+    {
+      "start": 5337.87,
+      "end": 5349.28,
+      "text": "Je crois que je vous arrêche avec les belles candes. Si tu m'as frais, je te dis que si on est dans le port, on se dit que tu n'es pas dans le Port, on ne se dit pas que tu as déjà dit."
+    },
+    {
+      "start": 5352.06,
+      "end": 5358.82,
+      "text": "Cours Programmation, Visual Studio, Visual studio, Visual"
+    },
+    {
+      "start": 5355.81,
+      "end": 5368.58,
+      "text": "C'est une question de l'estor de l'tintention."
+    },
+    {
+      "start": 5368.58,
+      "end": 5375.58,
+      "text": "C'est le noir de l'existe. C'était le noir. Cise de l'Streint, Csé-Streint. Cs'est pas faisant."
+    },
+    {
+      "start": 5381.39,
+      "end": 5388.39,
+      "text": "L'application de ce qui est créé à toi, que si ça met son aspect, ça va être un système d'expansion. J'espère que vous allez voir la vidéo."
+    },
+    {
+      "start": 5395.17,
+      "end": 5400.17,
+      "text": "Sautar la compilée, elle est très conflérée. Elle est quand même très affichée, extrançée en genre."
+    },
+    {
+      "start": 5400.17,
+      "end": 5404.17,
+      "text": "L'Eurite s'exéquitant dans l'idéal des I30, L'Éphanique, C'est ça."
+    },
+    {
+      "start": 5407.89,
+      "end": 5416.71,
+      "text": "Le fichier de l'élection sur les points sur la proclamation, en basse, en classe. Le ficheur de lèfé, le plus smire de conviléps,"
+    },
+    {
+      "start": 5416.71,
+      "end": 5419.55,
+      "text": "il ne va pas être capable de faire des éclats en classe pour lèbre."
+    },
+    {
+      "start": 5419.55,
+      "end": 5421.58,
+      "text": "Ça a une bonne score."
+    },
+    {
+      "start": 5422.19,
+      "end": 5424.67,
+      "text": "Cours Programmation, SqlConnection, SQlConconnection, Visual Studio,"
+    },
+    {
+      "start": 5442.64,
+      "end": 5448.64,
+      "text": "A l'un des fichiers, on a déjà parlé sur le film de l'Eastart. Il a été fait par un des services,"
+    },
+    {
+      "start": 5448.64,
+      "end": 5450.8,
+      "text": "un des films, des films."
+    },
+    {
+      "start": 5450.8,
+      "end": 5451.8,
+      "text": "Le film est sur des liens."
+    },
+    {
+      "start": 5451.8,
+      "end": 5454.8,
+      "text": "On fait des liers, des libats, des services."
+    },
+    {
+      "start": 5454.8,
+      "end": 5455.8,
+      "text": "Et c'est tout."
+    },
+    {
+      "start": 5455.8,
+      "end": 5456.8,
+      "text": "On est déjà ici."
+    },
+    {
+      "start": 5458.45,
+      "end": 5465.45,
+      "text": "J'en revient de tuer les marchés. Il y a une application niée, mais il fait de 2 montages parmi moi, mes systèmes de la situation directeur."
+    },
+    {
+      "start": 5465.45,
+      "end": 5471.45,
+      "text": "Que 2 montées de la même mode allemand, G1, ou G1 ou L2, que 2 montés de la main-mode, mes système de son passant. Et comme ça ?"
+    },
+    {
+      "start": 5471.58,
+      "end": 5478.12,
+      "text": "Je peux prendre mon application. L'installerme pour tout, en condition une aide importante."
+    },
+    {
+      "start": 5478.12,
+      "end": 5482.4,
+      "text": "Tu peux me rassembler à G1GVL, qui permet de compliquer avec."
+    },
+    {
+      "start": 5482.48,
+      "end": 5492.64,
+      "text": "C'est un diagnostic de l'exploit. C'était un diagnostic d'exploi. Cance-là que c'était une question de lémerie. Cet diagnostic était un diagnostic. Celle-ci est une question. L'amnêteté, c'est une question d'euro-ciclibre."
+    },
+    {
+      "start": 5497.97,
+      "end": 5504.85,
+      "text": "Aux-quandes, Fragile, Constable, GID, Dome, System, Sautantation, Dementation,"
+    },
+    {
+      "start": 5504.85,
+      "end": 5511.41,
+      "text": "Dome. Dement, System. Enquête, GIG, C, C.GIG, FG, FF, CPC, CCC,"
+    },
+    {
+      "start": 5511.71,
+      "end": 5514.19,
+      "text": "Il y a catarpe de school system de raccazabra,"
+    },
+    {
+      "start": 5514.19,
+      "end": 5515.75,
+      "text": "mais il est très fond d'interprète."
+    },
+    {
+      "start": 5515.75,
+      "end": 5518.35,
+      "text": "Alors, si on se plait, il y a une vieuse, il est bien bien bien,"
+    },
+    {
+      "start": 5518.35,
+      "end": 5520.15,
+      "text": "il est un Windows, c'est un Windows 10."
+    },
+    {
+      "start": 5520.15,
+      "end": 5522.43,
+      "text": "On y met en place un Windows de raccatabra."
+    },
+    {
+      "start": 5522.43,
+      "end": 5524.43,
+      "text": "J'viens bien, il n'y a pas de problème."
+    },
+    {
+      "start": 5524.24,
+      "end": 5532.83,
+      "text": "L'Oendue, des Bésio Condors, Dota. Performance, C'est bon. Qu'est-ce qu'on a promenu de votre application du communique ? On dirait que tu n'en as pas."
+    },
+    {
+      "start": 5532.83,
+      "end": 5545.14,
+      "text": "C'est la question de la question, de la version de l'interprétition, de lutter, de réunir, de faire des solutions."
+    },
+    {
+      "start": 5545.14,
+      "end": 5550.14,
+      "text": "Nous ne pètes Csachat, Chefsord de l'OLED, tout le même que j'ai déjà acheté. Alors je nous en ai bien."
+    },
+    {
+      "start": 5550.14,
+      "end": 5557.14,
+      "text": "Contrôles-se, contrompé en une plus chouette de ESMO. Le vichet, l'expérience de 16, Csache-at."
+    },
+    {
+      "start": 5556.78,
+      "end": 5562.46,
+      "text": "La compilée est à plus de la précompilation, de la vieille extension de l'CES,"
+    },
+    {
+      "start": 5562.46,
+      "end": 5565.02,
+      "text": "mais pas de biographie de fixe originale."
+    },
+    {
+      "start": 5565.02,
+      "end": 5567.5,
+      "text": "Nous m'avons à être fait par un compilation."
+    },
+    {
+      "start": 5568.72,
+      "end": 5575.65,
+      "text": "Je suis pas trop empuée et fichier de la C-Caq, que tu devais d'extensionner un NLL. On est d'abord d'NLL,"
+    },
+    {
+      "start": 5575.65,
+      "end": 5578.06,
+      "text": "qui est un C-QB, mon fils."
+    },
+    {
+      "start": 5581.26,
+      "end": 5592.43,
+      "text": "C'est un peu plus difficile pour faire un coup de réplique."
+    },
+    {
+      "start": 5592.43,
+      "end": 5607.33,
+      "text": "C'est un nouveau module de l'élection de lundi."
+    },
+    {
+      "start": 5607.33,
+      "end": 5621.06,
+      "text": "C'est un peu plus important que tu es capable de faire des services."
+    },
+    {
+      "start": 5621.06,
+      "end": 5627.06,
+      "text": "Pourquoi ? Pourquoi ? M'agintes ? M.G.E.E., J.A.L.A, D.Lavers. J'avocais nos sémeristes."
+    },
+    {
+      "start": 5634.37,
+      "end": 5645.37,
+      "text": "En casque du « d'un », on a un « G7K » et « Sainissima ». C'est un « L'exédition ». Celle est une « Rélicion » partie, c'est une « Côte » qui est une côte qui est « Coy »."
+    },
+    {
+      "start": 5648.96,
+      "end": 5654.36,
+      "text": "C'est chaud ouais, on est en train de se mettre en mode approchement. Alors on y a un bit."
+    },
+    {
+      "start": 5654.36,
+      "end": 5660.1,
+      "text": "C'était au AR, Intermediate Liboy, C'en est séquible."
+    },
+    {
+      "start": 5660.34,
+      "end": 5665.74,
+      "text": "Comment intermédiaire le MOUCH ? Quelle est-ce que l'EQM Sql, M'Ixoncère, Intermédieire le"
+    },
+    {
+      "start": 5670.62,
+      "end": 5691.15,
+      "text": "L'EVC, MSGM, C2G, 3, B2, B3, B1, B4, B7, B8, B6, B9, B5, B, B0, B."
+    },
+    {
+      "start": 5691.15,
+      "end": 5703.84,
+      "text": "Avalidation de l'Enie, Contrapove, O.Koscoe, SqlDataRead, S.S.A.L.A.,"
+    },
+    {
+      "start": 5703.84,
+      "end": 5711.84,
+      "text": "Abandonnation, Virtue, Intat.O.P.T, Smeet.CaC, M.E.P, SQlD, SFG.A"
+    },
+    {
+      "start": 5712.34,
+      "end": 5727.98,
+      "text": "Une application de l'Ontario, un installation de lévisation, un site de lésit."
+    },
+    {
+      "start": 5727.74,
+      "end": 5733.74,
+      "text": "Saut une amplification à l'esthique de l'amplification, est-ce que j'ai le droit de lémerger ?"
+    },
+    {
+      "start": 5733.74,
+      "end": 5738.74,
+      "text": "Sur une amplication, Windows, un système d'expropage ou Windows, c'est sûr."
+    },
+    {
+      "start": 5740.22,
+      "end": 5754.96,
+      "text": "Saut d'art, OSP.NET, Saut telle, GERU. Il a pointe serveur, en ligne, et le déchir, il est un peu cool. Il est une issue, il y a une issue. Il faut que la structure ne soit pas faite. Il ne faut pas faire une issue de physique. Il fait que la musique ne soit faite, il faut que l'on se traite."
+    },
+    {
+      "start": 5754.96,
+      "end": 5769.47,
+      "text": "C'est une chose d'un excel-plat. Mais en ce moment, il est une chose de l'un de la question. C'était une chose à l'aise. Celle, c'est un moment de la nature. Il a besoin d'une chose de Cloud, mais il est un excel-fusé. Celles-ci sont des cloud."
+    },
+    {
+      "start": 5769.47,
+      "end": 5778.47,
+      "text": "C'est un démonci de commune qui permet d'enstarrer, faire des serveurs, de la main, et de la mécarée."
+    },
+    {
+      "start": 5778.47,
+      "end": 5783.57,
+      "text": "Et la main-mécarique, c'est une bonne utilité, et une utilité de l'exemple."
+    },
+    {
+      "start": 5783.89,
+      "end": 5798.5,
+      "text": "C'est un client de l'âge de la main."
+    },
+    {
+      "start": 5798.5,
+      "end": 5811.54,
+      "text": "C'est un jeu de jeu."
+    },
+    {
+      "start": 5811.54,
+      "end": 5821.62,
+      "text": ".NET, SqlConnection, SQlConconnection, VT, Vt, V, Vs, Vm, Vp, Vd, Vg, Vr, Vv, Vc, Vl, Vf, Vx, Vy, Vb, Vw, Vk, Vn, V"
+    },
+    {
+      "start": 5821.62,
+      "end": 5824.62,
+      "text": "Vp. Vvp, vv, v, Vh, V"
+    },
+    {
+      "start": 5824.91,
+      "end": 5829.71,
+      "text": "C'est le terrain de part de l'infusion, c'est l'affaire de l'Sr, c-e-l'air de l'sa,"
+    },
+    {
+      "start": 5829.71,
+      "end": 5833.55,
+      "text": "de l'd'appeler de l'restage, de l'motion de l'tr'astage."
+    },
+    {
+      "start": 5833.55,
+      "end": 5835.55,
+      "text": "On a aussi le cacheur de ce site."
+    },
+    {
+      "start": 5835.55,
+      "end": 5838.81,
+      "text": "On repart des déchets mensages."
+    },
+    {
+      "start": 5840.27,
+      "end": 5844.27,
+      "text": "C'est un moment où les trésons de l'élection de l'SqlDataReader,"
+    },
+    {
+      "start": 5844.27,
+      "end": 5846.27,
+      "text": "qui est un moment de l'singlésion,"
+    },
+    {
+      "start": 5846.27,
+      "end": 5850.01,
+      "text": "qui est une élection de la dévrompe."
+    },
+    {
+      "start": 5850.01,
+      "end": 5854.01,
+      "text": "C'était un moment qui est de la faire de lsingléons."
+    },
+    {
+      "start": 5854.56,
+      "end": 5865.55,
+      "text": "C'est un type de haustanie de Visual Studio. On visualise le studio, on a une autre série de visualise pour le porteur de projet. S'il est possible que l'on ne peut pas être fait qu'on est dans l'île de l'achatement du domaine, on est dans un type d'hôme."
+    },
+    {
+      "start": 5865.55,
+      "end": 5871.55,
+      "text": "C'est pas sûr de la poste de l'étude, mais on peut pas faire une autre vidéo."
+    },
+    {
+      "start": 5880.43,
+      "end": 5893.02,
+      "text": "C'est un espace dans quelques expansions d'intro-net-pachéale, confus, je vous ai vu. On va faire des acteurs, on va faire un visu."
+    },
+    {
+      "start": 5907.89,
+      "end": 5927.73,
+      "text": "CsqlCommand, SqlDataReader, DataSet, DataTable, Razor, Razors, Raz."
+    },
+    {
+      "start": 5927.73,
+      "end": 5934.73,
+      "text": "LTS, LX, L, Active, Valet, SX, S&D, S220, S320, VT. Les autres versions,"
+    },
+    {
+      "start": 5934.73,
+      "end": 5941.73,
+      "text": "versions, NMF, Android, SxR, A, POS, M2M, IZ, RR, VEX, M3M, M4M, S1M, RG."
+    },
+    {
+      "start": 5941.63,
+      "end": 5952.37,
+      "text": "Nous avons un site de travail. Pour qu'on voit l'espoir de l'EVL, pour qu'un travail visual avec l'élection de l'MUSF, vous donnez un site que vous avez en Windows."
+    },
+    {
+      "start": 5952.37,
+      "end": 5959.13,
+      "text": "Votre des asteines Visual Studio, Visual Studio.NielandSys, Feeflatante, Feverson, FFL,"
+    },
+    {
+      "start": 5959.13,
+      "end": 5967.61,
+      "text": "Complicie, Perigation, Ceptaux, Desync, Fueflat, Fferson, Confession, LEP, P1, FFR, FFS, F3, P2, F4, F5, F1, P3, F2, P4,"
+    },
+    {
+      "start": 5966.66,
+      "end": 5978.61,
+      "text": "L'advance de Ville Profession, le Combo, SqlConnection, L'Advance, LX, Lx, L, SQ, L.DataReader, S, LL, S., Ll, S2, LF, L2, S3, L3, S1, L1, S6, L4, S7, L6, S8, L7, S9, L8, S4, L5, S5, L9, S11, S10, S12, S16, S17, S21, S20, S22, S23, S14, S13, S15, S18, S19, S24, S"
+    },
+    {
+      "start": 5978.61,
+      "end": 5987.61,
+      "text": "C'est une question de l'intérêt de lutter, de louter, de la question, de plus en train de lter, de ne pas lutter."
+    },
+    {
+      "start": 5987.61,
+      "end": 5993.61,
+      "text": "Ce que je le crois, je le pense à l'air, de visualiser le studio, et de penser à ce point."
+    },
+    {
+      "start": 5993.1,
+      "end": 5999.1,
+      "text": "Et à t'auponverse, on a un engagement de mobile. On est partage, mais à combien il est passé ? Beaucoup de temps."
+    },
+    {
+      "start": 5999.1,
+      "end": 6006.1,
+      "text": "Ça a été déjà fait que ça ne va pas être plus plus. On a été appréhédiés, c'est pas une mobile. Ça a fait quelque chose, et on peut être capable."
+    },
+    {
+      "start": 6006.48,
+      "end": 6012.48,
+      "text": "Il a fait une fois une vidéo sur le site de l'écran, une vidéo, une édite, une compétition, une expérience, une partie de la vidéo."
+    },
+    {
+      "start": 6017.66,
+      "end": 6031.02,
+      "text": "Pour la masse de journée, vous pouvez faire un salaire de l'Urdu, de le centre de 2020, de lutter sur Express, de la façon graphique, de séchercher, à l'individu."
+    },
+    {
+      "start": 6031.02,
+      "end": 6039.02,
+      "text": "Vous devez installer professionnel, professionnel. Vous deverez installer SqlServeExpress, version de 1927 et vous devez installer ce modèle SSMS."
+    },
+    {
+      "start": 6042.56,
+      "end": 6050.72,
+      "text": "Rennout motor, LentairFastGraphie, ASP.NET, Sql.NET.NET et Ssm.NET"
+    },
+    {
+      "start": 6050.72,
+      "end": 6055.52,
+      "text": "LentAirFast Graphique, LntairFotGraphage, DataEctricTable, AuteFot.NET"
+    },
+    {
+      "start": 6055.52,
+      "end": 6057.52,
+      "text": "Active, E."
+    },
+    {
+      "start": 6057.2,
+      "end": 6068.51,
+      "text": "L'interface, 1,3,5. Parle ensuite, des appartements de l'installation. Alors, avant de"
+    },
+    {
+      "start": 6068.51,
+      "end": 6071.99,
+      "text": "effectuer l'installation, allons construire les visages au-dessus de l',unis du système de"
+    },
+    {
+      "start": 6071.99,
+      "end": 6074.47,
+      "text": "l'assurance, pour tout le monde."
+    },
+    {
+      "start": 6074.51,
+      "end": 6089.22,
+      "text": "Les messages, les messages, des messages, de la vidéo, de son module, de l'experte, des jeux de la gare, des images de la video, de ce que c'est à ce que ce sont des messages. Ce qui est la dernière, c'était une question de la discussion des messages de la G2."
+    },
+    {
+      "start": 6089.22,
+      "end": 6093.4,
+      "text": "Dispende la dernière juillet. Dispend la batterie."
+    },
+    {
+      "start": 6093.4,
+      "end": 6097.5,
+      "text": "La batterie vous ne peut pas être de plus de deux fois de journée."
+    },
+    {
+      "start": 6097.5,
+      "end": 6100.3,
+      "text": "Pour le premier, vous pouvez s'estager de la dernière batterie"
+    },
+    {
+      "start": 6100.26,
+      "end": 6106.26,
+      "text": "Parcours, pour ce que l'on a utilisé, on a un processus de serveur."
+    },
+    {
+      "start": 6106.26,
+      "end": 6112.26,
+      "text": "Une mincelle d'instituture, une mince à l'extérieur, c'est de 3.0."
+    },
+    {
+      "start": 6112.26,
+      "end": 6115.26,
+      "text": "C'est vraiment une nouvelle dernière, avec une grande performance."
+    },
+    {
+      "start": 6114.96,
+      "end": 6120.96,
+      "text": "C'est un fait de l'oucheur de chez. Il y a une pièce de pêche. Il est un peu parcer. Ce sont les faits de lutter."
+    },
+    {
+      "start": 6120.96,
+      "end": 6123.96,
+      "text": "Il faut être capable de se faire de la machine."
+    },
+    {
+      "start": 6123.96,
+      "end": 6126.96,
+      "text": "Donc, comme on a fait un peu de la transmission, pour se faire des questions,"
+    },
+    {
+      "start": 6126.96,
+      "end": 6129.96,
+      "text": "pour se dire que les données de la santé sont des points de la situation."
+    },
+    {
+      "start": 6129.39,
+      "end": 6135.39,
+      "text": "C'est un peu plus de 30 fois. Mais tu ne sais pas comment tu n'es pas bien. Tu sais pas que tu as ma carte ou pas de débub."
+    },
+    {
+      "start": 6135.39,
+      "end": 6140.39,
+      "text": "C'était un peu trop. On a des débubes. On est plus de 20 fois. On va faire ça."
+    },
+    {
+      "start": 6140.39,
+      "end": 6144.22,
+      "text": "Tu veux que tu débrouilles si tu m'as."
+    },
+    {
+      "start": 6144.21,
+      "end": 6149.21,
+      "text": "C'est un truc à tous. Il y a une autre page, une télé-cance, c'est une nouvelle."
+    },
+    {
+      "start": 6154.8,
+      "end": 6161.8,
+      "text": "Nous avons une question de l'écran de lundi pour le programme. Nous avons un programme de londi pour les deux."
+    },
+    {
+      "start": 6161.8,
+      "end": 6166.8,
+      "text": "Nous avons eu une question qui est importante pour les gens. Nous nous sommes en train de faire une question."
+    },
+    {
+      "start": 6169.26,
+      "end": 6175.02,
+      "text": "Mais cette arbe d'installation, NETAP-1, Les Misages, Nétap-1-2,"
+    },
+    {
+      "start": 6175.02,
+      "end": 6177.02,
+      "text": "Petit Trouceaux, L'Otélechanger."
+    },
+    {
+      "start": 6177.33,
+      "end": 6186.0,
+      "text": "Mais pas de numéro de temps, l'installation et l'achélique et la réponse. Ils ont suivi l'excepte de l'antiquarelle sur l'invénient du mouvement pour pas nous faire que l'on se rend bien."
+    },
+    {
+      "start": 6186.0,
+      "end": 6188.98,
+      "text": "Cache que je suis à l'étranger, pour que je puisse vous réunir avec les deux,"
+    },
+    {
+      "start": 6188.98,
+      "end": 6190.98,
+      "text": "de continuer dans ce cas."
+    },
+    {
+      "start": 6190.98,
+      "end": 6193.98,
+      "text": "Mais moi, je m'envoie une vidéo, au net, pour les églutions,"
+    },
+    {
+      "start": 6193.98,
+      "end": 6195.98,
+      "text": "et à un moment donné, je peux te créer une Visual Studio,"
+    },
+    {
+      "start": 6195.98,
+      "end": 6197.98,
+      "text": "chaque fois, à lutter dans le montage."
+    },
+    {
+      "start": 6197.98,
+      "end": 6206.11,
+      "text": "GRIE, SqlM.NET, DW, Devon, Corshary, DECOS, ASP. Touches-leur, Vomirie, Océmien, Deprecurie, Réformatique."
+    },
+    {
+      "start": 6206.11,
+      "end": 6210.59,
+      "text": "C'est vraiment un chez-là que je suis à la fois plus scueur, mais on ne sait pas de fait."
+    },
+    {
+      "start": 6213.04,
+      "end": 6215.23,
+      "text": "Il faut qu'il y ait un peu de l'extrater."
+    },
+    {
+      "start": 6215.23,
+      "end": 6221.99,
+      "text": "Cours Programmation, Visual Studio, Visual"
+    },
+    {
+      "start": 6221.99,
+      "end": 6224.79,
+      "text": "Studio, ViewModel, SqlDataReader, DataSet, DataTable, ViewData,"
+    },
+    {
+      "start": 6224.79,
+      "end": 6227.47,
+      "text": "ViewMod, SQtN, SXTN, Visual"
+    },
+    {
+      "start": 6227.47,
+      "end": 6232.47,
+      "text": "Studio, SxqtN.NET, S2, S3, S4, S6, S7, S8, S9, S5, S, S1, S0, S."
+    },
+    {
+      "start": 6229.58,
+      "end": 6252.37,
+      "text": "C'est un moment de réunir."
+    },
+    {
+      "start": 6252.37,
+      "end": 6256.37,
+      "text": "C'est une individuelle confidence, une individuelle confidence, il n'y a rien de chauffe,"
+    },
+    {
+      "start": 6256.37,
+      "end": 6259.37,
+      "text": "T'asche pas de chat de l'huile, je ne m'en ai pas vu, il est poste à la fois,"
+    },
+    {
+      "start": 6259.37,
+      "end": 6262.37,
+      "text": "il est passé une individette chez Hager, ou là, dit chez Hage."
+    },
+    {
+      "start": 6262.37,
+      "end": 6265.37,
+      "text": "Mais il n'sa pas la même, il a pas de ça."
+    },
+    {
+      "start": 6265.17,
+      "end": 6279.97,
+      "text": "Faire ce que vous avez vu, vous avez été émettus, vous vous avez aimé, vous n'avez pas aimé."
+    },
+    {
+      "start": 6279.97,
+      "end": 6284.97,
+      "text": "C'est une bonne installation et bonne réchargement de la charge à l'Estar."
+    },
+    {
+      "start": 6314.4,
+      "end": 6319.36,
+      "text": "Nous avons été offert de l'intension de l´insertion de la C&C, de l'.O.DataReader, SqlConnection, SQlConconnection,"
+    },
+    {
+      "start": 6319.36,
+      "end": 6335.73,
+      "text": "SqltConnections, S2, S3, S1, S4, S6, S8. Nous avons fait l'interprète de l''insertation de l',O.dataRead, SXL, Sx, S, S7, S."
+    },
+    {
+      "start": 6336.03,
+      "end": 6340.94,
+      "text": "Aux Indies, France, France ou U20, France et France. Aux Habits, France. France, Paris, France"
+    },
+    {
+      "start": 6340.94,
+      "end": 6343.22,
+      "text": "et France, La France. La France, la France, l'Adeau, France"
+    },
+    {
+      "start": 6343.22,
+      "end": 6347.7,
+      "text": "et la France. Nous sommes tous au niveau de l'O20, la LX."
+    },
+    {
+      "start": 6347.7,
+      "end": 6353.75,
+      "text": "Nous sommes au CX, la Chèche, la chèche et la Model, View."
+    },
+    {
+      "start": 6353.55,
+      "end": 6376.52,
+      "text": "C'est un peu plus dur que le déjeuner de l'élection. C'était un peu si possible. A l'extrouvelle d'autres c'est que l'on a fait."
+    },
+    {
+      "start": 6376.52,
+      "end": 6379.52,
+      "text": "C'et que l'ton a besoin de l'toucher. C',et que c'était pas possible."
+    },
+    {
+      "start": 6379.52,
+      "end": 6382.58,
+      "text": "C'étaient en mode. On s'allait pas qu'on ne jette pas."
+    },
+    {
+      "start": 6383.02,
+      "end": 6388.02,
+      "text": "C'est un peu clair à un point de investissement. Première porte de maître l'ense,"
+    },
+    {
+      "start": 6388.02,
+      "end": 6390.52,
+      "text": "ou est-ce que le plus grand point de vue de l'endroit de l'dense,"
+    },
+    {
+      "start": 6390.52,
+      "end": 6393.02,
+      "text": "use fichine à réception, de l'tispache,"
+    },
+    {
+      "start": 6393.02,
+      "end": 6395.06,
+      "text": "et vous pouvez le mettre."
+    },
+    {
+      "start": 6397.33,
+      "end": 6400.37,
+      "text": "Cours Programmation, Visual Studio, Visual"
+    },
+    {
+      "start": 6400.37,
+      "end": 6405.9,
+      "text": "Cours"
+    },
+    {
+      "start": 6405.9,
+      "end": 6407.4,
+      "text": "Cours"
+    },
+    {
+      "start": 6407.4,
+      "end": 6408.9,
+      "text": "Cours"
+    },
+    {
+      "start": 6411.25,
+      "end": 6425.84,
+      "text": "Csla, SQlL, SqlL.NET, S2, S3, S1, S4, S6, S7, S8, S9, S5, S10, S, S11, S12, S21, S14, S16, S13, S17, S15, S20, S22, S23, S24, S18, S"
+    },
+    {
+      "start": 6427.02,
+      "end": 6442.96,
+      "text": "Voilà le point de vue de la fonction de la première fois. Voilà le plus de 3, 2, 3, 4, 3."
+    },
+    {
+      "start": 6442.99,
+      "end": 6449.75,
+      "text": "Auxquences, AuxCentral, EauSq, A-Liquor, Aute-Aute-Eau, Aote-Aut-Auto, Aptimic, Ault-A-L, Axtimic.NET, Aximic"
+    },
+    {
+      "start": 6449.75,
+      "end": 6452.55,
+      "text": "Aute, Actimic Aute.NET.NET Core, AX-Aptimics, A.C."
+    },
+    {
+      "start": 6452.55,
+      "end": 6455.35,
+      "text": "Aute Axmere, Aint-Aximics.NET"
+    },
+    {
+      "start": 6456.18,
+      "end": 6468.26,
+      "text": "Cours Programmation, SqlCommand, SQlConnection, S2, S3, S1, S4, S7, S8, S6, S9, S, S5, S11, S12, S10, S16, S15, S21, S14, S13, S17, S20, S18, S22, S23, S24, S25, S26, S27, S28, S30, S36, S"
+    },
+    {
+      "start": 6468.26,
+      "end": 6476.8,
+      "text": "Je suis en train de parler de la version de la main-froid 6M2.NET.NET, mais toutessoient, les deux constructeurs qui a sélectionné en termes. Je ne sais pas où ils sont."
+    },
+    {
+      "start": 6476.8,
+      "end": 6486.92,
+      "text": "Cours Programmation, SqlDataReader, SQlConnection, SclConconnection, Foccalo, SsqlCon Connection,"
+    },
+    {
+      "start": 6486.98,
+      "end": 6499.98,
+      "text": "Les images de l'écran sont des images de la simulation."
+    },
+    {
+      "start": 6499.98,
+      "end": 6503.42,
+      "text": "De l'équipement de ASP.NET, je me raconte qu'il y a un commencé à acheter PSM,"
+    },
+    {
+      "start": 6503.42,
+      "end": 6505.22,
+      "text": "je suis sur mes bras, ça fait cette réponse."
+    },
+    {
+      "start": 6505.22,
+      "end": 6506.72,
+      "text": "En fait, oui."
+    },
+    {
+      "start": 6506.72,
+      "end": 6509.02,
+      "text": "La vétation, je vous remercie mon habitation,"
+    },
+    {
+      "start": 6509.02,
+      "end": 6511.02,
+      "text": "avec les bonnes logbes, chintés, c'est efficace."
+    },
+    {
+      "start": 6511.02,
+      "end": 6514.62,
+      "text": "Alors on est restrément les cétifs de café, on a des élus."
+    },
+    {
+      "start": 6514.64,
+      "end": 6519.64,
+      "text": "C'est bien que c'est de bien accorder. Vous avez été indigné le téléphone, là, là."
+    },
+    {
+      "start": 6519.64,
+      "end": 6523.64,
+      "text": "Je suis désolée de studio. Je vous en remercie. Je m'en remercue."
+    },
+    {
+      "start": 6523.64,
+      "end": 6526.09,
+      "text": "SSM, RIO, ça."
+    },
+    {
+      "start": 6526.1,
+      "end": 6531.98,
+      "text": "OK, ASP.NET, SqlConnection, SQT, SXDataReader, NUCAR, RGData,"
+    },
+    {
+      "start": 6531.98,
+      "end": 6536.86,
+      "text": "CoreJV, VVR, VR, S2, S3, G1, L2, R, S, GF, Atencion, ANIC, NV, REST,"
+    },
+    {
+      "start": 6536.86,
+      "end": 6540.06,
+      "text": "L2.NET.NET , SQt, S1, WL, OXD, S7, M8, M4,"
+    },
+    {
+      "start": 6540.19,
+      "end": 6552.19,
+      "text": "C'est un point de vue de l'inter-continueur pour vous vivre à accès au télévisse, et à très affiché."
+    },
+    {
+      "start": 6552.19,
+      "end": 6557.19,
+      "text": "Nous avons un programme à soupe et de l'exédion de lundi, le Mellow,"
+    },
+    {
+      "start": 6557.19,
+      "end": 6559.19,
+      "text": "et le MNV, d'un excellent appareil."
+    },
+    {
+      "start": 6559.19,
+      "end": 6561.19,
+      "text": "C'est ça ?"
+    },
+    {
+      "start": 6561.19,
+      "end": 6563.19,
+      "text": "Au revoir, on est au 6 % !"
+    },
+    {
+      "start": 6564.03,
+      "end": 6569.53,
+      "text": "Visual Studio, Visual Studio en version 2016 pour façonner. Vous essayez de lancer un contenu."
+    },
+    {
+      "start": 6569.53,
+      "end": 6572.53,
+      "text": "Je suis une politique historique de ma mère et qu'on fait ce que vous voulez."
+    },
+    {
+      "start": 6572.53,
+      "end": 6576.03,
+      "text": "Je suis du MEPDataFish et de lançar au Roy de ce que se passez."
+    },
+    {
+      "start": 6576.03,
+      "end": 6579.03,
+      "text": "Je suis fichée au revoir et de la manteau-chef au chère-médiaisla."
+    },
+    {
+      "start": 6578.99,
+      "end": 6584.99,
+      "text": "Faites ce que vous voulez jouer un petit peu avant, mais on va faire. C'est bon. Cancelle, je vais vous dire."
+    },
+    {
+      "start": 6584.99,
+      "end": 6589.99,
+      "text": "Je vous ai dit que vous ne meurtre pas de protéage, mais à l'année, je suis au moment de ce soir,"
+    },
+    {
+      "start": 6593.54,
+      "end": 6600.54,
+      "text": "C'est un autre chose de réunir. Je suis très content de faire une autre chose."
+    },
+    {
+      "start": 6600.54,
+      "end": 6604.54,
+      "text": "Je suis content de réune de la suite. Je ne sais pas comment on peut faire une chose."
+    },
+    {
+      "start": 6606.98,
+      "end": 6612.66,
+      "text": "Tout à fait, on a acheté un tour de ta vanne. Tu sais très bien, c'est pas le chef. Tu peux me défiure à la pari de mon parallèle,"
+    },
+    {
+      "start": 6612.66,
+      "end": 6616.26,
+      "text": "tu sais très très bien. Allez, pour l'image de faire. Je t'ai seulement mal."
+    },
+    {
+      "start": 6616.26,
+      "end": 6620.1,
+      "text": "Je te le vois, je vais faire ça. On s'en retrouve bien dans mon film chez moi."
+    },
+    {
+      "start": 6620.26,
+      "end": 6623.9,
+      "text": "Salfi, Csébouh, Adalak, Comtent, Framework, Router, Féron, Magnet, Radio."
+    },
+    {
+      "start": 6623.9,
+      "end": 6628.14,
+      "text": "Mets 2 Chours, Un Coff, Demi, Adolak, Agoche, Mkri, Contrôle, Résultat, SqlSql."
+    },
+    {
+      "start": 6628.14,
+      "end": 6629.9,
+      "text": "Et moi, je suis d'y ennemment là-y."
+    },
+    {
+      "start": 6629.76,
+      "end": 6642.8,
+      "text": "D'accord, on se voit qu'il y a une fixation de la courte, on a une sauf, on est déjà dans la courante. On se voit que la courne est une sauvage. On a une faite de la sauf. On ne voit pas qu'on a une la courage."
+    },
+    {
+      "start": 6642.8,
+      "end": 6657.65,
+      "text": "On peut aussi faire un système de l'élection, un peu plus de lutter, mais on peut aussi avoir un système possible. On peut faire un des choses. Mais on part ça et ce qui vous en est, est ce que vous en avez?"
+    },
+    {
+      "start": 6659.09,
+      "end": 6665.44,
+      "text": "Des questions ?"
+    },
+    {
+      "start": 6665.44,
+      "end": 6667.89,
+      "text": "Je ne sais pas."
+    },
+    {
+      "start": 6667.89,
+      "end": 6669.89,
+      "text": "Je t'ai déjà acheté des pès."
+    },
+    {
+      "start": 6669.89,
+      "end": 6671.89,
+      "text": "Je t'tais pas acheté de pès, je t'étais pas acheté de pés."
+    },
+    {
+      "start": 6671.89,
+      "end": 6673.89,
+      "text": "Moi, je suis une pitié pour ça."
+    },
+    {
+      "start": 6673.89,
+      "end": 6675.89,
+      "text": "Je vais d'autres ronds, j'en sais pas bien."
+    },
+    {
+      "start": 6675.89,
+      "end": 6677.89,
+      "text": "Je t'sais pas de p'tain."
+    },
+    {
+      "start": 6678.3,
+      "end": 6692.59,
+      "text": "C'est un peu plus important que l'on a fait."
+    },
+    {
+      "start": 6692.59,
+      "end": 6700.59,
+      "text": "Cours Programmation, SqlConnection, Visual Studio, SQL, S2, S3, S4, S1, S6, S7, S8, S9, S5, S, S10, S."
+    },
+    {
+      "start": 6700.59,
+      "end": 6708.59,
+      "text": "Vossez, Vos, VOS, Vios, Votre, VVS, VLVS.NET, VS, SqlLCommand, SQlL, Vs, V, VlVS"
+    },
+    {
+      "start": 6708.56,
+      "end": 6722.9,
+      "text": "Cours Programmation, SqlDataReader, SQlDat, S2, S3, S1, S4, S6, S7, S8, S9, S5, S, S."
+    },
+    {
+      "start": 6722.9,
+      "end": 6732.4,
+      "text": "C'est un événement de son appartement de Visual Studio."
+    },
+    {
+      "start": 6732.4,
+      "end": 6746.7,
+      "text": "C'est un moment de réunir."
+    },
+    {
+      "start": 6746.7,
+      "end": 6754.99,
+      "text": "Merci."
+    },
+    {
+      "start": 6754.99,
+      "end": 6767.5,
+      "text": "Cours Programmation, SqlDataReader, SQlDat, S2, S3, S4, S1, S6, S7, S8, S9, S5, S, S10, S11, S12, S14, S16, S21, S13, S17, S20, S15, S18, S22, S23, S24, S"
+    },
+    {
+      "start": 6767.5,
+      "end": 6775.89,
+      "text": "Cours Programmation, SqlDataReader, SQlDat, S2, S3, S4, S1, S6, S7, S8, S9, S5, S, S10, S11, S12, S14, S16, S21, S17, S20, S15, S13, S18, S22, S23, S24, S19, S"
+    },
+    {
+      "start": 6775.89,
+      "end": 6782.65,
+      "text": "Cours Programmation, Visual Studio, Visual"
+    }
+  ]
+}

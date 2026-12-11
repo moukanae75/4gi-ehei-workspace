@@ -1,0 +1,5600 @@
+{
+  "module_id": "s1-devops-usine",
+  "audio_rel_path": "4GI-ehei/S1/Usine logicielle(Outils Devops)/audio/REC_20261008_183209.m4a",
+  "audio_name": "REC_20261008_183209.m4a",
+  "duration_sec": 7549.4,
+  "language": "fr",
+  "model": "base",
+  "segments": [
+    {
+      "start": 0.56,
+      "end": 13.41,
+      "text": "Je suis très très très content, je suis très content."
+    },
+    {
+      "start": 29.1,
+      "end": 42.66,
+      "text": "On va être un peu plus simple. On va aller bien aller. On est là-bas."
+    },
+    {
+      "start": 43.04,
+      "end": 54.14,
+      "text": "Je vous ai dit que j'ai fait un câble de la main, mais je vous ai fait un peu de la part, mais j'en ai fait une partie de la base."
+    },
+    {
+      "start": 54.38,
+      "end": 67.86,
+      "text": "Et finalement, la grande question de la vie chante, la vie Chantique,"
+    },
+    {
+      "start": 85.71,
+      "end": 121.96,
+      "text": "On va faire un peu de ce que je vais vous dire. On va bien. On est là. On a un message. On arrive."
+    },
+    {
+      "start": 121.94,
+      "end": 149.89,
+      "text": "Ante. Ante, Ante... Ah, ah, ah !"
+    },
+    {
+      "start": 154.37,
+      "end": 177.84,
+      "text": "Voilà, ça commence ma�, qu'il y a une version de catapult. Allâch, on va le résultat. Allách, il a une option de remporter des applications."
+    },
+    {
+      "start": 184.62,
+      "end": 191.58,
+      "text": "Allâch, mais je fais S.append. Qu'est-ce qui fait la fonction append?"
+    },
+    {
+      "start": 191.58,
+      "end": 200.58,
+      "text": "Contétenation, la jour, voilà, faites dans le plan une chaîne R. Donc, voilà je déclare le S avec A."
+    },
+    {
+      "start": 200.42,
+      "end": 207.42,
+      "text": "Ensuite, Append, c'est-à-dire conclatération en Régidove. Et j'affiche. Donc ça, ça n'a pas exactement le résultat."
+    },
+    {
+      "start": 207.42,
+      "end": 213.96,
+      "text": "Un de, convaincu, je pense que vous en souvenez d'un réponse à l'âge."
+    },
+    {
+      "start": 219.86,
+      "end": 229.65,
+      "text": "Et du coup, le fait de mettre 1,2 à pan, parce que ça va pas modifier la valeur associée à S."
+    },
+    {
+      "start": 229.65,
+      "end": 254.15,
+      "text": "LH, parce qu'il est de S,1 à pan ne pas modifier l'avoir alors du S. Mais pourquoi ?"
+    },
+    {
+      "start": 254.03,
+      "end": 261.03,
+      "text": "Je dois obliger à faire cette élection, à l'opposition, à part de la réformance S."
+    },
+    {
+      "start": 261.03,
+      "end": 266.13,
+      "text": "Tu peux nous remercier la conclète S, avec la balle, existante."
+    },
+    {
+      "start": 283.66,
+      "end": 288.3,
+      "text": "A l'intérieur de la fonction main, voilà la fonction de la classique à parler de stats que vous"
+    },
+    {
+      "start": 288.3,
+      "end": 296.87,
+      "text": "voyez, je suis en dati-chash, du s. On suppose qu'on n'a pas des erreurs de conquération"
+    },
+    {
+      "start": 296.87,
+      "end": 300.11,
+      "text": "au niveau de la classe. Donc ça, on est supprimé que la salsam qui contient un seul"
+    },
+    {
+      "start": 301.92,
+      "end": 307.49,
+      "text": "Après, l'intérêt de la fonction main, c'est un peu à autre, quand on peut être à l'un de S,"
+    },
+    {
+      "start": 307.49,
+      "end": 311.06,
+      "text": "qui a à l'tun, cest pas foie, il s'est comment le résultat."
+    },
+    {
+      "start": 311.06,
+      "end": 315.83,
+      "text": "On n'a pas des erreurs de conquération, pas erreurs, on n'agit pas d'évaluer la fonction"
+    },
+    {
+      "start": 315.83,
+      "end": 316.83,
+      "text": "main, etc."
+    },
+    {
+      "start": 316.69,
+      "end": 332.79,
+      "text": "Parfaites, c'est un point, la façon classique. L'adresse du S, d'accord ? Oui, le S comme"
+    },
+    {
+      "start": 374.0,
+      "end": 379.48,
+      "text": "Je remplace le fait d'un peu directement le S par l'invocation de la fonction tout straight."
+    },
+    {
+      "start": 379.48,
+      "end": 384.51,
+      "text": "Donc ça ne s'appelait exactement le résultat. Je vous dis qu'il y a des nuves, je le tomberais en petits frères."
+    },
+    {
+      "start": 384.51,
+      "end": 389.5,
+      "text": "Donc ça s'est pas exactement le resultat dans ce cas, mais il me touche toujours."
+    },
+    {
+      "start": 389.44,
+      "end": 390.58,
+      "text": "J'étais à RIP.com, ATS, A3, A2, A4, A7, A6, A5, A8, A9, A1, A10, A11, A12, A13, A14, A15, A16, A17, A20, A21, A22, A23, A24, A25, A30, A36, A32, A40, A60, A31, A26, A27, A18, A19, A28, A35, A34, A37, A33, A45, A70, A"
+    },
+    {
+      "start": 455.81,
+      "end": 470.56,
+      "text": "Ça va, Nune, comment t'aupaché un truc à acheter ? Ok, NU, Tonschan, t'as demandé de l'explication ? Oui, ça s'appuie un truc de résultat ? NU. Ok."
+    },
+    {
+      "start": 471.41,
+      "end": 492.58,
+      "text": "Imaginez qu'on a une autre place, une place, avec une simple fonction, je vais la télé-voi."
+    },
+    {
+      "start": 495.7,
+      "end": 507.09,
+      "text": "On s'intit en interface, je débarre un fonction que ça fait, avec ce code-bar."
+    },
+    {
+      "start": 513.01,
+      "end": 532.94,
+      "text": "Deparent des d'abord, au lieu de sa code. T'as l'amusien ? Non. Donc, est-ce que le code, sa chaine d'erfaces, est pom.xml ? Non, non, non. D'accord ? Ouais ? C'est obligatoirement à l'étranger. Parce que n'âge d'être là, la tension en compte."
+    },
+    {
+      "start": 532.94,
+      "end": 547.3,
+      "text": "Git, automatiquement, je dois retourner quelque chose. C'est le principe. La céléature, je précise comment type de retour et entier. Donc, dans ma main, je doit retourner à mentier. Voirera, non ? On doit le redifiner dans les notes."
+    },
+    {
+      "start": 547.39,
+      "end": 553.39,
+      "text": "On est en train de s'attendre. On a juste un interface. J'ai une autre compilation de 7 classes."
+    },
+    {
+      "start": 553.39,
+      "end": 556.46,
+      "text": "On a un des autres. On dirait l'interface."
+    },
+    {
+      "start": 556.46,
+      "end": 564.0,
+      "text": "On a une autre compilation."
+    },
+    {
+      "start": 564.0,
+      "end": 567.9,
+      "text": "On a l'Interface."
+    },
+    {
+      "start": 567.63,
+      "end": 578.23,
+      "text": "Oui, ouh, non. Donc c'est conclulable, pas de read-on conclulation. Oui oui, je comprends."
+    },
+    {
+      "start": 578.23,
+      "end": 581.23,
+      "text": "Obligatorment, on doit avoir une classe qui est l'appelement de l'interfase."
+    },
+    {
+      "start": 581.31,
+      "end": 586.21,
+      "text": "Mais si on prend uniquement l'interface, est-ce que ça reste une interface compilable?"
+    },
+    {
+      "start": 586.21,
+      "end": 589.69,
+      "text": "On peut être compilé à ma thèse des ailes, là on se reste."
+    },
+    {
+      "start": 589.69,
+      "end": 594.58,
+      "text": "Donc compilables, pas d'aller, à votre avis."
+    },
+    {
+      "start": 594.58,
+      "end": 599.06,
+      "text": "Compilable, sans erreur, à vos hauts."
+    },
+    {
+      "start": 598.8,
+      "end": 613.91,
+      "text": "Compilable, sans erreur. Le 2 convien de bien erreur, je vois l'air à l'avort des informations à l l'heure."
+    },
+    {
+      "start": 613.91,
+      "end": 617.95,
+      "text": "SonarQube, il est à la chaginette de chez le problème, donc c'est compilable."
+    },
+    {
+      "start": 617.95,
+      "end": 622.46,
+      "text": "Bon, donc ça s'a coexecte mon résultat."
+    },
+    {
+      "start": 622.74,
+      "end": 624.74,
+      "text": "C'est toujours compilable ?"
+    },
+    {
+      "start": 624.74,
+      "end": 633.87,
+      "text": "Compilable?"
+    },
+    {
+      "start": 633.87,
+      "end": 640.23,
+      "text": "Oui, il faut obligatoirement il mener les appolates, sinon,"
+    },
+    {
+      "start": 640.23,
+      "end": 646.94,
+      "text": "parce que j'ai une autre option, d'ailleurs."
+    },
+    {
+      "start": 646.94,
+      "end": 649.94,
+      "text": "Donc, je suis obligé d'éliminer les appolate."
+    },
+    {
+      "start": 649.94,
+      "end": 652.0,
+      "text": "On n'a pas un petit peu d'essence."
+    },
+    {
+      "start": 652.0,
+      "end": 660.93,
+      "text": "C'est une fonction. Je change par exemple le type de route int par Roy, JNM, LESER,"
+    },
+    {
+      "start": 660.93,
+      "end": 666.41,
+      "text": "et EAU, Void, dans la fonction Void. 0, TIP, VoDura."
+    },
+    {
+      "start": 666.58,
+      "end": 672.67,
+      "text": "On a pas de retour dans ces compaties, donc on pense que ça reste comme pilote,"
+    },
+    {
+      "start": 672.67,
+      "end": 679.4,
+      "text": "on lache, on est là, parce qu'on a, on peut avoir une fonction son corps,"
+    },
+    {
+      "start": 681.65,
+      "end": 694.43,
+      "text": "C'est bon, dans ce temps, je peux éliminer la main, et du coup, la CI est à clave, JURA, Git, Git et Greg, juste pour avoir un corps. Dans ce temps c'est compilable,"
+    },
+    {
+      "start": 694.43,
+      "end": 699.94,
+      "text": "quand même j'ai un corps avec une déclation."
+    },
+    {
+      "start": 699.33,
+      "end": 716.98,
+      "text": "On va ajouter un terme à prévoit du loglie, l'abstract, par exemple."
+    },
+    {
+      "start": 716.88,
+      "end": 726.62,
+      "text": "D'accord. Donc il est déjà abstracts par d'effort. Alors déjà où je vous êtes totalement aligné à l'éheil de l'EU,"
+    },
+    {
+      "start": 726.62,
+      "end": 734.69,
+      "text": "le métod d'une interface alors on parle d'euf autres. C'est correcte à de le propos. C est correcte, à d'indes."
+    },
+    {
+      "start": 734.67,
+      "end": 747.05,
+      "text": "Camille, Camille Tafke, Gia, D'yale, Nante-Fast, Mommie, Son,"
+    },
+    {
+      "start": 747.05,
+      "end": 750.86,
+      "text": "Axtra, Nathoum, Wacher, Joula, Haie-Ha,"
+    },
+    {
+      "start": 750.86,
+      "end": 755.12,
+      "text": "La Tafkes, Benadien, Fonsa, Dika, N'Kathou, Mouie, Mouss, Moudou, Ajo,"
+    },
+    {
+      "start": 755.54,
+      "end": 764.55,
+      "text": "On va s'évoluer, on va sèver, on la rémonquer, on s'arrête. On s'est bien aimé. On se voit. On ne voit pas. On le voit."
+    },
+    {
+      "start": 772.56,
+      "end": 794.85,
+      "text": "C'est une question de la question de l'intervention de lutter."
+    },
+    {
+      "start": 794.85,
+      "end": 796.85,
+      "text": "Je suis intéressé que par les fonctions."
+    },
+    {
+      "start": 796.85,
+      "end": 801.87,
+      "text": "Je viens à des fonctions d'aline interfaite sans défonce au harcester."
+    },
+    {
+      "start": 801.87,
+      "end": 803.87,
+      "text": "La flicre, dans le moment, qu'à très à main, on les sera."
+    },
+    {
+      "start": 803.87,
+      "end": 807.74,
+      "text": "Et qu'a très à mal, les appels tout ça à l'âge."
+    },
+    {
+      "start": 807.74,
+      "end": 808.74,
+      "text": "J'imagine."
+    },
+    {
+      "start": 808.74,
+      "end": 817.14,
+      "text": "Où tu crois d'être, que tu ne piques pas la première fois."
+    },
+    {
+      "start": 816.98,
+      "end": 832.32,
+      "text": "Il y a des étudiants qui ont été décorés. Il y en a des décorégrous. Il est un des étudiantes qui ont des études qui ont déjà été décourées."
+    },
+    {
+      "start": 842.26,
+      "end": 848.29,
+      "text": "Ok, on va nous faire un petit peu de temps pour le temps."
+    },
+    {
+      "start": 848.29,
+      "end": 850.8,
+      "text": "Files, files, files de drone."
+    },
+    {
+      "start": 850.8,
+      "end": 857.72,
+      "text": "Je vais vous faire un coup, pour que vous en ferez une douille de la camion."
+    },
+    {
+      "start": 857.72,
+      "end": 859.85,
+      "text": "Et je vous ai déjà vu un coup de temps."
+    },
+    {
+      "start": 859.79,
+      "end": 863.77,
+      "text": "Une fois tirer le problème, bien sûr, c'est un arbre sur mon moment, l'arrêt de la rappel."
+    },
+    {
+      "start": 863.77,
+      "end": 868.28,
+      "text": "Et quand on peut l'ensemble de l'arbre, je vais pour la rappeler, parce que je vais dans ce truc, car il m'en est."
+    },
+    {
+      "start": 868.28,
+      "end": 870.78,
+      "text": "Mais bien, bienvenue, la dernière."
+    },
+    {
+      "start": 870.78,
+      "end": 878.7,
+      "text": "Je ne vous donne pas de la réglare, je réglaret une tête à ça."
+    },
+    {
+      "start": 879.76,
+      "end": 884.92,
+      "text": "On a l'intérieur de sa fonction, de cette interface, j'ai des frais d'une fonction."
+    },
+    {
+      "start": 884.92,
+      "end": 890.1,
+      "text": "Au genre, j'sais précisé le modificateur d'arcès, j'd'ai pas précisé que c'est pas blec."
+    },
+    {
+      "start": 890.1,
+      "end": 891.76,
+      "text": "Et bien, bon."
+    },
+    {
+      "start": 892.18,
+      "end": 899.21,
+      "text": "Est-ce que j'ai le droit de déclarer la fonction de sa vieux-là, la carpace s'en précise à l'automne ? Ah, la réponse, ah bon ok."
+    },
+    {
+      "start": 899.21,
+      "end": 907.21,
+      "text": "Mais qu'est-ce qu'il connaît un niveau de déshivité de par défaut ? Lesquels, quand j'en vois, présentent à face, chinois, le niveau de visibilité par défault ?"
+    },
+    {
+      "start": 906.75,
+      "end": 909.95,
+      "text": "Quand on se trouve sur la public, on se rend un protector, on ne se rend pas à l'éviter."
+    },
+    {
+      "start": 909.95,
+      "end": 913.87,
+      "text": "On ne s'est pas prises, on s'en rendit de comparer."
+    },
+    {
+      "start": 913.87,
+      "end": 917.87,
+      "text": "Faisons un tafasqu'on ne peut pas le faire. Imaginez-nous qu'il y a une interface."
+    },
+    {
+      "start": 917.87,
+      "end": 919.87,
+      "text": "Il y a un site class."
+    },
+    {
+      "start": 919.47,
+      "end": 923.27,
+      "text": "Donc, si on fait Docker, toujours, on a dû te comparer. Chacun chauffe les Docker."
+    },
+    {
+      "start": 923.27,
+      "end": 929.16,
+      "text": "Pablait qu'il reflique l'astur face à d'aura le tard."
+    },
+    {
+      "start": 929.16,
+      "end": 931.19,
+      "text": "Il ne va pas qu'ége, exactement."
+    },
+    {
+      "start": 931.19,
+      "end": 932.19,
+      "text": "C'est mon package."
+    },
+    {
+      "start": 932.19,
+      "end": 936.26,
+      "text": "Donc, par défaut, il n'y a rien de donner faute visibilité, package."
+    },
+    {
+      "start": 936.05,
+      "end": 943.14,
+      "text": "Il se parle les classes, les interfaces qui le connaissent par les. Ça dépend à le type de la structure."
+    },
+    {
+      "start": 943.14,
+      "end": 950.14,
+      "text": "Il a quand même une classe, un tas à niveau visibilité par l'écho, un peu à niveau de visibilités par les deux. Ça répond en rochant."
+    },
+    {
+      "start": 950.3,
+      "end": 957.94,
+      "text": "En tant que place, on l'a reçue même une interesse. Elle est le premier point à détail."
+    },
+    {
+      "start": 957.94,
+      "end": 963.74,
+      "text": "Et non, je ne sais pas préciser l'outil, mais ça reste accepte. Ensuite, la fonction de changeur"
+    },
+    {
+      "start": 966.35,
+      "end": 971.62,
+      "text": "Donc, qu'une de deux personnes ont augmenté que le fait de déclarer le pom, on a un nid,"
+    },
+    {
+      "start": 971.62,
+      "end": 977.69,
+      "text": "pas sur compliqué, en retour, on s'intit pas, à l'arrivée n'est pas appliquée de"
+    },
+    {
+      "start": 977.69,
+      "end": 978.69,
+      "text": "les interfaces."
+    },
+    {
+      "start": 978.69,
+      "end": 981.98,
+      "text": "L'interface, je déclare que la signature de la même note."
+    },
+    {
+      "start": 982.48,
+      "end": 989.32,
+      "text": "Je suis au moment des éléments qui composent la sémiature de vie en fonction. Il est fonction que toujours Quetzcon caractérise par amant."
+    },
+    {
+      "start": 989.32,
+      "end": 991.22,
+      "text": "C'est une question qu'il est fonctionner par amants."
+    },
+    {
+      "start": 991.22,
+      "end": 994.08,
+      "text": "Elle n'a pas de passe mineille ou la cnf."
+    },
+    {
+      "start": 994.08,
+      "end": 995.58,
+      "text": "Amantice."
+    },
+    {
+      "start": 995.58,
+      "end": 996.58,
+      "text": "Bon."
+    },
+    {
+      "start": 996.43,
+      "end": 1004.43,
+      "text": "L'essaynature d'une fonction au hageur de la pandillère, le type d'orotour d'illard, plus les paramètres."
+    },
+    {
+      "start": 1004.43,
+      "end": 1008.82,
+      "text": "Le niveau de visibilité, pas blec, pro-oroté, ça fait pas partie de la signature."
+    },
+    {
+      "start": 1008.82,
+      "end": 1010.82,
+      "text": "Donc la signature toujours qui est impréhisé."
+    },
+    {
+      "start": 1011.1,
+      "end": 1020.02,
+      "text": "Qu'est-ce que je prends ? C'est quoi ? Peut-être que je dois retourner. On va mettre trois allanants qui, la CNX,"
+    },
+    {
+      "start": 1020.02,
+      "end": 1035.45,
+      "text": "600 à la station, je suis au plateau de l'entrée, donc les para, le GitFlow ou le nom de la station."
+    },
+    {
+      "start": 1035.45,
+      "end": 1038.45,
+      "text": "La 1e à la CNM. Qu'a-t-elle pourra, tu vas venir vous détailler ? Faux."
+    },
+    {
+      "start": 1038.77,
+      "end": 1048.1,
+      "text": "Je ne sais pas ce que je viens de je te dis que je vais faire une fonction abstracte."
+    },
+    {
+      "start": 1054.69,
+      "end": 1060.69,
+      "text": "Par défaut, Arab, Bar, Black, Abstract, Void, Git ou le Git, Git."
+    },
+    {
+      "start": 1060.69,
+      "end": 1062.78,
+      "text": "Bon, là je vais plus s'y faire par un."
+    },
+    {
+      "start": 1062.78,
+      "end": 1067.46,
+      "text": "Qui m'a beaucoup fait la fonction, mais qui a dépendre au centre de l'interface,"
+    },
+    {
+      "start": 1067.46,
+      "end": 1070.0,
+      "text": "qui a pris ceci et que la signature."
+    },
+    {
+      "start": 1069.94,
+      "end": 1081.46,
+      "text": "Watch le corps d'artiste-là signature, la, dont une interface, Mickey Punch, ND, and Core. Hit, service, suponption, abstract."
+    },
+    {
+      "start": 1081.46,
+      "end": 1084.96,
+      "text": "Watch le préavance du fonction des déclarés, abstract,"
+    },
+    {
+      "start": 1085.15,
+      "end": 1091.31,
+      "text": "Ounina, Inde des accords, JUnit des accordations, il y a un lien d'accord, JUQQQ rappresentait"
+    },
+    {
+      "start": 1091.31,
+      "end": 1095.75,
+      "text": "le corps d'y aller à la fonction, qui est représenté les actions à exécutant."
+    },
+    {
+      "start": 1095.75,
+      "end": 1098.67,
+      "text": "Est-ce qu'en voulu vite un vocais, vite appelé la ta fonction?"
+    },
+    {
+      "start": 1098.75,
+      "end": 1103.25,
+      "text": "Alors, on va les étapes à exucuté, dès que la leurre variable déplaçaire à un pétre connectat"
+    },
+    {
+      "start": 1103.25,
+      "end": 1105.75,
+      "text": "une base de données exucute à un traitement X, Y."
+    },
+    {
+      "start": 1105.75,
+      "end": 1111.25,
+      "text": "Mais on va la exucuter, il est une fonction, il y a eu un plan sombre, il a eu la suite de les actions."
+    },
+    {
+      "start": 1111.25,
+      "end": 1112.75,
+      "text": "On va le connecter à la base."
+    },
+    {
+      "start": 1112.88,
+      "end": 1119.88,
+      "text": "Il y a beaucoup de résultats, il y a des résultats qui sont plus plus plus bas."
+    },
+    {
+      "start": 1119.88,
+      "end": 1127.1,
+      "text": "Donc, on a une"
+    },
+    {
+      "start": 1128.05,
+      "end": 1145.87,
+      "text": "La fonction, alors, Haddout, au-bien, au stupide."
+    },
+    {
+      "start": 1146.58,
+      "end": 1151.77,
+      "text": "On a un body, on a un Body, contradiction, on est un Body."
+    },
+    {
+      "start": 1159.04,
+      "end": 1163.33,
+      "text": "Les Marketschengolks à la machine de famille ont un tournage de camp d'hier."
+    },
+    {
+      "start": 1163.33,
+      "end": 1166.33,
+      "text": "Anna Abstract, c'est pas dire à la machines de famille, comme le fait."
+    },
+    {
+      "start": 1166.33,
+      "end": 1169.55,
+      "text": "Le cordial qui est représenté, le comportement diario,"
+    },
+    {
+      "start": 1169.55,
+      "end": 1173.55,
+      "text": "et les palikens ont le comportant mondial à la base pour définir."
+    },
+    {
+      "start": 1173.68,
+      "end": 1183.74,
+      "text": "On peut être très facile et bien, voire le comportement."
+    },
+    {
+      "start": 1183.74,
+      "end": 1192.43,
+      "text": "Et si tu enfonces les défis, la collade est une petite, qui est représentée à un code V."
+    },
+    {
+      "start": 1192.43,
+      "end": 1194.88,
+      "text": "Et tu es une bonne barre, et tu ne te trousses pas."
+    },
+    {
+      "start": 1194.74,
+      "end": 1205.57,
+      "text": "Qu'est-ce que vous avez fait ? Qu'en fait, vous avez encore des questions ? Quoi ? Qu'te chose est le que tu me la as ? Qu'moncule, tu vas bien ? Qu'suis-tu ? Quand tu vas ? Qu Ande ? QuANDte-c'est ce que tu peux faire ? Qu ande-coudre ? QuAnde-pêche-pé-la, quandte-pétale-pête-cante-cente-cantte-d'un-cère et au-récuper-dire ?"
+    },
+    {
+      "start": 1208.08,
+      "end": 1211.36,
+      "text": "De toute la fonction instaurée, de l'opinion des de la corotte, de la courotte."
+    },
+    {
+      "start": 1211.36,
+      "end": 1212.88,
+      "text": "Il y a de plus qu'à coups en pile là."
+    },
+    {
+      "start": 1212.88,
+      "end": 1215.0,
+      "text": "Cette compétation est une difficile comportement."
+    },
+    {
+      "start": 1215.0,
+      "end": 1218.96,
+      "text": "Pas l'année, je prépare le terrain pour des factures améliorations."
+    },
+    {
+      "start": 1218.96,
+      "end": 1221.28,
+      "text": "Comme vous le teniez tard, il est très démarré de la fonction des pizza."
+    },
+    {
+      "start": 1221.33,
+      "end": 1227.45,
+      "text": "Je te prépare mes dents, je vais faire fonction, et le corps vient à la vie. Donc, on peut être trop l'intif"
+    },
+    {
+      "start": 1227.45,
+      "end": 1233.18,
+      "text": "une fonction, bien là, bien la, bien à ce truc, c'est-à-dire que le corps, c',est-ce qu'on a"
+    },
+    {
+      "start": 1233.18,
+      "end": 1235.79,
+      "text": "bien, bien, c'."
+    },
+    {
+      "start": 1241.1,
+      "end": 1247.78,
+      "text": "On s'en coffe, qui est un obstacle, qui représente un coffre."
+    },
+    {
+      "start": 1247.78,
+      "end": 1251.67,
+      "text": "On fait de le coffre, on fait de l'unité de lourdes compilés."
+    },
+    {
+      "start": 1251.67,
+      "end": 1259.04,
+      "text": "La route de coopération s'ouvre des fonction d'un interface, par des fonds et fonction."
+    },
+    {
+      "start": 1258.48,
+      "end": 1274.06,
+      "text": "On a des étudiants qui ont été émettus, qui ont des étudiantes, qui sont des études, qui n'ont pas de leur vie."
+    },
+    {
+      "start": 1273.49,
+      "end": 1278.49,
+      "text": "Quelle est la page de la page ? Quelles sont les types de roteaux ?"
+    },
+    {
+      "start": 1278.49,
+      "end": 1280.78,
+      "text": "On a un appel ici de code."
+    },
+    {
+      "start": 1280.78,
+      "end": 1283.84,
+      "text": "C'est un asiat, donc un an en temps profondion,"
+    },
+    {
+      "start": 1283.84,
+      "end": 1286.84,
+      "text": "qui a une tête de la entente de aveus, cela se met dans une quantité encore."
+    },
+    {
+      "start": 1286.84,
+      "end": 1289.7,
+      "text": "Il est dans une équipe de deux accords."
+    },
+    {
+      "start": 1289.55,
+      "end": 1296.55,
+      "text": "C'est vrai à partir de la version 8 de la gère, il y a des versions de 4,8, 17, 21, des versions d'une version 4."
+    },
+    {
+      "start": 1296.55,
+      "end": 1304.03,
+      "text": "Qu'est-ce que vous pouvez voir, la recourse, et la recoursie, on va faire une version de 3D, pour que vous en avez un corps."
+    },
+    {
+      "start": 1304.27,
+      "end": 1308.27,
+      "text": "Les rèves sur la crée de ciméniaire, le cache-monkey, le stace, le la cache-Monkey."
+    },
+    {
+      "start": 1308.27,
+      "end": 1315.98,
+      "text": "Et voilà, le morts de l'échange, les deux, la faible, la default,"
+    },
+    {
+      "start": 1315.98,
+      "end": 1319.3,
+      "text": "qui est en précisant un comportement par BFW."
+    },
+    {
+      "start": 1319.97,
+      "end": 1325.87,
+      "text": "Un autre en tant que interface, qu'un attachement fonction, mais par défaut le comportement diéré,"
+    },
+    {
+      "start": 1325.87,
+      "end": 1327.87,
+      "text": "ou le comportements ZWX."
+    },
+    {
+      "start": 1327.87,
+      "end": 1332.77,
+      "text": "On a qu'une prédate, la corotte, on accepte un code."
+    },
+    {
+      "start": 1332.66,
+      "end": 1339.25,
+      "text": "Et là, bien sûr, il y a un article à l'égalité, il n'est pas un article d'outil, Git, c'est un article de chez hage."
+    },
+    {
+      "start": 1339.25,
+      "end": 1345.4,
+      "text": "C'est le cas de l'éunif fonction, c est le fonction non abstraide. Même si des fois, il fait action,"
+    },
+    {
+      "start": 1345.4,
+      "end": 1348.4,
+      "text": "ou des fois que c'était un fonction par des fois."
+    },
+    {
+      "start": 1348.24,
+      "end": 1354.78,
+      "text": "Fils ont plusieurs limitations que les interfaces, plus leur limitation, mais un dich assez de flexibilité,"
+    },
+    {
+      "start": 1354.78,
+      "end": 1359.69,
+      "text": "à l'intérieur d'une fonction, d'un classe. On peut plutôt raconter le chevau rampe, mais qu'à"
+    },
+    {
+      "start": 1362.26,
+      "end": 1367.42,
+      "text": "Bien, la gente est bien à avoir un propre matières, on est de l'autorne et ce qui est juste de te ajouter le compliqué,"
+    },
+    {
+      "start": 1367.42,
+      "end": 1368.22,
+      "text": "Vain4."
+    },
+    {
+      "start": 1368.22,
+      "end": 1369.25,
+      "text": "D'efficité."
+    },
+    {
+      "start": 1369.25,
+      "end": 1383.04,
+      "text": "D'effort, void, etc."
+    },
+    {
+      "start": 1383.04,
+      "end": 1384.04,
+      "text": "Question."
+    },
+    {
+      "start": 1384.04,
+      "end": 1395.33,
+      "text": "Donc, le résultat, bien d'aller."
+    },
+    {
+      "start": 1395.44,
+      "end": 1400.5,
+      "text": "Cours d'un état-sister, il y a un autre continent, pour le courage et de juste être solution."
+    },
+    {
+      "start": 1400.5,
+      "end": 1405.95,
+      "text": "Son haït-ez-zacolat, son ajouté le mot « clé des phoies », même un cheléche, pas la drape."
+    },
+    {
+      "start": 1405.95,
+      "end": 1409.95,
+      "text": "Son haint-on, sauf à la fonction abstraite ?"
+    },
+    {
+      "start": 1409.84,
+      "end": 1413.24,
+      "text": "La réglue des aquadates, donc un an, des idées de l'ombre de la faute,"
+    },
+    {
+      "start": 1413.24,
+      "end": 1415.71,
+      "text": "que je suis précisé, que la fonction avec un rapport."
+    },
+    {
+      "start": 1415.71,
+      "end": 1426.7,
+      "text": "La deuxième, des questions, la main des choufaux, la deuxième, le deuxième exemple."
+    },
+    {
+      "start": 1426.7,
+      "end": 1430.59,
+      "text": "Chou, nous prenons de le deuxième example."
+    },
+    {
+      "start": 1430.62,
+      "end": 1436.17,
+      "text": "Qu'est-ce qu'il y a de la classe A ? Qu'il a de cette écraterie ? C'est un peu la classe."
+    },
+    {
+      "start": 1436.17,
+      "end": 1446.37,
+      "text": "Je vais faire une chaîne de parraquage. C'était un duo de la distinction entre la déclaration et l'éneciation."
+    },
+    {
+      "start": 1448.93,
+      "end": 1455.63,
+      "text": "C'est un jeu de tête d'art, une référence, un déclat avec un ordain. Mais je ne sais pas ce que je le dis."
+    },
+    {
+      "start": 1455.63,
+      "end": 1461.21,
+      "text": "C'était un jeu d'intention, c'est une références."
+    },
+    {
+      "start": 1461.21,
+      "end": 1465.52,
+      "text": "La référence est une qui me boulevaient le tour de référence."
+    },
+    {
+      "start": 1465.9,
+      "end": 1472.16,
+      "text": "Il est à dire un projet, il faut être à la... Il faut un tiers à l'enjeur, c'est à dire ce thing."
+    },
+    {
+      "start": 1472.16,
+      "end": 1487.86,
+      "text": "Qu'est-ce qu'il y a ? Qu'il a révellé ? Quoi ? Il fait la liaison,"
+    },
+    {
+      "start": 1487.86,
+      "end": 1490.98,
+      "text": "la laquine au lieu de la flouce de lien entre la référence,"
+    },
+    {
+      "start": 1490.98,
+      "end": 1492.98,
+      "text": "ou la va, parce qu'est un bil et un la."
+    },
+    {
+      "start": 1493.09,
+      "end": 1500.02,
+      "text": "La référence, N.QS, la référence et associée l'objet à BST et au-delà."
+    },
+    {
+      "start": 1500.02,
+      "end": 1508.82,
+      "text": "Docker ou JDX-S, mais j'ai pas précisé une valeur, une énergétique de la références, mais sans associer une valeur."
+    },
+    {
+      "start": 1509.07,
+      "end": 1523.36,
+      "text": "Donc, miplante déflare avec une portée de la juin de la CIS, sont précisées à la fouleur, sans l'initiate, sans n'initier par exemple. Je ne l'ai à la barre de faus, les quatre lèbres. Un défi? Non."
+    },
+    {
+      "start": 1524.14,
+      "end": 1528.14,
+      "text": "Alors, un défi en It, Mockito, Java, un Défi en DLN,"
+    },
+    {
+      "start": 1528.14,
+      "end": 1533.14,
+      "text": "DL, le cache camorque, dans un cas de la sœur du Lule,"
+    },
+    {
+      "start": 1533.14,
+      "end": 1537.97,
+      "text": "DLF, le reste, Nule,"
+    },
+    {
+      "start": 1540.43,
+      "end": 1543.93,
+      "text": "On a une question qui est une question de la première question."
+    },
+    {
+      "start": 1543.93,
+      "end": 1547.43,
+      "text": "On a un message sur un site Mpt, ou un site à la douane,"
+    },
+    {
+      "start": 1547.43,
+      "end": 1552.43,
+      "text": "qui est un message à la deuxième, et qui est en train de se réagir."
+    },
+    {
+      "start": 1553.18,
+      "end": 1569.14,
+      "text": "C'est un peu plus de la même chose. Je ne sais pas si c'est une chose de plus de 5 minutes. Je vais vous dire que c'était un peu moins simple."
+    },
+    {
+      "start": 1569.87,
+      "end": 1581.05,
+      "text": "Outs, Mune, et Kintera, Util, Link, N'incende, Carac, Réspore, Dixie, Rédithie,"
+    },
+    {
+      "start": 1581.05,
+      "end": 1586.05,
+      "text": "et Fihanna, K'ennu, Nus, Arrest, N'Sun, Kint, Carat, Ré, Fus, Stain, Périt."
+    },
+    {
+      "start": 1587.06,
+      "end": 1605.92,
+      "text": "Il a mérité des apostroves réferences de la dissension entre la chaîne ou la référence. Oui, exactement. Donc il a méverté la références nu. Il a imaginé ce bilat génie."
+    },
+    {
+      "start": 1605.92,
+      "end": 1610.48,
+      "text": "Int-Ess, Mathieu, MacKetch, un string-ess, Int-ess."
+    },
+    {
+      "start": 1610.48,
+      "end": 1612.92,
+      "text": "On fait de la cawa, ce qui est Git, c'est NU."
+    },
+    {
+      "start": 1612.92,
+      "end": 1616.05,
+      "text": "Donc voilà, alli à toi."
+    },
+    {
+      "start": 1616.05,
+      "end": 1617.85,
+      "text": "Monsieur, non pas."
+    },
+    {
+      "start": 1617.85,
+      "end": 1618.94,
+      "text": "Zéra."
+    },
+    {
+      "start": 1618.94,
+      "end": 1621.94,
+      "text": "Normalement, flamé moi."
+    },
+    {
+      "start": 1621.6,
+      "end": 1628.6,
+      "text": "C'est une fois de la première fois que je vous ai dit que je suis un peu plus de la fin de la vidéo."
+    },
+    {
+      "start": 1637.02,
+      "end": 1639.52,
+      "text": "Je suis prête à me dire qu'un sucremeux de Zor, Javric, un de la description,"
+    },
+    {
+      "start": 1639.52,
+      "end": 1642.02,
+      "text": "mais je suis vider le même mois de sens de vie."
+    },
+    {
+      "start": 1642.02,
+      "end": 1644.02,
+      "text": "Mais je vais vous dire que la plage,"
+    },
+    {
+      "start": 1644.02,
+      "end": 1646.02,
+      "text": "et que vous l'aurez fait,"
+    },
+    {
+      "start": 1646.02,
+      "end": 1647.02,
+      "text": "vous allez vous dire qu',ai bien vu,"
+    },
+    {
+      "start": 1647.02,
+      "end": 1649.02,
+      "text": "vous allez bien, vous allez dire que, vous avez fait un décembre,"
+    },
+    {
+      "start": 1649.02,
+      "end": 1651.02,
+      "text": "vous allez en décevoir, vous êtes très déceux."
+    },
+    {
+      "start": 1650.98,
+      "end": 1655.98,
+      "text": "Reste une declaration, la zone sont de référence. Exactement, qui représentait la"
+    },
+    {
+      "start": 1655.98,
+      "end": 1662.68,
+      "text": "ad-la zone, pour mettre une référence ?"
+    },
+    {
+      "start": 1662.68,
+      "end": 1669.68,
+      "text": "Initialisé, SDGAM, on est. Donc il a d'art S, égal à nu, nu le commettant une références."
+    },
+    {
+      "start": 1669.68,
+      "end": 1676.68,
+      "text": "Donc, il y en a juste déclarons la référence S, mais la références S ne pointe pas sur un vrai objet."
+    },
+    {
+      "start": 1676.68,
+      "end": 1682.71,
+      "text": "Et ce sont moins de nus, il n'y a même pas les cantéclatés plus S comme une référence indiffini."
+    },
+    {
+      "start": 1682.67,
+      "end": 1686.75,
+      "text": "Il y a une maquette pour un tichel à un object. Là, t'es un exemple. Imaginons, j'étais à clac"
+    },
+    {
+      "start": 1686.75,
+      "end": 1692.31,
+      "text": "de l'écoute, ou du coup, Haddouti. J'ai fait l'étudiant, il y a un grosci. Haddé instruction."
+    },
+    {
+      "start": 1692.31,
+      "end": 1698.34,
+      "text": "Donc, Hadddouti, l'élétudi, j'suis conne-moi. Elle définit. Qu'on se définit !"
+    },
+    {
+      "start": 1698.88,
+      "end": 1703.08,
+      "text": "On a une question qui porte l'un, au PSL, le Prène, dans la date de naissance."
+    },
+    {
+      "start": 1703.08,
+      "end": 1706.78,
+      "text": "On a qui porte le code national Zabela, la carte d'identité de pleuver."
+    },
+    {
+      "start": 1706.78,
+      "end": 1709.28,
+      "text": "Non, j'ai identifié la personne d'y aller."
+    },
+    {
+      "start": 1709.28,
+      "end": 1713.47,
+      "text": "Non, je n'ai pas identifiée l'objet. Je précise la l'opjet."
+    },
+    {
+      "start": 1713.65,
+      "end": 1720.45,
+      "text": "Vous pouvez vous faire un petit peu de la question, c'est de vous dire que vous avez besoin de vous."
+    },
+    {
+      "start": 1730.19,
+      "end": 1740.53,
+      "text": "On peut dire que le monde est sur le Canada, 2, 3, 11, 11. Le Canada est sur l'exécution qu'elle"
+    },
+    {
+      "start": 1746.18,
+      "end": 1749.3,
+      "text": "Cours, de la radio, on a un chat, de correcteur S, et de la nette,"
+    },
+    {
+      "start": 1749.3,
+      "end": 1752.18,
+      "text": "qui est un chat. On a un Chat de la Barra, qui est une question de la barra,"
+    },
+    {
+      "start": 1752.18,
+      "end": 1754.98,
+      "text": "qui est la barrage de la table, qui a un texte de la barre de barrage."
+    },
+    {
+      "start": 1754.98,
+      "end": 1757.78,
+      "text": "Et la barge de la base, c'est un chat de la carte."
+    },
+    {
+      "start": 1758.35,
+      "end": 1764.89,
+      "text": "Donc faites le faire ce qui concerne l'indication résultat. Le casque ne change un des nuls comme étant une chaîne de caractère, ce qui"
+    },
+    {
+      "start": 1764.89,
+      "end": 1773.15,
+      "text": "concerne un des unes références de la dose, mais le casque en fait une référence nul, et qu'un envoqué, une fonction d'une référence nulle."
+    },
+    {
+      "start": 1773.06,
+      "end": 1781.77,
+      "text": "Je suis qui, quoi le retour fait de faire pas ? On a chez la dress là. On trouve par inteste."
+    },
+    {
+      "start": 1781.77,
+      "end": 1786.02,
+      "text": "Oh, je vais pas me donner. La fonction de Street King, qui est une chose à la classe,"
+    },
+    {
+      "start": 1786.02,
+      "end": 1791.92,
+      "text": "il y a quatre portées à la place de Street Object. Donc, il y en a la classe Object."
+    },
+    {
+      "start": 1791.54,
+      "end": 1796.96,
+      "text": "L'implementation par défaut, l'éclina classe object, dit à la fin de son 2-stay, guillaille"
+    },
+    {
+      "start": 1796.96,
+      "end": 1800.86,
+      "text": "et chage à la classe. Pour être plus précis, la question non plus à la"
+    },
+    {
+      "start": 1800.86,
+      "end": 1806.87,
+      "text": "classe, alors basse la classe, mais à dire l'appelmentation, l',éclinant par défault."
+    },
+    {
+      "start": 1807.15,
+      "end": 1811.38,
+      "text": "La plus object, la plus string est de rediffir la fonction to string,"
+    },
+    {
+      "start": 1811.38,
+      "end": 1813.7,
+      "text": "la strie est de la plus object."
+    },
+    {
+      "start": 1813.7,
+      "end": 1817.37,
+      "text": "La strie peut être de la fin de la fonction,"
+    },
+    {
+      "start": 1817.37,
+      "end": 1820.37,
+      "text": "la stride est de l'avantage de la valeur,"
+    },
+    {
+      "start": 1820.37,
+      "end": 1823.37,
+      "text": "la strite est de réunir de la caractère,"
+    },
+    {
+      "start": 1823.37,
+      "end": 1827.37,
+      "text": "la strité est de plus object"
+    },
+    {
+      "start": 1827.37,
+      "end": 1830.43,
+      "text": "la stritt est de de plus de la version,"
+    },
+    {
+      "start": 1830.43,
+      "end": 1833.43,
+      "text": "la strède est de moins de la structure,"
+    },
+    {
+      "start": 1833.43,
+      "end": 1836.5,
+      "text": "la stritch est de très très très large,"
+    },
+    {
+      "start": 1820.66,
+      "end": 1825.66,
+      "text": "Je vous ai dit que le réacteur est réactuel, mais je ne sais pas si je vais faire."
+    },
+    {
+      "start": 1825.66,
+      "end": 1827.66,
+      "text": "Je vous dis que le fait de faire le réagir, c'est de faire de la fin."
+    },
+    {
+      "start": 1827.66,
+      "end": 1831.72,
+      "text": "Pour le même déclare, on a une autre objectif de 8.2 string,"
+    },
+    {
+      "start": 1831.72,
+      "end": 1834.78,
+      "text": "pour que je le déclasse une fois."
+    },
+    {
+      "start": 1834.7,
+      "end": 1843.83,
+      "text": "Je suis à l'aile d'un de mes étudiants. Je suis au Yael-Alec de tous les autres."
+    },
+    {
+      "start": 1851.17,
+      "end": 1855.17,
+      "text": "Alors, bien, rush au moment de compélaçage avec tout un détecteur, à la table probleau."
+    },
+    {
+      "start": 1855.17,
+      "end": 1858.94,
+      "text": "L'hôpital, au moment du compérial, sur le cycle de le faut compération,"
+    },
+    {
+      "start": 1858.94,
+      "end": 1861.94,
+      "text": "le change de la vérification, en fait, c'est extrêmement antique."
+    },
+    {
+      "start": 1861.94,
+      "end": 1864.94,
+      "text": "Et à la salle, rush call, Git, Git et pom.xml."
+    },
+    {
+      "start": 1864.54,
+      "end": 1868.54,
+      "text": "On a des décisions de l'élection de l'Sr, de l'sh, de la l'écran, de son parent, de ses parents, de sauf."
+    },
+    {
+      "start": 1868.54,
+      "end": 1871.54,
+      "text": "On a été une question semente, mais on a des choses à faire."
+    },
+    {
+      "start": 1871.54,
+      "end": 1873.54,
+      "text": "On a une question à faire, on a une autre question."
+    },
+    {
+      "start": 1873.54,
+      "end": 1876.77,
+      "text": "On a un autre question, de ce qui est une vieille évalor,"
+    },
+    {
+      "start": 1876.77,
+      "end": 1878.77,
+      "text": "de ce que est une évalore, et de ce qu'on a fait."
+    },
+    {
+      "start": 1879.2,
+      "end": 1884.72,
+      "text": "On a un installation avec son ex-executive de Tata."
+    },
+    {
+      "start": 1884.72,
+      "end": 1887.7,
+      "text": "Son fracat,"
+    },
+    {
+      "start": 1887.7,
+      "end": 1889.7,
+      "text": "On a une autre chose qui est de plus de plus."
+    },
+    {
+      "start": 1889.7,
+      "end": 1891.92,
+      "text": "On a des choses sur les choses."
+    },
+    {
+      "start": 1891.92,
+      "end": 1894.92,
+      "text": "On a de plus d'un autre chose."
+    },
+    {
+      "start": 1895.63,
+      "end": 1901.63,
+      "text": "Aida, qui est pouvoir dire qu'on va y avoir une bonne page de programmation, mais qui est pour pouvoir dire que l'on gâche les humains."
+    },
+    {
+      "start": 1901.63,
+      "end": 1903.63,
+      "text": "Il y a une autre qu'un croix que l'SPEC se rend."
+    },
+    {
+      "start": 1903.63,
+      "end": 1907.63,
+      "text": "Stray, Nancée, Nant, Stray de Nant. Stray et Nant de la adolescence. Aida qui est un croix de fume."
+    },
+    {
+      "start": 1907.63,
+      "end": 1909.63,
+      "text": "Mais l'année qui réellait une classe."
+    },
+    {
+      "start": 1909.07,
+      "end": 1916.07,
+      "text": "La machine, ce qui est ce que c'est la machine, le créon va se caer."
+    },
+    {
+      "start": 1924.85,
+      "end": 1930.85,
+      "text": "Je ne sais pas ce qui est une chose qui est très bonne, mais je ne sais plus. Je ne le sais pas."
+    },
+    {
+      "start": 1937.71,
+      "end": 1948.0,
+      "text": "Par terre, on a un petit peu de langage, on va voir le genre. On va voir."
+    },
+    {
+      "start": 1954.16,
+      "end": 1962.05,
+      "text": "Ben, et Fodd. Donc, es-mu, un badfoss. On a entre la mondiale exéficion en Java que jusqu'en"
+    },
+    {
+      "start": 1962.05,
+      "end": 1967.07,
+      "text": "Sineon. J'ai fait un javé un. La commente pour évancer la compilation,"
+    },
+    {
+      "start": 1967.07,
+      "end": 1969.77,
+      "text": "je suis au le composant Java, récense sur la compilation."
+    },
+    {
+      "start": 1973.07,
+      "end": 1981.16,
+      "text": "Oui, Zéan, Résidique, je collé à la... Voilà, Réidique on s'affaissait, non, J'en va c'est, on peut-être le lancer,"
+    },
+    {
+      "start": 1981.16,
+      "end": 1990.5,
+      "text": "Un code déjà compilé, je suis réclamante, oui, on est en train de le tourter, comme J'y va c', J'avance, J'suis avant, voilà."
+    },
+    {
+      "start": 1990.48,
+      "end": 1997.48,
+      "text": "J'avais ce que j'avais compagnie, c'est bien. Il y a des communs, il y a de ce qu'on s'en est. Mais qu'il y a un truc à l'étruse réjala."
+    },
+    {
+      "start": 1997.48,
+      "end": 2009.86,
+      "text": "Je suis la différence mais j'ai des caaux, JRE, JDK, JRE."
+    },
+    {
+      "start": 2009.55,
+      "end": 2014.55,
+      "text": "On a un environnement d'accord, au GAL, c'est un abînement dix."
+    },
+    {
+      "start": 2014.55,
+      "end": 2025.74,
+      "text": "J'ai des temps à moi qui contient la GAL à mon mot, au gAL ou au GALI,"
+    },
+    {
+      "start": 2025.74,
+      "end": 2029.86,
+      "text": "D'accord. D'une exécution."
+    },
+    {
+      "start": 2029.58,
+      "end": 2030.58,
+      "text": "J'ai eu le vie à Jaha, Rapp, CY,"
+    },
+    {
+      "start": 2030.58,
+      "end": 2031.58,
+      "text": "CY ?"
+    },
+    {
+      "start": 2031.58,
+      "end": 2032.58,
+      "text": "CY !"
+    },
+    {
+      "start": 2032.58,
+      "end": 2033.58,
+      "text": "CY."
+    },
+    {
+      "start": 2033.58,
+      "end": 2034.58,
+      "text": "CY"
+    },
+    {
+      "start": 2034.58,
+      "end": 2035.71,
+      "text": "CY"
+    },
+    {
+      "start": 2035.71,
+      "end": 2036.71,
+      "text": "CY"
+    },
+    {
+      "start": 2036.71,
+      "end": 2037.71,
+      "text": "CY"
+    },
+    {
+      "start": 2037.71,
+      "end": 2038.71,
+      "text": "CY"
+    },
+    {
+      "start": 2038.71,
+      "end": 2039.71,
+      "text": "CY"
+    },
+    {
+      "start": 2039.71,
+      "end": 2040.71,
+      "text": "CY"
+    },
+    {
+      "start": 2040.71,
+      "end": 2042.45,
+      "text": "CY"
+    },
+    {
+      "start": 2042.45,
+      "end": 2043.45,
+      "text": "CY"
+    },
+    {
+      "start": 2043.45,
+      "end": 2044.45,
+      "text": "CY"
+    },
+    {
+      "start": 2044.45,
+      "end": 2045.45,
+      "text": "CY"
+    },
+    {
+      "start": 2045.45,
+      "end": 2046.45,
+      "text": "CY"
+    },
+    {
+      "start": 2046.45,
+      "end": 2047.45,
+      "text": "CY"
+    },
+    {
+      "start": 2047.45,
+      "end": 2048.45,
+      "text": "CY"
+    },
+    {
+      "start": 2048.45,
+      "end": 2049.45,
+      "text": "CY"
+    },
+    {
+      "start": 2049.45,
+      "end": 2050.45,
+      "text": "CY"
+    },
+    {
+      "start": 2050.45,
+      "end": 2051.45,
+      "text": "CY"
+    },
+    {
+      "start": 2051.45,
+      "end": 2052.45,
+      "text": "CY"
+    },
+    {
+      "start": 2052.45,
+      "end": 2053.45,
+      "text": "CY"
+    },
+    {
+      "start": 2053.45,
+      "end": 2054.45,
+      "text": "CY"
+    },
+    {
+      "start": 2054.45,
+      "end": 2055.58,
+      "text": "CY"
+    },
+    {
+      "start": 2055.58,
+      "end": 2056.58,
+      "text": "CY"
+    },
+    {
+      "start": 2056.58,
+      "end": 2057.58,
+      "text": "CY"
+    },
+    {
+      "start": 2057.58,
+      "end": 2058.58,
+      "text": "CY"
+    },
+    {
+      "start": 2058.58,
+      "end": 2059.58,
+      "text": "CY"
+    },
+    {
+      "start": 2042.16,
+      "end": 2047.2,
+      "text": "Alors l'exécution d'une clasera, donc une clasara pour la compilation, qui soit qu'elle"
+    },
+    {
+      "start": 2047.2,
+      "end": 2051.8,
+      "text": "continue son fonction, qu'il placerait un d'habre, l'expension, soit l'extension d'un clasero après"
+    },
+    {
+      "start": 2051.8,
+      "end": 2052.8,
+      "text": "la compillation."
+    },
+    {
+      "start": 2054.99,
+      "end": 2063.3,
+      "text": "Point class, point class, Point class."
+    },
+    {
+      "start": 2063.3,
+      "end": 2064.3,
+      "text": "Point class !"
+    },
+    {
+      "start": 2073.84,
+      "end": 2079.26,
+      "text": "Là, la lecture de Géreme, ou à l'élection de l'exécution, il y a un java d'être sur machine,"
+    },
+    {
+      "start": 2079.26,
+      "end": 2083.51,
+      "text": "il y en a un chimber, il va y avoir le java, l'élément fort d'y en a,"
+    },
+    {
+      "start": 2083.51,
+      "end": 2087.51,
+      "text": "qui nous va en être qu'il y a de code et de se voir, qu'ils compilent une seufois."
+    },
+    {
+      "start": 2087.76,
+      "end": 2094.05,
+      "text": "Nous avons un petit peu de caractère pour les autres. Nous avons une petite caractération,"
+    },
+    {
+      "start": 2094.05,
+      "end": 2102.62,
+      "text": "un petit député, un petit réunir, un peu de députés, un des députées, un un des plus plus plus liés."
+    },
+    {
+      "start": 2102.24,
+      "end": 2109.58,
+      "text": "Il y a la vertuienne machine, la machine vertuée d'agents. Donc j'ai à l'heure où j'en vais,"
+    },
+    {
+      "start": 2109.58,
+      "end": 2113.55,
+      "text": "rantin environnement, ça contient que l'environnement d'exécution, ça"
+    },
+    {
+      "start": 2113.55,
+      "end": 2116.47,
+      "text": "contient qu'un environnement d'texécutiant. Est-ce que je peux coder, est-ce"
+    },
+    {
+      "start": 2116.47,
+      "end": 2117.47,
+      "text": "que je peut développer ?"
+    },
+    {
+      "start": 2117.78,
+      "end": 2127.38,
+      "text": "Avec Gère L'un, JDK il y a Java, CloudPlan, Git et Névoire plants en délicit fournits pour faire l'oppongeur."
+    },
+    {
+      "start": 2127.38,
+      "end": 2132.18,
+      "text": "Mais comment JDC, Mathérent, il y en a qui quitte, JBK."
+    },
+    {
+      "start": 2132.37,
+      "end": 2145.82,
+      "text": "J-R-E-G-R, O, Souradite, compiler, Drachidiaire, développement,"
+    },
+    {
+      "start": 2145.82,
+      "end": 2149.22,
+      "text": "et Installer J-Lecan. Il a fausse la machine d'exécution, pardon,"
+    },
+    {
+      "start": 2149.22,
+      "end": 2153.86,
+      "text": "en fait de le cas qu'on installait Rite J-A-R. Donc nous voulions la chantienne."
+    },
+    {
+      "start": 2154.93,
+      "end": 2162.1,
+      "text": "Donc, Adanal a la façon de se trinque, Adrana a l'air d'éfficier de la classe."
+    },
+    {
+      "start": 2162.1,
+      "end": 2168.12,
+      "text": "Gitette demandait toujours l'exécution d'une fonction des qui n'existent pas, n'inquiète de quel"
+    },
+    {
+      "start": 2170.13,
+      "end": 2177.63,
+      "text": "La chaine de cimitares, nulle, pointer, exception. Je fais une tromposante LS, qui a présenté une référence."
+    },
+    {
+      "start": 2177.63,
+      "end": 2180.13,
+      "text": "Quelle est ce que m'aulé à la fin sur les cassements ou les points ?"
+    },
+    {
+      "start": 2180.13,
+      "end": 2184.22,
+      "text": "A ce point de recherche, on a dégéné ? Non. Là, il y en a rien nulle."
+    },
+    {
+      "start": 2184.21,
+      "end": 2188.09,
+      "text": "Donc, qui est quoi de mieux pour un tel qu'aucune des exceptions vous dirait qu'il publie au"
+    },
+    {
+      "start": 2188.09,
+      "end": 2192.16,
+      "text": "kilomote exception. Je pense que vous avez l'intention de vous présenter."
+    },
+    {
+      "start": 2192.16,
+      "end": 2197.0,
+      "text": "Donc, il n'y a pas de temps. La main de votre pense, il y a une erreur d'exécution."
+    },
+    {
+      "start": 2197.0,
+      "end": 2200.1,
+      "text": "On te va l'hierrez-y ou la raison, pardon."
+    },
+    {
+      "start": 2200.08,
+      "end": 2212.41,
+      "text": "Et là, Nuel pour un type exception. Telle l'amnissie à terminer les exceptions et qu'il est en jaune."
+    },
+    {
+      "start": 2212.41,
+      "end": 2218.61,
+      "text": "Autre termine est un autre exemple, c'est du bongeur de faire un photo. Un autre exemple qui dit à une exception qui est nœuf et jaune !"
+    },
+    {
+      "start": 2218.78,
+      "end": 2247.38,
+      "text": "J'ai exception. Pourra, c'est ma vie, elle est en train de voir le film, cest un débitable. Alors, monsieur, un exemple, une exception en Java. Oui, un example, j'ai une exception Java. Un exemple. 0db1 je pense."
+    },
+    {
+      "start": 2246.93,
+      "end": 2254.69,
+      "text": "Exactement, il y a Arrestmatic exception, le message qu'il connaît à la division par zéro. Il a beaucoup d'individions,"
+    },
+    {
+      "start": 2254.69,
+      "end": 2260.53,
+      "text": "d'y en a sur BAL, que BAL 0, automatiquement 1 sur BML 15, donc on a fait de quelque chose qu'on a indique,"
+    },
+    {
+      "start": 2260.53,
+      "end": 2261.53,
+      "text": "une exception."
+    },
+    {
+      "start": 2261.71,
+      "end": 2268.71,
+      "text": "Une exception, au moment d'exception, l'exécution, l'texception et un arrêt de métier."
+    },
+    {
+      "start": 2268.71,
+      "end": 2275.91,
+      "text": "D'autres exceptions. Alors oui, donc qu'est-ce qu'on fait?"
+    },
+    {
+      "start": 2280.35,
+      "end": 2286.96,
+      "text": "Je vais vous faire un petit tableau, c'est double à chaque. Je vais le faire pour vous faire une édition de 2 points."
+    },
+    {
+      "start": 2294.77,
+      "end": 2299.77,
+      "text": "Alors, bienvenue dans YouTube, il a quatre Android class A, le quatre Irritimes, Zer, Jerry Glass."
+    },
+    {
+      "start": 2299.77,
+      "end": 2307.78,
+      "text": "Donc, faites le fait qu'elle est exception, parce que on a déjà fait une exception."
+    },
+    {
+      "start": 2310.18,
+      "end": 2314.68,
+      "text": "On a les schnafs de la deuxième partie de la compilation, qu'on a une compilation de ce que je ne fais."
+    },
+    {
+      "start": 2314.68,
+      "end": 2317.88,
+      "text": "Fais à le contrôle de la syntaxe, c'est semantique."
+    },
+    {
+      "start": 2317.88,
+      "end": 2322.18,
+      "text": "Cementique, on a dit que l'on s'en dit qu'il y a rien qui est engeant, la tienne, qui croit une classe."
+    },
+    {
+      "start": 2322.18,
+      "end": 2324.18,
+      "text": "Et puis il était une bizarre de la classe."
+    },
+    {
+      "start": 2324.53,
+      "end": 2332.53,
+      "text": "Il a été fait que la lecture de la lecture a été une erreur de la compétition."
+    },
+    {
+      "start": 2332.56,
+      "end": 2340.9,
+      "text": "Il a fait une lecture sur la lecture, et il a été faite de la discussion."
+    },
+    {
+      "start": 2340.74,
+      "end": 2347.82,
+      "text": "Award has a been chez Tantin de Post Source, aucun compilé à Bâchekartani, d'une version des compilats. Et la test de la compilation,"
+    },
+    {
+      "start": 2347.82,
+      "end": 2352.02,
+      "text": "il y a la la séquité de la certification de Saint-Axique, aussi mentique, alors ok."
+    },
+    {
+      "start": 2352.02,
+      "end": 2354.02,
+      "text": "Il y a le dimandier de point de vue."
+    },
+    {
+      "start": 2354.0,
+      "end": 2358.2,
+      "text": "Aimey class, Metare, Il a des classes, ah, Extent, Bait, Ubim, Kinesh."
+    },
+    {
+      "start": 2358.8,
+      "end": 2361.0,
+      "text": "Ah, des strenons, des sainte-bites, des gens ne m'aiment pas,"
+    },
+    {
+      "start": 2361.0,
+      "end": 2363.16,
+      "text": "mais dans le monde, dans le milieu, des chrénomékines,"
+    },
+    {
+      "start": 2363.16,
+      "end": 2366.0,
+      "text": "ou des stres, c'est un obstacle, pour être une erreur de pire."
+    },
+    {
+      "start": 2366.61,
+      "end": 2373.61,
+      "text": "Il a un coup de chidance et un software de côté compilable, d'un acte qu'un de la exactution. Il y a un des sur le principe,"
+    },
+    {
+      "start": 2373.61,
+      "end": 2381.18,
+      "text": "je peux pas exucuter un code, les non compilables. La compilation est assutuellement table les Crusades prémordiaires."
+    },
+    {
+      "start": 2382.1,
+      "end": 2389.76,
+      "text": "MarkedCine 2, je peux pas lancer 100 compils. Donc faites de cas, les exceptions d'une apparlement"
+    },
+    {
+      "start": 2389.76,
+      "end": 2395.16,
+      "text": "à l'atmédic divisionnel array, Haddouti, qu'un des exceptions en moment, il y a l'exécution."
+    },
+    {
+      "start": 2395.3,
+      "end": 2402.22,
+      "text": "Il y a une écrite de la condition, on va le dire, l'exécution toujours qu'il a un problème."
+    },
+    {
+      "start": 2402.22,
+      "end": 2408.22,
+      "text": "Mais quand on se lafasse de l'excécuture, mais un disque à l'égarentie, il a le compte sera qu'on sera exéputat."
+    },
+    {
+      "start": 2408.69,
+      "end": 2412.89,
+      "text": "Il a 2K1C, Compilable, Sapeur Pager, Qu'est l'exupita."
+    },
+    {
+      "start": 2412.89,
+      "end": 2414.61,
+      "text": "La telle qu'on est exemple."
+    },
+    {
+      "start": 2414.61,
+      "end": 2417.11,
+      "text": "En fait, vous devez le pot et que le chip est par exemple un bas de l'eau."
+    },
+    {
+      "start": 2417.11,
+      "end": 2418.61,
+      "text": "Compilation vient."
+    },
+    {
+      "start": 2418.61,
+      "end": 2421.59,
+      "text": "On sait que le pot, le chip ne se par exemple pas là-bas."
+    },
+    {
+      "start": 2421.59,
+      "end": 2424.09,
+      "text": "C'est pas ce qu'il va qu'ils n'en achètent, il ne m'a pas de glueur."
+    },
+    {
+      "start": 2424.06,
+      "end": 2427.06,
+      "text": "Le base d'un effet à chez problème est un question de connectariat."
+    },
+    {
+      "start": 2427.06,
+      "end": 2429.32,
+      "text": "Moi je peux l'executer."
+    },
+    {
+      "start": 2429.32,
+      "end": 2433.32,
+      "text": "Donc la fête de l'autique est une exception au moment d'une autre."
+    },
+    {
+      "start": 2433.32,
+      "end": 2438.02,
+      "text": "C'est une autre question."
+    },
+    {
+      "start": 2438.02,
+      "end": 2444.15,
+      "text": "Monsieur, je peux parler. La ménage à l'autre."
+    },
+    {
+      "start": 2444.05,
+      "end": 2447.73,
+      "text": "On sort des pétales à l'exécution."
+    },
+    {
+      "start": 2447.73,
+      "end": 2448.73,
+      "text": "Oui, toujours."
+    },
+    {
+      "start": 2448.73,
+      "end": 2449.81,
+      "text": "Et toujours qu'il y a un peu de crash,"
+    },
+    {
+      "start": 2449.81,
+      "end": 2452.87,
+      "text": "de l'attentation, à quel point il y a une initialisation."
+    },
+    {
+      "start": 2452.87,
+      "end": 2453.9,
+      "text": "Qu'est-ce ?"
+    },
+    {
+      "start": 2453.9,
+      "end": 2455.78,
+      "text": "Il peut être que ça peut être un bon état,"
+    },
+    {
+      "start": 2455.78,
+      "end": 2457.26,
+      "text": "mais ça peut avoir de lutter."
+    },
+    {
+      "start": 2457.42,
+      "end": 2471.0,
+      "text": "Je ne sais pas si je ne sais plus que vous accepte la valeur. Je ne veux pas vous dire que vous avez le cas de la valeur, mais vous avez l'impression que vous êtes dans un cas de valeur."
+    },
+    {
+      "start": 2471.23,
+      "end": 2476.23,
+      "text": "Mais le problème, c'est qu'il y a une fonction de la référence nul."
+    },
+    {
+      "start": 2476.23,
+      "end": 2479.49,
+      "text": "Je ne sais pas ce qui est l'idée, je ne sais plus de la réference nul,"
+    },
+    {
+      "start": 2479.49,
+      "end": 2484.49,
+      "text": "mais je vais vous dire que la références n'est pas la partie de la personne nul et la personne non nul de la double."
+    },
+    {
+      "start": 2484.49,
+      "end": 2486.49,
+      "text": "Je vous ai dit que c'était un coup de l'air, ça reste."
+    },
+    {
+      "start": 2486.18,
+      "end": 2490.98,
+      "text": "C'est quand même ton erreur à brun, on t'accepte la référence nuie, parce que je vais l'initialiser après."
+    },
+    {
+      "start": 2490.98,
+      "end": 2495.43,
+      "text": "Mais Annamine, j'ai n'invoqué la fin sur ce que l'on déjà inissit."
+    },
+    {
+      "start": 2495.43,
+      "end": 2500.43,
+      "text": "Il est petit, tout à fait, un édeclare, il est ici une executate, il y a une des esplonds."
+    },
+    {
+      "start": 2500.56,
+      "end": 2505.56,
+      "text": "Il a mis de la rétidate S.1, initialisé, qui bloque maintenant."
+    },
+    {
+      "start": 2505.56,
+      "end": 2507.56,
+      "text": "Faut que la phase dièle S.2."
+    },
+    {
+      "start": 2507.56,
+      "end": 2513.23,
+      "text": "Il m'a mis de toute la réplification, mais de l'utilisation, une référence non-initiée."
+    },
+    {
+      "start": 2513.23,
+      "end": 2515.65,
+      "text": "L'air ?"
+    },
+    {
+      "start": 2515.31,
+      "end": 2529.82,
+      "text": "Les questions, qui sont de notre personne ? La p'tain, il y a une compilation."
+    },
+    {
+      "start": 2529.82,
+      "end": 2536.09,
+      "text": "Oui, une compilation, c'est un de que je vois, de qu'on ne sait pas de ton enfant, de sa tête."
+    },
+    {
+      "start": 2536.09,
+      "end": 2542.09,
+      "text": "Il y a des compilations de la p'tit Google, des valeurs de la fonction H, ma destruction de neuf, ou au hop."
+    },
+    {
+      "start": 2541.81,
+      "end": 2548.13,
+      "text": "On a un petit peu de travail, mais on a un peu de l'élection, mais il y a un autre."
+    },
+    {
+      "start": 2548.13,
+      "end": 2552.13,
+      "text": "On a une autre chose, mais c'est un peu plus important."
+    },
+    {
+      "start": 2552.13,
+      "end": 2557.13,
+      "text": "On a des choses qui sont plus basées, mais ce n'est pas un peu trop important."
+    },
+    {
+      "start": 2555.22,
+      "end": 2560.22,
+      "text": "C'est un acte de soutien de Maria, c'est une question de programme, de la chrypée et de la action."
+    },
+    {
+      "start": 2560.22,
+      "end": 2563.57,
+      "text": "Et de la question de compilation, c est un acteur de la même chose."
+    },
+    {
+      "start": 2563.57,
+      "end": 2564.57,
+      "text": "C'était la première question."
+    },
+    {
+      "start": 2564.57,
+      "end": 2568.63,
+      "text": "La question est de la compétition, et de ce que vous voulez que vous étiez à l'air d'une autre,"
+    },
+    {
+      "start": 2568.63,
+      "end": 2570.63,
+      "text": "que vous pouvez le faire à la presser."
+    },
+    {
+      "start": 2570.18,
+      "end": 2577.06,
+      "text": "Il faut aller là, il est un engagement avec cet appels et si pas je peux défendre le compilation."
+    },
+    {
+      "start": 2592.34,
+      "end": 2594.34,
+      "text": "On a l'exception que le pandètre chargé dit ça."
+    },
+    {
+      "start": 2607.34,
+      "end": 2614.58,
+      "text": "C'est un délire de ce que j'ai entendu, un terrain, un plan. C'était un défi exception."
+    },
+    {
+      "start": 2614.58,
+      "end": 2621.3,
+      "text": "On a déjà vu un déput, en route, en mode EO, qui est en route."
+    },
+    {
+      "start": 2621.34,
+      "end": 2637.3,
+      "text": "Il y a une input output exception. Comptulation."
+    },
+    {
+      "start": 2641.14,
+      "end": 2643.14,
+      "text": "C'est un rôle de compilation à faire de la part."
+    },
+    {
+      "start": 2643.14,
+      "end": 2646.14,
+      "text": "Pez-moi qu'il faut que je vous en fasse."
+    },
+    {
+      "start": 2646.14,
+      "end": 2648.14,
+      "text": "Et tu es en fête, et à ce qu'on se fasse,"
+    },
+    {
+      "start": 2648.14,
+      "end": 2651.46,
+      "text": "on va bien que vous l'avez fait. Je suis pas trop capable."
+    },
+    {
+      "start": 2651.46,
+      "end": 2652.46,
+      "text": "Et tout le monde est très bien."
+    },
+    {
+      "start": 2652.46,
+      "end": 2654.46,
+      "text": "J'en ai qu'ils ont été danser ici, mais là, à la quinze ans,"
+    },
+    {
+      "start": 2655.3,
+      "end": 2672.62,
+      "text": "On a été à l'Asoci, et on a été par rapport à lutter. On a des étudiants qui ont été étonnés."
+    },
+    {
+      "start": 2671.66,
+      "end": 2679.17,
+      "text": "On a le�, et on a le fait de faire, on a l'air de faire. On a lancé un peu. On est là. On va faire un scan de l'intérêt de la fin."
+    },
+    {
+      "start": 2679.17,
+      "end": 2681.76,
+      "text": "Cours fonction, ça fait que ça m'a l'outil de l'tourdiat."
+    },
+    {
+      "start": 2681.76,
+      "end": 2687.48,
+      "text": "C'est un scan d'unain que l'on est là, mais on a de l'dire de l'llotter."
+    },
+    {
+      "start": 2689.58,
+      "end": 2699.14,
+      "text": "C'est à l'heure là, à l'dor, à la chageur, à boulele. Question ?"
+    },
+    {
+      "start": 2721.49,
+      "end": 2727.49,
+      "text": "Je vous ai dit que vous avez des questions de la Chiquillette, qui est un type d'obtot, la Franceuseur de l'Extreme."
+    },
+    {
+      "start": 2727.49,
+      "end": 2734.61,
+      "text": "Et je vous ai vu comme si, à la table de Stingy, la, sauf comment bien des erreurs d'Irán ou des erreur de Pokhélation."
+    },
+    {
+      "start": 2736.66,
+      "end": 2744.66,
+      "text": "On a un parseur, parse, parce, parcise, parces, et on a un apparticle,"
+    },
+    {
+      "start": 2744.66,
+      "end": 2746.66,
+      "text": "et on est en train de faire un appareil."
+    },
+    {
+      "start": 2746.66,
+      "end": 2751.66,
+      "text": "On a une programmation, par exemple, parleur, et parceur."
+    },
+    {
+      "start": 2751.38,
+      "end": 2758.38,
+      "text": "C'est un menti. Pour le menti, casque-que, pour extrême, il est bien moulté pour le extrême. Il est bien aimé. Pour l'oultère, il reste un mentis."
+    },
+    {
+      "start": 2765.28,
+      "end": 2771.28,
+      "text": "Je vais vous faire une attention de la branza. Je peux qu'elle est une fonction de la partie, mais je ne peux pas faire ça."
+    },
+    {
+      "start": 2778.38,
+      "end": 2785.38,
+      "text": "Je suis une saison à l'autre, saison avec l'appel, saisi de l'attache, qui est au moins plus à l'dor."
+    },
+    {
+      "start": 2795.57,
+      "end": 2801.82,
+      "text": "La banque de France, la structure de la structure, la fonction de la AIOS."
+    },
+    {
+      "start": 2801.82,
+      "end": 2815.1,
+      "text": "Mais à ta, la question est très importante,"
+    },
+    {
+      "start": 2817.71,
+      "end": 2826.0,
+      "text": "Il faut que le plus de la classe aille, que le class de la class aille."
+    },
+    {
+      "start": 2826.0,
+      "end": 2829.0,
+      "text": "Il faut qu'on a une fonction."
+    },
+    {
+      "start": 2832.37,
+      "end": 2845.36,
+      "text": "Nikiad Féclare, il va rien. Il est un premier port en latrénu, il est un class de déseffort de Valet. Il a un class qui est premier. Il le est un entier, entier bleu, ici, inti, il a reçant."
+    },
+    {
+      "start": 2845.36,
+      "end": 2851.36,
+      "text": "Il a des propositions différentes, il est un peu vite. Int et Int, il a des responsabilités."
+    },
+    {
+      "start": 2851.36,
+      "end": 2858.29,
+      "text": "Un dépass, il, au chat, il n'a pas été intégrée,"
+    },
+    {
+      "start": 2860.78,
+      "end": 2860.82,
+      "text": "C'est un art, là? Integer class ou int"
+    },
+    {
+      "start": 2867.75,
+      "end": 2872.62,
+      "text": "C'était un artier primatique, c'est une autre chose."
+    },
+    {
+      "start": 2872.62,
+      "end": 2875.62,
+      "text": "C'ont une fois que ma vie est une classe ou une chose primatique."
+    },
+    {
+      "start": 2877.42,
+      "end": 2882.3,
+      "text": "C'est une méchante de Intel, Intel, IntellX, OK, Intel.x, OK.x.xml,"
+    },
+    {
+      "start": 2882.3,
+      "end": 2884.3,
+      "text": "et KTN, Intel et Intel.X, NKTN.xd,"
+    },
+    {
+      "start": 2884.3,
+      "end": 2887.53,
+      "text": "Hattadox, Salas, des types de prémétites qui ne sont pas des classes."
+    },
+    {
+      "start": 2887.53,
+      "end": 2891.38,
+      "text": "Intel, Cloud, Flow, Double, A, 100, Double Vaget, Q, Salat,"
+    },
+    {
+      "start": 2891.38,
+      "end": 2892.38,
+      "text": "et Class."
+    },
+    {
+      "start": 2892.62,
+      "end": 2895.62,
+      "text": "Les classes ont mal de cafés à quel fonction."
+    },
+    {
+      "start": 2906.34,
+      "end": 2910.34,
+      "text": "On a point de vue, la plaque, donc il est très doux à la vie."
+    },
+    {
+      "start": 2910.34,
+      "end": 2913.48,
+      "text": "Il dit que ce n'est pas ce qui est très, très riche en tant que la plaque."
+    },
+    {
+      "start": 2913.48,
+      "end": 2916.12,
+      "text": "Il y a des aides par side, transformation et encelle."
+    },
+    {
+      "start": 2916.12,
+      "end": 2919.28,
+      "text": "Il y en a d'ici, on a des bêtes, qu'il y a une biseuse, on y a de les aides."
+    },
+    {
+      "start": 2919.28,
+      "end": 2924.57,
+      "text": "Il faut que je ne le dise plus la première fois."
+    },
+    {
+      "start": 2924.57,
+      "end": 2929.7,
+      "text": "Il faut qu'il y ait des fonctions."
+    },
+    {
+      "start": 2929.7,
+      "end": 2932.7,
+      "text": "Donc, le Kit-Cats, l'Ontario, l'tintension,"
+    },
+    {
+      "start": 2932.7,
+      "end": 2935.7,
+      "text": "est la fin de la carte de l'espoir de l'ton,"
+    },
+    {
+      "start": 2935.7,
+      "end": 2938.66,
+      "text": "et le reste de l'dhôre de compilation."
+    },
+    {
+      "start": 2938.54,
+      "end": 2954.9,
+      "text": "Les cassés ont, sur les rouges, ou les exerces, donc ils étaient là, ils ont des câbles de Stinges et Asks."
+    },
+    {
+      "start": 2954.9,
+      "end": 2958.67,
+      "text": "Et nous avons des câles de S, qui ont un assisté à la base."
+    },
+    {
+      "start": 2958.67,
+      "end": 2963.77,
+      "text": "Donc la base, on a des câlins de faible, la base de l'allegier, la barre de A, on peut être un ou les faible."
+    },
+    {
+      "start": 2963.77,
+      "end": 2965.77,
+      "text": "Mais là, c'est le S, on apprend."
+    },
+    {
+      "start": 2965.76,
+      "end": 2971.76,
+      "text": "Il peut être un moment de la complexion, un tiers-là, un peu plus de plus de 1."
+    },
+    {
+      "start": 2971.76,
+      "end": 2974.76,
+      "text": "C'est un qui est de la question des gens qui ont beaucoup de temps, des questions des gens,"
+    },
+    {
+      "start": 2974.76,
+      "end": 2976.24,
+      "text": "qui ont pas de 1 juge."
+    },
+    {
+      "start": 2976.24,
+      "end": 2978.24,
+      "text": "Il peut avoir un qui a été très très classique."
+    },
+    {
+      "start": 2978.4,
+      "end": 2982.4,
+      "text": "La classité est une classe qui est représentée, il chappe carré."
+    },
+    {
+      "start": 2982.4,
+      "end": 2987.4,
+      "text": "L'instant de la défonction, la fin est à la fonction APAT, du capable, comme de la pénassurée,"
+    },
+    {
+      "start": 2987.4,
+      "end": 2990.4,
+      "text": "qui est au bout de l'hôpital à la fois, la dégale, APAT."
+    },
+    {
+      "start": 2990.4,
+      "end": 2993.4,
+      "text": "Chômage des autres fonctions, vous devez vous remager à la fin de temps."
+    },
+    {
+      "start": 2992.96,
+      "end": 3001.75,
+      "text": "L'équentie flattrastine, les autres fonctions, l'équenie, hostes, volatras, stint, des outils."
+    },
+    {
+      "start": 3001.75,
+      "end": 3020.53,
+      "text": "Oui, c'est une fonction qu'elle en se met la plastique, qu'elles en se mettent la plastrine."
+    },
+    {
+      "start": 3020.98,
+      "end": 3029.67,
+      "text": "On fait très mal, class 10, class 2, et on a des fonctions qui n'ont pas de class 10."
+    },
+    {
+      "start": 3029.67,
+      "end": 3035.96,
+      "text": "Functions qui ne sont pas de classes 3."
+    },
+    {
+      "start": 3035.96,
+      "end": 3039.54,
+      "text": "Aux gros réféciers d'Earthbox, Strix, à l'autre."
+    },
+    {
+      "start": 3039.54,
+      "end": 3042.73,
+      "text": "Y'a une gonne à Google et la ville antifoncle."
+    },
+    {
+      "start": 3042.45,
+      "end": 3047.45,
+      "text": "Son2Stream, Mockito, Son2Street, Mons, Mollage, M.2Sstream, Hena, Gai, Gata, Function, O.L."
+    },
+    {
+      "start": 3047.45,
+      "end": 3052.45,
+      "text": "Gai. Gata. Function. Son2stream. L'Etat, Functions."
+    },
+    {
+      "start": 3052.45,
+      "end": 3067.13,
+      "text": "O.U. Functions, yeah. Yeah."
+    },
+    {
+      "start": 3076.34,
+      "end": 3085.5,
+      "text": "On a des deux de ces deux, les deux, des deux, de la même personne."
+    },
+    {
+      "start": 3095.12,
+      "end": 3104.18,
+      "text": "On a une fonction, c'est bon, il y a un ennemi, je n'en ai à la main. C'est ça."
+    },
+    {
+      "start": 3104.18,
+      "end": 3108.18,
+      "text": "Qu'il y a des deux apportés, on a un disque, on est en train de se faire tourner."
+    },
+    {
+      "start": 3108.18,
+      "end": 3116.56,
+      "text": "Qu'ils n'ont pas de tâches, qu'il n'y a pas de pêche."
+    },
+    {
+      "start": 3116.56,
+      "end": 3122.78,
+      "text": "C'était la chnôme, cout."
+    },
+    {
+      "start": 3123.5,
+      "end": 3131.06,
+      "text": "On a des services, on a des des services. On a une des services qui a des sites, qui a de nos gâtes."
+    },
+    {
+      "start": 3131.06,
+      "end": 3137.67,
+      "text": "Et on a un compte sur ce que tu asais. Trim. Tril, qui n'est pas assez, c'est un peu la faible."
+    },
+    {
+      "start": 3137.67,
+      "end": 3141.67,
+      "text": "On remouve, plus j'ai un directeur, un armage, pas d'amètre."
+    },
+    {
+      "start": 3141.12,
+      "end": 3149.02,
+      "text": "On va se faire un autre. On va m'en faire. On est en train de faire un truc. On a une autre chose."
+    },
+    {
+      "start": 3158.5,
+      "end": 3164.56,
+      "text": "Le combat de la société inténielle est un site qui est une plus de plus étudiant."
+    },
+    {
+      "start": 3175.86,
+      "end": 3181.87,
+      "text": "Et écoute sur le fonction du Canada de la classe, Canada de l'administrique, Wanks de la classinaire,"
+    },
+    {
+      "start": 3181.87,
+      "end": 3188.57,
+      "text": "de la juillet, de l'te, et Instagram, nous allons l'installer."
+    },
+    {
+      "start": 3188.57,
+      "end": 3194.9,
+      "text": "Nous allons l'tetre sur la classe de la province, on va l'utiliser."
+    },
+    {
+      "start": 3199.12,
+      "end": 3204.12,
+      "text": "D'où s'ouわra de ce qu'on voit partout ? Il faut qu'elle soit possible. Il faut que tu ne vous en aimes pas."
+    },
+    {
+      "start": 3204.12,
+      "end": 3210.15,
+      "text": "Il y a d'un d'ici à la profiter, à la fin de la séparation, et d'ailleurs, d'accord ?"
+    },
+    {
+      "start": 3210.15,
+      "end": 3214.47,
+      "text": "Qu'est-ce qu'il y a à l'entrée d'une autre ?"
+    },
+    {
+      "start": 3214.3,
+      "end": 3219.3,
+      "text": "Bien, c'est par rapport. Donc, à la fonction liquenne à Yempoir, ça c'était une bonne vidéo sur"
+    },
+    {
+      "start": 3219.3,
+      "end": 3224.3,
+      "text": "charge de la fonction, soit début sans la fin saupicarraque, un épisode de la Départie. Les autres,"
+    },
+    {
+      "start": 3224.3,
+      "end": 3232.4,
+      "text": "Fights, je ne pense pas."
+    },
+    {
+      "start": 3233.46,
+      "end": 3236.46,
+      "text": "Il y a une autre question qui est en question de la caractère."
+    },
+    {
+      "start": 3236.46,
+      "end": 3244.66,
+      "text": "Donc il y a un duo de la chère et il est en train de se faire en plus de la direction de la karactère,"
+    },
+    {
+      "start": 3244.66,
+      "end": 3252.0,
+      "text": "et on a une question de contexte. Contents, c'est un contexte de la question."
+    },
+    {
+      "start": 3253.2,
+      "end": 3259.26,
+      "text": "Je vous ai repartis les chatts de la réplique. Le cas de l'héline."
+    },
+    {
+      "start": 3259.26,
+      "end": 3261.78,
+      "text": "Splique, splique."
+    },
+    {
+      "start": 3261.78,
+      "end": 3262.78,
+      "text": "Splique. Je racc竊 de ma question."
+    },
+    {
+      "start": 3262.78,
+      "end": 3265.78,
+      "text": "Je suis un sous-assort de la question qui est incroyable à partir de l'tire."
+    },
+    {
+      "start": 3265.78,
+      "end": 3267.78,
+      "text": "Splique et c'est bon."
+    },
+    {
+      "start": 3268.18,
+      "end": 3282.64,
+      "text": "C'est un truc de plus de 3."
+    },
+    {
+      "start": 3282.86,
+      "end": 3288.9,
+      "text": "C'est un truc de plus et un truc d'accent. C'était un truc du plus et le plus. Cret. Cout."
+    },
+    {
+      "start": 3288.9,
+      "end": 3295.09,
+      "text": "C'et que je suis un truc, c'est une plus grande. Caution, cout."
+    },
+    {
+      "start": 3295.09,
+      "end": 3298.09,
+      "text": "Je vais vous dire que je vais vous faire un truc."
+    },
+    {
+      "start": 3297.82,
+      "end": 3304.8,
+      "text": "C'est un peu plus important que le site de l'élection. C'était un peu mieux."
+    },
+    {
+      "start": 3304.8,
+      "end": 3314.31,
+      "text": "C'étais un peu moins important que l'on a fait."
+    },
+    {
+      "start": 3314.31,
+      "end": 3321.42,
+      "text": "C'étaient des répliques, des récoles de son son, et des réplicités."
+    },
+    {
+      "start": 3321.26,
+      "end": 3333.02,
+      "text": "Je pense que c'est pas les décades, c'était de me rendre compte que je pense que je pensais qu'on"
+    },
+    {
+      "start": 3346.46,
+      "end": 3356.3,
+      "text": "Fassin, compère tout."
+    },
+    {
+      "start": 3356.3,
+      "end": 3358.3,
+      "text": "Je pense qu'il y a un des compétences."
+    },
+    {
+      "start": 3358.3,
+      "end": 3364.3,
+      "text": "Compère tout, j'allume, il y a une fonction."
+    },
+    {
+      "start": 3364.3,
+      "end": 3367.3,
+      "text": "Je pense que il y en a une interface."
+    },
+    {
+      "start": 3370.22,
+      "end": 3376.09,
+      "text": "C'est le terrain de l'intervention. C'était un fonction Java, le terrain d'automate,"
+    },
+    {
+      "start": 3376.09,
+      "end": 3383.09,
+      "text": "l'haut, l'attarde, le sable, c'est un fonction. Donc, on a un autre caracte de la C-1 Java."
+    },
+    {
+      "start": 3382.99,
+      "end": 3386.03,
+      "text": "Niquet exécuter une fonction à l'aide d'une chaîne,"
+    },
+    {
+      "start": 3386.03,
+      "end": 3388.03,
+      "text": "en cas de modifier la chaîne courante,"
+    },
+    {
+      "start": 3388.03,
+      "end": 3390.03,
+      "text": "Mekatole Turni, une nouvelle chaîne,"
+    },
+    {
+      "start": 3390.03,
+      "end": 3394.67,
+      "text": "Mekamole Diffier, Slaque, Incourant, Mekarole Turné,"
+    },
+    {
+      "start": 3394.67,
+      "end": 3395.81,
+      "text": "une nouvelle chaine,"
+    },
+    {
+      "start": 3395.81,
+      "end": 3397.79,
+      "text": "Redis, Sionrègue, L'ai appliqué à l'te,"
+    },
+    {
+      "start": 3397.79,
+      "end": 3398.79,
+      "text": "à l'de, qu'elle est fonctionner."
+    },
+    {
+      "start": 3399.02,
+      "end": 3409.01,
+      "text": "J'ai le class de l'élection, je vais vous dire que la classe de la classe est une émission de la suite."
+    },
+    {
+      "start": 3416.05,
+      "end": 3420.05,
+      "text": "Et toujours, cadat technique en domaine et modification, cadatenant un autre objet."
+    },
+    {
+      "start": 3420.05,
+      "end": 3426.08,
+      "text": "Et maintenant, il est en train de mettre un défi à ce que personne, ou un dédiat de personne, à un unitable."
+    },
+    {
+      "start": 3426.08,
+      "end": 3429.08,
+      "text": "Qu'est-ce que personne n'a pas de l'opinant?"
+    },
+    {
+      "start": 3429.08,
+      "end": 3431.18,
+      "text": "Goutte le sangé dedans."
+    },
+    {
+      "start": 3431.1,
+      "end": 3437.1,
+      "text": "Mais tu chantes de rester le perso en échange de l'opinion, non, non. Là, tu vas créer les perso, je suis dedans."
+    },
+    {
+      "start": 3437.1,
+      "end": 3448.61,
+      "text": "Il y a une deuxième référence, l'imbe de la faire le prémère. Oui, gardez-le, c'est bon. Moi, tu connais pas de problème, ça va vraiment."
+    },
+    {
+      "start": 3450.26,
+      "end": 3456.26,
+      "text": "Il m'a dit qu'il y a des modifiés, il m'est passé à l'aider, il y a un milliard, il n'y a pas de problème."
+    },
+    {
+      "start": 3458.15,
+      "end": 3460.15,
+      "text": "C'est le cas de la même chose que je suis en train de faire."
+    },
+    {
+      "start": 3465.84,
+      "end": 3471.84,
+      "text": "Il est Canada String. Il est parti sur la chaîne de l'Elysée de l'Stree,"
+    },
+    {
+      "start": 3471.84,
+      "end": 3475.94,
+      "text": "dont il est en considération de la carte modifiée une nouvelle chaîne."
+    },
+    {
+      "start": 3475.94,
+      "end": 3477.94,
+      "text": "La chaîne existe."
+    },
+    {
+      "start": 3486.96,
+      "end": 3512.42,
+      "text": "Je vous ai dit que vous avez des questions, je vous ai déjà eu des questions."
+    },
+    {
+      "start": 3538.19,
+      "end": 3544.26,
+      "text": "Que automatiquement, il y a de la destruction de l'ancien bas. Vous allez mettre la fête d'exemploi dans le temps."
+    },
+    {
+      "start": 3544.26,
+      "end": 3547.26,
+      "text": "Vous allez voir que vous pouvez mettre un S, un PAN, un Duf."
+    },
+    {
+      "start": 3547.26,
+      "end": 3550.26,
+      "text": "Vous allez vous mettre une création de la innovation de lutter."
+    },
+    {
+      "start": 3550.3,
+      "end": 3565.55,
+      "text": "Qu'est-ce qu'il y a?"
+    },
+    {
+      "start": 3565.68,
+      "end": 3570.68,
+      "text": "Je vous ai dit que vous avez des questions pour vous en parler de la question."
+    },
+    {
+      "start": 3579.66,
+      "end": 3585.7,
+      "text": "Il est un focus de la réparation, il est un des défenses, il n'est pas la plus importante."
+    },
+    {
+      "start": 3598.37,
+      "end": 3604.71,
+      "text": "Bien sûr, toujours tant que quand tu le reçois, tu as l'exploitation de ça."
+    },
+    {
+      "start": 3604.71,
+      "end": 3606.71,
+      "text": "Il a qui croyait une nouvelle."
+    },
+    {
+      "start": 3606.71,
+      "end": 3608.71,
+      "text": "Il a mis en train de faire la taquette."
+    },
+    {
+      "start": 3608.71,
+      "end": 3612.29,
+      "text": "Le test reçoit."
+    },
+    {
+      "start": 3612.29,
+      "end": 3614.29,
+      "text": "Tu serais, tu serais."
+    },
+    {
+      "start": 3614.14,
+      "end": 3619.3,
+      "text": "On va être un peu d'ess, heureuse, esp, à peine, d'ére, esp ouce, à fin de l'oeuvre, pour"
+    },
+    {
+      "start": 3619.3,
+      "end": 3620.62,
+      "text": "faire qu'elle ne les donne."
+    },
+    {
+      "start": 3620.62,
+      "end": 3623.14,
+      "text": "Je suis pas mal à qui je suis plus d'aise à qui j'ai dit, mais..."
+    },
+    {
+      "start": 3623.14,
+      "end": 3627.64,
+      "text": "Je disais que c'est tout à fait l'aisse, mais je ne sais pas comment tu as de quoi tu es quand même."
+    },
+    {
+      "start": 3627.95,
+      "end": 3634.95,
+      "text": "On a des points qui sont très importants. Je ne sais pas comment on a dit que c'est une question."
+    },
+    {
+      "start": 3634.95,
+      "end": 3636.95,
+      "text": "On a une question qui est très importante."
+    },
+    {
+      "start": 3642.42,
+      "end": 3648.42,
+      "text": "Je suis un chef, je suis un profil de la quantité de la séance."
+    },
+    {
+      "start": 3648.42,
+      "end": 3656.09,
+      "text": "Je suis en train de faire des choses."
+    },
+    {
+      "start": 3656.09,
+      "end": 3660.09,
+      "text": "Je suis dans le centre de la caractère de la structure,"
+    },
+    {
+      "start": 3660.18,
+      "end": 3666.69,
+      "text": "Je vous ai dit que je vous ai fait une question, mais je vous dis que je suis une question de la question. Je vous dis qu'il y a des questions de mémoire."
+    },
+    {
+      "start": 3674.21,
+      "end": 3681.53,
+      "text": "Je vous ai dit que je ne sais pas ce qui est un coup de la récite. Je vous laisse le voir."
+    },
+    {
+      "start": 3681.53,
+      "end": 3688.53,
+      "text": "Je vous donne une question sur ce qui se passe sur la question."
+    },
+    {
+      "start": 3688.51,
+      "end": 3701.75,
+      "text": "Functionnement, avec la gestion mémoire."
+    },
+    {
+      "start": 3705.1,
+      "end": 3710.84,
+      "text": "Alors, il est donc à 5% de la réponse correcte, même si c'était pas détaillé, en a 0,"
+    },
+    {
+      "start": 3710.84,
+      "end": 3716.54,
+      "text": "ou en a zero pour 100% ça chante que la 60% des indices est très basique."
+    },
+    {
+      "start": 3716.54,
+      "end": 3722.39,
+      "text": "C'est déjà quelque le jabra, donc la présentation doit comparer."
+    },
+    {
+      "start": 3730.83,
+      "end": 3747.46,
+      "text": "Alors, tu peux en faire une autre vidéo, tu es une autre page, tu sais quoi, tu as une vidéo, je sais pas, tu ne sais pas ce qui est une vidéo."
+    },
+    {
+      "start": 3747.25,
+      "end": 3763.14,
+      "text": "C'est le meilleur de la réglation."
+    },
+    {
+      "start": 3763.14,
+      "end": 3773.18,
+      "text": "Tout c'est tout codé, donc si vous avez re-exception, t'as fait tout faire pour le projet, les exceptions"
+    },
+    {
+      "start": 3773.18,
+      "end": 3780.65,
+      "text": "ça reste des problèmes. Donc j'ai mis qu'à la draure une interface ou une fonction abstracte,"
+    },
+    {
+      "start": 3783.73,
+      "end": 3788.76,
+      "text": "Ça fait des bases. Il y a des ex籌oires de l'anon, des ingénieux de lutter,"
+    },
+    {
+      "start": 3788.76,
+      "end": 3791.24,
+      "text": "A-Lay ou là je sais pas, ex-tout manger,"
+    },
+    {
+      "start": 3791.24,
+      "end": 3793.4,
+      "text": "Pôle à mal, exerme, exceme à B-I-Rail."
+    },
+    {
+      "start": 3793.4,
+      "end": 3795.2,
+      "text": "C'est l'isie de l'têtre avec une nomine à manger,"
+    },
+    {
+      "start": 3795.2,
+      "end": 3798.4,
+      "text": "de l'dette subchant pour faire la prête, c'est pas facile, vous les n'enlèrent."
+    },
+    {
+      "start": 3798.46,
+      "end": 3810.77,
+      "text": "Donc, fin qu'elle est moins chérie, être simplement, ça serait à notre 30 kmh des expériences et cumulées au déconnessance au déran de quel âge le chérien."
+    },
+    {
+      "start": 3815.31,
+      "end": 3822.31,
+      "text": "Je suis des étudiants en statistie pour l'adruler le programme à son installé. C'est un conflérance, c'est une adnette, mais c'était pas mon spécial."
+    },
+    {
+      "start": 3822.31,
+      "end": 3831.96,
+      "text": "Cours Usine, qui a une grande grande grande. Il a pris une grande. Donc, il fait une qu'elle est le musqué."
+    },
+    {
+      "start": 3831.96,
+      "end": 3834.06,
+      "text": "Quelle bonne journée. Quelle grande grande désélément."
+    },
+    {
+      "start": 3833.95,
+      "end": 3839.05,
+      "text": "Je vous ai dit que je vous ai fait une question pour vous."
+    },
+    {
+      "start": 3860.27,
+      "end": 3865.02,
+      "text": "On passe 5-6, je pense que ça va passer, que d'un passif. Mais tu faisais des entretiens,"
+    },
+    {
+      "start": 3865.02,
+      "end": 3869.86,
+      "text": "qu'un peu corpide de code, des défois, des vanillines ou quelques meurils, tu devrais le voir,"
+    },
+    {
+      "start": 3869.86,
+      "end": 3875.68,
+      "text": "la chambre à l'oreille, pas des écratures. C'est normal, on traite les généraux de son"
+    },
+    {
+      "start": 3877.62,
+      "end": 3881.52,
+      "text": "De faillites, des entreprises qui osent le faire des milieux d'allées."
+    },
+    {
+      "start": 3881.52,
+      "end": 3883.71,
+      "text": "On va faire ça en trouat bien."
+    },
+    {
+      "start": 3883.71,
+      "end": 3886.71,
+      "text": "On va avoir deux choses à faire, de la section de clé, ça a des effes."
+    },
+    {
+      "start": 3886.71,
+      "end": 3887.71,
+      "text": "Alors, on va faire des choses."
+    },
+    {
+      "start": 3887.71,
+      "end": 3889.24,
+      "text": "Qu'est-ce que le fait?"
+    },
+    {
+      "start": 3889.24,
+      "end": 3891.22,
+      "text": "Tu as bien le lien?"
+    },
+    {
+      "start": 3891.02,
+      "end": 3897.02,
+      "text": "Il est une ministre de la France de l'Ottawa, pour le faire."
+    },
+    {
+      "start": 3897.02,
+      "end": 3901.02,
+      "text": "Il a été fait pour la France, pour les gens, pour la province de la province."
+    },
+    {
+      "start": 3901.02,
+      "end": 3904.82,
+      "text": "Il est passé à 50 ans, et il est passé dans 50 ans."
+    },
+    {
+      "start": 3904.62,
+      "end": 3910.62,
+      "text": "Il y a aussi un article de qualification, un article qui a été fait par les personnes qui ont"
+    },
+    {
+      "start": 3910.62,
+      "end": 3914.62,
+      "text": "un article d'examen qui est très satisfait et qui a un article, qui a une question qui a"
+    },
+    {
+      "start": 3914.62,
+      "end": 3917.66,
+      "text": "un article."
+    },
+    {
+      "start": 3917.46,
+      "end": 3925.46,
+      "text": "Je suis un ex-cours, je ne sais pas ce que je ne veux pas, je n'ai pas d'ocellum, je l'enquête de séparer, c'était pas à la porte."
+    },
+    {
+      "start": 3932.46,
+      "end": 3944.1,
+      "text": "Je suis un peu plus d'excuses, mais je suis un petit peu d'utilisation."
+    },
+    {
+      "start": 3944.32,
+      "end": 3948.52,
+      "text": "J'ai eu deux ans entre autres, j'ai une question à dire, je vais me faire une face au flasse-abstrait, je suis en train de me mettre en compte."
+    },
+    {
+      "start": 3948.52,
+      "end": 3950.62,
+      "text": "Là, on est dans la question de la carte de son révision."
+    },
+    {
+      "start": 3950.62,
+      "end": 3953.42,
+      "text": "A votre avis, vous pensez que vous allez nous en parler, vous allez vous en parler."
+    },
+    {
+      "start": 3953.42,
+      "end": 3955.82,
+      "text": "C'est une vraie question, vous êtes dans la chaine de révision, c'est tout."
+    },
+    {
+      "start": 3955.9,
+      "end": 3958.9,
+      "text": "Malais, ma désolation de Java, son conchaf, la Europe, ses sous le conflit,"
+    },
+    {
+      "start": 3958.9,
+      "end": 3960.9,
+      "text": "FlickLao, la désolations de conchaffes, il y a,"
+    },
+    {
+      "start": 3960.9,
+      "end": 3962.97,
+      "text": "il y en a peut-être l'éviser avec le chat chat."
+    },
+    {
+      "start": 3962.97,
+      "end": 3967.57,
+      "text": "Donc, je suis un iais de ce qu'on révisait."
+    },
+    {
+      "start": 3967.57,
+      "end": 3971.57,
+      "text": "Allez, quand je vous laisse chémer de sang, on va chasser un iaiseur, car il y aura des opérations."
+    },
+    {
+      "start": 3971.17,
+      "end": 3989.42,
+      "text": "Je vous ai parlé de la question de la récité de la France, mais je ne sais pas. Je ne sais plus. Je n'ai pas besoin de la situation. Je suis en train de faire des choses. Je vais vous dire que je suis en plus."
+    },
+    {
+      "start": 3991.5,
+      "end": 3998.02,
+      "text": "On se plaît à l'autre, mais on a un peu de code, on a des étudiants, on est en train de faire des étudies de code."
+    },
+    {
+      "start": 3998.02,
+      "end": 4002.02,
+      "text": "On a un petit peu de mode, on va y acheter. On a des chèvettes, on se plait."
+    },
+    {
+      "start": 4002.02,
+      "end": 4004.02,
+      "text": "Il y a l'affaire."
+    },
+    {
+      "start": 4004.43,
+      "end": 4010.43,
+      "text": "Alors, votre ami, elle a un autre présence, elle est en décecie ou délacune ou des problèmes"
+    },
+    {
+      "start": 4010.43,
+      "end": 4013.87,
+      "text": "les bases, en fait qu'il y a une des agents qui ont été étchés dans cette base, il"
+    },
+    {
+      "start": 4013.87,
+      "end": 4015.71,
+      "text": "a un adapté pas d'amuchissement à part."
+    },
+    {
+      "start": 4015.71,
+      "end": 4019.79,
+      "text": "Où, d'ailleurs, des fois, désenqués, ce qui est posé par les questions."
+    },
+    {
+      "start": 4019.86,
+      "end": 4023.86,
+      "text": "Je vous donne des engineers, le leader de l'HG, et c'est le camp d'Ontario,"
+    },
+    {
+      "start": 4023.86,
+      "end": 4026.86,
+      "text": "qui est un des renseignements de l'dabris, le bel et la chagé,"
+    },
+    {
+      "start": 4026.86,
+      "end": 4029.86,
+      "text": "qui est l'affaire de l'tintention, qui est une expérience de l'rebaison,"
+    },
+    {
+      "start": 4031.87,
+      "end": 4036.27,
+      "text": "On t'a t'attêches à GDM, et puis le code Google Voila Rage. Et puis il va être unitaire,"
+    },
+    {
+      "start": 4036.27,
+      "end": 4039.35,
+      "text": "c'est un peu la source, il va pas en fait, je t'ai fait qu'on Google"
+    },
+    {
+      "start": 4039.35,
+      "end": 4042.27,
+      "text": "créé une application et qu'est part la petite partie de Google,"
+    },
+    {
+      "start": 4042.27,
+      "end": 4046.17,
+      "text": "ou Google.tête, respecte les ventes pratiques, que je vous l'ai reviendra."
+    },
+    {
+      "start": 4046.35,
+      "end": 4053.7,
+      "text": "Sur la journée de respecteur, le Lidgi G1, quand tout. Donc, allez, j'étais le culteur,"
+    },
+    {
+      "start": 4053.7,
+      "end": 4055.87,
+      "text": "à tes ingénieurs."
+    },
+    {
+      "start": 4055.87,
+      "end": 4060.37,
+      "text": "Où surtout des ingéeurs, l'héremtre parenthèse, un nombre grand, ceci fait,"
+    },
+    {
+      "start": 4060.37,
+      "end": 4062.99,
+      "text": "qui m'a engourré le flébas."
+    },
+    {
+      "start": 4062.99,
+      "end": 4064.99,
+      "text": "Donc, on est en aimer que le club d'ingénieau le fait, tôt."
+    },
+    {
+      "start": 4065.28,
+      "end": 4070.18,
+      "text": "Je suis un chef de la culture de l'Inglien, mais je suis un d'héros."
+    },
+    {
+      "start": 4086.58,
+      "end": 4092.48,
+      "text": "Ça va être la telle juge, on fait des vrais projets et des personnes qui connaissent à la liée,"
+    },
+    {
+      "start": 4092.48,
+      "end": 4097.3,
+      "text": "qui font des autres temps, qui ont ici ce projet, les clients d'un amie, qui m'ont volé les grands clients,"
+    },
+    {
+      "start": 4097.3,
+      "end": 4102.3,
+      "text": "qui ont des vraies questions, moi, je dois quand même garder un entretien de l'effective, l'endroit."
+    },
+    {
+      "start": 4102.74,
+      "end": 4106.26,
+      "text": "C'est intégration, c'est un call-down-heart, le projet qui évolue,"
+    },
+    {
+      "start": 4106.26,
+      "end": 4109.76,
+      "text": "Chardonnay Prozaine, Prozene, Prozeraine, Ops, 70%, 70%,"
+    },
+    {
+      "start": 4109.76,
+      "end": 4113.14,
+      "text": "Hé, j'ai eu, je pense que tout, je répirais, nous va personne, là, 30%."
+    },
+    {
+      "start": 4113.14,
+      "end": 4117.14,
+      "text": "A condition de remplacer nos opres, pas des agents, insister."
+    },
+    {
+      "start": 4117.58,
+      "end": 4122.58,
+      "text": "Je suis le chef de la revue et je suis des agents qui devront en ouvrir le corps."
+    },
+    {
+      "start": 4134.54,
+      "end": 4144.54,
+      "text": "Mock Haddouti, Véret, Zidane, Dertvonne, Mediou, Vitélan, Katriana, Mock Houtt, Vérou, Svj, Akadat, Öpé, Semi-Draun, Sankamaran, Mokad, Posse, Jule, Galis, Dershist, Dorshist"
+    },
+    {
+      "start": 4147.97,
+      "end": 4152.77,
+      "text": "On va être là, je suis un entrepreneur d'Etat, où je cherche toujours un job, ça fait deux ans,"
+    },
+    {
+      "start": 4152.77,
+      "end": 4164.45,
+      "text": "la troisième, je t'ai refusé de l'écart, ou peut-être s'y appréhissant, en compte,"
+    },
+    {
+      "start": 4164.45,
+      "end": 4167.82,
+      "text": "à présent, à présent."
+    },
+    {
+      "start": 4167.82,
+      "end": 4172.46,
+      "text": "Mais je suis dans la pêche de la base, et je suis quand même quand il y a un autre, je me réconchante."
+    },
+    {
+      "start": 4172.11,
+      "end": 4178.82,
+      "text": "Il dit « How you do your strict maximum » ? Il dit à l'effort, le strict. Pas dans le strict,"
+    },
+    {
+      "start": 4178.82,
+      "end": 4182.62,
+      "text": "il dit à la fente pour t'être lu, mis, nez, il dit alors."
+    },
+    {
+      "start": 4182.62,
+      "end": 4185.62,
+      "text": "Il doit s'encliger pour les deux à un entre-tient."
+    },
+    {
+      "start": 4185.36,
+      "end": 4193.86,
+      "text": "Je viens à la France, on chante qu'elle est la personne qui ne satisfait pas."
+    },
+    {
+      "start": 4193.86,
+      "end": 4197.36,
+      "text": "Les prévoqués qui demandent par le passé, je trouve le débat."
+    },
+    {
+      "start": 4197.36,
+      "end": 4200.36,
+      "text": "Que ce sera que tu le baies sur ce sujet-là?"
+    },
+    {
+      "start": 4200.3,
+      "end": 4203.68,
+      "text": "Ça va en parler de la réglation aux salaments, aux faits qui sont avec des titans,"
+    },
+    {
+      "start": 4203.68,
+      "end": 4205.4,
+      "text": "ça va être très rapide."
+    },
+    {
+      "start": 4205.4,
+      "end": 4208.76,
+      "text": "Faites qu'il y a une réalité, mais que le site devait aller pour la recoucher à la même location."
+    },
+    {
+      "start": 4208.76,
+      "end": 4217.22,
+      "text": "On désarmait des conseils carrément, des armes, des amusés, des objets,"
+    },
+    {
+      "start": 4217.22,
+      "end": 4219.54,
+      "text": "au lieu de commencer à passer à la présentation."
+    },
+    {
+      "start": 4219.57,
+      "end": 4224.73,
+      "text": "La fois qu'il y a un vidéo de street, minimum d'un d'efforts, parce qu'ils éliminent à la personne, ça fait."
+    },
+    {
+      "start": 4224.73,
+      "end": 4227.73,
+      "text": "Qu'il a toujours coup de chien n'est ce que je suis entropé,"
+    },
+    {
+      "start": 4227.73,
+      "end": 4229.73,
+      "text": "c'est à le quatrième fois avec les fiers voir."
+    },
+    {
+      "start": 4229.73,
+      "end": 4232.73,
+      "text": "Il y a une autre profil du qui va vraiment un profil bril."
+    },
+    {
+      "start": 4232.73,
+      "end": 4234.73,
+      "text": "Le premier à changement à..."
+    },
+    {
+      "start": 4234.16,
+      "end": 4239.29,
+      "text": "C'est un sport de qualité, qui est pas des points de l'esprit de réflexe, des points"
+    },
+    {
+      "start": 4239.29,
+      "end": 4242.29,
+      "text": "de l'Sprits de challenge, qui ben nous vient des connaissances basiques qui l'aura toujours"
+    },
+    {
+      "start": 4242.29,
+      "end": 4247.42,
+      "text": "en deux kingdoms. Aidekir Howell Chouillet, Challenger Nomads."
+    },
+    {
+      "start": 4247.22,
+      "end": 4255.22,
+      "text": "Je ne peux pas se donner de l'açante qui joue au robot, qui me brûle le rythme, qui a eu une question."
+    },
+    {
+      "start": 4255.22,
+      "end": 4261.34,
+      "text": "Je ne sais pas si tu en as de la question à taper, mais si tu n'as pas de la réponse, tu n as de l'dare."
+    },
+    {
+      "start": 4261.26,
+      "end": 4266.64,
+      "text": "Et pas du tout qu'on a inclus, ça sert à rien de l'effort à qualifier le statut une interface,"
+    },
+    {
+      "start": 4266.64,
+      "end": 4269.28,
+      "text": "et à l'épreuve que je n'arriperai pas à vous louer."
+    },
+    {
+      "start": 4269.28,
+      "end": 4272.28,
+      "text": "Donc, il tourne à lutter de réponse et de la distinction."
+    },
+    {
+      "start": 4272.28,
+      "end": 4276.92,
+      "text": "Et que contrepartiez-vous à la place, parce que vous voulez avoir la chance de sortir."
+    },
+    {
+      "start": 4276.86,
+      "end": 4280.86,
+      "text": "On peut trier un maillot, je pense que c'est ça, on peut vraiment en faire un peu de la même qu'une personne."
+    },
+    {
+      "start": 4280.86,
+      "end": 4283.86,
+      "text": "On peut se sentir actuel à fond, on va faire des trucs."
+    },
+    {
+      "start": 4283.86,
+      "end": 4287.7,
+      "text": "Je vais te faire un petit peu, je sais pas où il est."
+    },
+    {
+      "start": 4287.7,
+      "end": 4296.4,
+      "text": "On peut faire un autre Katie, c'était par son, de la Son, de Kali."
+    },
+    {
+      "start": 4296.37,
+      "end": 4300.37,
+      "text": "Je suis en jugement dans la sête de profite de l'Quelida, au réhazard d'eux vues de la pâte."
+    },
+    {
+      "start": 4300.37,
+      "end": 4303.82,
+      "text": "Je vais vous le faire pour vous en parler de la petite part."
+    },
+    {
+      "start": 4303.82,
+      "end": 4307.46,
+      "text": "Je vais le faire en plus de temps, pour vous le voir."
+    },
+    {
+      "start": 4307.46,
+      "end": 4314.14,
+      "text": "J'ai le tour de l'tour, je vais vous voir dans le tour."
+    },
+    {
+      "start": 4313.87,
+      "end": 4320.79,
+      "text": "Je suis un chef de la République, JUnit 5, Mockito, JNZ, Mk2, MK2, JGZ,"
+    },
+    {
+      "start": 4320.79,
+      "end": 4324.26,
+      "text": "Mk3, Mek3, RGZ."
+    },
+    {
+      "start": 4324.26,
+      "end": 4340.7,
+      "text": "JG, Mme KQ, M3, JK, M2, SQ, S, M, Mx2,"
+    },
+    {
+      "start": 4340.7,
+      "end": 4343.7,
+      "text": "Mk4, Mf2, Nk2."
+    },
+    {
+      "start": 4343.68,
+      "end": 4349.78,
+      "text": "Je suis très très très capable de faire une nouvelle vidéo. Je vous ai dit que je suis très capable."
+    },
+    {
+      "start": 4349.78,
+      "end": 4357.78,
+      "text": "Je vous donne une question à vous, je vous donne un autre question à votre point de vue."
+    },
+    {
+      "start": 4358.86,
+      "end": 4361.86,
+      "text": "Je vous ai dit que vous avez des questions, vous avez une question qui est très importante,"
+    },
+    {
+      "start": 4361.86,
+      "end": 4364.86,
+      "text": "vous avez un petit peu de question, vous n'avez pas besoin de vous dire,"
+    },
+    {
+      "start": 4364.86,
+      "end": 4368.38,
+      "text": "et je vous ai déjà dit que la question est très bonne,"
+    },
+    {
+      "start": 4368.38,
+      "end": 4373.7,
+      "text": "vous avez de la question, c'est de vous que vous nommiez pas de question."
+    },
+    {
+      "start": 4373.76,
+      "end": 4382.74,
+      "text": "Il faut qu'on soit dans un moment, il faut qu'te casse 50 steps, il va être un moment. Il faut que le virus soit dans le temps. Mais nous, on peut faire ce travail."
+    },
+    {
+      "start": 4382.74,
+      "end": 4391.95,
+      "text": "C'est que je vais pas le faire, mais on va faire ce que je n'ai rien dit. On va faire le plus de chez l'anci. On est chez l'thérité. On peut faire des deux chez les choses qui nous ont observés."
+    },
+    {
+      "start": 4392.82,
+      "end": 4396.82,
+      "text": "Je vous saurais exactement, mais c'est bon. Quelle est la stage ? Il fait du paroles à la est,"
+    },
+    {
+      "start": 4396.82,
+      "end": 4402.03,
+      "text": "de la taine, de la stage de taine. Je m'enlève la stage à la résidée."
+    },
+    {
+      "start": 4402.03,
+      "end": 4408.03,
+      "text": "Et voilà, je pense que les potes sont à la même de 10% et 15% de la, on leur reste."
+    },
+    {
+      "start": 4407.49,
+      "end": 4422.59,
+      "text": "Je suis très content de vous faire une question. Je vous ai dit que vous avez fait une question, mais je vous ai fait une autre question."
+    },
+    {
+      "start": 4422.72,
+      "end": 4426.72,
+      "text": "J'allais pas être un état de sa spaghastance, un chuchil, le libreton, je m'en disais,"
+    },
+    {
+      "start": 4426.72,
+      "end": 4430.72,
+      "text": "des candidats, mais je ne sais pas. Je suis tient que je mène avec moi."
+    },
+    {
+      "start": 4430.72,
+      "end": 4434.97,
+      "text": "Pour que ça soit possible, je te parle de ce que je fais, et de mon mari à ceci,"
+    },
+    {
+      "start": 4434.97,
+      "end": 4439.89,
+      "text": "et de ce qu'il y a de mon père, et je t'appelle toujours toi."
+    },
+    {
+      "start": 4439.38,
+      "end": 4453.68,
+      "text": "Je vous ai dit que je suis un état de l'élection, je vous ai fait une question, je me dis que je n'ai pas dit. Je vous dis que j'ai dit que j n'avais pas dit que c'était un états de l'ton. Je ne sais pas ce qui est un étap de l'dombe. Je n'en ai pas dit qu'il y a des gens qui n'ont pas dit de l'llot. Je t'ai fait un étab de l'shombe et je n't'ai jamais dit que ça n'a pas dit, mais je n'danais pas. Je vais vous dire que je vais vous donner une question et je vais me dire que j'suis un établissement de l'refais. Je m'en disais que j'te dit que l'on a dit que la chose est très bien pour moi. Je me disais un étavier, mais j'en sais que j'veux que j'duis un élo de l"
+    },
+    {
+      "start": 4453.68,
+      "end": 4458.68,
+      "text": "On a un état de vie, on a une petite dienne. On a une autre chose, on est trop de souhait de la changer de mes réveils."
+    },
+    {
+      "start": 4458.68,
+      "end": 4462.68,
+      "text": "Et de pas la te spaler, vous êtes des amateurs, on n'est pas dans la programmation, on sait jamais."
+    },
+    {
+      "start": 4462.68,
+      "end": 4470.25,
+      "text": "Il ne peut pas s'il te faire marcher, pour s'ils prennent non, machines d'achemoscale, pour ça faire où, comme l'examen, on revise."
+    },
+    {
+      "start": 4470.0,
+      "end": 4473.88,
+      "text": "Je suis toujours en mode 7 qui me l'ont, plutôt simplement d'un avance au quotidien,"
+    },
+    {
+      "start": 4473.88,
+      "end": 4480.96,
+      "text": "au psalam, en nature, en doréant le canon, mais behède l'état actuel, quand on"
+    },
+    {
+      "start": 4480.96,
+      "end": 4482.8,
+      "text": "peut être vraiment en retard."
+    },
+    {
+      "start": 4482.8,
+      "end": 4487.03,
+      "text": "Donc, des questions qui l'auraient mal à celle-là."
+    },
+    {
+      "start": 4489.07,
+      "end": 4494.74,
+      "text": "Donc ce m'est tiré avec H Haddouti, expert technique, j'avoue, c'est ce qu'on charlera du colot proche,"
+    },
+    {
+      "start": 4494.74,
+      "end": 4508.25,
+      "text": "le produit de la débat, ce qu'ton peut être considéré comme une formation, l'objectif c'était la passation des enfants, la passations des enfants. Bien sûr ?"
+    },
+    {
+      "start": 4508.99,
+      "end": 4512.5,
+      "text": "Un âge de camp sur votre engagement."
+    },
+    {
+      "start": 4512.5,
+      "end": 4517.74,
+      "text": "Et un chapitrain qui a fait une seule différence de mise en relation."
+    },
+    {
+      "start": 4517.74,
+      "end": 4519.4,
+      "text": "Vous l'avez en train de mise au mise en train."
+    },
+    {
+      "start": 4519.4,
+      "end": 4523.4,
+      "text": "Et une en moi, autour de votre engagement, ensuite en a la phase du journal, dire."
+    },
+    {
+      "start": 4523.4,
+      "end": 4525.06,
+      "text": "Probé à sûr."
+    },
+    {
+      "start": 4524.99,
+      "end": 4535.5,
+      "text": "La première séance signifie un cadre de travail. Un cadre, il t'a fait pas les cas, il m'en est allé dire à les cas. Un cadre de travail est décomposé deux iqas."
+    },
+    {
+      "start": 4539.2,
+      "end": 4544.2,
+      "text": "C'est le cas de l'autorité, mais le cas est de lutter et de lutier."
+    },
+    {
+      "start": 4554.32,
+      "end": 4559.13,
+      "text": "Je demande un engagement, Docker, qui signifie un engagement Docker,"
+    },
+    {
+      "start": 4559.13,
+      "end": 4564.9,
+      "text": "au-delà de la présence, le cours d'une équipe dans le stance,"
+    },
+    {
+      "start": 4564.9,
+      "end": 4571.14,
+      "text": "à l'appréhédiat RETA."
+    },
+    {
+      "start": 4571.14,
+      "end": 4581.44,
+      "text": "Il y a un impact, une orientation, HIT, tout ce qu'il faut."
+    },
+    {
+      "start": 4581.81,
+      "end": 4589.19,
+      "text": "On a une autre chose, la délire, la scoule, la décision, la douleur, la deux groupes."
+    },
+    {
+      "start": 4589.19,
+      "end": 4598.06,
+      "text": "Cours, la deuxième, la seconde, la chiale, la crème, la pousse."
+    },
+    {
+      "start": 4597.76,
+      "end": 4604.11,
+      "text": "On ne se jouge, mais j'ai le droit de faire un petit peu de temps."
+    },
+    {
+      "start": 4604.11,
+      "end": 4609.11,
+      "text": "C'est clair. On se donne un peu de la foule, mais on se donne le droit."
+    },
+    {
+      "start": 4609.11,
+      "end": 4613.11,
+      "text": "A l'interprète, on se trouve que le droit est un peu plus simple."
+    },
+    {
+      "start": 4612.74,
+      "end": 4617.36,
+      "text": "On a un as-tang, on a une salle de temps, on est une sache de réjugation à la fois, on y a une"
+    },
+    {
+      "start": 4617.36,
+      "end": 4619.74,
+      "text": "salle, on s'est à l'aise d'un moment."
+    },
+    {
+      "start": 4619.74,
+      "end": 4623.22,
+      "text": "Il faut que tu me traqueras, tu me saureras, je t'en fais."
+    },
+    {
+      "start": 4623.22,
+      "end": 4626.95,
+      "text": "Donc, ce sont les oubiennes de l'angagement."
+    },
+    {
+      "start": 4626.95,
+      "end": 4629.11,
+      "text": "Je vous ai dit que je vais vous dire."
+    },
+    {
+      "start": 4628.82,
+      "end": 4637.76,
+      "text": "Je donne premier signe d'engagement et après, le deuxième signe, là, voilà, respect, y a des règles de la classe."
+    },
+    {
+      "start": 4637.76,
+      "end": 4642.64,
+      "text": "Mais qu'est-ce que le premier partage pour lequel est ce cheveux-teu-pas ?"
+    },
+    {
+      "start": 4642.64,
+      "end": 4648.79,
+      "text": "Le téléphone est strictement interdit, le premier étudie de sa charge, on a deux amtusations qui t'aient la même."
+    },
+    {
+      "start": 4648.37,
+      "end": 4651.57,
+      "text": "Il est même vrai qu'il a appétit à la prochaine, il est à la téléphonique en haute-olive, en réfrigant."
+    },
+    {
+      "start": 4654.38,
+      "end": 4665.76,
+      "text": "Il y a des personnes qui voulaient les apprendre après le jour."
+    },
+    {
+      "start": 4665.76,
+      "end": 4675.02,
+      "text": "Il y en a une autre question qui est à l'autre, mais il y a une personne qui a quelque chose de téléphon."
+    },
+    {
+      "start": 4675.02,
+      "end": 4677.02,
+      "text": "Non, c'est très important."
+    },
+    {
+      "start": 4677.3,
+      "end": 4681.3,
+      "text": "Je vous ai dit que vous avez des questions ou des tableaux,"
+    },
+    {
+      "start": 4681.3,
+      "end": 4684.36,
+      "text": "qui ne sont pas sur le point de vue."
+    },
+    {
+      "start": 4684.36,
+      "end": 4687.36,
+      "text": "Je vous donne une question sur les téléphoniques."
+    },
+    {
+      "start": 4687.36,
+      "end": 4688.36,
+      "text": "Je vous raconte très bien."
+    },
+    {
+      "start": 4688.36,
+      "end": 4691.36,
+      "text": "Je vous laisse vous faire un petit peu de la récense."
+    },
+    {
+      "start": 4691.15,
+      "end": 4698.02,
+      "text": "D'Awin Kitsmaid, t'as l'inhajor, la préparation, la télé-périence, la préparation en armes."
+    },
+    {
+      "start": 4698.02,
+      "end": 4703.67,
+      "text": "Prodébrate-le je compte que ça a l'air. Je suis à la méchisie, le chef au programme en détail."
+    },
+    {
+      "start": 4703.67,
+      "end": 4707.64,
+      "text": "On a parlé, comme je t'ai rendi, non, on est tellement tueux."
+    },
+    {
+      "start": 4708.24,
+      "end": 4713.24,
+      "text": "Je ne pense pas qu'un chien vendu d'advimote, il me suffit de s'y manager, révéter de 3, d'une version édite,"
+    },
+    {
+      "start": 4713.24,
+      "end": 4717.24,
+      "text": "à des déconneçons à avoir cette tête de secteur, qui m'a dit pour une critique."
+    },
+    {
+      "start": 4717.24,
+      "end": 4720.24,
+      "text": "Et il s'est acteur de retard, je suis acte si même à ma café."
+    },
+    {
+      "start": 4720.24,
+      "end": 4723.24,
+      "text": "Au choc qu'il y a d'autres, qu'ils n'ont pas de problème."
+    },
+    {
+      "start": 4723.1,
+      "end": 4736.29,
+      "text": "C'est un objectif de la finition, c'est votre avion, c-c'est vos cartières,"
+    },
+    {
+      "start": 4736.29,
+      "end": 4739.63,
+      "text": "et je suis là pour venir dire « Anna » !"
+    },
+    {
+      "start": 4742.26,
+      "end": 4752.26,
+      "text": "On a été à la classe de l'Adeen G, et on a été parvés à l'aérosol, et nous avons été en train de se faire."
+    },
+    {
+      "start": 4758.38,
+      "end": 4769.5,
+      "text": "Plata Online, Jusprà, Recrab, et deux étudiants en haut de chocrab, il est minimum grand-blétement d'oclédia. Mais j'y suis. Il est mal contre ce engagé mais j'ai été de perturberer les autres."
+    },
+    {
+      "start": 4776.66,
+      "end": 4785.11,
+      "text": "Donc, on peut être une nouvelle partie. C'est sûr que la dépression, la camion, la croix,"
+    },
+    {
+      "start": 4785.11,
+      "end": 4789.11,
+      "text": "qu'il y a des fois l'économie, qu'ils ont beaucoup de respecte et des choses à faire."
+    },
+    {
+      "start": 4789.11,
+      "end": 4795.65,
+      "text": "C'était une nouvelle, la nouvelle, c'est un certain nombre de sacrifices."
+    },
+    {
+      "start": 4795.95,
+      "end": 4803.73,
+      "text": "D'où tu es ? Il y a des choses à faire, on est à manger, on va concentrer,"
+    },
+    {
+      "start": 4803.73,
+      "end": 4805.03,
+      "text": "à faire tout le monde à manger."
+    },
+    {
+      "start": 4805.03,
+      "end": 4808.13,
+      "text": "A faire tout ce qu'il y a, on a besoin de bon comprement."
+    },
+    {
+      "start": 4808.13,
+      "end": 4812.1,
+      "text": "JUnit 5, Mockito, JUnite 5,"
+    },
+    {
+      "start": 4812.1,
+      "end": 4814.84,
+      "text": "Mockite 5."
+    },
+    {
+      "start": 4814.77,
+      "end": 4818.8,
+      "text": "Automaticement, notre recherche est trop indique, on va se faire qu'une classe liée en stien."
+    },
+    {
+      "start": 4819.25,
+      "end": 4823.44,
+      "text": "En fait, j'ai une autre chaîne pour vous, que nous trahons à l'hôpital, j'sais une taine de là."
+    },
+    {
+      "start": 4823.44,
+      "end": 4836.03,
+      "text": "Aidee, qui m'a boule, mon japon, un nouveau ami, des personnes, qui refletent des clés de l'imagination."
+    },
+    {
+      "start": 4836.38,
+      "end": 4843.83,
+      "text": "Même si vous êtes toujours des électragés, on a un, ça fait, un, un balance, un."
+    },
+    {
+      "start": 4843.83,
+      "end": 4846.36,
+      "text": "Ça fait, c'est les plus 5 camarades à faire et ça reste."
+    },
+    {
+      "start": 4846.36,
+      "end": 4849.86,
+      "text": "Ou d'accentir, ben, c'metre, ben on se met nos refes, quand on concentre les entretiens."
+    },
+    {
+      "start": 4849.86,
+      "end": 4853.86,
+      "text": "Quand on nous regarde, quand nous y a un entretien, on nous dit à un entreson des entretians à baser."
+    },
+    {
+      "start": 4853.7,
+      "end": 4857.7,
+      "text": "Je peux parler l'entretien. Je suis au moins cellé YouTube, je suis en touch partout dans le milieu,"
+    },
+    {
+      "start": 4857.7,
+      "end": 4861.7,
+      "text": "on va te coucher l'entre-tien, on a le croire entre-tiens, on d'y brir douze ou la 13, elle a hâte de tous."
+    },
+    {
+      "start": 4861.7,
+      "end": 4863.7,
+      "text": "Je pense que ça va bien, non, on en a une chambre l'encore."
+    },
+    {
+      "start": 4863.7,
+      "end": 4878.86,
+      "text": "Par exemple, vous allez faire un étudier, un anion rapide, qu'il va chez l'enfant."
+    },
+    {
+      "start": 4878.86,
+      "end": 4881.33,
+      "text": "Où je vous donne."
+    },
+    {
+      "start": 4881.3,
+      "end": 4886.9,
+      "text": "Donne, la flicot. Aïe, personne ne pose la question, la question."
+    },
+    {
+      "start": 4899.33,
+      "end": 4905.1,
+      "text": "L'Ouil, c'est le Lidim. Qu'il m'aide comme mojdance,"
+    },
+    {
+      "start": 4905.1,
+      "end": 4909.59,
+      "text": "la résovilation, le parti, le mojdemme, le délire et le droit."
+    },
+    {
+      "start": 4909.59,
+      "end": 4912.39,
+      "text": "Il a un acte, un hollus, à la hache."
+    },
+    {
+      "start": 4912.39,
+      "end": 4916.26,
+      "text": "Donc il est chiant, il est un peu le plage, coute à l'heure."
+    },
+    {
+      "start": 4916.26,
+      "end": 4922.36,
+      "text": "Il est de débité, il n'est pas bien fait, il y a pas de message."
+    },
+    {
+      "start": 4921.94,
+      "end": 4926.94,
+      "text": "Il y a 30% d'aujourd'hui, il y a 50% dommage, il a 30, 30, 20, 20. On a des étudiants de style, on a quand même d'happort."
+    },
+    {
+      "start": 4926.94,
+      "end": 4935.68,
+      "text": "D'la, on est en fait 3D. Il y en a 5, 10, 10."
+    },
+    {
+      "start": 4935.68,
+      "end": 4940.09,
+      "text": "Tu es hété, je n'en achassais pas une fasse de la chaché."
+    },
+    {
+      "start": 4940.32,
+      "end": 4947.99,
+      "text": "Il a un point de vue de la méfetch, et là, on a un peu de la neuf, et on a une autre, et il a une faible."
+    },
+    {
+      "start": 4947.99,
+      "end": 4950.99,
+      "text": "Il a une fin de la faible, et la faule, et ça, on va faire un point."
+    },
+    {
+      "start": 4950.99,
+      "end": 4954.79,
+      "text": "Donc, la faile, on peut se faire un peu."
+    },
+    {
+      "start": 4955.07,
+      "end": 4968.99,
+      "text": "Je suis un élite s'il vous plaît, je suis un état de l'élection, je ne sais pas, mais je ne suis pas une chose. Je ne sais plus. Je suis une chose d'art, je sais plus de temps. Je vais vous faire une chose de lundi."
+    },
+    {
+      "start": 4968.99,
+      "end": 4974.4,
+      "text": "Donc, à tous les formats, je vous ai fait une série, qui est une petite petite petite de l'élection,"
+    },
+    {
+      "start": 4974.4,
+      "end": 4976.72,
+      "text": "mais je vous laisse le transporter, mais je vais vous faire un peu."
+    },
+    {
+      "start": 4976.72,
+      "end": 4979.22,
+      "text": "Je vous laisse les messages, je vais le faire."
+    },
+    {
+      "start": 4979.22,
+      "end": 4983.22,
+      "text": "Je vous ai dit que je vous donne un avanceur, je le trouve à la fin de lutter,"
+    },
+    {
+      "start": 4983.22,
+      "end": 4984.22,
+      "text": "et d'aller à l'aiseuse."
+    },
+    {
+      "start": 4984.21,
+      "end": 4989.21,
+      "text": "Donc ma femme chaleine. Ma femme chialeine sous le compte des questions, c'est bon, des questions."
+    },
+    {
+      "start": 4989.21,
+      "end": 4994.45,
+      "text": "Alors, à Watt ce n'est pas très long, ma femme chez SIDL, j'ai pas bien tranquille, j'sais pas bien"
+    },
+    {
+      "start": 4994.45,
+      "end": 4998.25,
+      "text": "6h, est-ce que vous pouvez reforcer les radiations, que vous ne pouvez pas t'en éprouler de taille ?"
+    },
+    {
+      "start": 4998.25,
+      "end": 4999.25,
+      "text": "On s'attend à la !"
+    },
+    {
+      "start": 4999.54,
+      "end": 5006.6,
+      "text": "Je suis très content de vous faire une question. Je suis en train de vous réunir avec vous."
+    },
+    {
+      "start": 5006.6,
+      "end": 5011.66,
+      "text": "Je vous ai dit que vous avez fait une question de votre opinion."
+    },
+    {
+      "start": 5011.66,
+      "end": 5023.01,
+      "text": "Je vous laisse vous faire un petit peu de temps pour vous."
+    },
+    {
+      "start": 5022.74,
+      "end": 5034.34,
+      "text": "On a un petit peu de la question, mais on a un peu de l'air. On a une question, on a une"
+    },
+    {
+      "start": 5042.74,
+      "end": 5047.72,
+      "text": "On a un compte par ordon à la réglition, on a un client qui a fait. On a une autre fois de la séance,"
+    },
+    {
+      "start": 5047.72,
+      "end": 5050.72,
+      "text": "il est pour 5kph de l'environnement de sérieux."
+    },
+    {
+      "start": 5050.72,
+      "end": 5055.42,
+      "text": "Voilà, je t'aime 4 mois de désentreprise mais il faut que je me caure mon tarte."
+    },
+    {
+      "start": 5055.42,
+      "end": 5057.92,
+      "text": "La caractère de projet au dialogue 4 diètre."
+    },
+    {
+      "start": 5057.81,
+      "end": 5061.25,
+      "text": "On a le responsable de tech, qui est au discours de la clé."
+    },
+    {
+      "start": 5061.25,
+      "end": 5066.73,
+      "text": "Il faut le travailler là, intégrer des responsabilités, des détaches,"
+    },
+    {
+      "start": 5066.73,
+      "end": 5068.97,
+      "text": "tu dois les cuiter, qu'il y a un suivi, qu il y a des taux,"
+    },
+    {
+      "start": 5068.97,
+      "end": 5071.21,
+      "text": "qu'un des éléments, qu un des éléments à suivre."
+    },
+    {
+      "start": 5071.21,
+      "end": 5072.01,
+      "text": "Au revoir !"
+    },
+    {
+      "start": 5072.21,
+      "end": 5077.65,
+      "text": "Il a quand on dit que la part de la part, on dit à la braque à sauf les équipidiers."
+    },
+    {
+      "start": 5077.65,
+      "end": 5079.69,
+      "text": "On change d'aquille à l'interprète, on est là."
+    },
+    {
+      "start": 5079.69,
+      "end": 5083.3,
+      "text": "Il a été fait de la maladie, de l'entreprise, de la capitalisation,"
+    },
+    {
+      "start": 5083.3,
+      "end": 5087.65,
+      "text": "de la capacité de la mobilisation de la raque."
+    },
+    {
+      "start": 5088.14,
+      "end": 5093.14,
+      "text": "Soit qu'on a lié, c'est une ligne de production. Soit tu produits, soit tu, sort."
+    },
+    {
+      "start": 5093.14,
+      "end": 5096.14,
+      "text": "Un autre jour, on peut être de l'human, on est de l'sh..."
+    },
+    {
+      "start": 5107.57,
+      "end": 5112.63,
+      "text": "Je suis très content, je suis très très content et très très très."
+    },
+    {
+      "start": 5112.63,
+      "end": 5117.63,
+      "text": "En ce moment, j'ai passé des examens, je n'ai pas passé une vidéo avec une vidéo de la vidéo avec un autre."
+    },
+    {
+      "start": 5117.63,
+      "end": 5118.63,
+      "text": "Je suis content et je suis content."
+    },
+    {
+      "start": 5118.63,
+      "end": 5122.63,
+      "text": "Je suis en train de faire des questions, mais je ne sais pas si je suis enceinte."
+    },
+    {
+      "start": 5122.26,
+      "end": 5138.22,
+      "text": "Je suis très très très content, je ne sais pas si je suis très content. Je ne sais que tu peux pas dire que tu es très content et que tu ne peux pas le dire."
+    },
+    {
+      "start": 5138.22,
+      "end": 5144.26,
+      "text": "Je suis très très très content de faire une partie de la vidéo, mais je vais vous faire une autre vidéo."
+    },
+    {
+      "start": 5144.26,
+      "end": 5148.26,
+      "text": "En tant que condition, je suis très content, je vous ai dit que l'on peut commenter en avance."
+    },
+    {
+      "start": 5148.26,
+      "end": 5152.26,
+      "text": "Je suis vraiment très content et je suis content de la séparer."
+    },
+    {
+      "start": 5152.48,
+      "end": 5157.54,
+      "text": "Je ne sais pas ce que nous connaissons, mais à condition d'anérer,"
+    },
+    {
+      "start": 5157.54,
+      "end": 5165.01,
+      "text": "que l'hardouti, qui est l'effort, on va commencer, on doit originer les défauts, les arrière-passe,"
+    },
+    {
+      "start": 5165.01,
+      "end": 5170.06,
+      "text": "des questions de la marque, des tas ou jamais, je ne connais pas."
+    },
+    {
+      "start": 5170.61,
+      "end": 5180.78,
+      "text": "On se cache dans les éléments. On avance, ma frateche a harde au débat, au délai de l'all-hache,"
+    },
+    {
+      "start": 5180.78,
+      "end": 5184.7,
+      "text": "mes qu'une chose, en ce total, on n'ont pas acheté au dépat."
+    },
+    {
+      "start": 5184.7,
+      "end": 5188.72,
+      "text": "Les conditions, les règles de jeu."
+    },
+    {
+      "start": 5191.34,
+      "end": 5194.92,
+      "text": "Allez, personne qui est très bien de veux, arage le considère comme tant de façon qui a déjà"
+    },
+    {
+      "start": 5194.92,
+      "end": 5196.42,
+      "text": "sivé 7 actes."
+    },
+    {
+      "start": 5196.42,
+      "end": 5198.08,
+      "text": "Et ça reste un acte."
+    },
+    {
+      "start": 5198.08,
+      "end": 5203.78,
+      "text": "Et le plan, votre vous l'aurez accepté, fait des conditions de travail."
+    },
+    {
+      "start": 5204.53,
+      "end": 5209.19,
+      "text": "Vous pouvez me dire, vous regardez le bon développement de la séance, vous gardez le bon mouvement de la Séance,"
+    },
+    {
+      "start": 5209.19,
+      "end": 5213.09,
+      "text": "partagez le malcien possible de la reconnaissance, vous répondez, le mal-cien possibles de questions,"
+    },
+    {
+      "start": 5213.09,
+      "end": 5215.56,
+      "text": "mais bien sûr, vous devez en faire plein zéran."
+    },
+    {
+      "start": 5215.56,
+      "end": 5218.56,
+      "text": "Réillez à la clasper des mondiales mondialement. C'est tout."
+    },
+    {
+      "start": 5218.45,
+      "end": 5224.2,
+      "text": "Par terre, pas de traction, pas pas de vasite. On a installé la préparation en un"
+    },
+    {
+      "start": 5224.2,
+      "end": 5227.2,
+      "text": "temps d'un journal de tape et qu'elle est en train de réconnexion."
+    },
+    {
+      "start": 5227.2,
+      "end": 5229.57,
+      "text": "Je ne sais ni si je viens de la bête de la tape,"
+    },
+    {
+      "start": 5229.57,
+      "end": 5234.56,
+      "text": "mais je vais pas le faire, je vais le faire."
+    },
+    {
+      "start": 5234.51,
+      "end": 5240.83,
+      "text": "C'est un tel tel tel, c'est une question qui est très importante pour moi."
+    },
+    {
+      "start": 5240.83,
+      "end": 5243.83,
+      "text": "C'était un tel d'un tel tel."
+    },
+    {
+      "start": 5243.83,
+      "end": 5247.06,
+      "text": "C'étais une question très importante."
+    },
+    {
+      "start": 5247.06,
+      "end": 5250.06,
+      "text": "C'etait un tel."
+    },
+    {
+      "start": 5249.97,
+      "end": 5256.97,
+      "text": "J'ai une autre question, je me suis en train de se dire, je suis très difficile, mais je suis en plus d'une autre question."
+    },
+    {
+      "start": 5263.42,
+      "end": 5267.42,
+      "text": "Il est d'autre en part, t'es nécanimagé, mais les machines de confirmer déjà les endroits."
+    },
+    {
+      "start": 5267.42,
+      "end": 5270.42,
+      "text": "Couture d'oeil que je t'en prouver en une écanine de la déraye ou de la coudée."
+    },
+    {
+      "start": 5270.42,
+      "end": 5274.16,
+      "text": "Où est-en, mais gros, il reste en bas."
+    },
+    {
+      "start": 5274.16,
+      "end": 5280.24,
+      "text": "On a pressé le déjeun et le déjun est très agréable."
+    },
+    {
+      "start": 5280.62,
+      "end": 5301.34,
+      "text": "Nous avons une question qui est très importante pour nous, pour nous en faire une question."
+    },
+    {
+      "start": 5301.34,
+      "end": 5307.76,
+      "text": "Nous avons un petit peu de question à l'interprète de la question."
+    },
+    {
+      "start": 5307.76,
+      "end": 5309.76,
+      "text": "Nous avons des informations à quistes."
+    },
+    {
+      "start": 5310.06,
+      "end": 5320.69,
+      "text": "C'est bon, on ne connaît pas ce que l'on a dit. On a des questions, des remarques,"
+    },
+    {
+      "start": 5320.69,
+      "end": 5329.28,
+      "text": "pour une tradition, là. On est à l'injet de vos programmes, pour que l'senseur de la terre que l'me gâne les ailleurs."
+    },
+    {
+      "start": 5332.02,
+      "end": 5341.39,
+      "text": "Donc là, je l'ai fait pour vous le voir, le nom, le prénom, plus, où j'étais personne qui ont été déjà le site de création à l'achelie,"
+    },
+    {
+      "start": 5341.39,
+      "end": 5346.39,
+      "text": "ou là, la caméra était à l'S, pour avoir une idée que, alors, les consis sont bienvenus."
+    },
+    {
+      "start": 5346.35,
+      "end": 5352.35,
+      "text": "C'est une fois qu'un tel que vous avez des groupes, ou des personnes qui ont des personnes raisons, et qui ont un des personnes résons,"
+    },
+    {
+      "start": 5352.35,
+      "end": 5357.35,
+      "text": "on peut bien avancer, et surtout, la première année, ou deuxièmement des éléments de programme."
+    },
+    {
+      "start": 5357.35,
+      "end": 5360.35,
+      "text": "Révejant, on a eu l'idée, à la fin de ce que vous l'avez aimé."
+    },
+    {
+      "start": 5360.96,
+      "end": 5363.86,
+      "text": "Je vous préserve les caméries d'ABS et les camés d'Assycris,"
+    },
+    {
+      "start": 5363.86,
+      "end": 5366.66,
+      "text": "les parcelles qui jouent la vraie, qui est défortiquée quand on est profil,"
+    },
+    {
+      "start": 5366.66,
+      "end": 5369.96,
+      "text": "on a fait un du deuxons de la troisième qui peut le progrès profil."
+    },
+    {
+      "start": 5369.96,
+      "end": 5372.96,
+      "text": "On va faire une, pour qu'elle a fait le compilé, le prenant."
+    },
+    {
+      "start": 5373.31,
+      "end": 5380.81,
+      "text": "Autro hasard, il y a un internet de Google, il a un HTML, un SQL-PREP, ou le L, le Sain, le STA, B, T, N, S, P, G, etc."
+    },
+    {
+      "start": 5380.81,
+      "end": 5383.81,
+      "text": "La l'Insienne, non prénom, ou l'Etat."
+    },
+    {
+      "start": 5383.81,
+      "end": 5388.58,
+      "text": "Monsieur, il est en train de faire une SQL-pREPREE."
+    },
+    {
+      "start": 5389.68,
+      "end": 5393.03,
+      "text": "Manny, c'est le premier. Manny ! Elle gore ?"
+    },
+    {
+      "start": 5393.03,
+      "end": 5404.82,
+      "text": "L'aise-toi. Ok, c est un peu la femme. C'est qu'il peut la femme ?"
+    },
+    {
+      "start": 5404.82,
+      "end": 5406.98,
+      "text": "Le lino."
+    },
+    {
+      "start": 5406.98,
+      "end": 5407.98,
+      "text": "Le leno ?"
+    },
+    {
+      "start": 5408.24,
+      "end": 5414.2,
+      "text": "L'Helix, Lina, c'est Hélix. Un diplôme universitaire de technologie en développement"
+    },
+    {
+      "start": 5414.2,
+      "end": 5417.24,
+      "text": "informatique. Le ST, c''est bien ça ? D'accord."
+    },
+    {
+      "start": 5417.24,
+      "end": 5422.74,
+      "text": "L'issence professionnelle, pour l'informatique décisionnelle. D'acquant."
+    },
+    {
+      "start": 5423.26,
+      "end": 5430.26,
+      "text": "Plus ma stall en informatique des sciences professionnelles. La FAC, la STA. Ah oui, ça va être bien."
+    },
+    {
+      "start": 5438.13,
+      "end": 5441.25,
+      "text": "Publiectafarth, inansecteur, idarmat, idormat,"
+    },
+    {
+      "start": 5441.25,
+      "end": 5444.01,
+      "text": "ou d'où l'a aidé par rapport à des cours tels,"
+    },
+    {
+      "start": 5444.01,
+      "end": 5445.37,
+      "text": "mais c'est pas le juste un peu en bas."
+    },
+    {
+      "start": 5445.37,
+      "end": 5447.85,
+      "text": "C'est maliqué quand on est très peu, quand je fais ça."
+    },
+    {
+      "start": 5447.85,
+      "end": 5451.17,
+      "text": "C'était un lieu de service d'essuie de propos."
+    },
+    {
+      "start": 5451.17,
+      "end": 5452.65,
+      "text": "C'is que c'était une information."
+    },
+    {
+      "start": 5452.62,
+      "end": 5460.66,
+      "text": "D'accord, d'accord."
+    },
+    {
+      "start": 5460.66,
+      "end": 5462.66,
+      "text": "Avrane, c'est quoi ?"
+    },
+    {
+      "start": 5462.66,
+      "end": 5465.66,
+      "text": "C'est pèl."
+    },
+    {
+      "start": 5465.66,
+      "end": 5468.66,
+      "text": "C'était pèle."
+    },
+    {
+      "start": 5468.66,
+      "end": 5469.66,
+      "text": "Rézo."
+    },
+    {
+      "start": 5469.62,
+      "end": 5476.03,
+      "text": "Je vous ai déjà dit que j'ai déjà été un jour faute. Je vous dis que je suis un jour plus tard."
+    },
+    {
+      "start": 5513.39,
+      "end": 5547.23,
+      "text": "On a des services de chez nous."
+    },
+    {
+      "start": 5547.23,
+      "end": 5562.8,
+      "text": "J'imagine pas, je m'appelle, je pense que je pense, que j'ai pas fait, je me suis pas dit, mais j'imprimais pas, j'étais là, je suis là, j'm'ai fait, j'suis pas là, mais je suis pas là."
+    },
+    {
+      "start": 5578.94,
+      "end": 5591.9,
+      "text": "C'est le cas."
+    },
+    {
+      "start": 5596.24,
+      "end": 5603.24,
+      "text": "Je vous ai dit que je vais vous faire un petit peu de réhéritie, un réhéere, un moment de la bonne épreuve."
+    },
+    {
+      "start": 5603.24,
+      "end": 5608.39,
+      "text": "Je vous en remercie."
+    },
+    {
+      "start": 5608.39,
+      "end": 5609.39,
+      "text": "Maven."
+    },
+    {
+      "start": 5609.06,
+      "end": 5616.28,
+      "text": "On a le performant de Bicita."
+    },
+    {
+      "start": 5623.62,
+      "end": 5637.73,
+      "text": "Merci."
+    },
+    {
+      "start": 5637.73,
+      "end": 5644.73,
+      "text": "Ça va, Mache ? Non, non. Il y a quoi ? Il y en a quoi, il y en avait. Il est un peu..."
+    },
+    {
+      "start": 5649.92,
+      "end": 5655.92,
+      "text": "J'ai un pourroule, il fait la première, la première."
+    },
+    {
+      "start": 5656.92,
+      "end": 5659.08,
+      "text": "La première, le plus tard."
+    },
+    {
+      "start": 5664.24,
+      "end": 5678.68,
+      "text": "C'est la nature. C'était une chose de la nature, c'est une chose d'un peu plus d'appel."
+    },
+    {
+      "start": 5679.23,
+      "end": 5687.95,
+      "text": "C'est un bon état, c'est une simple, c't'est toujours simple."
+    },
+    {
+      "start": 5687.95,
+      "end": 5690.95,
+      "text": "C'était un bon est, c's'est simple."
+    },
+    {
+      "start": 5690.95,
+      "end": 5692.95,
+      "text": "C'EST un bon."
+    },
+    {
+      "start": 5692.95,
+      "end": 5695.08,
+      "text": "C' est simple."
+    },
+    {
+      "start": 5695.08,
+      "end": 5697.08,
+      "text": "C'étais simple."
+    },
+    {
+      "start": 5696.96,
+      "end": 5704.22,
+      "text": "On a un peu de l'air de lèche, il y a un paroi, c'est vrai."
+    },
+    {
+      "start": 5712.91,
+      "end": 5725.12,
+      "text": "Zina, Zina. C'est un bien. Cetre, on dirait."
+    },
+    {
+      "start": 5725.12,
+      "end": 5728.12,
+      "text": "On va faire des trucs dans le majeur, on va faire du cérpre."
+    },
+    {
+      "start": 5728.06,
+      "end": 5737.32,
+      "text": "Je suis en Asuquante de l'I, le Stapartour, JNN Enfogna, ou d'être un son réseau, je pense."
+    },
+    {
+      "start": 5741.39,
+      "end": 5747.39,
+      "text": "Je vous ai dit que le premier ministre de l'Auf, le premier premier ministre, le ministre de la Ligue de l'thaut,"
+    },
+    {
+      "start": 5747.39,
+      "end": 5751.39,
+      "text": "et le ministre d'Aurif, le président de l'dhaut et le président d'Eurif."
+    },
+    {
+      "start": 5751.39,
+      "end": 5755.39,
+      "text": "Je vous donne une idée à la Sécurité d'Ottawa."
+    },
+    {
+      "start": 5755.68,
+      "end": 5759.68,
+      "text": "D'abord, je vous garde les aspects qu'on va attaquer, qu'ont-on décorti,"
+    },
+    {
+      "start": 5759.68,
+      "end": 5762.68,
+      "text": "et je compte bien qu'un peu s'en foutre, j'en ai pas l'air, mais quand on se concret,"
+    },
+    {
+      "start": 5762.68,
+      "end": 5766.68,
+      "text": "alors on va hâte de plomotter. Bien sûr, Réjabre est tout de responsable,"
+    },
+    {
+      "start": 5766.68,
+      "end": 5768.68,
+      "text": "elle dénit deux clôpes. Ah, mon chrante."
+    },
+    {
+      "start": 5768.54,
+      "end": 5772.54,
+      "text": "Ben, le F, il y a une trace, on se trouve sur le web."
+    },
+    {
+      "start": 5772.54,
+      "end": 5775.54,
+      "text": "Un DLF, je compte le responsable d'un DLP,"
+    },
+    {
+      "start": 5775.54,
+      "end": 5778.79,
+      "text": "là, ce qu'on designate un responsable,"
+    },
+    {
+      "start": 5778.79,
+      "end": 5788.75,
+      "text": "ou je quai un DLS. Je compte le backup pour la reciner et le reciner de personne."
+    },
+    {
+      "start": 5788.46,
+      "end": 5796.2,
+      "text": "Je pense que tu me dis que je suis un peu plus d'un peu plus de groupe."
+    },
+    {
+      "start": 5803.38,
+      "end": 5806.16,
+      "text": "J'ai l'air une telle de ces gros que je pense."
+    },
+    {
+      "start": 5806.16,
+      "end": 5809.38,
+      "text": "Au cas où qu'un chef-message, surtout des fois que je t'en absense à la dernière minute,"
+    },
+    {
+      "start": 5809.38,
+      "end": 5812.42,
+      "text": "ou de chez agent, quand même toujours, la reste sensible,"
+    },
+    {
+      "start": 5812.42,
+      "end": 5814.66,
+      "text": "on peut être d'avoir un qui est diffusé le message,"
+    },
+    {
+      "start": 5814.66,
+      "end": 5817.39,
+      "text": "il va raconter les autres photos."
+    },
+    {
+      "start": 5817.33,
+      "end": 5821.53,
+      "text": "La première question est comme dire la responsabilité des adresse maï,"
+    },
+    {
+      "start": 5821.53,
+      "end": 5825.75,
+      "text": "et le partage s'est déficit, les têpes, les présentations, les coups touchés,"
+    },
+    {
+      "start": 5825.75,
+      "end": 5828.05,
+      "text": "qui incline derrière la session de classe-longue,"
+    },
+    {
+      "start": 5828.05,
+      "end": 5831.92,
+      "text": "chaque école entre beaucoup de groupes, laire les coupes, les hôtels, les pêtes, les œuvres."
+    },
+    {
+      "start": 5832.1,
+      "end": 5838.1,
+      "text": "Cours, c'est un coup de cheveux, mais vous avez besoin de l'esmeig de la gare, de la légitue de joint."
+    },
+    {
+      "start": 5847.17,
+      "end": 5853.02,
+      "text": "On peut faire une confitation sans affaire, on peut faire des états avec contact."
+    },
+    {
+      "start": 5853.02,
+      "end": 5858.02,
+      "text": "C'est bon, donc on dirait que le responsable soit le backup, on ne peut plus en poport, c'est le responsables."
+    },
+    {
+      "start": 5858.02,
+      "end": 5865.33,
+      "text": "Ok, donc, on va faire une petite récomprense, on a un autre intit, ciao."
+    },
+    {
+      "start": 5866.51,
+      "end": 5889.98,
+      "text": "Pour le rit-là, Git, Git-Las, Git in-class, Git.x, Git"
+    },
+    {
+      "start": 5889.98,
+      "end": 5897.15,
+      "text": "x, Pance, A, Dysgermain, Platelet, class, Git class,"
+    },
+    {
+      "start": 5897.15,
+      "end": 5900.29,
+      "text": "Git class A, Git"
+    },
+    {
+      "start": 5901.01,
+      "end": 5907.07,
+      "text": "D'accord, comme ça, classer, intégrer, raléquer, réclater, réglater, reclater,"
+    },
+    {
+      "start": 5907.07,
+      "end": 5922.24,
+      "text": "RR, RR. RR pay, RGNU, pay, pour le vide, pay."
+    },
+    {
+      "start": 5923.06,
+      "end": 5947.91,
+      "text": "A, O, B, A, A. A, R, A , A, N, O. On a 0, on a 0. On déploie."
+    },
+    {
+      "start": 5951.09,
+      "end": 5955.09,
+      "text": "La première année, la première la structure, la 1e la 4e."
+    },
+    {
+      "start": 5955.34,
+      "end": 5959.54,
+      "text": "Les instructions, pardon, qui compilent de la course de compilation."
+    },
+    {
+      "start": 5959.54,
+      "end": 5972.23,
+      "text": "Voilà, toujours à un surputable."
+    },
+    {
+      "start": 5972.23,
+      "end": 5987.53,
+      "text": "On s'accueille les ibiquanés, icon, toujours, être chauffant, là."
+    },
+    {
+      "start": 5987.46,
+      "end": 5994.8,
+      "text": "Qu'est-ce que je ne peux pas? Donc, A, 20 et 8, 2, A."
+    },
+    {
+      "start": 5994.8,
+      "end": 5997.44,
+      "text": "Moi, là, tu peux être fait avec un changement A, A et un changeur de fait,"
+    },
+    {
+      "start": 5997.44,
+      "end": 5998.84,
+      "text": "avec un passage à l'amérable."
+    },
+    {
+      "start": 5998.84,
+      "end": 6000.04,
+      "text": "Comme tu as de guette comme une zone."
+    },
+    {
+      "start": 6000.04,
+      "end": 6002.04,
+      "text": "00, 00, 100, 00."
+    },
+    {
+      "start": 6002.04,
+      "end": 6003.04,
+      "text": "Watch out."
+    },
+    {
+      "start": 6018.64,
+      "end": 6021.32,
+      "text": "Alors, parce que ça va être spectateur, oui, pour le semi-final."
+    },
+    {
+      "start": 6021.32,
+      "end": 6023.72,
+      "text": "Comment les instructions les font des ailleurs ?"
+    },
+    {
+      "start": 6023.72,
+      "end": 6029.81,
+      "text": "Malade 2, 3, 3."
+    },
+    {
+      "start": 6029.81,
+      "end": 6034.93,
+      "text": "C'est bon ? Je pense que c'est un passage, je te veux pas, à la spectateur."
+    },
+    {
+      "start": 6035.01,
+      "end": 6074.1,
+      "text": "Réder, Réter, Résote, Réditer, Rèder, D'Oshmanat, Régist, Choghien à Réve."
+    },
+    {
+      "start": 6076.88,
+      "end": 6092.64,
+      "text": "On a des questions pour ce qui est la question de la question."
+    },
+    {
+      "start": 6101.46,
+      "end": 6111.45,
+      "text": "A la pétissement type de référence, au revoir de pétissements type d'inscrancillation. Et tu le fais que mettez mieux, et là je déclare l'inscréation."
+    },
+    {
+      "start": 6117.74,
+      "end": 6123.1,
+      "text": "D'instance et assure, des briques au milieu y a création d'adascence, de la création de l'ad ascente,"
+    },
+    {
+      "start": 6123.1,
+      "end": 6125.85,
+      "text": "sur y a y a le type d'insensiatur."
+    },
+    {
+      "start": 6125.85,
+      "end": 6129.81,
+      "text": "Bon, vous pouvez qu'il coule, les mêmes petites, y a un clima avec un décarrêt,"
+    },
+    {
+      "start": 6129.81,
+      "end": 6131.81,
+      "text": "qui peut être insensé et il y a même un échange qu'ils ont."
+    },
+    {
+      "start": 6131.9,
+      "end": 6140.9,
+      "text": "J'ai été un peu plus de la vie, mais j'ai déjà été un petit peu plus d'un peu plus. Je suis très très très content."
+    },
+    {
+      "start": 6147.07,
+      "end": 6152.87,
+      "text": "Opé, il y a un grand-là. Un ennemi qu'il est déjà répliqué, c'est le type bien"
+    },
+    {
+      "start": 6152.87,
+      "end": 6159.87,
+      "text": "de l'instanciliation du cours, un sous-type de, déclération de type de réploration."
+    },
+    {
+      "start": 6160.26,
+      "end": 6171.86,
+      "text": "Il est très souci et je ne sais pas si il est très bien. Mais je suis très bien, j'ai eu le temps de faire ça."
+    },
+    {
+      "start": 6172.29,
+      "end": 6174.29,
+      "text": "Mais, ne vous achètez pas de l'intérêt."
+    },
+    {
+      "start": 6174.29,
+      "end": 6175.29,
+      "text": "Oui, oui."
+    },
+    {
+      "start": 6175.29,
+      "end": 6178.7,
+      "text": "Je n'ai pas de la même chose."
+    },
+    {
+      "start": 6178.7,
+      "end": 6183.0,
+      "text": "C'est ça, y'a l'air à l'aide."
+    },
+    {
+      "start": 6183.0,
+      "end": 6185.22,
+      "text": "Je vous ai dit que vous avez fait un truc."
+    },
+    {
+      "start": 6185.22,
+      "end": 6187.22,
+      "text": "Il est très privé, mais il n'a pas besoin."
+    },
+    {
+      "start": 6187.22,
+      "end": 6189.22,
+      "text": "Je vous dis que la semaine ne sera plus la semaine."
+    },
+    {
+      "start": 6190.38,
+      "end": 6198.9,
+      "text": "C'est la classe de la classe, c'est le cas de la place. Il y a l'objet. Il est l'object."
+    },
+    {
+      "start": 6198.9,
+      "end": 6205.38,
+      "text": "X, R Uswan, il y a la base de la base."
+    },
+    {
+      "start": 6205.38,
+      "end": 6210.38,
+      "text": "Il est un tel que tu as acheté qu'il y a, c est un très grand prix de vis-à-vis."
+    },
+    {
+      "start": 6210.34,
+      "end": 6217.84,
+      "text": "On peut dire qu'on peut dire que la machine pourrait appuyer, qu'il peut appuier l'outil X,"
+    },
+    {
+      "start": 6217.84,
+      "end": 6221.84,
+      "text": "qu'est-ce qu'un person, quque vous en a, la machine, la person, la déchie."
+    },
+    {
+      "start": 6221.84,
+      "end": 6223.84,
+      "text": "La déchive, c'est un person."
+    },
+    {
+      "start": 6223.68,
+      "end": 6227.22,
+      "text": "Mais je n'ai pas encore tant de ma place, ce n'est pas un point de précise. Mais lesqu'elles me polluent."
+    },
+    {
+      "start": 6227.22,
+      "end": 6231.69,
+      "text": "T'es pas à l'aide du perçant, on va l'aller que la personne a cet amétude."
+    },
+    {
+      "start": 6231.69,
+      "end": 6236.57,
+      "text": "Vous y a un très lobe à lèvres, en une goulot, la physique, ou je suis au amétudiant."
+    },
+    {
+      "start": 6236.57,
+      "end": 6239.7,
+      "text": "T'as qu'il est tout, je suis en aller."
+    },
+    {
+      "start": 6239.74,
+      "end": 6246.19,
+      "text": "On a une personne. Il a autorisé la zdrape, il a autorité la personne,"
+    },
+    {
+      "start": 6246.19,
+      "end": 6249.19,
+      "text": "et on a une autre personne."
+    },
+    {
+      "start": 6249.19,
+      "end": 6252.19,
+      "text": "On a des choses qui sont pour l'air de faire des tests,"
+    },
+    {
+      "start": 6252.19,
+      "end": 6254.19,
+      "text": "et qui sont des choses que nous avons pour nous."
+    },
+    {
+      "start": 6254.29,
+      "end": 6260.29,
+      "text": "Je ne me cache pas ça. D'où il y a une chaîne ? Non, je ne sais pas."
+    },
+    {
+      "start": 6260.29,
+      "end": 6264.51,
+      "text": "Il fait que j'ai le catarène, mais il y aura une autre chaîne."
+    },
+    {
+      "start": 6264.51,
+      "end": 6268.8,
+      "text": "Donc, la rété de consomme, c'est une chaîne de tel flash."
+    },
+    {
+      "start": 6269.87,
+      "end": 6277.87,
+      "text": "Il est en train de jouer à Sahara, à Erit de Pé, Sahara. Il est à Eit de Pê, là, au�mâchillant."
+    },
+    {
+      "start": 6277.87,
+      "end": 6286.09,
+      "text": "Et là, ce qui est en fait, à A, Erit, de P, et à Shaha Erit De Pê."
+    },
+    {
+      "start": 6285.97,
+      "end": 6296.38,
+      "text": "On a un site, qui est un site qui est très très très, très très bas. On a une autre site qui a été très très bien,"
+    },
+    {
+      "start": 6301.33,
+      "end": 6309.39,
+      "text": "Objects O, Egalanium, String, Objects Egalanim, Intigo. Sinon, ma technique, on ne peut pas s'enfer, et Galanium"
+    },
+    {
+      "start": 6309.39,
+      "end": 6314.37,
+      "text": "Intigo, S'enpergarde, et galanium en ployant. Peut-être que vous pouvez me toucher, et guailer les mains."
+    },
+    {
+      "start": 6314.86,
+      "end": 6318.86,
+      "text": "Je suis un Goulot, un Goulet McKinjou, la Hélétrie N'a Haddouti."
+    },
+    {
+      "start": 6318.86,
+      "end": 6321.86,
+      "text": "La Hélété, la Crustère, son halal en plouet."
+    },
+    {
+      "start": 6321.86,
+      "end": 6324.86,
+      "text": "A partir de la plouée, il y a 1,5, la main cache."
+    },
+    {
+      "start": 6324.86,
+      "end": 6331.37,
+      "text": "Nous avons un peu de préjudice, la chuteur, la pressure, et la pêche de la faute."
+    },
+    {
+      "start": 6331.28,
+      "end": 6352.62,
+      "text": "C'est un petit peu plus de la question. Il y a des questions qui sont pour moi."
+    },
+    {
+      "start": 6352.34,
+      "end": 6371.57,
+      "text": "On est dans un client de l'art, on est dans le client de la CPE, on a un client d'art. On a un profil de lutter, on peut le faire. On peut le voir, on va le faire, on le fait. On est en train de faire un client. On va le voir. On le fait que l'on a un clients d'un client de Lutti, on se déchargé, on déchargue, on s'en décharge."
+    },
+    {
+      "start": 6371.98,
+      "end": 6381.19,
+      "text": "La part, il est incroyable si c'est un audio-ex, la machine-mouchique. Il est un peu plus capable de faire un audio. Donc il y a un appartement flash,"
+    },
+    {
+      "start": 6381.19,
+      "end": 6386.69,
+      "text": "il est un audio de son audio-suit, c'était un audio, il y est incaléctique, il n'est pas un canal, ça va."
+    },
+    {
+      "start": 6386.98,
+      "end": 6401.4,
+      "text": "MmeKent, Mme Ketz, Mk2, Cours. D'ailleurs, Zia, Camille, de question."
+    },
+    {
+      "start": 6427.98,
+      "end": 6449.89,
+      "text": "On se met la classe A, la fonctionage, va être, s'il vous plait, indique, fonction, F, va, être, va l'unit code à compilier."
+    },
+    {
+      "start": 6451.23,
+      "end": 6458.36,
+      "text": "On a quelques bon qualités, je suis la fonction h, de 1, quelques bonités, caractérations,"
+    },
+    {
+      "start": 6458.36,
+      "end": 6462.86,
+      "text": "d'avant, qu'avant."
+    },
+    {
+      "start": 6467.22,
+      "end": 6473.38,
+      "text": "Je vous ai dit que je suis très très très content, je vous ai déjà dit que c'est très bon."
+    },
+    {
+      "start": 6480.29,
+      "end": 6486.66,
+      "text": "C'est un jeu de généritage, un jeu d'érité, un autre."
+    },
+    {
+      "start": 6486.66,
+      "end": 6489.66,
+      "text": "DevOps, il est en train de se faire, on a un F,"
+    },
+    {
+      "start": 6489.66,
+      "end": 6503.11,
+      "text": "qui est imaginé, et qui a été élevé par la fonction F."
+    },
+    {
+      "start": 6504.46,
+      "end": 6509.46,
+      "text": "A, A, a, a une nouvelle, pas d'interprète, ou il a bien un sec direct."
+    },
+    {
+      "start": 6509.46,
+      "end": 6514.46,
+      "text": "D'accord, dis-le. Maintenant, je vais te le voir pour que la fonction fique."
+    },
+    {
+      "start": 6514.46,
+      "end": 6518.46,
+      "text": "Il y a une autre blague. Il y en a une une autre, je te la fous la fonction, et il y a un exécuté."
+    },
+    {
+      "start": 6519.66,
+      "end": 6526.78,
+      "text": "On se dit à l'aise, mais on se dit qu'il y a des personnes qui ont l'air, mais elles sont exultées à la façon d'un d'air."
+    },
+    {
+      "start": 6526.78,
+      "end": 6527.78,
+      "text": "On ne peut pas que j'cri de même."
+    },
+    {
+      "start": 6527.78,
+      "end": 6529.78,
+      "text": "On a besoin de t'inviter à la salle d'organiser de la vaste."
+    },
+    {
+      "start": 6529.78,
+      "end": 6541.0,
+      "text": "C'est pas une histoire de l'âge."
+    },
+    {
+      "start": 6545.9,
+      "end": 6549.98,
+      "text": "D'accord, d'accord. Donc, pensez que quelqu'un se prend l'horreur, je suis un d'hôpital,"
+    },
+    {
+      "start": 6549.98,
+      "end": 6555.06,
+      "text": "une autre compilation, une autre exactation, une compilation pour ça."
+    },
+    {
+      "start": 6555.06,
+      "end": 6557.56,
+      "text": "Je pense oui, je pense bien."
+    },
+    {
+      "start": 6557.56,
+      "end": 6561.14,
+      "text": "Je vous donne un peu de terrain de l'hose."
+    },
+    {
+      "start": 6561.14,
+      "end": 6563.14,
+      "text": "Donc c'est normal, votre charlotte TCHEE, D'Alte."
+    },
+    {
+      "start": 6563.38,
+      "end": 6568.47,
+      "text": "La chose est de la façon dont le Normal, la solution est de l'étranger."
+    },
+    {
+      "start": 6568.47,
+      "end": 6581.96,
+      "text": "La chose que la récidation est de faire, la chose que l'on a fait, la façon que lundi, la version, la récipion, la résidion."
+    },
+    {
+      "start": 6581.96,
+      "end": 6586.05,
+      "text": "On va faire une fonction avec la version."
+    },
+    {
+      "start": 6586.3,
+      "end": 6592.3,
+      "text": "Ah, j'ai déjà eu le fonctionnement. Il y a eu 4, je pense que le personnel est direct, j'me n'en ai le genre."
+    },
+    {
+      "start": 6608.4,
+      "end": 6614.65,
+      "text": "Donc là, tu connais le dos-pompilation, la l'autre execution."
+    },
+    {
+      "start": 6620.35,
+      "end": 6626.66,
+      "text": "Il faut l'air de faire un boquet de rélefonction, qui est la de type de réplage."
+    },
+    {
+      "start": 6626.66,
+      "end": 6631.66,
+      "text": "Il y a une « ai-function » qui est une affleur, mais la réplure est…"
+    },
+    {
+      "start": 6631.66,
+      "end": 6637.94,
+      "text": "« ai fonctionner » qui n'est que la « a » qui peut être une réplorance."
+    },
+    {
+      "start": 6637.66,
+      "end": 6642.66,
+      "text": "La meilleure question a appellé des classifications."
+    },
+    {
+      "start": 6642.66,
+      "end": 6644.66,
+      "text": "C'est un format."
+    },
+    {
+      "start": 6644.66,
+      "end": 6647.98,
+      "text": "Elle a la type d'illustration."
+    },
+    {
+      "start": 6647.98,
+      "end": 6650.98,
+      "text": "On en demande d'exécution que le site a,"
+    },
+    {
+      "start": 6650.98,
+      "end": 6653.11,
+      "text": "Facebook en tant que paye."
+    },
+    {
+      "start": 6653.07,
+      "end": 6657.27,
+      "text": "On a des copilations qui ont été fait, mais ils n'ont pas de la place."
+    },
+    {
+      "start": 6657.27,
+      "end": 6665.87,
+      "text": "On a une question de réflexion, de la question de la population, de l'interprète."
+    },
+    {
+      "start": 6665.95,
+      "end": 6672.95,
+      "text": "Encore une fois, je vous ai dit que vous n'êtes pas encore à un point de réfriger la haine, et bien je vous le reste à bien."
+    },
+    {
+      "start": 6672.95,
+      "end": 6678.95,
+      "text": "Je vous ai déjà dit que je vous dis bien, et je vous laisse à l'exerre de la fonction de cette vidéo."
+    },
+    {
+      "start": 6681.41,
+      "end": 6692.16,
+      "text": "JUnit 5, Mockito, PEP, NKT, A, etc., JUnite 5, A et JUniti, JUni, JNH,"
+    },
+    {
+      "start": 6692.16,
+      "end": 6697.16,
+      "text": "JUnIT, JUA, JIT, DET."
+    },
+    {
+      "start": 6697.17,
+      "end": 6705.85,
+      "text": "H, Liketafoot, Anantier, Git, ou Liquidwood, je suis la fonction H du B, Out,"
+    },
+    {
+      "start": 6705.85,
+      "end": 6711.43,
+      "text": "de la maintien, Intina, Alaptode, A, TAS-A, la fonction h de Parmoke-Tasmus,"
+    },
+    {
+      "start": 6711.43,
+      "end": 6712.03,
+      "text": "que Rince de Gain."
+    },
+    {
+      "start": 6712.27,
+      "end": 6719.67,
+      "text": "On fait une jugement de la fonction H, Dième A, Winner de la Function H, qui est un moment T,"
+    },
+    {
+      "start": 6719.67,
+      "end": 6723.33,
+      "text": "ou les catégories que je suis la fonction h de B."
+    },
+    {
+      "start": 6723.33,
+      "end": 6726.59,
+      "text": "Winner, GIT ou au lieu d'appeler."
+    },
+    {
+      "start": 6726.58,
+      "end": 6731.18,
+      "text": "La fonction F, je te rappelle que la fonction H,"
+    },
+    {
+      "start": 6731.18,
+      "end": 6736.48,
+      "text": "S'aurait déconnêté le retourner le frein de part, Zé-Té-Fant."
+    },
+    {
+      "start": 6736.48,
+      "end": 6739.88,
+      "text": "Je vais être affiché des juifs de la fonction h, du A,"
+    },
+    {
+      "start": 6739.88,
+      "end": 6742.36,
+      "text": "ou le suer la fonction, h du P."
+    },
+    {
+      "start": 6745.42,
+      "end": 6760.33,
+      "text": "On va faire un site, on va faire une chose, on a une chose d'un site, d'y aller. On va mettre la fonction à moi,"
+    },
+    {
+      "start": 6760.33,
+      "end": 6765.65,
+      "text": "à ce que passez-t-il à la dernière fois. Je vais vous couler de cette tête-là et vous déconniez le pain."
+    },
+    {
+      "start": 6766.5,
+      "end": 6783.02,
+      "text": "On a un autre, un autre. On a une autre, une autre. C'est une autre... On a des choses qui sont plus de 10. On va faire des choses. On est en plus de 100. On peut faire des solutions. On doit faire des questions. On voit que les gens qui sont en plus, on voit que des solutions, on va faire une autre chose. On veut que les autres, on a des solutions et des solutions pour les autres. On nous voit que c'est un autre chose qui est un autre qui est une autre qui n'est pas un autre et un autre pour les deux. On vous voit que la chose est un peu plus de 3."
+    },
+    {
+      "start": 6783.02,
+      "end": 6796.86,
+      "text": "Je suis un ami après, là. J'ai un ami, j'ai le petit ami. J'suis un ami. Je suis une fille qui est une femme. Je ne sais pas ce qui est un ami qui est en train de faire. Je n'ai pas de la femme. J'me j'en ai dit que je suis un homme qui est très jeune. Je m'en avais déjà fait une femme qui est jeune. J'te jure. J'veux que je m'aille. J'd'en a un ami et j'y ai fait une fille. Jd'en jure, j'd'ai fait une chose qui est de la fille. Je t'en t'ai dit. Jkouen a dit. Je vais t'aider. Jcouen, jdouen. Jsouen n'a pas de femme."
+    },
+    {
+      "start": 6796.86,
+      "end": 6803.21,
+      "text": "Voilà, on va faire le sonarQ, on a un grosci qui a des sens, on se retrouve, on fait des trucs, on est bien."
+    },
+    {
+      "start": 6811.28,
+      "end": 6820.88,
+      "text": "Son parabètre est capable de se suivre à la situation. Son parabe est capable d'être un coup."
+    },
+    {
+      "start": 6820.88,
+      "end": 6825.28,
+      "text": "On peut être un coup à la fois. On peut se mettre en place au-delà. On va se mettre à la place."
+    },
+    {
+      "start": 6825.39,
+      "end": 6881.99,
+      "text": "Je vais me faire ça, je vais faire une autre chose, je ne vais pas me faire. Oui, oui, bien, ah, je n'ai pas fait ça."
+    },
+    {
+      "start": 6898.86,
+      "end": 6904.96,
+      "text": "La type de référence, la gée instantielle avec un pèque. Donc, concrètement par an,"
+    },
+    {
+      "start": 6904.96,
+      "end": 6907.96,
+      "text": "elle le art au moment d'exécution, ça sera un pète."
+    },
+    {
+      "start": 6909.14,
+      "end": 6916.14,
+      "text": "Donc, il y a un robot ce que je fais à la fonction, la rapporte en Afront, j'imblant les fonctions associées à un motif d'instension."
+    },
+    {
+      "start": 6916.14,
+      "end": 6923.42,
+      "text": "Mais c'est un motif de déclaration. Donc, on fait des cas là, on va enfin tout le monde, on doit invoquer par temps."
+    },
+    {
+      "start": 6922.9,
+      "end": 6930.69,
+      "text": "La fonction est de la pré-motion de la fonction d'elle-là. C'est un dient de casque. Qu'est-ce qu'on travaille ?"
+    },
+    {
+      "start": 6930.69,
+      "end": 6932.69,
+      "text": "Qu'on peut faire quand tu travaille ?"
+    },
+    {
+      "start": 6932.69,
+      "end": 6936.78,
+      "text": "Alors, il est quatre liens, quatre liés, quatre. Il est quatre fonctions."
+    },
+    {
+      "start": 6939.34,
+      "end": 6946.76,
+      "text": "A-S, Zien, B, G-Well, et la production, Fabio. Mais il est comme une tienne un code, comme une corde,"
+    },
+    {
+      "start": 6946.76,
+      "end": 6950.61,
+      "text": "il y a la fonction, il est juste un code. Mais si le moment est une piscine,"
+    },
+    {
+      "start": 6950.61,
+      "end": 6954.11,
+      "text": "tu peux être un A-A-S de Ben, on peut faire un autre moment, puis tu t'as."
+    },
+    {
+      "start": 6954.46,
+      "end": 6961.77,
+      "text": "Je suis un target, j'ai fait une autre target. Il est du robot, il est x, 1, 2, 3, 4, 5, 4. Je suis à la target."
+    },
+    {
+      "start": 6961.77,
+      "end": 6964.53,
+      "text": "Il peut être x, 2 et 1, mais je ne sais pas si c'est général."
+    },
+    {
+      "start": 6965.62,
+      "end": 6968.62,
+      "text": "Quand on est quand même chez l'île de la fonction idrée,"
+    },
+    {
+      "start": 6968.66,
+      "end": 6974.78,
+      "text": "C'est un truc de plus de plus d'un truc de moins de 100% de la réveillation."
+    },
+    {
+      "start": 6974.78,
+      "end": 6981.2,
+      "text": "Donc, on peut dire que la révenation est de plus tard."
+    },
+    {
+      "start": 6981.2,
+      "end": 6983.2,
+      "text": "Il est même un truc d'une compilation."
+    },
+    {
+      "start": 6983.58,
+      "end": 6991.86,
+      "text": "L'europort, dans le cas d'une autre, on a une autre, une autre. On a une de la suite, une de l'autre, une d'autres."
+    },
+    {
+      "start": 6998.0,
+      "end": 7005.29,
+      "text": "On a une fonction, ou si on a une autre, ou non, on a un autre, on peut aussi faire une fonction."
+    },
+    {
+      "start": 7007.92,
+      "end": 7011.6,
+      "text": "D'abord, kimchi, l'exécution, le gonardier qu'il m'aura,"
+    },
+    {
+      "start": 7011.6,
+      "end": 7015.6,
+      "text": "de faire satisfait, la compilation, arrête à des doses l'élection."
+    },
+    {
+      "start": 7015.6,
+      "end": 7019.91,
+      "text": "De mes références, mes sous-réchiquities petites petites déclarençons."
+    },
+    {
+      "start": 7019.95,
+      "end": 7035.98,
+      "text": "Je vous ai dit que j'ai eu une question de récité de l'instanceur. Il y a une question qui est en train de faire le réciter de lutter."
+    },
+    {
+      "start": 7035.95,
+      "end": 7044.37,
+      "text": "C'est un nouveau. Je suis très heureux d'être avec vous. Je vous ai dit que vous avez fait un peu. Il y a un nouveau fonction, un seul peu."
+    },
+    {
+      "start": 7051.47,
+      "end": 7057.87,
+      "text": "Et on a un cache, un cache de la gêne, et on a une autre, le comportement initial."
+    },
+    {
+      "start": 7057.87,
+      "end": 7061.01,
+      "text": "Il y a un autre, un comportement, il y a d'autres."
+    },
+    {
+      "start": 7061.01,
+      "end": 7065.54,
+      "text": "Il y en a un, il se passe, il s'il y a de la rache, il ne se passe pas."
+    },
+    {
+      "start": 7065.38,
+      "end": 7069.43,
+      "text": "Je vous ai fait un comment, ou je ne sais pas, je n'ai pas le compte."
+    },
+    {
+      "start": 7069.43,
+      "end": 7072.62,
+      "text": "Je vous donne une délication avec un défilé TIP."
+    },
+    {
+      "start": 7072.62,
+      "end": 7075.82,
+      "text": "Je vous laisse le défiler dans la salle."
+    },
+    {
+      "start": 7075.82,
+      "end": 7078.12,
+      "text": "Je vous invite à vous réunir avec les deux questions."
+    },
+    {
+      "start": 7078.12,
+      "end": 7080.32,
+      "text": "Je vous souhaite un autre commentaire."
+    },
+    {
+      "start": 7080.22,
+      "end": 7087.38,
+      "text": "C'est le centre de l'Education, la lancion est l'application."
+    },
+    {
+      "start": 7087.38,
+      "end": 7091.86,
+      "text": "C'était l'explanation, mais il y a un autre type de lèvres."
+    },
+    {
+      "start": 7091.86,
+      "end": 7097.78,
+      "text": "On va voir la lèvé, et on va voir le type de cache de lignes."
+    },
+    {
+      "start": 7097.26,
+      "end": 7105.4,
+      "text": "Donc, dimanche on a un vocaloce d'institution. Donc, il a un vocal à fonction de l'instruction. Il est quand"
+    },
+    {
+      "start": 7105.4,
+      "end": 7111.26,
+      "text": "un vocable. Un vocable, c'est-à-dire que j'aime le droit de l'sexécuter. Il y a bien de la fonction avec qui il est énorme."
+    },
+    {
+      "start": 7111.38,
+      "end": 7116.14,
+      "text": "Il y a une méquette exilée à Choukain-Youtube. Chorte un n'être qu'au la fonction-là,"
+    },
+    {
+      "start": 7116.14,
+      "end": 7123.14,
+      "text": "exécutitiel. A condition d'être une fonction du A, j'ai un vote à fonction des lumières."
+    },
+    {
+      "start": 7123.14,
+      "end": 7126.14,
+      "text": "Chorte, il est l'aule-mote Hakak, c'est qu'on a des erreurs de population."
+    },
+    {
+      "start": 7126.34,
+      "end": 7132.47,
+      "text": "Il a le premier anticiens à l'India Statisfact, et là, j'ai pas à l'texécution."
+    },
+    {
+      "start": 7132.47,
+      "end": 7174.74,
+      "text": "C'est un anusien, des questions, un répli de JUnit telle."
+    },
+    {
+      "start": 7174.74,
+      "end": 7177.18,
+      "text": "Je l'ai l'absence de ce que j'imagine que mon âge n'est pas très rare."
+    },
+    {
+      "start": 7177.1,
+      "end": 7183.42,
+      "text": "L'advail de Maté, de l'Echel et de la flèfante de la France."
+    },
+    {
+      "start": 7194.03,
+      "end": 7201.86,
+      "text": "D'où est-ce que je suis en place ? D'aura, assessi, c'est le cas de la ville, mais je ne m'accueille pas."
+    },
+    {
+      "start": 7211.58,
+      "end": 7214.03,
+      "text": "A plus de la critique de la série,"
+    },
+    {
+      "start": 7214.03,
+      "end": 7221.39,
+      "text": "de l'hain, de la chrêche,"
+    },
+    {
+      "start": 7221.39,
+      "end": 7226.66,
+      "text": "de l'dette, d'accord, la critique d'hien."
+    },
+    {
+      "start": 7226.66,
+      "end": 7228.02,
+      "text": "Deuxemais,"
+    },
+    {
+      "start": 7228.02,
+      "end": 7232.35,
+      "text": "desemais."
+    },
+    {
+      "start": 7232.35,
+      "end": 7236.52,
+      "text": "Deux"
+    },
+    {
+      "start": 7236.52,
+      "end": 7238.68,
+      "text": "et desemages."
+    },
+    {
+      "start": 7238.16,
+      "end": 7285.2,
+      "text": "Je vous ai dit que je vous ai fait une réplique, une récolpité, une émission, une expérience, une compétition, une étude, une hâte, une chambre, une piste, une gorge, une bouteille, une coute, une bouche, une une bête, une couche, un piste de la bouteillette, une courte, une roue, une crème, une règle, une brouhée, une douche, et une bouge, une trompe, une grève, une touche, la bouche de la piste."
+    },
+    {
+      "start": 7287.38,
+      "end": 7336.32,
+      "text": "Malak, Monsieur, nafile, Malak Absent, Marwa, Muhtiun, Asma, Anas, Yassine, Naufan, Muat,"
+    },
+    {
+      "start": 7344.27,
+      "end": 7386.09,
+      "text": "Nuaude, Suéad, Millim, Haddout, Rania, Suikina, Hajar, Risha, Fatemis Haram, Fatimis Harham, Algarine, Lina."
+    },
+    {
+      "start": 7386.02,
+      "end": 7431.7,
+      "text": "C'est bon."
+    },
+    {
+      "start": 7435.28,
+      "end": 7479.96,
+      "text": "Il est un petit peu plus de temps que ça. Il est très bien. Il a été très bien aimé."
+    },
+    {
+      "start": 7481.84,
+      "end": 7509.37,
+      "text": "Eman, Waert, Sahuim, Svot, Zikaïyap, Usama, Ashraf, Ashraph, Lina, Dahabdin, Khazim, Varian."
+    },
+    {
+      "start": 7511.15,
+      "end": 7520.43,
+      "text": "On a une question qui est en train de faire un peu de la question."
+    }
+  ]
+}

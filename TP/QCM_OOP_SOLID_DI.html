@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QCM التفاعلي الشامل | OOP · Generics · SOLID · DI · Pipeline (4GI)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;600;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0a0f1d;
+      --bg-secondary: #121a2f;
+      --bg-card: rgba(23, 32, 54, 0.82);
+      --border: rgba(255, 255, 255, 0.09);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #a855f7;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --code-bg: #070b14;
+      --radius: 16px;
+    }
+    [data-theme="light"] {
+      --bg-primary: #f1f5f9;
+      --bg-secondary: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.96);
+      --border: rgba(15, 23, 42, 0.1);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --code-bg: #0f172a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Tajawal', 'Inter', system-ui, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.7;
+      background-image:
+        radial-gradient(circle at 12% 12%, rgba(99, 102, 241, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(168, 85, 247, 0.1) 0%, transparent 42%);
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; }
+    .hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(12px);
+    }
+    .hero-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: 1.65rem; font-weight: 900;
+      background: linear-gradient(135deg, #818cf8, #c084fc, #f472b6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--text-secondary); font-size: 0.96rem; margin-top: 4px; }
+    .btn {
+      border: 1px solid var(--border); background: var(--bg-secondary); color: var(--text-primary);
+      padding: 8px 14px; border-radius: 10px; font-family: inherit; font-weight: 700;
+      font-size: 0.88rem; cursor: pointer; transition: 0.2s;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: none; color: #fff; }
+    .btn-danger { background: var(--danger-bg); border-color: rgba(239,68,68,0.4); color: var(--danger); }
+    .stats-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px; margin: 14px 0;
+    }
+    .stat-box {
+      background: var(--bg-secondary); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px; text-align: center;
+    }
+    .stat-box span { display: block; color: var(--text-secondary); font-size: 0.82rem; }
+    .stat-box strong { font-size: 1.35rem; font-weight: 900; }
+    .progress-track {
+      height: 10px; background: var(--bg-secondary); border-radius: 999px;
+      overflow: hidden; border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      transition: width 0.35s ease;
+    }
+    .filters {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+    }
+    .pill {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--text-secondary);
+      font-family: inherit; font-weight: 700; font-size: 0.86rem; cursor: pointer; transition: 0.2s;
+    }
+    .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .q-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 16px;
+      transition: border-color 0.25s;
+    }
+    .q-card.is-correct { border-color: rgba(16, 185, 129, 0.55); }
+    .q-card.is-wrong { border-color: rgba(239, 68, 68, 0.55); }
+    .q-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700;
+      background: rgba(99, 102, 241, 0.16); color: #a5b4fc;
+    }
+    [data-theme="light"] .badge { color: #4338ca; }
+    .q-title { font-size: 1.08rem; font-weight: 800; margin-bottom: 10px; }
+    .code-box {
+      direction: ltr; text-align: left; background: var(--code-bg); color: #e2e8f0;
+      font-family: 'Fira Code', monospace; font-size: 0.86rem;
+      padding: 12px 14px; border-radius: 10px; margin: 10px 0 14px;
+      overflow-x: auto; border: 1px solid rgba(255,255,255,0.08);
+    }
+    code.ic {
+      direction: ltr; display: inline-block; font-family: 'Fira Code', monospace;
+      font-size: 0.86em; background: rgba(99,102,241,0.14); padding: 1px 6px;
+      border-radius: 6px; color: #c7d2fe;
+    }
+    [data-theme="light"] code.ic { color: #3730a3; }
+    .options { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn {
+      width: 100%; text-align: right; font-family: inherit; font-size: 0.96rem;
+      padding: 11px 14px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--bg-secondary); color: var(--text-primary);
+      cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.2s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(99,102,241,0.12); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-letter {
+      width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+      display: grid; place-items: center; font-weight: 800; font-size: 0.85rem;
+      background: rgba(148, 163, 184, 0.16);
+    }
+    .opt-btn.correct { background: var(--success-bg); border-color: var(--success); }
+    .opt-btn.correct .opt-letter { background: var(--success); color: #fff; }
+    .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); }
+    .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
+    .feedback {
+      margin-top: 12px; padding: 12px 14px; border-radius: 11px;
+      font-size: 0.93rem; display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--success-bg); border: 1px solid rgba(16,185,129,0.4); }
+    .feedback.ko { background: var(--danger-bg); border: 1px solid rgba(239,68,68,0.4); }
+    .rule-line {
+      margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+      background: var(--warning-bg); border: 1px solid rgba(245,158,11,0.35);
+      font-weight: 600;
+    }
+    .empty-state {
+      text-align: center; padding: 36px; background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>🛡️ QCM التفاعلي الشامل: OOP · Generics · SOLID · DI · Pipeline</h1>
+          <p>24 سؤالاً تدريبياً متدرجاً لترسيخ البرمجة كائنية التوجه، الواجهات، <code class="ic">&lt;T&gt;</code>، مبادئ SOLID، حقن التبعيات، وASP.NET Core Pipeline.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="theme-btn" class="btn" type="button">☀️ الوضع الفاتح</button>
+          <button id="reset-btn" class="btn btn-danger" type="button">↺ إعادة الاختبار</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box"><span>تمت الإجابة</span><strong id="st-answered">0 / 24</strong></div>
+        <div class="stat-box"><span>إجابات صحيحة ✅</span><strong id="st-correct" style="color:var(--success)">0</strong></div>
+        <div class="stat-box"><span>أخطاء للمراجعة ❌</span><strong id="st-wrong" style="color:var(--danger)">0</strong></div>
+        <div class="stat-box"><span>نسبة الإتقان</span><strong id="st-pct" style="color:var(--accent)">0%</strong></div>
+      </div>
+
+      <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+    </header>
+
+    <div class="filters" id="filters"></div>
+    <main id="quiz-list"></main>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      // 1. OOP & Inheritance (5)
+      {
+        id: 1, cat: 'oop', catLabel: 'OOP والوراثة',
+        q: 'في السطر <code class="ic">Todo t = new Todo();</code>، ما الفرق الدقيق بين <code class="ic">Todo</code> و <code class="ic">t</code>؟',
+        options: [
+          'كلاهما كائن (Object) في الذاكرة',
+          'Todo هو الكلاس (القالب/المخطط) و t هو الكائن الفعلي (Object / Instance) المُنشأ في الذاكرة',
+          't هو الكلاس و Todo هو الدالة',
+          'Todo هو Interface و t هو Middleware'
+        ],
+        answer: 1,
+        exp: 'الكلاس (Class) هو المخطط النظري الذي يصف الخصائص والدوال، بينما new Todo() ينشئ نسخة حقيقية (Object) في الذاكرة يشير إليها المتغير t.',
+        rule: 'Class = القالب الهندسي، Object = النسخة الحقيقية التي تنشئها بـ new.'
+      },
+      {
+        id: 2, cat: 'oop', catLabel: 'OOP والوراثة',
+        q: 'هل تسمح لغتا <strong>C#</strong> و <strong>Java</strong> بالوراثة المتعددة للكلاسات (مثل <code class="ic">class C : A, B</code> أو <code class="ic">extends A, B</code>)؟',
+        options: [
+          'نعم، في Java فقط ولا تسمح بها C#',
+          'نعم، في كل من C# و Java',
+          'لا، لا C# ولا Java تسمحان بالوراثة المتعددة للكلاسات لتجنب مشكلة الماسة (Diamond Problem)',
+          'تسمحان بها فقط داخل Controllers'
+        ],
+        answer: 2,
+        exp: 'كل من C# و Java تمنعان الوراثة المتعددة للكلاسات لتفادي تضارب الدوال (Diamond Problem)، وتسمحان بكلاس أب واحد + عدة Interfaces.',
+        rule: 'في C# و Java: كلاس أب واحد فقط، وأي عدد من الـ Interfaces!'
+      },
+      {
+        id: 3, cat: 'oop', catLabel: 'OOP والوراثة',
+        q: 'ما هو الهدف الأساسي من التغليف (<code class="ic">Encapsulation</code>) عبر <code class="ic">private</code> و <code class="ic">public</code>؟',
+        options: [
+          'حماية البيانات الداخلية للكلاس ومنع تعديلها العشوائي من الخارج، وكشف الواجهة المسموحة فقط',
+          'تسريع تنزيل المكتبات من الإنترنت',
+          'إلغاء الحاجة إلى الـ Constructor',
+          'دمج عدة كلاسات في ملف واحد'
+        ],
+        answer: 0,
+        exp: 'التغليف يخفي التفاصيل الحساسة بـ private (مثل private readonly ITodoService _service;) ويسمح بالتفاعل فقط عبر دوال أو خصائص مضبوطة.',
+        rule: 'اجعل الحقول الداخلية private واعرض فقط ما يحتاجه الخارج.'
+      },
+      {
+        id: 4, cat: 'oop', catLabel: 'OOP والوراثة',
+        q: 'ما معنى كلمة <code class="ic">override</code> في <code class="ic">public override void OnActionExecuting(...)</code> داخل <code class="ic">AuthFilter</code>؟',
+        options: [
+          'إنشاء ملف جديد على القرص',
+          'إعادة تعريف (Redéfinition) سلوك دالة موجودة أصلاً في الكلاس الأب ActionFilterAttribute',
+          'حذف الكلاس الأب من المشروع',
+          'استدعاء الكلاس بدون وراثة'
+        ],
+        answer: 1,
+        exp: 'override تسمح للكلاس الابن بتخصيص أو استبدال سلوك دالة virtual/abstract موروثة من الكلاس الأب.',
+        rule: 'override = تخصيص سلوك دالة موروثة من الأب.'
+      },
+      {
+        id: 5, cat: 'oop', catLabel: 'OOP والوراثة',
+        q: 'ما هي «مشكلة الماسة» (<code class="ic">Diamond Problem</code>) التي تسببت في منع الوراثة المتعددة للكلاسات في C# و Java؟',
+        options: [
+          'عدم وجود ذاكرة RAM كافية',
+          'غموض المترجم حين يرث كلاس من أبوين يملكان نفس الدالة بتطبيقين مختلفين فلا يعرف أيهما ينفذ',
+          'عدم القدرة على استخدام أكثر من Constructor',
+          'فشل تحميل ملفات CSS من wwwroot'
+        ],
+        answer: 1,
+        exp: 'إذا ورث C من A و B ولكليهما دالة Save() بكود مختلف، يحدث تضارب عند استدعاء c.Save()؛ لذلك تعتمد C# و Java على الواجهات (Interfaces).',
+        rule: 'تجنب Diamond Problem هو السبب الهندسي لمنع الوراثة المتعددة للكلاسات.'
+      },
+
+      // 2. Interface, Abstract & Polymorphism (6)
+      {
+        id: 6, cat: 'iface', catLabel: 'Interface و Abstract وتعدد الأشكال',
+        q: 'هل يمكن تنفيذ السطر التالي في C# أو Java؟',
+        code: 'ITodoService service = new ITodoService();',
+        options: [
+          'نعم، إذا كانت الواجهة تحتوي على دالة واحدة فقط',
+          'لا، يقع خطأ ترجمة لأنه لا يمكن إنشاء كائن (new) مباشرة من Interface أو Abstract Class',
+          'نعم، ولكن فقط في Program.cs',
+          'ينجح في الترجمة ويفشل في Runtime'
+        ],
+        answer: 1,
+        exp: 'الـ Interface والـ Abstract Class عقود غير مكتملة؛ لا يمكن عمل new منهما مباشرة، بل ننشئ كائناً من كلاس ملموس يطبقهما مثل new SqlTodoService().',
+        rule: 'ممنوع عمل new لـ Interface أو Abstract Class — دائماً new على كلاس ملموس!'
+      },
+      {
+        id: 7, cat: 'iface', catLabel: 'Interface و Abstract وتعدد الأشكال',
+        q: 'ما هو الفرق الجوهري بين <code class="ic">Interface</code> و <code class="ic">Abstract Class</code>؟',
+        options: [
+          'في Abstract Class لا يمكن ترك دوال بدون جسم',
+          'Interface عقد يمكن تطبيق عدة نسخ منه معاً، بينما Abstract Class كلاس أب واحد يمكنه الجمع بين دوال مجردة (بدون جسم) ودوال مكتملة وحقول مشتركة',
+          'Abstract Class يمكن عمل new منها بينما Interface لا',
+          'لا يوجد أي فرق بينهما في C# و Java'
+        ],
+        answer: 1,
+        exp: 'Abstract Class تسمح بدوال abstract (بدون جسم) مع دوال عادية وحقول، لكن الكلاس يرث من واحدة فقط؛ أما Interface فيمكن تطبيق عدة Interfaces معاً.',
+        rule: 'Abstract Class = كلاس أب واحد (مشترك + مجرد) | Interface = عقود متعددة.'
+      },
+      {
+        id: 8, cat: 'iface', catLabel: 'Interface و Abstract وتعدد الأشكال',
+        q: 'إذا كتبنا كلاساً يطبّق واجهتين (<code class="ic">class Report : IPrintable, ISavable</code>) ونسينا كتابة جسم دالة واحدة من <code class="ic">ISavable</code>، ماذا يحدث؟',
+        options: [
+          'يشتغل البرنامج ويتجاهل الدالة المنسية',
+          'يقع خطأ ترجمة فوري (Compile Error) لأن الكلاس أخلّ بعقد الواجهة',
+          'يملؤها المترجم تلقائياً بكود عشوائي',
+          'تتحول الواجهة تلقائياً إلى comment'
+        ],
+        answer: 1,
+        exp: 'الـ Interface عقد إلزامي: أي كلاس غير abstract يطبقها مجبر على تنفيذ جميع دوالها وإلا رفض المترجم بناء المشروع.',
+        rule: 'الواجهة عقد صارم: كل دالة فيها يجب تنفيذها في الكلاس الملموس.'
+      },
+      {
+        id: 9, cat: 'iface', catLabel: 'Interface و Abstract وتعدد الأشكال',
+        q: 'هل يمكن لـ <code class="ic">Interface</code> أن ترث من <code class="ic">Interface</code> أخرى (أو من عدة Interfaces)؟',
+        options: [
+          'لا، الوراثة محصورة في الكلاسات فقط',
+          'نعم، مثلاً: interface IAdminService : ITodoService, IAuditService',
+          'نعم، ولكن من Interface واحدة فقط',
+          'في Java فقط وليس في C#'
+        ],
+        answer: 1,
+        exp: 'يمكن لأي Interface أن ترث من واحدة أو أكثر من الواجهات لتوسيع العقد، وأي كلاس يطبقها يلتزم بتنفيذ دوالها ودوال الواجهات الأم.',
+        rule: 'Interface يمكنها الوراثة من عدة Interfaces لتجميع العقود.'
+      },
+      {
+        id: 10, cat: 'iface', catLabel: 'Interface و Abstract وتعدد الأشكال',
+        q: 'انظر للكود التالي (تعدد الأشكال / Polymorphisme). ما الذي يحدث فعلياً في الذاكرة؟',
+        code: 'ITodoService service = new SqlTodoService();\nservice = new SessionTodoService();',
+        options: [
+          'تُدمج دوال SqlTodoService و SessionTodoService داخل نفس الكائن',
+          'هما كائنان مختلفان تماماً؛ في السطر الثاني يُنشأ كائن جديد من SessionTodoService ويتحول المرجع service للإشارة إليه فقط',
+          'يفشل الكود في الترجمة لأنه لا يجوز تغيير قيمة service',
+          'يُحذف الكلاس SqlTodoService من المشروع'
+        ],
+        answer: 1,
+        exp: 'المتغير service هو مرجع (Référence) من نوع الواجهة ITodoService، يشير في كل لحظة لكائن واحد فقط؛ لا يحدث أي دمج بين الكائنين.',
+        rule: 'المرجع من نوع الواجهة يشير لكائن واحد في كل لحظة، ويمكن تبديله بأي تنفيذ آخر للعقد.'
+      },
+      {
+        id: 11, cat: 'iface', catLabel: 'Interface و Abstract وتعدد الأشكال',
+        q: 'في <code class="ic">public class MyService : BaseService, ILogger, INotifier</code>، هل هذه الصياغة صحيحة في C#؟',
+        options: [
+          'لا، لأنها تحتوي على 3 أسماء بعد النقطتين',
+          'نعم صحيحة تماماً: كلاس أب واحد (BaseService) + واجهتان (ILogger و INotifier)',
+          'خاطئة لأن الكلاس الأب يجب أن يأتي في الأخير',
+          'صحيحة فقط إذا كانت BaseService واجهة'
+        ],
+        answer: 1,
+        exp: 'في C# يجب وضع الكلاس الأب الواحد أولاً (إن وجد)، متبوعاً بأي عدد من الـ Interfaces.',
+        rule: 'في C#: كلاس أب واحد أولاً، ثم أي عدد من الـ Interfaces.'
+      },
+
+      // 3. Generics <T> & Compile vs Runtime (4)
+      {
+        id: 12, cat: 'gen', catLabel: 'Generics <T> و Compile/Runtime',
+        q: 'ما الغرض الأساسي من الأقواس الزاوية <code class="ic">&lt; &gt;</code> في <code class="ic">List&lt;Todo&gt;</code> أو <code class="ic">AddScoped&lt;ITodoService, SqlTodoService&gt;()</code>؟',
+        options: [
+          'مقارنة الأكبر والأصغر رياضياً',
+          'تمرير أنواع (Types / Classes / Interfaces) كمعاملات (Generics)، عكس ( ) التي تمرر قيماً',
+          'كتابة وسوم HTML داخل C#',
+          'إنشاء تعليق في الكود'
+        ],
+        answer: 1,
+        exp: 'الأقواس الزاوية < > في C# و Java هي صياغة الـ Generics لتحديد الأنواع التي تعمل عليها الدالة أو الكلاس بأمان.',
+        rule: '( ) تمرّر قيماً (Values) | < > تمرّر أنواعاً (Types).'
+      },
+      {
+        id: 13, cat: 'gen', catLabel: 'Generics <T> و Compile/Runtime',
+        q: 'في الكود التالي، متى سيظهر الخطأ؟',
+        code: 'List<Todo> todos = new List<Todo>();\ntodos.Add("Bonjour");',
+        options: [
+          'في وقت التشغيل (Runtime) فقط',
+          'في وقت الترجمة (Compile Time) فوراً لأن "Bonjour" نوعها string بينما القائمة لا تقبل إلا Todo',
+          'لا يوجد خطأ، سيتحول النص تلقائياً إلى Todo',
+          'يظهر الخطأ فقط عند فتح قاعدة البيانات'
+        ],
+        answer: 1,
+        exp: 'القوة الكبرى للـ Generics هي Type Safety وقت الترجمة: المترجم يعرف أن نوع "Bonjour" هو string وليس Todo فيرفض الترجمة فوراً.',
+        rule: 'تضارب الأنواع (string بدل Todo) يُكتشف في Compile Time؛ أما القيم (مثل null) ففي Runtime.'
+      },
+      {
+        id: 14, cat: 'gen', catLabel: 'Generics <T> و Compile/Runtime',
+        q: 'قارن الآن مع هذا الكود: متى يقع الخطأ؟',
+        code: 'String nom = null;\nSystem.out.println(nom.toUpperCase());',
+        options: [
+          'في وقت الترجمة لأن nom قيمتها null',
+          'الترجمة تنجح، والخطأ يقع في وقت التشغيل (Runtime: NullPointerException)',
+          'لا يقع أي خطأ ويطبع NULL',
+          'يفشل Maven في مرحلة validate'
+        ],
+        answer: 1,
+        exp: 'المترجم يفحص الأنواع فقط (nom نوعه String ويملك toUpperCase)، أما القيمة null فلا تُقرأ إلا في Runtime فينتج NullPointerException.',
+        rule: 'المترجم يفحص الأنواع لا القيم الفعلية في الذاكرة.'
+      },
+      {
+        id: 15, cat: 'gen', catLabel: 'Generics <T> و Compile/Runtime',
+        q: 'ما معنى <code class="ic">I</code> و <code class="ic">C</code> في الصياغة التوضيحية <code class="ic">builder.Services.AddScoped&lt;I, C&gt;();</code>؟',
+        options: [
+          'I = Integer و C = Char',
+          'I = Interface (العقد مثل ITodoService) و C = Class (التنفيذ الملموس مثل SqlTodoService)',
+          'I = Index و C = Controller',
+          'I = Input و C = Cookie'
+        ],
+        answer: 1,
+        exp: 'نربط الواجهة (I) بالكلاس الذي ينفذها (C) حتى يحقن ASP.NET Core نسخة من C كلما طُلبت I.',
+        rule: 'AddScoped<Interface, ImplementationClass>() = اربط العقد بالتنفيذ الفعلي.'
+      },
+
+      // 4. SOLID (5)
+      {
+        id: 16, cat: 'solid', catLabel: 'مبادئ SOLID',
+        q: 'عندما فصلنا المصادقة في <code class="ic">AuthFilter</code>، والثيم في <code class="ic">ThemeFilter</code>، والتسجيل في <code class="ic">LogFilter</code> بدل حشرها في <code class="ic">TodoController</code>، أي مبدأ من SOLID طبّقنا؟',
+        options: [
+          'S — Single Responsibility Principle (مسؤولية واحدة لكل كلاس)',
+          'L — Liskov Substitution Principle',
+          'D — Dependency Inversion Principle',
+          'I — Interface Segregation Principle'
+        ],
+        answer: 0,
+        exp: 'كل كلاس أصبح له سبب واحد فقط للتغيير ومسؤولية محددة واضحة: AuthFilter للمصادقة، ThemeFilter للثيم، LogFilter للسجلات.',
+        rule: 'S (SRP) = كلاس واحد ← مسؤولية واحدة فقط.'
+      },
+      {
+        id: 17, cat: 'solid', catLabel: 'مبادئ SOLID',
+        q: 'لماذا قال الأستاذ Mani (Slide 8) إنه حتى لو استطعنا تعديل كود الكلاس الأم <code class="ic">Controller</code> فلا يجوز فعل ذلك؟',
+        options: [
+          'لأنه يخالف مبدأ O من SOLID (Open/Closed: مفتوح للتوسعة، مغلق للتعديل)',
+          'لأن Controller عبارة عن ملف JSON',
+          'لأنه يخالف مبدأ S فقط',
+          'لأن C# لا تدعم تعديل الملفات'
+        ],
+        answer: 0,
+        exp: 'مبدأ Open/Closed ينص على إضافة سلوك جديد بالتوسعة (مثل Action Filters أو الوراثة) دون تعديل الكود المستقر الموجود مسبقاً.',
+        rule: 'O (OCP) = أضف سلوكاً جديداً بالتوسعة دون كسر أو تعديل الكود الأصلي.'
+      },
+      {
+        id: 18, cat: 'solid', catLabel: 'مبادئ SOLID',
+        q: 'أي مبدأ من SOLID ينص على أن الكلاس يجب أن يعتمد على <strong>واجهة (Abstraction/Interface)</strong> لا على كلاس ملموس عبر <code class="ic">new</code>؟',
+        options: [
+          'S — Single Responsibility',
+          'O — Open/Closed',
+          'I — Interface Segregation',
+          'D — Dependency Inversion Principle'
+        ],
+        answer: 3,
+        exp: 'Dependency Inversion (D) هو الأساس النظري لـ Dependency Injection: TodoController يعتمد على ITodoService وليس على new SqlTodoService().',
+        rule: 'D (DIP) = اعتمد على الواجهات (Interfaces) لا على التنفيذ الملموس.'
+      },
+      {
+        id: 19, cat: 'solid', catLabel: 'مبادئ SOLID',
+        q: 'إذا كانت لدينا واجهة ضخمة <code class="ic">ISuperWorker</code> تفرض على كلاس <code class="ic">Robot</code> تنفيذ دالة <code class="ic">Eat()</code> التي لا يحتاجها، فهذا ينتهك أي مبدأ؟',
+        options: [
+          'I — Interface Segregation Principle (تقسيم الواجهات لواجهات صغيرة متخصصة)',
+          'S — Single Responsibility',
+          'D — Dependency Inversion',
+          'لا ينتهك أي مبدأ'
+        ],
+        answer: 0,
+        exp: 'مبدأ I (ISP) يقول: لا تُجبر أي كلاس على تطبيق دوال لا يحتاجها؛ قسّم الواجهة الضخمة إلى IWorkable و IEatable.',
+        rule: 'I (ISP) = واجهات صغيرة متخصصة أفضل من واجهة واحدة عملاقة.'
+      },
+      {
+        id: 20, cat: 'solid', catLabel: 'مبادئ SOLID',
+        q: 'عندما نبدّل <code class="ic">SessionTodoService</code> بـ <code class="ic">SqlTodoService</code> خلف <code class="ic">ITodoService</code> دون أن ينكسر سلوك <code class="ic">TodoController</code>، فهذا يحقق أي مبدأ؟',
+        options: [
+          'L — Liskov Substitution Principle (قابلية الاستبدال الآمن)',
+          'O — Open/Closed فقط',
+          'I — Interface Segregation',
+          'Encapsulation'
+        ],
+        answer: 0,
+        exp: 'مبدأ Liskov (LSP) يضمن أن أي تنفيذ فرعي (Subclass/Implementation) يمكن أن يحل محل الواجهة أو الأب بسلاسة دون مفاجآت أو أخطاء.',
+        rule: 'L (LSP) = أي بديل للواجهة يجب أن يحترم سلوكها المتوقع دون كسر البرنامج.'
+      },
+
+      // 5. DI, Pipeline & Middleware (4)
+      {
+        id: 21, cat: 'di', catLabel: 'DI و Middleware Pipeline',
+        q: 'عند استعمال Dependency Injection في ASP.NET Core، هل نستغني عن الـ <code class="ic">Constructor</code> وعن <code class="ic">new</code> نهائياً؟',
+        options: [
+          'نعم، لا نكتب Constructor أبداً ولا يُنفذ new في أي مكان',
+          'نحن لا نكتب new بيدنا داخل الكنترولر، بل نكتب Constructor يستقبل الواجهة، وحاوية DI في ASP.NET Core هي التي تنفّذ new في الخلفية وتحقن الكائن عبر الـ Constructor',
+          'الـ Interface وحدها تلغي new حتى بدون إطار عمل',
+          'نستغني عن Program.cs بالكامل'
+        ],
+        answer: 1,
+        exp: 'الـ Constructor هو «الباب» الذي يحقن عبره الـ DI Container الكائن الذي أنشأه تلقائياً بناءً على تسجيلك في Program.cs.',
+        rule: 'الـ DI Container ينفّذ new مكانك، والـ Constructor هو بوابة استقبال التبعية.'
+      },
+      {
+        id: 22, cat: 'di', catLabel: 'DI و Middleware Pipeline',
+        q: 'ما الفرق بين <code class="ic">AddTransient</code> و <code class="ic">AddScoped</code> و <code class="ic">AddSingleton</code> في ASP.NET Core؟',
+        options: [
+          'كلها متطابقة تماماً',
+          'Transient: نسخة جديدة في كل طلب للكائن | Scoped: نسخة واحدة لكل HTTP Request | Singleton: نسخة واحدة طوال عمر التطبيق',
+          'Singleton ينشئ نسخة لكل Request و Scoped نسخة واحدة للتطبيق كله',
+          'Transient مخصص لـ CSS فقط'
+        ],
+        answer: 1,
+        exp: 'AddScoped هو الأكثر استخداماً للـ Services و DbContext (نسخة واحدة لكل طلب HTTP)، وSingleton للخدمات المشتركة الثابتة، وTransient للخدمات الخفيفة بلا حالة.',
+        rule: 'Transient = كل مرة | Scoped = لكل HTTP Request | Singleton = مرة واحدة للتطبيق.'
+      },
+      {
+        id: 23, cat: 'di', catLabel: 'DI و Middleware Pipeline',
+        q: 'في <code class="ic">Program.cs</code>، ماذا يحدث إذا وضعنا <code class="ic">app.UseSession();</code> <strong>بعد</strong> <code class="ic">app.MapControllerRoute(...)</code>؟',
+        options: [
+          'يعمل التطبيق أسرع',
+          'ينهار التطبيق عند قراءة Session داخل TodoController أو AuthFilter لأن الطلب دخل للكنترولر قبل المرور بمحطة UseSession',
+          'يُصحّح ASP.NET Core الترتيب تلقائياً بدون مشاكل',
+          'تتوقف ملفات CSS فقط'
+        ],
+        answer: 1,
+        exp: 'ترتيب الـ Middlewares في الـ Pipeline حاسم: يجب تجهيز Session قبل وصول الطلب إلى الـ Controllers والـ Filters.',
+        rule: 'ترتيب Pipeline: ExceptionHandler ← HTTPS ← StaticFiles ← Routing ← AuthN ← AuthZ ← Session ← MapControllerRoute.'
+      },
+      {
+        id: 24, cat: 'di', catLabel: 'DI و Middleware Pipeline',
+        q: 'بوجود <code class="ic">app.UseStaticFiles();</code>، هل يستطيع مستخدم فتح <code class="ic">/Program.cs</code> من المتصفح؟ ولماذا يوضع هذا السطر قبل <code class="ic">UseRouting()</code>؟',
+        options: [
+          'نعم يستطيع فتح Program.cs، ويوضع قبل UseRouting للترتيب الأبجدي',
+          'لا (يرجع 404 لأن UseStaticFiles محصور في wwwroot/ فقط)، ويوضع قبل Routing لإرجاع ملفات CSS/JS/الصور فوراً (Short-circuit) دون إضاعة وقت السيرفر',
+          'نعم ولكن في وضع Development فقط',
+          'لا، لأنه يحذف ملف Program.cs عند التشغيل'
+        ],
+        answer: 1,
+        exp: 'UseStaticFiles يقدم فقط الملفات العامة داخل wwwroot/ (مما يحمي Program.cs و appsettings.json)، ويوقف المسار فوراً لتحسين الأداء.',
+        rule: 'wwwroot/ للملفات العامة فقط (مثل public/ في Symfony)؛ وUseStaticFiles يسرّع الاستجابة بـ Short-circuit.'
+      }
+    ];
+
+    const CATS = [
+      { id: 'ALL', label: 'الكل (24)' },
+      { id: 'oop', label: 'OOP والوراثة (5)' },
+      { id: 'iface', label: 'Interface و Abstract وتعدد الأشكال (6)' },
+      { id: 'gen', label: 'Generics <T> (4)' },
+      { id: 'solid', label: 'SOLID (5)' },
+      { id: 'di', label: 'DI و Pipeline (4)' },
+      { id: 'WRONG', label: '❌ أخطائي فقط' }
+    ];
+
+    const STORAGE_KEY = '4gi_qcm_oop_solid_di_v1';
+    let answers = {};
+    try { answers = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { answers = {}; }
+    let activeCat = 'ALL';
+
+    function save() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(answers)); } catch {}
+    }
+
+    function updateStats() {
+      const total = QUESTIONS.length;
+      const answeredIds = Object.keys(answers);
+      let correct = 0, wrong = 0;
+      for (const q of QUESTIONS) {
+        if (answers[q.id] !== undefined) {
+          if (answers[q.id] === q.answer) correct++;
+          else wrong++;
+        }
+      }
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+      document.getElementById('st-answered').textContent = `${answeredIds.length} / ${total}`;
+      document.getElementById('st-correct').textContent = correct;
+      document.getElementById('st-wrong').textContent = wrong;
+      document.getElementById('st-pct').textContent = `${pct}%`;
+      document.getElementById('progress-fill').style.width = `${Math.round((answeredIds.length / total) * 100)}%`;
+    }
+
+    function renderFilters() {
+      const el = document.getElementById('filters');
+      el.innerHTML = CATS.map(c =>
+        `<button class="pill ${activeCat === c.id ? 'active' : ''}" data-cat="${c.id}" type="button">${c.label}</button>`
+      ).join('');
+      el.querySelectorAll('.pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          renderFilters();
+          renderQuestions();
+        });
+      });
+    }
+
+    function renderQuestions() {
+      const list = document.getElementById('quiz-list');
+      const filtered = QUESTIONS.filter(q => {
+        if (activeCat === 'ALL') return true;
+        if (activeCat === 'WRONG') return answers[q.id] !== undefined && answers[q.id] !== q.answer;
+        return q.cat === activeCat;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty-state">🎉 لا توجد أخطاء في هذا التصنيف حالياً!</div>`;
+        return;
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      list.innerHTML = filtered.map(q => {
+        const picked = answers[q.id];
+        const isAnswered = picked !== undefined;
+        const isCorrect = isAnswered && picked === q.answer;
+        const cardCls = isAnswered ? (isCorrect ? 'is-correct' : 'is-wrong') : '';
+        return `
+          <article class="q-card ${cardCls}" id="q-${q.id}">
+            <div class="q-meta">
+              <span class="badge">${q.catLabel}</span>
+              <span style="color:var(--text-secondary);font-weight:700;font-size:0.86rem;">سؤال #${q.id}</span>
+            </div>
+            <div class="q-title">${q.q}</div>
+            ${q.code ? `<pre class="code-box">${q.code.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</pre>` : ''}
+            <div class="options">
+              ${q.options.map((opt, idx) => {
+                let cls = '';
+                if (isAnswered) {
+                  if (idx === q.answer) cls = 'correct';
+                  else if (idx === picked) cls = 'wrong';
+                }
+                return `
+                  <button class="opt-btn ${cls}" data-qid="${q.id}" data-idx="${idx}" ${isAnswered ? 'disabled' : ''} type="button">
+                    <span class="opt-letter">${letters[idx]}</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="feedback ${isAnswered ? 'show ' + (isCorrect ? 'ok' : 'ko') : ''}">
+              <strong>${isCorrect ? '✅ إجابة صحيحة!' : '❌ إجابة غير دقيقة — إليك التوضيح:'}</strong>
+              <p style="margin-top:4px;">${q.exp}</p>
+              <div class="rule-line">🛡️ القاعدة الذهبية: ${q.rule}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = Number(btn.dataset.qid);
+          const idx = Number(btn.dataset.idx);
+          if (answers[qid] !== undefined) return;
+          answers[qid] = idx;
+          save();
+          updateStats();
+          renderQuestions();
+        });
+      });
+    }
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      answers = {};
+      save();
+      updateStats();
+      renderQuestions();
+    });
+
+    document.getElementById('theme-btn').addEventListener('click', () => {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      document.getElementById('theme-btn').textContent = next === 'dark' ? '☀️ الوضع الفاتح' : '🌙 الوضع الداكن';
+    });
+
+    renderFilters();
+    updateStats();
+    renderQuestions();
+  </script>
+</body>
+</html>

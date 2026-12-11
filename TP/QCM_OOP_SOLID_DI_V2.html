@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QCM التحدي المتقدم V2 | OOP · Generics · SOLID · DI · Pipeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;600;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #090e1a;
+      --bg-secondary: #111a2e;
+      --bg-card: rgba(21, 30, 52, 0.86);
+      --border: rgba(255, 255, 255, 0.09);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent: #06b6d4;
+      --accent-2: #6366f1;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --code-bg: #060a12;
+      --radius: 16px;
+    }
+    [data-theme="light"] {
+      --bg-primary: #f1f5f9;
+      --bg-secondary: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.96);
+      --border: rgba(15, 23, 42, 0.1);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --code-bg: #0f172a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Tajawal', 'Inter', system-ui, sans-serif;
+      background: var(--bg-primary); color: var(--text-primary);
+      min-height: 100vh; line-height: 1.7;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.13) 0%, transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(99, 102, 241, 0.12) 0%, transparent 42%);
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; }
+    .hero {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; margin-bottom: 20px;
+      backdrop-filter: blur(12px);
+    }
+    .hero-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: 1.6rem; font-weight: 900;
+      background: linear-gradient(135deg, #22d3ee, #818cf8, #c084fc);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--text-secondary); font-size: 0.95rem; margin-top: 4px; }
+    .btn {
+      border: 1px solid var(--border); background: var(--bg-secondary); color: var(--text-primary);
+      padding: 8px 14px; border-radius: 10px; font-family: inherit; font-weight: 700;
+      font-size: 0.86rem; cursor: pointer; transition: 0.2s;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-accent { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: none; color: #fff; }
+    .btn-danger { background: var(--danger-bg); border-color: rgba(239,68,68,0.4); color: var(--danger); }
+    .stats-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px; margin: 14px 0;
+    }
+    .stat-box {
+      background: var(--bg-secondary); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px; text-align: center;
+    }
+    .stat-box span { display: block; color: var(--text-secondary); font-size: 0.82rem; }
+    .stat-box strong { font-size: 1.35rem; font-weight: 900; }
+    .progress-track {
+      height: 10px; background: var(--bg-secondary); border-radius: 999px;
+      overflow: hidden; border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      transition: width 0.35s ease;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .pill {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--text-secondary);
+      font-family: inherit; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
+    .pill.active { background: var(--accent-2); color: #fff; border-color: var(--accent-2); }
+    .q-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 16px;
+    }
+    .q-card.is-correct { border-color: rgba(16, 185, 129, 0.55); }
+    .q-card.is-wrong { border-color: rgba(239, 68, 68, 0.55); }
+    .q-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700;
+      background: rgba(6, 182, 212, 0.16); color: #67e8f9;
+    }
+    [data-theme="light"] .badge { color: #0e7490; }
+    .q-title { font-size: 1.06rem; font-weight: 800; margin-bottom: 10px; }
+    .code-box {
+      direction: ltr; text-align: left; background: var(--code-bg); color: #e2e8f0;
+      font-family: 'Fira Code', monospace; font-size: 0.85rem;
+      padding: 12px 14px; border-radius: 10px; margin: 10px 0 14px;
+      overflow-x: auto; border: 1px solid rgba(255,255,255,0.08);
+    }
+    code.ic {
+      direction: ltr; display: inline-block; font-family: 'Fira Code', monospace;
+      font-size: 0.86em; background: rgba(99,102,241,0.16); padding: 1px 6px;
+      border-radius: 6px; color: #c7d2fe;
+    }
+    [data-theme="light"] code.ic { color: #3730a3; }
+    .options { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn {
+      width: 100%; text-align: right; font-family: inherit; font-size: 0.95rem;
+      padding: 11px 14px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--bg-secondary); color: var(--text-primary);
+      cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.2s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(6,182,212,0.1); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-letter {
+      width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+      display: grid; place-items: center; font-weight: 800; font-size: 0.85rem;
+      background: rgba(148, 163, 184, 0.16);
+    }
+    .opt-btn.correct { background: var(--success-bg); border-color: var(--success); }
+    .opt-btn.correct .opt-letter { background: var(--success); color: #fff; }
+    .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); }
+    .opt-btn.wrong .opt-letter { background: var(--danger); color: #fff; }
+    .feedback { margin-top: 12px; padding: 12px 14px; border-radius: 11px; font-size: 0.92rem; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--success-bg); border: 1px solid rgba(16,185,129,0.4); }
+    .feedback.ko { background: var(--danger-bg); border: 1px solid rgba(239,68,68,0.4); }
+    .rule-line {
+      margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+      background: var(--warning-bg); border: 1px solid rgba(245,158,11,0.35);
+      font-weight: 600;
+    }
+    .empty-state {
+      text-align: center; padding: 36px; background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>⚡ QCM التحدي المتقدم V2 (أسئلة جديدة + خلط عشوائي للخيارات!)</h1>
+          <p>20 سؤالاً تطبيقياً جديداً بالكامل (قراءة كود، تتبع تنفيذ، كشف الأخطاء) مع <strong>خلط تلقائي عشوائي للخيارات</strong> في كل جولة لضمان الفهم الحقيقي دون تخمين.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="theme-btn" class="btn" type="button">☀️ الوضع الفاتح</button>
+          <button id="shuffle-btn" class="btn btn-accent" type="button">🔀 جولة جديدة بترتيب عشوائي</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box"><span>تمت الإجابة</span><strong id="st-answered">0 / 20</strong></div>
+        <div class="stat-box"><span>إجابات صحيحة ✅</span><strong id="st-correct" style="color:var(--success)">0</strong></div>
+        <div class="stat-box"><span>أخطاء للمراجعة ❌</span><strong id="st-wrong" style="color:var(--danger)">0</strong></div>
+        <div class="stat-box"><span>نسبة الإتقان</span><strong id="st-pct" style="color:var(--accent)">0%</strong></div>
+      </div>
+      <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+    </header>
+
+    <div class="filters" id="filters"></div>
+    <main id="quiz-list"></main>
+  </div>
+
+  <script>
+    // Each question stores `correctText` and 3 distractors; options are shuffled with Fisher-Yates!
+    const RAW_QUESTIONS = [
+      {
+        id: 1, cat: 'oop', catLabel: 'OOP و Abstract و Interface',
+        q: 'انظر إلى كود <code class="ic">Payment</code> التالي. لماذا يفشل في الترجمة؟',
+        code: 'public abstract class Payment {\n    public abstract void Pay(decimal amount);\n    public void PrintReceipt() => Console.WriteLine("OK");\n}\npublic class CashPayment : Payment {\n    // لم نكتب أي دالة هنا!\n}',
+        correct: 'لأن CashPayment كلاس غير abstract ولم يُعد تعريف الدالة المجردة Pay(...) الإلزامية',
+        wrong: [
+          'لأن abstract class لا يمكن أن تحتوي على دالة مكتملة مثل PrintReceipt()',
+          'لأن CashPayment لم يرث من Interface',
+          'الترجمة تنجح بدون أي خطأ'
+        ],
+        exp: 'كل دالة معلنة بـ abstract (بدون جسم) داخل abstract class يجب تنفيذها بـ override في الكلاس الابن غير المجرد، بينما PrintReceipt() العادية موروثة جاهزة.',
+        rule: 'في abstract class: الدوال العادية اختيارية التعديل، لكن دوال abstract إلزامية التنفيذ في الابن!'
+      },
+      {
+        id: 2, cat: 'oop', catLabel: 'OOP و Abstract و Interface',
+        q: 'ما نتيجة تنفيذ الكود التالي (في C# أو Java)؟',
+        code: 'interface INotifier { void Send(string msg); }\nclass EmailNotifier : INotifier {\n    public void Send(string msg) => Console.WriteLine("MAIL:" + msg);\n    public void SetSmtp() => Console.WriteLine("SMTP");\n}\nINotifier n = new EmailNotifier();\nn.SetSmtp();',
+        correct: 'خطأ ترجمة (Compile Error) لأن النوع المصرّح به INotifier لا يحتوي على دالة SetSmtp()',
+        wrong: [
+          'يطبع SMTP بنجاح لأن الكائن الحقيقي هو EmailNotifier',
+          'الترجمة تنجح ويقع NullPointerException عند التشغيل',
+          'يطبع MAIL:SMTP'
+        ],
+        exp: 'المترجم يسمح لك باستدعاء الدوال الموجودة في النوع المصرّح به (Type Déclaré = INotifier) فقط، ولا يرى SetSmtp() إلا إذا كان المتغير من نوع EmailNotifier.',
+        rule: 'ما يُسمح باستدعائه وقت الترجمة يحدده النوع المصرّح به (على اليسار)، وليس الكائن الفعلي (على اليمين).'
+      },
+      {
+        id: 3, cat: 'oop', catLabel: 'OOP و Abstract و Interface',
+        q: 'لدينا كلاس <code class="ic">BankAccount</code> فيه <code class="ic">private decimal _balance;</code> ودالة <code class="ic">public void Deposit(decimal amount)</code> ترفض القيم السالبة. أي مبدأ OOP يُجسّد هذا؟',
+        correct: 'التغليف (Encapsulation) لحماية الحالة الداخلية ومنع القيم غير الصالحة',
+        wrong: [
+          'الوراثة المتعددة (Multiple Inheritance)',
+          'حقن التبعيات (Dependency Injection)',
+          'تعدد الأشكال (Polymorphisme)'
+        ],
+        exp: 'إخفاء _balance بـ private وإجبار العالم الخارجي على المرور بدالة Deposit() التي تتحقق من صحة المبلغ هو جوهر التغليف.',
+        rule: 'Encapsulation = إخفاء الحقول بـ private + التحكم بالتعديل عبر دوال آمنة.'
+      },
+      {
+        id: 4, cat: 'oop', catLabel: 'OOP و Abstract و Interface',
+        q: 'أي من التعريفات التالية <strong>صحيح برمجياً</strong> في C#؟',
+        code: '// A: class SmartPhone : Camera, Phone {}\n// B: abstract class Vehicle { public abstract void Move(); }\n// C: interface IRepo { private int _count; }\n// D: Vehicle v = new Vehicle();',
+        correct: 'التعريف B فقط صحيح (كلاس مجرد يحتوي دالة مجردة بدون جسم)',
+        wrong: [
+          'التعريف A صحيح (وراثة من كلاسين في C#)',
+          'التعريف D صحيح (إنشاء كائن من كلاس مجرد)',
+          'التعريف C صحيح (الواجهة تخزّن حقول حالة private)'
+        ],
+        exp: 'A خطأ (لا وراثة متعددة للكلاسات)، C خطأ (الواجهة لا تملك حقول حالة)، D خطأ (ممنوع new من abstract class). فقط B صحيح!',
+        rule: 'لا وراثة متعددة للكلاسات، لا new من abstract/interface، ولا حقول حالة في Interface.'
+      },
+      {
+        id: 5, cat: 'oop', catLabel: 'OOP و Abstract و Interface',
+        q: 'متى نفضّل <code class="ic">abstract class</code> على <code class="ic">interface</code> في تصميم مشروع؟',
+        correct: 'عندما تشترك عدة كلاسات متقاربة في كود مشترك وخصائص (Fields) مشتركة نريد تجنب تكرارها',
+        wrong: [
+          'عندما نريد تطبيق عدة عقود مختلفة في نفس الكلاس',
+          'عندما نريد منع أي دالة من أن يكون لها جسم',
+          'عندما نريد إنشاء كائن مباشر منها بـ new'
+        ],
+        exp: 'الـ abstract class مثالية لتجميع الكود والحقول المشتركة بين أبناء من نفس العائلة (مثل BaseNotification)، بينما Interface مثالية للعقود وفك الارتباط.',
+        rule: 'عائلة واحدة + كود وحقول مشتركة ← abstract class | عقد مرن / DI ← Interface.'
+      },
+      {
+        id: 6, cat: 'gen', catLabel: 'Generics <T> و Compile/Runtime',
+        q: 'أنشأنا مستودعاً عاماً <code class="ic">public class Repository&lt;T&gt; { public void Save(T item) {} }</code>. أي سطر من التالي <strong>سيفشل وقت الترجمة</strong>؟',
+        code: 'var studentRepo = new Repository<Student>();\nstudentRepo.Save(new Student());   // سطر 1\nstudentRepo.Save(123);             // سطر 2',
+        correct: 'السطر 2 سيفشل في Compile Time لأن 123 من نوع int وليس Student',
+        wrong: [
+          'السطر 1 سيفشل في Compile Time',
+          'السطر 2 سينجح في الترجمة وسيفشل فقط في Runtime',
+          'السطران سينجحان لأن T يقبل أي نوع في كل استدعاء'
+        ],
+        exp: 'بمجرد إنشاء Repository<Student>()، يتثبّت T ليكون Student داخل studentRepo؛ لذا تمرير int يوقفه المترجم فوراً.',
+        rule: 'Generics تثبّت النوع عند إنشاء المتغير وتحميك من الأخطاء في Compile Time.'
+      },
+      {
+        id: 7, cat: 'gen', catLabel: 'Generics <T> و Compile/Runtime',
+        q: 'ماذا يطبع هذا الكود عند التشغيل؟',
+        code: 'Dictionary<string, int> notes = new Dictionary<string, int>();\nnotes["DevOps"] = 18;\nConsole.WriteLine(notes["DevOps"]);',
+        correct: 'يطبع 18 لأن Dictionary<string, int> يربط مفتاحاً نصياً بقيمة عددية بأمان',
+        wrong: [
+          'خطأ ترجمة لأن Dictionary يأخذ نوعاً واحداً فقط بين < >',
+          'يطبع DevOps فقط',
+          'خطأ Runtime لأن المفاتيح النصية غير مسموحة'
+        ],
+        exp: 'يمكن لـ Generic أن يأخذ نوعين أو أكثر بين < > (مثل Dictionary<TKey, TValue> و AddScoped<TService, TImpl>).',
+        rule: 'الأقواس <T1, T2> تدعم تمرير أكثر من نوع في آن واحد.'
+      },
+      {
+        id: 8, cat: 'gen', catLabel: 'Generics <T> و Compile/Runtime',
+        q: 'لماذا لا نكتب <code class="ic">OrderController&lt;EmailNotification&gt;</code> لتمرير خدمة الإشعارات بدل استخدام الـ Constructor DI؟',
+        correct: 'لأن Routing في MVC يحتاج كنترولراً ملموساً، كما أن <T> تُجمَّد وقت الترجمة ولا تحل مشكلة بناء تبعيات EmailNotification في وقت التشغيل',
+        wrong: [
+          'لأن C# تمنع استخدام < > في أسماء الكلاسات نهائياً',
+          'لأن <T> تعمل في Java فقط',
+          'لأن الكنترولر لا يمكن أن يحتوي على أي Constructor'
+        ],
+        exp: 'الـ DI عبر الـ Constructor تسمح لـ ASP.NET Core بإنشاء شجرة التبعيات في Runtime وتغيير التنفيذ من Program.cs دون تعديل الكنترولر.',
+        rule: '<T> لتحديد نوع البيانات، و Constructor DI لاستلام كائنات الخدمات في Runtime.'
+      },
+      {
+        id: 9, cat: 'solid', catLabel: 'مبادئ SOLID (كشف الانتهاكات)',
+        q: 'انظر لكلاس <code class="ic">InvoiceManager</code> التالي. أي مبدأ من SOLID ينتهكه بوضوح؟',
+        code: 'public class InvoiceManager {\n    public void CalculateTotal() { ... }\n    public void SaveToSqlDatabase() { ... }\n    public void SendInvoiceByEmail() { ... }\n    public void ExportToPdf() { ... }\n}',
+        correct: 'ينتهك S (Single Responsibility) لأن الكلاس يجمع 4 مسؤوليات مختلفة (حساب، قاعدة بيانات، إيميل، PDF)',
+        wrong: [
+          'ينتهك L (Liskov Substitution) فقط',
+          'لا ينتهك أي مبدأ، هذا تصميم مثالي',
+          'ينتهك مبدأ Encapsulation فقط'
+        ],
+        exp: 'أي تغيير في تنسيق PDF أو إعدادات الإيميل أو قاعدة البيانات سيجبرك على تعديل نفس الكلاس InvoiceManager — وهذا خرق صريح لـ SRP.',
+        rule: 'إذا كان للكلاس عدة أسباب مختلفة للتغيير ← قسّمه (Single Responsibility).'
+      },
+      {
+        id: 10, cat: 'solid', catLabel: 'مبادئ SOLID (كشف الانتهاكات)',
+        q: 'انظر لكود حساب الخصم التالي. في كل مرة يضيف المتجر نوع خصم جديد نضطر لتعديل <code class="ic">if/else</code> داخل نفس الدالة. أي مبدأ يُنتهك؟',
+        code: 'public decimal GetDiscount(string type, decimal price) {\n    if (type == "VIP") return price * 0.2m;\n    else if (type == "Student") return price * 0.1m;\n    // إضافة نوع جديد تجبرنا على تعديل هذه الدالة!\n    return 0;\n}',
+        correct: 'ينتهك O (Open/Closed Principle) — الحل إنشاء واجهة IDiscountStrategy وكلاس جديد لكل خصم دون تعديل الكود القديم',
+        wrong: [
+          'ينتهك I (Interface Segregation)',
+          'ينتهك D فقط لأننا استعملنا decimal',
+          'ينتهك S فقط بسبب وجود return 0'
+        ],
+        exp: 'مبدأ Open/Closed يدعو لإضافة الميزات الجديدة بإنشاء كلاسات جديدة تطبق واجهة (توسعة) بدل تعديل سلسلة if/else قائمة.',
+        rule: 'سلسلة if/else تتوسع مع كل نوع جديد ← علامة كلاسيكية لانتهاك Open/Closed (O).'
+      },
+      {
+        id: 11, cat: 'solid', catLabel: 'مبادئ SOLID (كشف الانتهاكات)',
+        q: 'كلاس <code class="ic">ReadOnlyFile : IFile</code> يرمي <code class="ic">NotSupportedException</code> عند استدعاء <code class="ic">Write()</code>! أي مبدأين من SOLID تم انتهاكهما هنا؟',
+        correct: 'L (Liskov Substitution) لأن البديل كسر العقد المتوقع، و I (Interface Segregation) لأن IFile أجبرته على Write()',
+        wrong: [
+          'S (Single Responsibility) فقط',
+          'O (Open/Closed) فقط',
+          'لا يوجد انتهاك طالما رمى Exception'
+        ],
+        exp: 'رمي NotSupportedException عند تطبيق دالة من واجهة يعني أن الواجهة ضخمة (خرق I) وأن الكلاس لا يصلح بديلاً آمناً لـ IFile (خرق L). الحل: IReadableFile و IWritableFile.',
+        rule: 'دالة ترمي NotSupportedException داخل تطبيق واجهة = إنذار بخرق L و I معاً!'
+      },
+      {
+        id: 12, cat: 'solid', catLabel: 'مبادئ SOLID (كشف الانتهاكات)',
+        q: 'انظر لـ <code class="ic">OrderService</code> التالي. كيف نصلحه ليحترم مبدأ <code class="ic">D</code> (Dependency Inversion)؟',
+        code: 'public class OrderService {\n    private readonly SmtpEmailSender _sender = new SmtpEmailSender();\n    public void PlaceOrder() => _sender.Send("Done");\n}',
+        correct: 'إنشاء واجهة IEmailSender وحقنها عبر Constructor: public OrderService(IEmailSender sender) وتسجيلها في Program.cs',
+        wrong: [
+          'تغيير private إلى public فقط',
+          'استبدال new SmtpEmailSender() بـ new SmsSender() داخل نفس السطر',
+          'جعل OrderService كلاساً static'
+        ],
+        exp: 'استبدال new بنوع ملموس آخر يبقي الترابط القوي؛ الحل الحقيقي لـ DIP هو الاعتماد على واجهة IEmailSender وتمريرها من الخارج.',
+        rule: 'حذف new داخل الكلاس والاعتماد على Interface عبر Constructor = تحقيق مبدأ D.'
+      },
+      {
+        id: 13, cat: 'di', catLabel: 'Dependency Injection',
+        q: 'سجّلنا خدمة عدّاد <code class="ic">CounterService</code> يبدأ من 0 وفي كل استدعاء يزيد بـ 1. إذا سجلناها بـ <code class="ic">AddSingleton&lt;ICounter, CounterService&gt;()</code>، وزار مستخدمان مختلفان الموقع بالتتالي، ماذا يرى المستخدم الثاني؟',
+        correct: 'يرى الرقم 2 (أو القيمة المتراكمة) لأن Singleton ينشئ نسخة واحدة مشتركة بين كل المستخدمين طوال عمر التطبيق',
+        wrong: [
+          'يرى دائماً 1 لأن كل طلب HTTP له نسخة مستقلة',
+          'يقع خطأ لأنه لا يجوز لمستخدمين مشاركة Singleton',
+          'يرى 0 لأن القيمة تُمسح بعد كل استجابة'
+        ],
+        exp: 'Singleton = كائن واحد فقط في الذاكرة طوال تشغيل السيرفر؛ لذلك يُحذر من تخزين بيانات خاصة بمستخدم معين داخله!',
+        rule: 'Singleton مشترك بين كل المستخدمين ← لا تضع فيه بيانات خاصة بمستخدم واحد!'
+      },
+      {
+        id: 14, cat: 'di', catLabel: 'Dependency Injection',
+        q: 'في نفس طلب HTTP واحد، طلب <code class="ic">OrderController</code> خدمة <code class="ic">ICounter</code> وطلب <code class="ic">AuditFilter</code> نفس الخدمة <code class="ic">ICounter</code>. أي دورة حياة تضمن حصولهما على <strong>نفس النسخة</strong> في هذا الطلب، لكن <strong>نسخة جديدة</strong> في الطلب القادم؟',
+        correct: 'AddScoped<ICounter, CounterService>()',
+        wrong: [
+          'AddTransient<ICounter, CounterService>()',
+          'AddSingleton<ICounter, CounterService>()',
+          'app.UseStaticFiles()'
+        ],
+        exp: 'Scoped ينشئ نسخة واحدة لكل HTTP Request (يتشاركها الكنترولر والفلاتر والخدمات خلال نفس الطلب)، ثم يتخلص منها عند نهاية الطلب.',
+        rule: 'نفس النسخة داخل نفس الطلب + نسخة جديدة للطلب التالي = AddScoped.'
+      },
+      {
+        id: 15, cat: 'di', catLabel: 'Dependency Injection',
+        q: 'ماذا يحدث عند تشغيل التطبيق وزيارة <code class="ic">/Order/Confirm</code> إذا كتبتَ <code class="ic">public OrderController(INotification notif)</code> لكنك <strong>نسيت</strong> تسجيل <code class="ic">INotification</code> في <code class="ic">Program.cs</code>؟',
+        correct: 'ينجح البناء، لكن عند زيارة /Order/Confirm يظهر خطأ Runtime (InvalidOperationException: Unable to resolve service for type INotification)',
+        wrong: [
+          'ينشئ ASP.NET Core تلقائياً كائناً من INotification',
+          'يفشل dotnet build فوراً بخطأ ترجمة',
+          'تمرر القيمة null بدون أي خطأ'
+        ],
+        exp: 'المترجم يرى أن OrderController صحيح نحوياً، لكن في وقت التشغيل تبحث حاوية DI عن تسجيل INotification فلا تجده فترمي InvalidOperationException.',
+        rule: 'كل Interface تطلبها في Constructor يجب تسجيلها في builder.Services داخل Program.cs!'
+      },
+      {
+        id: 16, cat: 'di', catLabel: 'Dependency Injection',
+        q: 'كيف يساعدنا <code class="ic">OrderController(INotification notif)</code> عند كتابة اختبار وحدة (Unit Test)؟',
+        correct: 'نستطيع تمرير كائن وهمي (Fake/Mock) يطبق INotification للتحقق من استدعاء Send() دون إرسال إيميل أو SMS حقيقي',
+        wrong: [
+          'يمنع تشغيل الاختبارات إلا بوجود سيرفر بريد حقيقي',
+          'يلغي الحاجة لكتابة أي Assertions في الاختبار',
+          'يحول الكنترولر تلقائياً إلى Middleware'
+        ],
+        exp: 'فك الارتباط عبر Interface + DI يسمح بعزل الكنترولر تماماً واختباره بسرعة وموثوقية باستخدام Mock/Fake.',
+        rule: 'DI + Interface = قابلية عالية للاختبار المعزول (Testability) باستخدام Mock.'
+      },
+      {
+        id: 17, cat: 'pipe', catLabel: 'Middleware & Pipeline',
+        q: 'أضفنا اثنين من الـ Middlewares المخصصين في <code class="ic">Program.cs</code> كما يلي. ما ترتيب الطباعة بالضبط عند وصول طلب واحد؟',
+        code: 'app.Use(async (ctx, next) => {\n    Console.Write("A1 ");\n    await next();\n    Console.Write("A2 ");\n});\napp.Use(async (ctx, next) => {\n    Console.Write("B1 ");\n    await next();\n    Console.Write("B2 ");\n});\napp.Run(async ctx => Console.Write("END "));',
+        correct: 'A1 B1 END B2 A2',
+        wrong: [
+          'A1 A2 B1 B2 END',
+          'END B1 A1 B2 A2',
+          'A1 B1 A2 B2 END'
+        ],
+        exp: 'الـ Pipeline يعمل مثل «طبقات البصل» (أو المكدّس): ينزل عبر A1 ← B1 ← END، ثم يرجع بالاتجاه العكسي عبر B2 ← A2!',
+        rule: 'قبل await next() يُنفّذ في طريق الدخول، وبعد await next() يُنفّذ بالترتيب العكسي في طريق الخروج!'
+      },
+      {
+        id: 18, cat: 'pipe', catLabel: 'Middleware & Pipeline',
+        q: 'في الكود السابق، ماذا سيُطبع لو حذفنا السطر <code class="ic">await next();</code> من داخل الـ Middleware الأول؟',
+        correct: 'A1 A2 فقط (يحدث Short-Circuit ولا يصل الطلب أبداً إلى B1 ولا إلى END)',
+        wrong: [
+          'A1 B1 END B2 A2 بشكل طبيعي',
+          'END فقط',
+          'خطأ ترجمة في Program.cs'
+        ],
+        exp: 'عدم استدعاء next() يوقف مرور الطلب لبقية الـ Pipeline (Short-circuiting) — تماماً كما تفعل app.UseStaticFiles() عندما تجد ملف CSS!',
+        rule: 'عدم استدعاء await next() = إيقاف المسار فوراً (Short-circuiting).'
+      },
+      {
+        id: 19, cat: 'pipe', catLabel: 'Middleware & Pipeline',
+        q: 'أي ترتيب صحيح في <code class="ic">Program.cs</code> لتطبيق ويب محمي بـ Authentication و Authorization و Session؟',
+        correct: 'UseExceptionHandler ← UseHttpsRedirection ← UseStaticFiles ← UseRouting ← UseAuthentication ← UseAuthorization ← UseSession ← MapControllerRoute',
+        wrong: [
+          'MapControllerRoute ← UseSession ← UseRouting ← UseStaticFiles',
+          'UseAuthorization ← UseAuthentication ← UseRouting ← UseExceptionHandler',
+          'UseStaticFiles ← UseExceptionHandler ← MapControllerRoute ← UseHttpsRedirection'
+        ],
+        exp: 'ExceptionHandler أولاً لالتقاط كل الأخطاء، ثم HTTPS وStaticFiles، ثم Routing، ثم التعرف على الهوية (AuthN) قبل الصلاحيات (AuthZ)، ثم Session، وأخيراً MapControllerRoute.',
+        rule: 'دائماً UseAuthentication قبل UseAuthorization، و UseSession قبل MapControllerRoute.'
+      },
+      {
+        id: 20, cat: 'pipe', catLabel: 'Middleware & Pipeline',
+        q: 'نريد حماية مجلد <code class="ic">PrivateInvoices/</code> يحتوي على فواتير PDF سرية للزبائن بحيث لا يراها إلا المستخدم المسجّل. أين نضع هذا المجلد؟',
+        correct: 'خارج wwwroot/ ونقدّم الملفات عبر Action محمي بـ [AuthFilter] يقرأ الملف ويعيده بـ PhysicalFile(...)',
+        wrong: [
+          'داخل wwwroot/PrivateInvoices/ مع إبقاء app.UseStaticFiles()',
+          'داخل Program.cs مباشرة',
+          'داخل مجلد bin/Debug/'
+        ],
+        exp: 'أي ملف داخل wwwroot/ يصبح عاماً عبر UseStaticFiles() قبل فحص الجلسة والصلاحيات؛ لذا الملفات السرية توضع خارج wwwroot/ وتُسلَّم عبر Controller محمي.',
+        rule: 'wwwroot/ للملفات العامة فقط | الملفات السرية خارج wwwroot/ خلف Controller محمي.'
+      }
+    ];
+
+    const CATS = [
+      { id: 'ALL', label: 'الكل (20)' },
+      { id: 'oop', label: 'OOP / Abstract / Interface (5)' },
+      { id: 'gen', label: 'Generics <T> (3)' },
+      { id: 'solid', label: 'كشف انتهاكات SOLID (4)' },
+      { id: 'di', label: 'Dependency Injection (4)' },
+      { id: 'pipe', label: 'Middleware & Pipeline (4)' },
+      { id: 'WRONG', label: '❌ أخطائي فقط' }
+    ];
+
+    function shuffleArr(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let deck = [];
+    let answers = {};
+    let activeCat = 'ALL';
+
+    function buildDeck() {
+      answers = {};
+      deck = RAW_QUESTIONS.map(q => {
+        const opts = shuffleArr([q.correct, ...q.wrong]);
+        return {
+          ...q,
+          options: opts,
+          answer: opts.indexOf(q.correct)
+        };
+      });
+    }
+
+    function updateStats() {
+      const total = deck.length;
+      let answered = 0, correct = 0, wrong = 0;
+      for (const q of deck) {
+        if (answers[q.id] !== undefined) {
+          answered++;
+          if (answers[q.id] === q.answer) correct++;
+          else wrong++;
+        }
+      }
+      document.getElementById('st-answered').textContent = `${answered} / ${total}`;
+      document.getElementById('st-correct').textContent = correct;
+      document.getElementById('st-wrong').textContent = wrong;
+      document.getElementById('st-pct').textContent = `${Math.round((correct / total) * 100)}%`;
+      document.getElementById('progress-fill').style.width = `${Math.round((answered / total) * 100)}%`;
+    }
+
+    function renderFilters() {
+      const el = document.getElementById('filters');
+      el.innerHTML = CATS.map(c =>
+        `<button class="pill ${activeCat === c.id ? 'active' : ''}" data-cat="${c.id}" type="button">${c.label}</button>`
+      ).join('');
+      el.querySelectorAll('.pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          renderFilters();
+          renderQuestions();
+        });
+      });
+    }
+
+    function renderQuestions() {
+      const list = document.getElementById('quiz-list');
+      const filtered = deck.filter(q => {
+        if (activeCat === 'ALL') return true;
+        if (activeCat === 'WRONG') return answers[q.id] !== undefined && answers[q.id] !== q.answer;
+        return q.cat === activeCat;
+      });
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty-state">🎉 لا توجد أخطاء في هذا القسم حالياً!</div>`;
+        return;
+      }
+      const letters = ['A', 'B', 'C', 'D'];
+      list.innerHTML = filtered.map(q => {
+        const picked = answers[q.id];
+        const isAnswered = picked !== undefined;
+        const isCorrect = isAnswered && picked === q.answer;
+        const cardCls = isAnswered ? (isCorrect ? 'is-correct' : 'is-wrong') : '';
+        return `
+          <article class="q-card ${cardCls}">
+            <div class="q-meta">
+              <span class="badge">${q.catLabel}</span>
+              <span style="color:var(--text-secondary);font-weight:700;font-size:0.86rem;">سؤال #${q.id}</span>
+            </div>
+            <div class="q-title">${q.q}</div>
+            ${q.code ? `<pre class="code-box">${q.code.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</pre>` : ''}
+            <div class="options">
+              ${q.options.map((opt, idx) => {
+                let cls = '';
+                if (isAnswered) {
+                  if (idx === q.answer) cls = 'correct';
+                  else if (idx === picked) cls = 'wrong';
+                }
+                return `
+                  <button class="opt-btn ${cls}" data-qid="${q.id}" data-idx="${idx}" ${isAnswered ? 'disabled' : ''} type="button">
+                    <span class="opt-letter">${letters[idx]}</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="feedback ${isAnswered ? 'show ' + (isCorrect ? 'ok' : 'ko') : ''}">
+              <strong>${isCorrect ? '✅ إجابة صحيحة!' : '❌ إجابة غير دقيقة — إليك التوضيح:'}</strong>
+              <p style="margin-top:4px;">${q.exp}</p>
+              <div class="rule-line">🛡️ القاعدة الذهبية: ${q.rule}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = Number(btn.dataset.qid);
+          const idx = Number(btn.dataset.idx);
+          if (answers[qid] !== undefined) return;
+          answers[qid] = idx;
+          updateStats();
+          renderQuestions();
+        });
+      });
+    }
+
+    document.getElementById('shuffle-btn').addEventListener('click', () => {
+      buildDeck();
+      activeCat = 'ALL';
+      renderFilters();
+      updateStats();
+      renderQuestions();
+    });
+
+    document.getElementById('theme-btn').addEventListener('click', () => {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      document.getElementById('theme-btn').textContent = next === 'dark' ? '☀️ الوضع الفاتح' : '🌙 الوضع الداكن';
+    });
+
+    buildDeck();
+    renderFilters();
+    updateStats();
+    renderQuestions();
+  </script>
+</body>
+</html>

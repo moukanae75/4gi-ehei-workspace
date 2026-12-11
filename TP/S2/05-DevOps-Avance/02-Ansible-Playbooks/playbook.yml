@@ -1,0 +1,26 @@
+# Playbook Ansible Starter (TP_Ansible)
+- name: Déploiement MySQL sécurisé
+  hosts: webservers
+  become: yes
+  # TODO 1 : Décommenter après avoir créé le fichier chiffré avec : ansible-vault create vars/vault.yml
+  # vars_files:
+  #   - vars/vault.yml
+
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install MySQL server
+      apt:
+        name: mysql-server
+        state: present
+
+    - name: Ensure MySQL service is running
+      service:
+        name: mysql
+        state: started
+        enabled: yes
+
+    # TODO 2 : Ajouter une tâche 'template' copiant templates/my.cnf.j2 vers /etc/mysql/my.cnf
+    # avec 'notify: Restart mysql' et définir la section 'handlers:' associée

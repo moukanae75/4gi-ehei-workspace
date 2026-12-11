@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4GI-Academy | منصة الهندسة المعلوماتية EHEI</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='26' fill='white'%3E4GI%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Backdrop (Mobile) -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- Responsive Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="القائمة الرئيسية">
+      <div class="sidebar-brand">
+        <div class="brand-badge">4GI</div>
+        <div class="brand-text">
+          <h1>أكاديمية 4GI</h1>
+          <span>EHEI Oujda · 2026-2027</span>
+        </div>
+        <button id="close-sidebar-btn" class="icon-btn mobile-only" type="button" aria-label="إغلاق القائمة">✕</button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard" type="button">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">لوحة القيادة</span>
+        </button>
+        <button class="nav-item" data-view="timetable" type="button">
+          <span class="nav-icon">🗓️</span>
+          <span class="nav-label">استعمال الزمان</span>
+        </button>
+        <button class="nav-item" data-view="module" type="button">
+          <span class="nav-icon">📚</span>
+          <span class="nav-label">فضاء المادة</span>
+          <span id="sidebar-active-module-pill" class="nav-pill hidden"></span>
+        </button>
+        <button class="nav-item" data-view="dojo" type="button">
+          <span class="nav-icon">💻</span>
+          <span class="nav-label">مختبر تطوير اللغات</span>
+        </button>
+        <button class="nav-item" data-view="glossary" type="button">
+          <span class="nav-icon">🔤</span>
+          <span class="nav-label">مفكك الفرنسية التقنية</span>
+        </button>
+        <button class="nav-item" data-view="journal" type="button">
+          <span class="nav-icon">🛡️</span>
+          <span class="nav-label">سجل أخطائي وأسئلتي</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-quick-modules">
+        <div class="sidebar-section-title">وصول سريع للمواد</div>
+        <div id="sidebar-module-list" class="sidebar-module-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="mini-stat">
+          <span class="mini-stat-label">🔥 سلسلة الدراسة</span>
+          <strong id="sidebar-streak">0 أيام</strong>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-stat-label">⏱️ دقائق التركيز</span>
+          <strong id="sidebar-minutes">0 د</strong>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-column">
+      <!-- Global Topbar -->
+      <header class="topbar">
+        <div class="topbar-right">
+          <button id="open-sidebar-btn" class="icon-btn mobile-only" type="button" aria-label="فتح القائمة">☰</button>
+          <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input
+              id="global-search-input"
+              type="search"
+              placeholder="ابحث في المواد، الدروس، الملفات، المصطلحات الفرنسية..."
+              autocomplete="off"
+            />
+            <div id="global-search-results" class="search-dropdown hidden"></div>
+          </div>
+        </div>
+
+        <div class="topbar-left">
+          <!-- Pomodoro Timer -->
+          <div class="pomodoro-widget" title="مؤقت بومودورو للدراسة المركزة">
+            <span class="pomo-icon">🍅</span>
+            <span id="pomo-display" class="pomo-time" dir="ltr">25:00</span>
+            <button id="pomo-toggle-btn" class="pomo-btn" type="button" title="تشغيل / إيقاف">▶</button>
+            <button id="pomo-reset-btn" class="pomo-btn" type="button" title="إعادة ضبط">↺</button>
+            <button id="pomo-log-btn" class="pomo-btn pomo-log" type="button" title="تسجيل جلسة الدراسة (+5د)">+سجل</button>
+          </div>
+
+          <!-- Theme Toggle -->
+          <button id="theme-toggle-btn" class="btn-glass" type="button" aria-label="تبديل المظهر">
+            <span id="theme-icon">☀️</span>
+            <span id="theme-label" class="hide-sm">فاتح</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Active View Container -->
+      <main id="main-view" class="main-view">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>جاري تحميل منصة 4GI-Academy...</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Global Image Lightbox Modal -->
+  <div id="global-lightbox" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="معرض الصور">
+    <div class="lightbox-dialog">
+      <div class="lightbox-toolbar">
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+        <div class="lightbox-controls">
+          <button id="lb-zoom-in" class="btn-glass btn-sm" type="button" title="تكبير">🔍+</button>
+          <button id="lb-zoom-out" class="btn-glass btn-sm" type="button" title="تصغير">🔍-</button>
+          <button id="lb-rotate" class="btn-glass btn-sm" type="button" title="تدوير 90°">⟳</button>
+          <button id="lb-reset" class="btn-glass btn-sm" type="button" title="إعادة ضبط">↺</button>
+          <a id="lb-download" class="btn-glass btn-sm" href="#" target="_blank" rel="noopener">فتح ↗</a>
+          <button id="lb-close" class="btn-danger-soft btn-sm" type="button" aria-label="إغلاق">✕</button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Document Quick Preview Modal -->
+  <div id="global-preview-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="معاينة الملف">
+    <div class="preview-modal-dialog">
+      <div class="preview-modal-header">
+        <h3 id="preview-modal-title">معاينة المستند</h3>
+        <div class="preview-modal-actions">
+          <a id="preview-modal-raw" class="btn-glass btn-sm" href="#" target="_blank" rel="noopener">فتح الملف الأصلي ↗</a>
+          <button id="preview-modal-close" class="btn-danger-soft btn-sm" type="button">✕ إغلاق</button>
+        </div>
+      </div>
+      <div id="preview-modal-body" class="preview-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

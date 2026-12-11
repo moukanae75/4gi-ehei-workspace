@@ -1,0 +1,371 @@
+{
+  "institution": "Ecole des Hautes Etudes d'Ingénierie et de Management (EHEIM)",
+  "title_fr": "Emploi du temps de la 4ème année Génie Informatique — 1er semestre",
+  "title_ar": "الجدول الزمني للسنة الرابعة هندسة معلوماتية — الأسدوس الأول",
+  "academic_year": "2026 - 2027",
+  "group": "Groupe F",
+  "semester": "S1",
+  "image_path": "emploi-du-temp.jpeg",
+  "time_slots": [
+    "08h00-10h00",
+    "10h30-12h30",
+    "13h30-15h30",
+    "16h00-18h00",
+    "18h30-20h30"
+  ],
+  "days": [
+    {
+      "day_index": 0,
+      "day_fr": "Lundi",
+      "day_ar": "الإثنين",
+      "sessions": [
+        {
+          "id": "mon-1",
+          "start": "08h00",
+          "end": "10h00",
+          "slot": "08h00-10h00",
+          "kind": "class",
+          "module_id": "s2-langues",
+          "subject_fr": "Langues Étrangères 7 — Anglais",
+          "subject_ar": "اللغات الأجنبية 7 — الإنجليزية",
+          "instructor": "Mr. Salehi",
+          "room": "Salle 16",
+          "date_range": "Toute la période S1",
+          "notes_ar": "التحضير باللغة الإنجليزية التقنية ومصطلحات المقابلات."
+        },
+        {
+          "id": "mon-2",
+          "start": "10h30",
+          "end": "12h30",
+          "slot": "10h30-12h30",
+          "kind": "class",
+          "is_split": true,
+          "module_id": "s1-parallel-dist",
+          "subject_fr": "Prog. Parallèle & Systèmes Répartis / BD Avancées & NoSQL",
+          "subject_ar": "البرمجة المتوازية (فترة 1) ثم قواعد البيانات المتقدمة (فترة 2)",
+          "instructor": "Mr. Berraajaa -> Mr. Benkoudad",
+          "room": "Salle 16",
+          "date_range": "05/10/2026 - 16/11/2026 puis 23/11/2026 - 04/01/2027",
+          "alternating_sessions": [
+            {
+              "module_id": "s1-parallel-dist",
+              "subject_fr": "Programmation Parallèle et Systèmes Répartis",
+              "subject_ar": "البرمجة المتوازية والأنظمة الموزعة",
+              "instructor": "Mr. Berraajaa",
+              "room": "Salle 16",
+              "date_range": "Du 05/10/2026 Au 16/11/2026",
+              "start_date": "2026-10-05",
+              "end_date": "2026-11-16"
+            },
+            {
+              "module_id": "s1-bd-nosql",
+              "subject_fr": "Bases de Données Avancées et NoSQL",
+              "subject_ar": "قواعد البيانات المتقدمة و NoSQL",
+              "instructor": "Mr. Benkoudad",
+              "room": "Salle 16",
+              "date_range": "Du 23/11/2026 Au 04/01/2027",
+              "start_date": "2026-11-23",
+              "end_date": "2027-01-04"
+            }
+          ]
+        },
+        {
+          "id": "mon-3",
+          "start": "13h30",
+          "end": "15h30",
+          "slot": "13h30-15h30",
+          "kind": "class",
+          "module_id": "s1-reseaux-sec",
+          "subject_fr": "Réseaux et Sécurité Informatiques",
+          "subject_ar": "الشبكات والأمن المعلوماتي",
+          "instructor": "Mr. Abad",
+          "room": "Salle 15",
+          "date_range": "Du 05/10/2026 Au 16/11/2026",
+          "start_date": "2026-10-05",
+          "end_date": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "day_index": 1,
+      "day_fr": "Mardi",
+      "day_ar": "الثلاثاء",
+      "sessions": [
+        {
+          "id": "tue-1",
+          "start": "08h00",
+          "end": "10h00",
+          "slot": "08h00-10h00",
+          "kind": "class",
+          "module_id": "s2-langues",
+          "subject_fr": "Langues Étrangères 7 — Français",
+          "subject_ar": "اللغات الأجنبية 7 — الفرنسية",
+          "instructor": "Mme. Fasla",
+          "room": "Salle 16",
+          "date_range": "Toute la période S1",
+          "notes_ar": "إتقان الفرنسية التقنية وفهم أسئلة الامتحانات."
+        },
+        {
+          "id": "tue-2",
+          "start": "10h30",
+          "end": "12h30",
+          "slot": "10h30-12h30",
+          "kind": "class",
+          "module_id": "s1-bd-nosql",
+          "subject_fr": "Bases de Données Avancées et NoSQL",
+          "subject_ar": "قواعد البيانات المتقدمة و NoSQL",
+          "instructor": "Mr. Benkoudad",
+          "room": "Salle 16",
+          "date_range": "Toute la période S1"
+        }
+      ]
+    },
+    {
+      "day_index": 2,
+      "day_fr": "Mercredi",
+      "day_ar": "الأربعاء",
+      "sessions": [
+        {
+          "id": "wed-3",
+          "start": "13h30",
+          "end": "15h30",
+          "slot": "13h30-15h30",
+          "kind": "class",
+          "module_id": "s1-reseaux-sec",
+          "subject_fr": "Réseaux et Sécurité Informatiques",
+          "subject_ar": "الشبكات والأمن المعلوماتي",
+          "instructor": "Mr. Abad",
+          "room": "Salle 14",
+          "date_range": "Toute la période S1"
+        },
+        {
+          "id": "wed-4",
+          "start": "16h00",
+          "end": "18h00",
+          "slot": "16h00-18h00",
+          "kind": "class",
+          "module_id": "s1-dotnet-ado",
+          "subject_fr": "Programmation .NET et ADO.NET",
+          "subject_ar": "برمجة .NET و ADO.NET",
+          "instructor": "Mr. Mani",
+          "room": "Salle 14",
+          "date_range": "Toute la période S1"
+        }
+      ]
+    },
+    {
+      "day_index": 3,
+      "day_fr": "Jeudi",
+      "day_ar": "الخميس",
+      "sessions": [
+        {
+          "id": "thu-1",
+          "start": "08h00",
+          "end": "10h00",
+          "slot": "08h00-10h00",
+          "kind": "class",
+          "module_id": "s1-parallel-dist",
+          "subject_fr": "Programmation Parallèle et Systèmes Répartis",
+          "subject_ar": "البرمجة المتوازية والأنظمة الموزعة",
+          "instructor": "Mr. Berraajaa",
+          "room": "Salle 02",
+          "date_range": "Toute la période S1"
+        },
+        {
+          "id": "thu-2",
+          "start": "10h30",
+          "end": "12h30",
+          "slot": "10h30-12h30",
+          "kind": "class",
+          "module_id": "s2-ia-avancee",
+          "subject_fr": "Intelligence Artificielle",
+          "subject_ar": "الذكاء الاصطناعي المتقدم",
+          "instructor": "Mr. Mouhib",
+          "room": "Salle 02",
+          "date_range": "Toute la période S1"
+        },
+        {
+          "id": "thu-5",
+          "start": "18h30",
+          "end": "20h30",
+          "slot": "18h30-20h30",
+          "kind": "class",
+          "module_id": "s1-devops-usine",
+          "subject_fr": "Usine Logicielle (Outils DevOps)",
+          "subject_ar": "مصنع البرمجيات (أدوات DevOps)",
+          "instructor": "Mr. Haddouti",
+          "room": "Amphi 02",
+          "date_range": "Toute la période S1"
+        }
+      ]
+    },
+    {
+      "day_index": 4,
+      "day_fr": "Vendredi",
+      "day_ar": "الجمعة",
+      "sessions": [
+        {
+          "id": "fri-1",
+          "start": "08h00",
+          "end": "12h30",
+          "slot": "08h00-12h30",
+          "span_slots": ["08h00-10h00", "10h30-12h30"],
+          "kind": "pfa",
+          "module_id": "s1-pfa",
+          "subject_fr": "Projet de Fin d'Année (PFA)",
+          "subject_ar": "مشروع نهاية السنة (PFA)",
+          "instructor": "Encadrement 4GI",
+          "room": "Labo / Salles Projets",
+          "date_range": "À partir du 30/10/2026",
+          "start_date": "2026-10-30"
+        },
+        {
+          "id": "fri-2",
+          "start": "15h00",
+          "end": "18h00",
+          "slot": "15h00-18h00",
+          "span_slots": ["13h30-15h30", "16h00-18h00"],
+          "kind": "sport",
+          "module_id": null,
+          "subject_fr": "Activités Sportives — Club Oujda Soccer",
+          "subject_ar": "الأنشطة الرياضية — نادي وجدة لكرة القدم",
+          "instructor": "Club Oujda Soccer",
+          "room": "Club Oujda Soccer",
+          "date_range": "De 15h00 à 18h00"
+        }
+      ]
+    },
+    {
+      "day_index": 5,
+      "day_fr": "Samedi",
+      "day_ar": "السبت",
+      "sessions": [
+        {
+          "id": "sat-1",
+          "start": "08h00",
+          "end": "10h00",
+          "slot": "08h00-10h00",
+          "kind": "class",
+          "module_id": "s1-symfony",
+          "subject_fr": "Symfony Framework",
+          "subject_ar": "إطار العمل Symfony",
+          "instructor": "Mr. Khadiri",
+          "room": "Amphi 01",
+          "date_range": "Toute la période S1"
+        },
+        {
+          "id": "sat-2",
+          "start": "10h30",
+          "end": "12h30",
+          "slot": "10h30-12h30",
+          "kind": "class",
+          "module_id": "s1-tech-ia",
+          "subject_fr": "Techniques de l'IA",
+          "subject_ar": "تقنيات الذكاء الاصطناعي",
+          "instructor": "Mr. Chehabi",
+          "room": "Amphi 02",
+          "date_range": "Toute la période S1"
+        }
+      ]
+    },
+    {
+      "day_index": 6,
+      "day_fr": "Dimanche",
+      "day_ar": "الأحد",
+      "sessions": []
+    }
+  ],
+  "study_recommendations": [
+    {
+      "id": "rec-mon-evening",
+      "day_index": 0,
+      "day_fr": "Lundi soir",
+      "day_ar": "مساء الإثنين",
+      "time_window": "16h30 - 18h30",
+      "activity_type": "active_recall",
+      "module_id": "s1-parallel-dist",
+      "title_ar": "استرجاع نشط: الخيوط والأنظمة الموزعة + الشبكات",
+      "title_fr": "Active Recall: Parallèle & Réseaux",
+      "description_ar": "مراجعة خطوات الصباح بالبطاقات الذكية (SM-2) وحل تمرين تفكيك المصطلحات الفرنسية.",
+      "recommended_minutes": 90
+    },
+    {
+      "id": "rec-tue-afternoon",
+      "day_index": 1,
+      "day_fr": "Mardi après-midi",
+      "day_ar": "بعد ظهر الثلاثاء",
+      "time_window": "14h30 - 17h00",
+      "activity_type": "coding_dojo",
+      "module_id": "s1-bd-nosql",
+      "title_ar": "مختبر التطبيق: SQL3 و MongoDB Aggregation",
+      "title_fr": "Dojo Pratique: SQL3 & MongoDB",
+      "description_ar": "تطبيق استعلامات MongoDB ($match, $group, $lookup) ومراجعة امتحانات الأستاذ بنقداد السابقة.",
+      "recommended_minutes": 120
+    },
+    {
+      "id": "rec-wed-morning",
+      "day_index": 2,
+      "day_fr": "Mercredi matin",
+      "day_ar": "صباح الأربعاء (فراغ كامل)",
+      "time_window": "09h00 - 12h00",
+      "activity_type": "exam_prep",
+      "module_id": "s1-dotnet-ado",
+      "title_ar": "كتلة التركيز العميق: C# / ASP.NET Core / ADO.NET + تحضير الشبكات",
+      "title_fr": "Deep Work: .NET Core & Préparation Réseaux",
+      "description_ar": "استغلال فراغ صباح الأربعاء قبل حصص المساء لبناء وحدات MVC/ADO.NET وحل تمارين Subnetting.",
+      "recommended_minutes": 150
+    },
+    {
+      "id": "rec-thu-afternoon",
+      "day_index": 3,
+      "day_fr": "Jeudi après-midi",
+      "day_ar": "بعد ظهر الخميس",
+      "time_window": "14h30 - 17h30",
+      "activity_type": "coding_dojo",
+      "module_id": "s1-devops-usine",
+      "title_ar": "التحضير المسبق لمحاضرة المساء: Maven, JUnit 5 & QCM Haddouti",
+      "title_fr": "Pré-étude DevOps: Maven, JUnit 5 & Annales Haddouti",
+      "description_ar": "حل محاكي امتحان مصنع البرمجيات ومراجعة اختبارات JUnit 5 قبل حصة 18h30.",
+      "recommended_minutes": 120
+    },
+    {
+      "id": "rec-fri-evening",
+      "day_index": 4,
+      "day_fr": "Vendredi soir",
+      "day_ar": "مساء الجمعة",
+      "time_window": "19h00 - 20h30",
+      "activity_type": "french_decoder",
+      "module_id": "s2-langues",
+      "title_ar": "جلسة تفكيك الفرنسية التقنية (مفكك الأسئلة)",
+      "title_fr": "Atelier Décodeur Français Technique",
+      "description_ar": "تدريب خفيف بعد الرياضة: 15 سؤالاً من المعجم التقني لتسريع قراءة نصوص الامتحانات.",
+      "recommended_minutes": 60
+    },
+    {
+      "id": "rec-sat-afternoon",
+      "day_index": 5,
+      "day_fr": "Samedi après-midi",
+      "day_ar": "بعد ظهر السبت",
+      "time_window": "14h30 - 17h30",
+      "activity_type": "coding_dojo",
+      "module_id": "s1-tech-ia",
+      "title_ar": "مختبر بايثون للذكاء الاصطناعي + تطبيق Symfony",
+      "title_fr": "Python AI Dojo & Symfony Lab",
+      "description_ar": "تشغيل خوارزميات NumPy والانحدار الخطي مباشرة في مختبر بايثون + مراجعة Doctrine ORM.",
+      "recommended_minutes": 150
+    },
+    {
+      "id": "rec-sun-full",
+      "day_index": 6,
+      "day_fr": "Dimanche",
+      "day_ar": "الأحد (يوم المحاكاة الشاملة)",
+      "time_window": "10h00 - 12h30 & 15h00 - 17h30",
+      "activity_type": "exam_prep",
+      "module_id": "s2-ia-avancee",
+      "title_ar": "امتحان تجريبي أسبوعي + مراجعة البطاقات المستحقة (SM-2)",
+      "title_fr": "Simulation d'Examen & Révision SM-2",
+      "description_ar": "محاكاة امتحان 45 دقيقة لمادة الأسبوع الأقل جاهزية، ثم تصفية جميع البطاقات الذكية المستحقة.",
+      "recommended_minutes": 180
+    }
+  ]
+}

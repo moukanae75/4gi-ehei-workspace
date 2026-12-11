@@ -1,0 +1,2061 @@
+{
+  "s2-ia-avancee": {
+    "module_id": "s2-ia-avancee",
+    "overview_ar": "يغطي مقرر **الذكاء الاصطناعي المتقدم** (أستاذ حمزة شهابي / أستاذ محب) خوارزميات التعلم الآلي والعميق: **أشجار القرار (ID3, C4.5, CART)**، **طرق التجميع (Random Forest Bagging vs AdaBoost & Gradient Boosting / XGBoost)**، **تحليل المكونات الأساسية (ACP / PCA)** لتقليص الأبعاد، و**التعلم العميق (MLP، Rétropropagation، الشبكات التلافيفية CNN، ومدخل إلى Transformers والانتباه)** مع تطبيقات Scikit-Learn وKeras.",
+    "overview_fr": "Arbres de décision (Entropie, Gain d'information, ID3/CART), apprentissage d'ensemble (Random Forest vs AdaBoost & Gradient Boosting), réduction de dimension par ACP (PCA, StandardScaler, cercle des corrélations), et Deep Learning (MLP, Rétropropagation, CNN, Dropout, Connexions résiduelles & Transformers).",
+    "exam_strategy_ar": "في امتحانات ومختبرات الذكاء الاصطناعي: (1) تمكّن من الحساب اليدوي للإنتروبيا $E(S)$ وكسب المعلومات $Gain(S, A)$ في ID3، (2) افهم معادلات تحديث أوزان **AdaBoost** ($\\alpha = \\frac{1}{2}\\ln\\frac{1-\\text{err}}{\\text{err}}$) وفكرة البواقي (**Résidus**) في **Gradient Boosting**، (3) في **ACP** تذكر ضرورة التقييس **`StandardScaler`** قبل `PCA` وكيفية حساب التباين التراكمي، و(4) في **CNN/MLP** احسب عدد المعاملات وافهم سبب فشل MLP مع الصور (انفجار الأوزان، ضياع البنية المكانية، غياب الثبات للإزاحة).",
+    "estimated_hours": 15,
+    "chapters": [
+      {
+        "id": "ch1",
+        "order": 1,
+        "title_ar": "أشجار القرار (ID3, CART) وطرق التجميع (Random Forest, AdaBoost, Gradient Boosting)",
+        "title_fr": "Arbres de Décision & Ensemble Learning (Random Forest, AdaBoost, GBDT)",
+        "source_files": [
+          "4GI-ehei/S2/Intelligence artificielle/cours/coursComplet.pdf",
+          "4GI-ehei/S2/Intelligence artificielle/cours/python_forets.pdf",
+          "4GI-ehei/S2/Intelligence artificielle/cours/AdaBoost.pdf",
+          "4GI-ehei/S2/Intelligence artificielle/cours/Gradient boosting tree cours.pdf",
+          "4GI-ehei/S2/Intelligence artificielle/TP/Solution TP08.ipynb"
+        ],
+        "steps": [
+          {
+            "id": "ch1-s1",
+            "order": 1,
+            "title_ar": "أشجار القرار: الإنتروبيا، كسب المعلومات (ID3)، وفرط التخصيص (Overfitting)",
+            "title_fr": "Arbres de décision : Entropie, Gain d'information (ID3) & Hyperparamètres CART",
+            "key_terms": [
+              {
+                "fr": "Entropie E(S)",
+                "ar": "مقياس عدم اليقين أو الفوضى في العينة",
+                "en": "Shannon Entropy"
+              },
+              {
+                "fr": "Gain d'information",
+                "ar": "انخفاض الإنتروبيا بعد التقسيم بصفة",
+                "en": "Information Gain"
+              },
+              {
+                "fr": "ID3 / C4.5 / CART",
+                "ar": "خوارزميات بناء أشجار القرار",
+                "en": "Decision Tree Algorithms"
+              },
+              {
+                "fr": "max_depth / min_samples_leaf",
+                "ar": "معاملات ضبط العمق ومنع Overfitting",
+                "en": "Tree Regularization"
+              }
+            ],
+            "explanation_ar": "شجرة القرار نموذج تعلّم خاضع للإشراف (**Supervisé**) للتصنيف (`DecisionTreeClassifier`) والانحدار (`DecisionTreeRegressor`). كل عقدة داخلية تختبر صفة (Feature)، وكل فرع يمثل نتيجة الاختبار، وكل ورقة تعطي القرار النهائي.\n\n**خوارزمية ID3 (Quinlan)**: تعتمد على نظرية المعلومات لانتقاء أفضل صفة تقسيم:\n- **الإنتروبيا**: $E(S) = -\\sum_{i=1}^{K} p_i \\log_2(p_i)$ (تساوي `0` إذا كانت العينة نقية تماماً من فئة واحدة، وتساوي `1` عند الانقسام المتساوي 50%/50% لفئتين).\n- **كسب المعلومات**: $Gain(S, A) = E(S) - \\sum_{v} \\frac{|S_v|}{|S|} E(S_v)$. نختار الصفة ذات **أعلى Gain**.\n- **تطور الخوارزميات**: ID3 يقتصر على الصفات الاسمية (Nominales)، بينما **C4.5** يدعم العددية والقيم المفقودة، و**CART** في Scikit-Learn يبني أشجاراً ثنائية بـ Gini أو MSE.\n\nفي `TP08` (بيانات Titanic)، نضبط فرط التخصيص (**Overfitting**) بتحديد `max_depth=3`, `min_samples_split`, و`min_samples_leaf`.",
+            "code_example": {
+              "language": "python",
+              "code": "# Extrait inspiré de Solution TP08.ipynb (Titanic)\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.model_selection import train_test_split\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nclf = DecisionTreeClassifier(criterion=\"entropy\", max_depth=3, min_samples_leaf=5, random_state=42)\nclf.fit(X_train, y_train)\nprint(\"Accuracy test:\", clf.score(X_test, y_test))",
+              "caption_ar": "تدريب شجرة قرار مضبوطة بـ max_depth=3 لمنع فرط التخصيص (TP08)"
+            },
+            "key_takeaways_ar": [
+              "إنتروبيا مجموعة نقية (100% فئة واحدة) تساوي 0؛ وإنتروبيا 50/50 تساوي 1.",
+              "ID3 تختار في كل عقدة الصفة التي تحقق أعلى Gain d'information.",
+              "ترك الشجرة تنمو بدون حد (max_depth=None) يسبب Overfitting على بيانات التدريب."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Dans l'algorithme ID3, quelle valeur d'entropie E(S) obtient-on pour un nœud pur contenant 10 observations de la même classe ?",
+                "question_ar": "في خوارزمية ID3، ما قيمة الإنتروبيا E(S) لعقدة نقية تحتوي 10 أمثلة من نفس الفئة؟",
+                "options": [
+                  "1.0",
+                  "0.5",
+                  "0.0",
+                  "-1.0"
+                ],
+                "correct_index": 2,
+                "hint_ar": "تذكر أن الإنتروبيا تقيس الفوضى أو عدم اليقين.",
+                "explanation_ar": "عندما تنتمي جميع الأمثلة لنفس الفئة ($p_1 = 1$)، يكون $\\log_2(1) = 0$ وبالتالي $E(S) = 0$، وتتحول العقدة إلى ورقة (Feuille).",
+                "remediation": {
+                  "explanation_ar": "العكس صحيح عند التساوي التام بين فئتين (5 إيجابي و5 سلبي): $-0.5\\log_2(0.5)-0.5\\log_2(0.5) = 1.0$.",
+                  "question_ar": "ما المعيار الذي تختار به خوارزمية ID3 الصفة الأفضل عند تقسيم عقدة؟",
+                  "options": [
+                    "أعلى Gain d'information",
+                    "أقل عدد أوراق فقط",
+                    "أكبر إنتروبيا شرطية"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch1-s2",
+            "order": 2,
+            "title_ar": "الغابات العشوائية (Bagging) مقابل AdaBoost وGradient Boosting Trees",
+            "title_fr": "Random Forest (Bagging) vs AdaBoost (Stumps) & Gradient Boosting (Résidus)",
+            "key_terms": [
+              {
+                "fr": "Random Forest (Bagging)",
+                "ar": "تدريب عدة أشجار مستقلة بالتوازي مع عينات وخصائص عشوائية",
+                "en": "Random Forest"
+              },
+              {
+                "fr": "AdaBoost (Decision Stumps)",
+                "ar": "أشجار بعمق 1 متسلسلة تصحح أخطاء سابقتها",
+                "en": "AdaBoost"
+              },
+              {
+                "fr": "Gradient Boosting (Résidus)",
+                "ar": "تدريب أشجار متتابعة على بواقي الخطأ",
+                "en": "Gradient Boosting"
+              },
+              {
+                "fr": "XGBoost / LightGBM / CatBoost",
+                "ar": "تنفيذات سريعة ومُحسنة للـ Gradient Boosting",
+                "en": "Modern GBDT"
+              }
+            ],
+            "explanation_ar": "يجمع **Ensemble Learning** عدة نماذج ضعيفة لتكوين نموذج قوي، عبر مقاربتين أساسيتين:\n\n1. **Random Forest (Bagging - بالتوازي)**: تُنشأ عدة أشجار عميقة مستقلة على عينات Bootstrap وبمجموعة فرعية عشوائية من الخصائص (`max_features`)، ثم تصويت الأغلبية (أو المتوسط). في `python_forets.pdf` نضبط `n_estimators`, `max_depth`, و`class_weight=\"balanced\"` للبيانات غير المتوازنة.\n2. **Boosting (بالتسلسل - Séquentiel)**: كل شجرة تتعلم من أخطاء الأشجار السابقة:\n   - **AdaBoost**: يستخدم **Stumps** (أشجار بعمق `1` فقط: جذر وورقتان!). تبدأ كل عينة بوزن $1/n$، ويُحسب وزن تصويت الشجرة:\n     $$\\alpha = \\frac{1}{2} \\ln\\left(\\frac{1 - \\text{ErreurTotal}}{\\text{ErreurTotal} + \\epsilon}\\right)$$\n     ثم تُضاعَف أوزان العينات المخطوءة لكي تركز عليها الشجرة التالية.\n   - **Gradient Boosting Trees**: يبدأ بالتنبؤ الأولي $\\bar{y}$ (المتوسط)، ثم في كل خطوة $t$ يحسب **البواقي (Résidus)**: $r_{im} = y_i - F_{m-1}(x_i)$ ويدرّب شجرة جديدة للتنبؤ بهذه البواقي مع معامل تعلم (**Learning rate $\\nu$**): $F(x) = f_0(x) + \\nu \\sum f_m(x)$. ومن أشهر تطبيقاته: **XGBoost**, **LightGBM** (الأسرع), و**CatBoost** (للبيانات الفئوية).",
+            "code_example": {
+              "language": "python",
+              "code": "from sklearn.ensemble import RandomForestClassifier, AdaBoostClassifier, GradientBoostingRegressor\n\nrf = RandomForestClassifier(n_estimators=100, class_weight=\"balanced\", random_state=42)\nada = AdaBoostClassifier(n_estimators=50, random_state=42) # Basé sur des Stumps (max_depth=1)\ngbr = GradientBoostingRegressor(n_estimators=100, learning_rate=0.1, max_depth=3)",
+              "caption_ar": "مقارنة استدعاء RandomForest وAdaBoost وGradientBoosting في Scikit-Learn"
+            },
+            "key_takeaways_ar": [
+              "Random Forest يدرّب أشجاراً مستقلة بالتوازي (Bagging)، بينما AdaBoost وGBDT يدرّبان بالتسلسل.",
+              "AdaBoost يعتمد على Stumps (عمق 1) ويعطي وزناً أكبر للشجرة الأقل خطأ وللعينات المخطوءة.",
+              "Gradient Boosting يدرّب كل شجرة جديدة للتنبؤ ببواقي الخطأ (Résidus) مضروبة في Learning Rate."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Dans Gradient Boosting Tree pour la régression, quelle cible (target) chaque nouvel arbre essaie-t-il de prédire ?",
+                "question_ar": "في خوارزمية Gradient Boosting للانحدار، ما الهدف (Target) الذي تحاول كل شجرة جديدة التنبؤ به؟",
+                "options": [
+                  "القيمة الأصلية y دون تغيير",
+                  "البواقي (Résidus) أي الفرق بين القيمة الحقيقية والتنبؤ التراكمي السابق",
+                  "مصفوفة الارتباط الخاصة بـ ACP",
+                  "احتمالات Softmax العشوائية"
+                ],
+                "correct_index": 1,
+                "hint_ar": "تذكر مثال أسعار المنازل في الدرس: $R_2 = Y - Y_1$.",
+                "explanation_ar": "كل شجرة جديدة في Gradient Boosting تُدرّب على البواقي ($r = y - \\hat{y}$) وتُضاف للتنبؤ الكلي مضروبة في `learning_rate`.",
+                "remediation": {
+                  "explanation_ar": "الفرق بين Boostings: AdaBoost يعدل أوزان العينات ويستخدم Stumps، بينما Gradient Boosting يدرّب الأشجار على تدرج دالة الخسارة (البواقي في MSE).",
+                  "question_ar": "ما عمق الشجرة المستخدم في نموذج Stump داخل AdaBoost؟",
+                  "options": [
+                    "عمق 1 (ورقتان فقط)",
+                    "عمق غير محدود",
+                    "عمق 10 على الأقل"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch2",
+        "order": 2,
+        "title_ar": "تحليل المكونات الأساسية (ACP / PCA) وتقليص الأبعاد",
+        "title_fr": "Analyse en Composantes Principales (ACP / PCA)",
+        "source_files": [
+          "4GI-ehei/S2/Intelligence artificielle/cours/ACP (Beamer).pdf",
+          "4GI-ehei/S2/Intelligence artificielle/cours/exemple cours (1).ipynb",
+          "4GI-ehei/S2/Intelligence artificielle/TP/TD ACP.pdf",
+          "4GI-ehei/S2/Intelligence artificielle/TP/TP ACP (1).pdf"
+        ],
+        "steps": [
+          {
+            "id": "ch2-s1",
+            "order": 1,
+            "title_ar": "الأساس الرياضي لـ ACP: التقييس، مصفوفة الارتباط، والقيم الذاتية",
+            "title_fr": "Centrage-Réduction (StandardScaler), Matrice de Corrélation R & Valeurs Propres",
+            "key_terms": [
+              {
+                "fr": "Données centrées réduites",
+                "ar": "بيانات بمتوسط 0 وانحراف معياري 1",
+                "en": "Standardized Data"
+              },
+              {
+                "fr": "Matrice de corrélation R",
+                "ar": "مصفوفة الارتباط (أبعادها p×p)",
+                "en": "Correlation Matrix"
+              },
+              {
+                "fr": "Valeurs propres (λ) & Inertie",
+                "ar": "القيم الذاتية ونسبة التباين المفسر",
+                "en": "Eigenvalues & Explained Variance"
+              }
+            ],
+            "explanation_ar": "**ACP (Analyse en Composantes Principales / PCA)** تقنية غير خاضعة للإشراف لتقليص عدد المتغيرات (الأبعاد) مع الاحتفاظ بأكبر قدر ممكن من المعلومة (**التباين / Inertie**)، وإزالة الارتباط الخطي بين المتغيرات.\n\n**الخطوات الرياضية والعملية (من `ACP (Beamer).pdf` و`TD ACP.pdf`)**:\n1. **توسيط وتقييس البيانات (`StandardScaler`)**: خطوة إجبارية عندما تختلف وحدات القياس (مثل العمر بالسنوات والدخل بالدراهم) وإلا سيطغى المتغير ذو القيم الكبيرة على المحور الأول! تصبح البيانات $Z_{ij} = \\frac{x_{ij} - \\bar{x}_j}{\\sigma_j}$.\n2. **مصفوفة الارتباط $R$**: إذا كانت $A$ مصفوفة البيانات المركزة والمقيسة ($n \\times p$)، فإن $R = \\frac{1}{n} A^T A$ وأبعادها $p \\times p$ (متماثلة).\n3. **التقطير الذاتي (Diagonalisation)**: حساب القيم الذاتية $\\lambda_1 \\ge \\lambda_2 \\ge \\dots \\ge \\lambda_p \\ge 0$ والمتجهات الذاتية المتعامدة (**Axes principaux**). كل قيمة ذاتية $\\lambda_k$ تساوي التباين الذي يفسره المحور $k$ (في ACP مقيسة: $\\sum \\lambda_k = p$).",
+            "code_example": {
+              "language": "python",
+              "code": "# Extrait fidèle de exemple cours (1).ipynb (Iris ACP)\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\nimport numpy as np\n\nscaler = StandardScaler()\nX_scaled = scaler.fit_transform(X) # Centrage-réduction obligatoire\n\npca = PCA()\npca.fit(X_scaled)\nvariance_indiv = pca.explained_variance_ratio_\nvariance_cumul = np.cumsum(variance_indiv)\nprint(\"Variance cumulée:\", [f\"{v:.1%}\" for v in variance_cumul])",
+              "caption_ar": "تقييس البيانات بـ StandardScaler وحساب نسب التباين المفسر والتراكمي"
+            },
+            "key_takeaways_ar": [
+              "تطبيق StandardScaler ضروري قبل PCA عندما تكون المتغيرات بمقاييس ووحدات مختلفة.",
+              "أبعاد مصفوفة الارتباط R هي p × p (حيث p عدد المتغيرات)، والمحور الأول يحمل أعلى قيمة ذاتية λ1.",
+              "مجموع القيم الذاتية في ACP على بيانات مقيسة يساوي عدد المتغيرات p."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Pour un tableau de données A (n individus × p variables) centrées et réduites, quelle est l'expression et la dimension de la matrice de corrélation R ?",
+                "question_ar": "لمصفوفة بيانات مركزة ومقيسة A بأبعاد n فرداً × p متغيراً، ما تعبير وأبعاد مصفوفة الارتباط R؟",
+                "options": [
+                  "R = A^T A بأبعاد n × n",
+                  "R = (1/n) A^T A بأبعاد p × p",
+                  "R = A + A^T بأبعاد n × p",
+                  "R = A A^T بأبعاد p × n"
+                ],
+                "correct_index": 1,
+                "hint_ar": "تذكر أسئلة TD ACP التمرين 1.",
+                "explanation_ar": "مصفوفة الارتباط بين المتغيرات تحسب عبر $R = \\frac{1}{n} A^T A$ (حيث $A$ مقيسة)، وأبعادها هي $p \\times p$ (عدد المتغيرات × عدد المتغيرات).",
+                "remediation": {
+                  "explanation_ar": "تحقق من الأبعاد بالضرب المصفوفي: $A^T$ أبعادها $(p \\times n)$ و$A$ أبعادها $(n \\times p)$، فيكون الناتج $(p \\times p)$.",
+                  "question_ar": "لماذا نطبق `StandardScaler` قبل `PCA` على جدول يضم الطول بالمتر والراتب بالدرهم؟",
+                  "options": [
+                    "لمنع المتغير ذي القيم الكبيرة (الراتب) من السيطرة الظالمة على التباين الأول",
+                    "لزيادة عدد المتغيرات",
+                    "لتحويل PCA إلى تعلم خاضع للإشراف"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch2-s2",
+            "order": 2,
+            "title_ar": "اختيار عدد المكونات الرئيسية وتفسير دائرة الارتباطات",
+            "title_fr": "Choix des composantes (Kaiser, Cumul), Contributions & Cercle des Corrélations",
+            "key_terms": [
+              {
+                "fr": "Critère de Kaiser (λ > 1)",
+                "ar": "الاحتفاظ بالمحاور ذات القيمة الذاتية > 1",
+                "en": "Kaiser Criterion"
+              },
+              {
+                "fr": "Variance cumulée (Scree plot)",
+                "ar": "نسبة التباين التراكمي ومنحنى المرفق",
+                "en": "Cumulative Variance"
+              },
+              {
+                "fr": "Cercle des corrélations",
+                "ar": "دائرة نصف قطرها 1 لتفسير المتغيرات",
+                "en": "Correlation Circle"
+              }
+            ],
+            "explanation_ar": "بعد حساب المكونات الرئيسية، كيف نقرر عدد المحاور $q$ التي نحتفظ بها؟\n1. **معيار كايزر (Kaiser)**: في ACP مقيسة (حيث متوسط القيم الذاتية = 1)، نحتفظ بالمحاور التي تحقق **$\\lambda_k > 1$** (أي تفسر أكثر من متغير واحد بمفرده).\n2. **نسبة التباين التراكمي**: نختار أقل عدد محاور يحقق مثلاً **80% أو 90%** من إجمالي التباين (`np.cumsum(pca.explained_variance_ratio_)`).\n3. **منحنى المرفق (Éboulis / Elbow)**: نأخذ المحاور قبل الانكسار الواضح في المنحنى.\n\n**تفسير المتغيرات والأفراد**:\n- **دائرة الارتباطات (`Cercle des corrélations`)**: تُحسب إحداثيات المتغيرات على المحورين الأول والثاني بـ `pca.components_.T * np.sqrt(pca.explained_variance_)`. المتغير القريب من حافة الدائرة (نصف قطر 1) مُمثّل جيداً على هذا المستوى؛ متغيران متجاوران بزاوية حادة مرتبطان طردياً، وبزاوية $180^\\circ$ عكسياً، وبزاوية $90^\\circ$ مستقلان.",
+            "code_example": {
+              "language": "python",
+              "code": "# Projection 2D et calcul des corrélations variables-composantes (exemple cours.ipynb)\npca2 = PCA(n_components=2)\nX_pca = pca2.fit_transform(X_scaled)\ncorrelations = pca2.components_.T * np.sqrt(pca2.explained_variance_)\nprint(\"Coordonnées dans le cercle des corrélations:\n\", correlations)",
+              "caption_ar": "إسقاط البيانات في بعدين وحساب إحداثيات دائرة الارتباطات"
+            },
+            "key_takeaways_ar": [
+              "في ACP مقيسة، معيار كايزر يحتفظ بالمحاور ذات القيمة الذاتية الأكبر من 1.",
+              "المتغير القريب من محيط دائرة الارتباطات يملك جودة تمثيل (cos²) عالية على المستوى المختار."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Sur un cercle des corrélations en ACP normée, que signifie un angle proche de 90° entre deux variables bien représentées ?",
+                "question_ar": "في دائرة الارتباطات في ACP مقيسة، ماذا يعني وجود زاوية قريبة من 90° بين متغيرين قريبين من المحيط؟",
+                "options": [
+                  "ارتباط طردي قوي (+1)",
+                  "ارتباط عكسي قوي (-1)",
+                  "غياب الارتباط الخطي (استقلالية خطية، r ≈ 0)",
+                  "خطأ في التقييس"
+                ],
+                "correct_index": 2,
+                "hint_ar": "تذكر أن جيب تمام الزاوية (cos θ) يعبر عن معامل الارتباط.",
+                "explanation_ar": "بما أن $\\cos(90^\\circ) = 0$، فإن تعامد متجهين جيدَي التمثيل يعني أن الارتباط الخطي بينهما شبه منعدم.",
+                "remediation": {
+                  "explanation_ar": "تفسير الزوايا في دائرة الارتباطات: $0^\\circ \\Rightarrow r \\approx +1$ (طردي)، $180^\\circ \\Rightarrow r \\approx -1$ (عكسي)، $90^\\circ \\Rightarrow r \\approx 0$ (مستقلان).",
+                  "question_ar": "وفق معيار كايزر (Kaiser) في ACP مقيسة، أي محاور نحتفظ بها؟",
+                  "options": [
+                    "ذات القيمة الذاتية λ > 1",
+                    "ذات القيمة الذاتية λ < 0.5",
+                    "المحور الأخير فقط"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch3",
+        "order": 3,
+        "title_ar": "التعلم العميق: الشبكات العصبية (MLP)، التلافيفية (CNN)، والـ Transformers",
+        "title_fr": "Deep Learning : MLP, Rétropropagation, CNN & Transformers",
+        "source_files": [
+          "4GI-ehei/S2/Intelligence artificielle/cours/DL partie 1.pdf",
+          "4GI-ehei/S2/Intelligence artificielle/cours/CNN (1).pdf",
+          "4GI-ehei/S2/Intelligence artificielle/TP/TP5 (1).pdf",
+          "4GI-ehei/S2/Intelligence artificielle/TP/Révision.pdf"
+        ],
+        "steps": [
+          {
+            "id": "ch3-s1",
+            "order": 1,
+            "title_ar": "العصبون الاصطناعي، MLP، دوال التفعيل، والانتشار الخلفي (Backpropagation)",
+            "title_fr": "Neurone, Activation (Sigmoïde, ReLU, Softmax), MLP & Rétropropagation",
+            "key_terms": [
+              {
+                "fr": "Perceptron Multicouche (MLP)",
+                "ar": "شبكة عصبية كثيفة الاتصال بالكامل",
+                "en": "Multi-Layer Perceptron"
+              },
+              {
+                "fr": "ReLU / Sigmoïde / Softmax",
+                "ar": "دوال التفعيل غير الخطية والاحتمالات",
+                "en": "Activation Functions"
+              },
+              {
+                "fr": "Rétropropagation & Gradient Descent",
+                "ar": "تحديث الأوزان عكسياً لتصغير الخسارة",
+                "en": "Backpropagation"
+              },
+              {
+                "fr": "Dropout & Optimiseurs (Adam/SGD)",
+                "ar": "منع فرط التخصيص ومحسّنات التدريب",
+                "en": "Dropout & Optimizers"
+              }
+            ],
+            "explanation_ar": "ينفذ العصبون الاصطناعي خطوتين: حساباً خطياً $z = \\sum w_i x_i + b$ ثم دالة تفعيل غير خطية $a = \\sigma(z)$:\n- **ReLU** ($\\max(0, z)$): القياسية في الطبقات المخفية لسرعتها وتفادي تلاشي التدرج.\n- **Sigmoïde**: تحصر الخرج بين `0` و`1` للتصنيف الثنائي.\n- **Softmax**: تحول مخرجات الطبقة الأخيرة إلى توزيع احتمالي مجموعُه `1` للتصنيف متعدد الفئات (مع ترميز **One-Hot** للفئات كما في TP5 MNIST لتفادي فرض ترتيب عددي مصطنع بين الرقم 0 و9).\n\nفي **TP5 (MNIST)**: شبكة MLP بـ `784` مدخلاً ($28\\times28$) ← `Dense(128, 'relu')` ← `Dropout(0.2)` ← `Dense(64, 'relu')` ← `Dense(10, 'softmax')` مع خسارة `categorical_crossentropy` ومحسن **Adam** (يجمع ميزات Momentum وRMSprop). **Dropout** يطفئ عشوائياً نسبة من العصبونات أثناء التدريب لمنع **Overfitting**. وخلال **Backpropagation**، تُحسب مشتقات الخسارة بقاعدة السلسلة لتحديث الأوزان: $w \\\\leftarrow w - \\eta \\frac{\\partial L}{\\partial w}$.",
+            "code_example": {
+              "language": "python",
+              "code": "# Architecture MLP MNIST avec régularisation Dropout (TP5)\nfrom tensorflow.keras import Sequential\nfrom tensorflow.keras.layers import Input, Dense, Dropout\n\nmodel = Sequential([\n    Input(shape=(784,)),\n    Dense(128, activation=\"relu\"),\n    Dropout(0.2),\n    Dense(64, activation=\"relu\"),\n    Dropout(0.2),\n    Dense(10, activation=\"softmax\")\n])\nmodel.compile(optimizer=\"adam\", loss=\"categorical_crossentropy\", metrics=[\"accuracy\"])",
+              "caption_ar": "بناء شبكة MLP مصحوبة بـ Dropout لتصنيف أرقام MNIST (TP5)"
+            },
+            "key_takeaways_ar": [
+              "التصنيف متعدد الفئات يتطلب One-Hot Encoding، دالة Softmax، وخسارة categorical_crossentropy.",
+              "Dropout يقلل Overfitting بإطفاء نسبة من العصبونات عشوائياً في مرحلة التدريب فقط.",
+              "تحديث الأوزان يتم عبر Backpropagation + محسّن مثل Adam أو SGD."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Dans TP5 (MNIST), pourquoi encode-t-on les étiquettes (0 à 9) en One-Hot Encoding plutôt que d'utiliser les entiers directement avec categorical_crossentropy ?",
+                "question_ar": "في TP5 (MNIST)، لماذا نستخدم ترميز One-Hot للفئات (0 إلى 9) بدلاً من ترك الأعداد الصحيحة مباشرة مع Softmax؟",
+                "options": [
+                  "لأن الأعداد الصحيحة تفرض علاقة ترتيبية مصطنعة (9 > 0) ولا تطابق متجه احتمالات Softmax ذي 10 خانات",
+                  "لتقليص حجم الصور إلى 10 بكسلات",
+                  "لإلغاء الحاجة لدالة ReLU",
+                  "لأن Python لا يدعم الأعداد الصحيحة"
+                ],
+                "correct_index": 0,
+                "hint_ar": "فكر في خرج طبقة Softmax ذي الـ 10 احتمالات مقابل عدد صحيح واحد.",
+                "explanation_ar": "الترميز One-Hot يحوّل كل فئة لمتجه طوله 10 (بدون ترتيب عددي كاذب مثل اعتبار الرقم 8 'أكبر' من 2)، ليطابق خرج `Dense(10, softmax)`.",
+                "remediation": {
+                  "explanation_ar": "بدون One-Hot مع `categorical_crossentropy` سيفشل التطابق البُعدي؛ كما أن التعامل مع الفئات كأرقام مستمرة يوحي للنموذج بمسافات غير حقيقية بين الأرقام.",
+                  "question_ar": "ما دور طبقة `Dropout(0.2)` أثناء تدريب الشبكة العصبية؟",
+                  "options": [
+                    "تعطيل 20% من العصبونات عشوائياً أثناء التدريب لمنع فرط التخصيص (Overfitting)",
+                    "حذف 20% من صور الاختبار",
+                    "ضرب التدرجات في صفر نهائياً"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch3-s2",
+            "order": 2,
+            "title_ar": "لماذا تفشل MLP مع الصور؟ معمارية CNN والـ Skip Connections ومدخل الـ Transformers",
+            "title_fr": "CNN (Convolution, Pooling, ResNet Skip Connections) & Intro Transformers",
+            "key_terms": [
+              {
+                "fr": "Connectivité locale & Partage des poids",
+                "ar": "الاتصال المحلي ومشاركة أوزان المرشح",
+                "en": "Local Connectivity & Weight Sharing"
+              },
+              {
+                "fr": "Kernel (Filtre) & MaxPooling",
+                "ar": "مصفوفة الالتفاف وتقليص الأبعاد المكانية",
+                "en": "Convolution Kernel & Pooling"
+              },
+              {
+                "fr": "Connexions résiduelles (F(x) + x)",
+                "ar": "تخطي الطبقات لتسهيل تدريب الشبكات العميقة",
+                "en": "Residual Skip Connections"
+              },
+              {
+                "fr": "Transformers & Attention",
+                "ar": "معالجة التسلسلات عبر آلية الانتباه الذاتي",
+                "en": "Transformers & Self-Attention"
+              }
+            ],
+            "explanation_ar": "يفشل **MLP** التقليدي مع الصور الحقيقية (مثل $224\\times224\\times3 = 150\\,528$ بكسلاً) لـ **3 أسباب جوهرية**: (1) **انفجار المعاملات** ($150\\,528 \\times 1000 \\approx 150$ مليون وزن في طبقة واحدة!)، (2) **فقدان البنية المكانية** بعد `Flatten` (البكسلات المتجاورة تتباعد)، و(3) **انعدام الثبات للإزاحة (Translation Invariance)**.\n\nتحل **CNN (Convolutional Neural Networks)** هذه المشاكل بفكرتين: **الاتصال المحلي** (المرشح يرى نافذة صغيرة مثل $3\\times3$) و**مشاركة الأوزان (Weight Sharing)** (نفس الـ Kernel ينزلق على كامل الصورة = معاملات قليلة + ثبات للإزاحة). تلي طبقات `Conv2D` طبقات `MaxPooling2D` لتقليص الحجم واستخراج الخصائص الأبرز.\nفي الشبكات العميقة جداً (ResNet)، تمنع **Connexions résiduelles (`sortie = F(x) + x`)** تلاشي التدرج، ونستخدم **Fine-tuning** لتكييف نماذج مدربة مسبقاً بخفض `learning_rate`.\nأما لمعالجة النصوص والتسلسلات (NLP)، فقدمت معمارية **Transformers** آلية **الانتباه (Attention)** لالتقاط العلاقات بعيدة المدى بالتوازي (أساس نماذج **BERT** و**GPT**).",
+            "code_example": {
+              "language": "python",
+              "code": "# Architecture CNN (TP6 - CIFAR-10 32x32x3, CNN.pdf)\nfrom tensorflow.keras import layers, Sequential\n\ncnn = Sequential([\n    layers.Conv2D(32, (3, 3), activation=\"relu\", padding=\"same\", input_shape=(32, 32, 3)),\n    layers.MaxPooling2D((2, 2)),\n    layers.Conv2D(64, (3, 3), activation=\"relu\", padding=\"same\"),\n    layers.MaxPooling2D((2, 2)),\n    layers.Flatten(),\n    layers.Dense(64, activation=\"relu\"),\n    layers.Dense(10, activation=\"softmax\")\n])",
+              "caption_ar": "بناء شبكة CNN لتصنيف الصور الملونة (TP6)"
+            },
+            "key_takeaways_ar": [
+              "الـ CNN تحل مشاكل MLP الثلاث مع الصور عبر الاتصال المحلي ومشاركة الأوزان (Kernel).",
+              "المرشح 3×3 يملك 9 أوزان فقط (+1 انحياز) تُطبق على كل الصورة مهما كبر حجمها.",
+              "Connexions résiduelles (F(x) + x) تتيح تدريب شبكات عميقة دون تلاشي التدرج."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Quels deux principes architecturaux permettent au CNN d'éviter l'explosion du nombre de paramètres du MLP sur les images ?",
+                "question_ar": "ما المبدآن المعماريان اللذان يمكّنان CNN من تفادي انفجار عدد المعاملات مقارنة بـ MLP على الصور؟",
+                "options": [
+                  "استخدام Flatten في أول طبقة والـ Dropout",
+                  "الاتصال المحلي (Connectivité locale) ومشاركة الأوزان (Partage des poids)",
+                  "الاستغناء عن دوال التفعيل كلياً",
+                  "استبدال الصور بنصوص BERT"
+                ],
+                "correct_index": 1,
+                "hint_ar": "تذكر كيف ينزلق مرشح 3×3 عبر الصورة كلها.",
+                "explanation_ar": "**الاتصال المحلي** يربط العصبون بنافذة صغيرة مجاورة فقط، و**مشاركة الأوزان** يعيد استعمال نفس المرشح في جميع أنحاء الصورة مما يقلص المعاملات ويمنح ثبات الإزاحة.",
+                "remediation": {
+                  "explanation_ar": "تخيل عدسة مكبرة (Loupe) بـ 9 أوزان فقط تنزلق على الصورة بأكملها، بدلاً من 150,528 وزناً لكل عصبون في MLP!",
+                  "question_ar": "ما المعادلة الرياضية الأساسية للكتلة المتبقية (Residual Skip Connection) في ResNet؟",
+                  "options": [
+                    "sortie = F(x) + x",
+                    "sortie = F(x) * 0",
+                    "sortie = Flatten(x)"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "synthesis": {
+      "definitions": [
+        {
+          "term_fr": "Entropie & Gain (ID3)",
+          "term_ar": "الإنتروبيا وكسب المعلومات",
+          "definition_ar": "الإنتروبيا تقيس عدم نقاء العينة، وكسب المعلومات يقيس انخفاض الإنتروبيا بعد التقسيم بصفة معينة."
+        },
+        {
+          "term_fr": "Bagging vs Boosting",
+          "term_ar": "التجميع المتوازي مقابل التعزيز المتسلسل",
+          "definition_ar": "Bagging (Random Forest) يدرّب أشجاراً مستقلة بالتوازي لتقليل التباين؛ Boosting (AdaBoost/GBDT) يدرّب بالتسلسل لتصحيح الأخطاء وتقليل التحيز."
+        },
+        {
+          "term_fr": "ACP / PCA",
+          "term_ar": "تحليل المكونات الأساسية",
+          "definition_ar": "تحويل خطي غير خاضع للإشراف يسقط البيانات المقيسة على محاور متعامدة تحفظ أكبر قدر من التباين."
+        },
+        {
+          "term_fr": "CNN (Convolution)",
+          "term_ar": "الشبكة العصبية التلافيفية",
+          "definition_ar": "شبكة متخصصة بالصور تعتمد مرشحات منزلقة (Kernels) ذات اتصال محلي ومشاركة أوزان، متبوعة بـ Pooling."
+        },
+        {
+          "term_fr": "Connexions résiduelles",
+          "term_ar": "الوصلات المتبقية (Skip Connections)",
+          "definition_ar": "اختصار يجمع المدخل مباشرة مع مخرج الطبقات F(x) + x لمنع تلاشي التدرج في الشبكات العميقة."
+        }
+      ],
+      "rules_and_formulas": [
+        "Entropie: E(S) = - sum(p_i * log2(p_i))  |  Gain(S, A) = E(S) - sum((|S_v|/|S|) * E(S_v))",
+        "AdaBoost poids d'arbre: alpha = 0.5 * ln((1 - ErrTotal) / (ErrTotal + eps))",
+        "Gradient Boosting: r_im = y_i - F_{m-1}(x_i)  |  F(x) = f_0(x) + nu * sum(f_m(x))",
+        "ACP Matrice de corrélation: R = (1/n) * A^T * A (dim p x p)  |  Critère de Kaiser: lambda > 1"
+      ],
+      "common_exam_traps_ar": [
+        "تشغيل PCA في Scikit-Learn بدون StandardScaler() عندما تختلف وحدات المتغيرات.",
+        "الخلط بين أبعاد مصفوفة الارتباط (p × p) وأبعاد مصفوفة البيانات (n × p).",
+        "استخدام AdaBoost بأشجار عميقة بدل Stumps (عمق 1).",
+        "نسيان One-Hot Encoding لمتغير الهدف في التصنيف متعدد الفئات مع categorical_crossentropy."
+      ],
+      "cheatsheet_code": {
+        "language": "python",
+        "code": "# Pipeline complet ACP + RandomForest\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\nfrom sklearn.ensemble import RandomForestClassifier\n\npipe = Pipeline([\n    (\"scaler\", StandardScaler()),\n    (\"pca\", PCA(n_components=0.90)), # Garde 90% de variance\n    (\"clf\", RandomForestClassifier(n_estimators=150, random_state=42))\n])"
+      }
+    },
+    "mock_exam": {
+      "title_ar": "امتحان تجريبي شامل: الذكاء الاصطناعي المتقدم (ML Ensembles, ACP, MLP/CNN)",
+      "title_fr": "Examen Blanc — Intelligence Artificielle Avancée (Arbres, Boosting, ACP, DL/CNN)",
+      "duration_minutes": 45,
+      "total_points": 20,
+      "questions": [
+        {
+          "id": "q1",
+          "points": 2,
+          "type": "mcq",
+          "question_fr": "Dans un jeu de données équilibré à 2 classes (7 Oui, 7 Non), quelle est l'entropie initiale E(S) ?",
+          "question_ar": "في عينة متوازنة من فئتين (7 نعم، 7 لا)، ما قيمة الإنتروبيا الأولية E(S)؟",
+          "decoder": {
+            "verbe": "calculer",
+            "entite": "entropie E(S)",
+            "condition": "7 Oui et 7 Non"
+          },
+          "options": [
+            "0.0",
+            "0.5",
+            "1.0",
+            "0.75"
+          ],
+          "correct_index": 2,
+          "correction_ar": "$E(S) = -0.5\\log_2(0.5) - 0.5\\log_2(0.5) = 1.0$."
+        },
+        {
+          "id": "q2",
+          "points": 2,
+          "type": "mcq",
+          "question_fr": "Quelle est la différence principale entre Random Forest et AdaBoost ?",
+          "question_ar": "ما الفرق الرئيسي بين Random Forest وAdaBoost؟",
+          "decoder": {
+            "verbe": "comparer",
+            "entite": "Random Forest et AdaBoost",
+            "condition": "stratégie d'entraînement"
+          },
+          "options": [
+            "Random Forest entraîne des arbres profonds en parallèle (Bagging), AdaBoost des stumps séquentiellement",
+            "AdaBoost utilise la moyenne non pondérée",
+            "Random Forest utilise des stumps de profondeur 1",
+            "AdaBoost ne fonctionne qu'en non supervisé"
+          ],
+          "correct_index": 0,
+          "correction_ar": "Random Forest = Bagging متوازٍ بأشجار عميقة؛ AdaBoost = Boosting متسلسل بـ Stumps (عمق 1)."
+        },
+        {
+          "id": "q3",
+          "points": 2,
+          "type": "mcq",
+          "question_fr": "Pourquoi faut-il appliquer StandardScaler avant une ACP (PCA) sur des variables d'échelles différentes ?",
+          "question_ar": "لماذا يجب تطبيق StandardScaler قبل ACP على متغيرات بمقاييس مختلفة؟",
+          "decoder": {
+            "verbe": "justifier",
+            "entite": "StandardScaler avant ACP",
+            "condition": "variables d'échelles différentes"
+          },
+          "options": [
+            "Pour éviter que les variables à forte variance dominent artificiellement les axes",
+            "Pour convertir les classes en One-Hot",
+            "Pour supprimer les valeurs négatives",
+            "Pour doubler le nombre d'observations"
+          ],
+          "correct_index": 0,
+          "correction_ar": "بدون التقييس، تهيمن المتغيرات ذات القيم الكبيرة (مثل الراتب بالآلاف) على المحور الرئيسي الأول."
+        },
+        {
+          "id": "q4",
+          "points": 2,
+          "type": "mcq",
+          "question_fr": "Dans une ACP normée sur p=6 variables, combien de composantes retient le critère de Kaiser si les valeurs propres sont [2.8, 1.4, 0.9, 0.5, 0.3, 0.1] ?",
+          "question_ar": "في ACP مقيسة لـ p=6 متغيرات، كم مكوناً يحتفظ به معيار كايزر إذا كانت القيم الذاتية [2.8, 1.4, 0.9, 0.5, 0.3, 0.1]؟",
+          "decoder": {
+            "verbe": "appliquer",
+            "entite": "critère de Kaiser",
+            "condition": "valeurs propres données"
+          },
+          "options": [
+            "1 composante",
+            "2 composantes",
+            "3 composantes",
+            "6 composantes"
+          ],
+          "correct_index": 1,
+          "correction_ar": "معيار كايزر يحتفظ بالقيم الذاتية $> 1$ فقط: وهنا $\\lambda_1=2.8$ و$\\lambda_2=1.4$ (مكونان)."
+        },
+        {
+          "id": "q5",
+          "points": 2,
+          "type": "mcq",
+          "question_fr": "Combien de poids (hors biais) possède la première couche cachée d'un MLP de 1000 neurones recevant une image aplatie 224×224×3 ?",
+          "question_ar": "كم عدد الأوزان (دون الانحياز) في الطبقة المخفية الأولى لـ MLP من 1000 عصبون تستقبل صورة مفلطحة 224×224×3؟",
+          "decoder": {
+            "verbe": "calculer",
+            "entite": "nombre de poids MLP",
+            "condition": "image 224x224x3 et 1000 neurones"
+          },
+          "options": [
+            "9 000 poids",
+            "150 528 poids",
+            "150 528 000 poids",
+            "1 000 poids"
+          ],
+          "correct_index": 2,
+          "correction_ar": "$224 \\times 224 \\times 3 = 150\\,528$ مدخلاً؛ ضرب $1000$ عصبون يعطي $150\\,528\\,000$ وزناً!"
+        },
+        {
+          "id": "q6",
+          "points": 2,
+          "type": "mcq",
+          "question_fr": "Quelle innovation des Transformers permet de modéliser les dépendances entre mots distants en parallèle ?",
+          "question_ar": "ما الآلية في معمارية Transformers التي تلتقط العلاقات بين الكلمات المتباعدة بالتوازي؟",
+          "decoder": {
+            "verbe": "identifier",
+            "entite": "mécanisme des Transformers",
+            "condition": "dépendances à longue distance"
+          },
+          "options": [
+            "Le mécanisme d'Attention",
+            "Le MaxPooling 2D",
+            "Les Decision Stumps",
+            "L'algorithme Apriori"
+          ],
+          "correct_index": 0,
+          "correction_ar": "آلية الانتباه (Self-Attention) تحسب أوزان الارتباط بين كل زوج من الكلمات بالتوازي."
+        },
+        {
+          "id": "q_case1",
+          "points": 4,
+          "type": "open_case",
+          "question_fr": "Expliquer étape par étape l'algorithme du Gradient Boosting Tree (pour la régression) avec un exemple numérique simple : moyenne initiale = 175, observation réelle y = 220, learning rate nu = 0.1, prédiction du 1er arbre sur le résidu = 40. Calculer la nouvelle prédiction.",
+          "question_ar": "اشرح خطوة بخطوة خوارزمية Gradient Boosting Tree (للانحدار) مع حساب عددي: المتوسط الأولي = 175، القيمة الحقيقية y = 220، معامل التعلم nu = 0.1، وتنبؤ الشجرة الأولى على الباقي = 40. احسب التنبؤ الجديد والباقي المتبقي.",
+          "rubric_ar": [
+            "1.5 pt: شرح المبدأ (التهيئة بالمتوسط، حساب البواقي r = y - F(x)، تدريب شجرة على البواقي، التحديث بمضاعفة learning_rate)",
+            "1.5 pt: حساب الباقي الأول r1 = 220 - 175 = 45",
+            "1 pt: حساب التنبؤ المحدّث F1 = 175 + 0.1 * 40 = 179، والباقي الجديد r2 = 220 - 179 = 41"
+          ],
+          "model_answer": "1. التهيئة الأولية: F0(x) = المتوسط = 175.\n2. حساب الباقي الأول (Résidu): r1 = y - F0(x) = 220 - 175 = 45.\n3. تدريب الشجرة الأولى f1 على (x, r1) فتتنبأ بـ 40.\n4. تحديث التنبؤ باستخدام learning_rate (nu = 0.1):\n   F1(x) = 175 + 0.1 * 40 = 179.\n5. الباقي الجديد للمرحلة الموالية: r2 = 220 - 179 = 41 (نلاحظ تناقص الخطأ تدريجياً لتفادي Overfitting).",
+          "correction_ar": "يبني Gradient Boosting التنبؤ تراكمياً بتقليص البواقي خطوة بعد خطوة عبر learning_rate."
+        },
+        {
+          "id": "q_case2",
+          "points": 4,
+          "type": "open_case",
+          "question_fr": "Écrire le code Scikit-Learn complet pour effectuer une ACP (PCA à 2 composantes) sur un jeu X après standardisation, puis calculer la variance cumulée expliquée et justifier pourquoi le MLP classique est remplacé par un CNN pour la classification d'images.",
+          "question_ar": "اكتب كود Scikit-Learn لإجراء ACP بمكونين (2 composantes) بعد التقييس، مع حساب التباين المفسر التراكمي، ثم علل لماذا نفضل CNN على MLP في تصنيف الصور.",
+          "rubric_ar": [
+            "2 pt: كود Python صحيح (StandardScaler -> fit_transform -> PCA(n_components=2) -> sum(explained_variance_ratio_))",
+            "2 pt: ذكر الأسباب الثلاثة لتفوق CNN على MLP (تقليص المعاملات عبر الاتصال المحلي ومشاركة الأوزان، الحفاظ على البنية المكانية 2D، الثبات للإزاحة Translation Invariance)"
+          ],
+          "model_answer": "from sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\n\nX_scaled = StandardScaler().fit_transform(X)\npca = PCA(n_components=2)\nX_pca = pca.fit_transform(X_scaled)\nprint(\"Variance cumulée:\", pca.explained_variance_ratio_.sum())\n\n# Pourquoi CNN > MLP pour les images :\n# 1. Évite l'explosion des paramètres grâce à la connectivité locale et au partage des poids.\n# 2. Préserve la topologie spatiale 2D (pas de flatten immédiat).\n# 3. Offre l'invariance par translation via les filtres de convolution glissants.",
+          "correction_ar": "تجمع الإجابة التطبيق العملي السليم لـ ACP والتعليل المعماري الكامل للـ CNN."
+        }
+      ]
+    },
+    "flashcards": [
+      {
+        "front_fr": "Entropie E(S) = 0 vs 1",
+        "front_ar": "متى تساوي الإنتروبيا 0 ومتى تساوي 1؟",
+        "back_ar": "تساوي 0 إذا كانت العينة نقية 100% من فئة واحدة، وتساوي 1 عند التوازن التام 50/50 بين فئتين.",
+        "tag": "Decision Trees"
+      },
+      {
+        "front_fr": "Decision Stump (AdaBoost)",
+        "front_ar": "ما هو الـ Stump في AdaBoost؟",
+        "back_ar": "شجرة قرار بعمق 1 فقط (اختبار واحد وورقتان) تُدرب بالتسلسل مع تعديل أوزان العينات.",
+        "tag": "Boosting"
+      },
+      {
+        "front_fr": "Gradient Boosting Résidus",
+        "front_ar": "على ماذا تتدرب كل شجرة جديدة في Gradient Boosting؟",
+        "back_ar": "تتدرب على بواقي الخطأ (y - F(x)) للشجرات السابقة، وتضاف مضروبة في Learning Rate.",
+        "tag": "Boosting"
+      },
+      {
+        "front_fr": "Random Forest vs Boosting",
+        "front_ar": "الفرق الأساسي بين Random Forest وBoosting",
+        "back_ar": "Random Forest يدرب أشجاراً مستقلة بالتوازي (Bagging)، بينما Boosting يدرب أشجاراً متتابعة تصحح أخطاء بعضها.",
+        "tag": "Ensemble"
+      },
+      {
+        "front_fr": "StandardScaler avant ACP",
+        "front_ar": "لماذا نطبّق StandardScaler قبل PCA؟",
+        "back_ar": "لتوحيد المقاييس (متوسط 0، انحراف 1) ومنع المتغيرات ذات القيم الكبيرة من احتكار المحور الأول.",
+        "tag": "ACP"
+      },
+      {
+        "front_fr": "Critère de Kaiser",
+        "front_ar": "ما هو معيار كايزر في ACP؟",
+        "back_ar": "في ACP مقيسة، نحتفظ فقط بالمحاور الرئيسية التي قيمتها الذاتية λ > 1.",
+        "tag": "ACP"
+      },
+      {
+        "front_fr": "Cercle des corrélations",
+        "front_ar": "كيف نقرأ دائرة الارتباطات في ACP؟",
+        "back_ar": "قرب المتغير من المحيط يعني جودة تمثيل عالية؛ زاوية 0° تعني ارتباطاً طردياً، 180° عكسياً، و90° استقلالاً خطياً.",
+        "tag": "ACP"
+      },
+      {
+        "front_fr": "One-Hot Encoding + Softmax",
+        "front_ar": "لماذا نستعمل One-Hot + Softmax في MNIST؟",
+        "back_ar": "لتمثيل كل رقم كمتجه احتمالي من 10 خانات بدون فرض علاقة ترتيب عددي مصطنعة بين الفئات.",
+        "tag": "Deep Learning"
+      },
+      {
+        "front_fr": "Pourquoi CNN > MLP",
+        "front_ar": "3 أسباب لتفوق CNN على MLP في الصور",
+        "back_ar": "1. تقليص المعاملات بالاتصال المحلي ومشاركة الأوزان، 2. حفظ البنية المكانية 2D، 3. الثبات للإزاحة.",
+        "tag": "CNN"
+      },
+      {
+        "front_fr": "Connexion résiduelle (ResNet)",
+        "front_ar": "ما معادلة وما فائدة Skip Connection؟",
+        "back_ar": "sortie = F(x) + x؛ تسهل تدريب الشبكات العميقة وتمنع تلاشي التدرج.",
+        "tag": "CNN"
+      }
+    ]
+  },
+  "s2-bigdata-dm": {
+    "module_id": "s2-bigdata-dm",
+    "overview_ar": "يجمع مقرر **البيانات الضخمة والتنقيب عن البيانات (Big Data & Data Mining)** (أستاذ عماد الدين بنقداد + مراجع KDD/Data Mining) بين ركيزتين: (1) هندسة البيانات الضخمة: خصائص **3V/5V**، حوكمة **RGPD**، **مستودعات البيانات (Data Warehouse)** والنمذجة متعددة الأبعاد (**Star / Snowflake / Constellation**، **ETL vs ELT**)، وأنظمة المعالجة الموزعة (**Apache Spark** و**Apache Kafka** في السحابة)؛ و(2) **التنقيب عن البيانات (KDD & Data Mining)**: المعالجة المسبقة، التصنيف، التجميع (**Clustering K-Means & Hiérarchique**)، وقواعد الارتباط (**Apriori**).",
+    "overview_fr": "Fondamentaux du Big Data (3V, RGPD, Cloud), Data Warehouse & Modélisation Multidimensionnelle (Faits, Dimensions, Étoile/Flocon/Constellation, ETL/ELT), écosystème distribué (Apache Spark RDD/DataFrames & Apache Kafka) et processus KDD / Data Mining (Prétraitement, Classification, Clustering, Règles d'association Apriori).",
+    "exam_strategy_ar": "ركز في امتحانات الأستاذ بنقداد على: (1) تصميم **Modèle Multidimensionnel** (اختيار **Fait** والمقاييس والـ **Dimensions** و**7 W's** ورسم **Schéma en Étoile** أو **Constellation** كما في أمثلة الكورس: المبيعات، تذاكر الطيران، الحجوزات)، (2) الفرق بين BD Opérationnelle (OLTP) وData Warehouse (OLAP) وتعريف Inmon الرباعي، (3) مراحل **KDD**، و(4) حساب **Support** و**Confidence** في خوارزمية **Apriori** والتمييز بين Spark وKafka.",
+    "estimated_hours": 12,
+    "chapters": [
+      {
+        "id": "ch1",
+        "order": 1,
+        "title_ar": "مدخل إلى علم البيانات، Big Data (3V)، والخصوصية (RGPD)",
+        "title_fr": "Introduction à la Data Science, Big Data (3V/5V), Cloud & RGPD",
+        "source_files": [
+          "4GI-ehei/S2/Bigdata&Data Mining/cours/bigdata et datamining v1.pptx",
+          "4GI-ehei/S2/Bigdata&Data Mining/cours/elivre - Travailler dans le Big Data V1.pdf"
+        ],
+        "steps": [
+          {
+            "id": "ch1-s1",
+            "order": 1,
+            "title_ar": "تحديات البيانات الضخمة (3V)، علم البيانات، وإلزامية RGPD",
+            "title_fr": "Les 3V du Big Data (Volume, Vélocité, Variété), Data Science & RGPD",
+            "key_terms": [
+              {
+                "fr": "Les 3V (Volume, Vélocité, Variété)",
+                "ar": "الأبعاد الأساسية الثلاثة للبيانات الضخمة",
+                "en": "3Vs of Big Data"
+              },
+              {
+                "fr": "Data Science",
+                "ar": "تقاطع الإحصاء والبرمجة والذكاء لاستخلاص المعرفة",
+                "en": "Data Science"
+              },
+              {
+                "fr": "RGPD (GDPR)",
+                "ar": "اللائحة العامة لحماية البيانات الشخصية",
+                "en": "GDPR"
+              },
+              {
+                "fr": "Pay-as-you-go & Barrières à l'entrée",
+                "ar": "خفض كلفة الدخول للسوق عبر السحابة",
+                "en": "Cloud Economics"
+              }
+            ],
+            "explanation_ar": "تتضاعف البيانات البشرية بوتيرة هائلة (من التضاعف كل 20 شهراً إلى آلاف الإكسابايت) بفعل الهواتف الذكية، الشبكات الاجتماعية، وأجهزة **IoT**. لم تعد أدوات قواعد البيانات التقليدية قادرة على معالجتها، فظهر مفهوم **Big Data** المُعرّف بـ **3V** (وتمتد لـ 5V بإضافة Veracity وValue):\n1. **Volume (الحجم)**: انتقال من التيرابايت إلى البيتا والزيتابايت.\n2. **Vélocité (السرعة)**: تدفق آني مستمر (Logs، أجهزة استشعار، معاملات بنكية) يتطلب معالجة فورية كي لا تفقد البيانات قيمتها.\n3. **Variété (التنوع)**: بيانات مهيكلة (SQL)، شبه مهيكلة (JSON/XML/Logs)، وغير مهيكلة (نصوص، صور، فيديو).\n\nيرتبط استثمار هذه البيانات بالـ **Data Science** (مزيج الرياضيات والإحصاء والمعلوميات) وبالحوكمة القانونية عبر **RGPD** التي تفرض: موافقة صريحة من المستخدم، الشفافية في المعالجة، وحق الوصول والحذف. وبفضل Cloud Computing (**Pay-as-you-go**)، أزال Big Data **حواجز الدخول (Barrières à l'entrée)** أمام الشركات الناشئة.",
+            "code_example": {
+              "language": "text",
+              "code": "# Synthèse des 3V -> Choix d'architecture Big Data\nVolume   -> Stockage distribué (HDFS / Amazon S3) + Calcul distribué (Spark)\nVélocité -> Ingestion temps réel (Apache Kafka / Spark Streaming)\nVariété  -> Data Lake & NoSQL (MongoDB, Parquet, JSON, Vidéo)",
+              "caption_ar": "ربط أبعاد Big Data الثلاثة (3V) بالحلول التقنية المناسبة"
+            },
+            "key_takeaways_ar": [
+              "الـ 3V الأساسية في Big Data هي: Volume وVélocité وVariété.",
+              "RGPD يلزم الشركات بأخذ موافقة صريحة واحترام خصوصية البيانات الشخصية عند التحليل.",
+              "الاقتران مع السحابة (Pay-as-you-go) ألغى حاجز الاستثمار الأولي الضخم للشركات."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Quelle dimension des 3V désigne le traitement des flux continus (IoT, transactions, réseaux sociaux) avant qu'ils ne perdent leur valeur ?",
+                "question_ar": "أي بُعد من الـ 3V يشير إلى ضرورة معالجة التدفقات الآنية (IoT، معاملات) بسرعة قبل أن تفقد قيمتها؟",
+                "options": [
+                  "Volume",
+                  "Vélocité",
+                  "Variété",
+                  "Volatilité"
+                ],
+                "correct_index": 1,
+                "hint_ar": "تذكر البُعد المرتبط بالزمن وتردد التوليد.",
+                "explanation_ar": "**Vélocité** تعبر عن سرعة توليد البيانات وضرورة التقاطها ومعالجتها في الوقت الحقيقي أو شبه الحقيقي.",
+                "remediation": {
+                  "explanation_ar": "راجع الثلاثة: Volume = الكمية الهائلة؛ Vélocité = السرعة والتدفق الآني؛ Variété = تنوع الصيغ (مهيكلة وغير مهيكلة).",
+                  "question_ar": "ماذا يفرض نظام RGPD على مشاريع Data Science التي تجمع بيانات مستخدمين؟",
+                  "options": [
+                    "الحصول على موافقة صريحة وحماية البيانات الشخصية",
+                    "نشر جميع البيانات للعموم",
+                    "تخزين كلمات المرور كنص واضح"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch1-s2",
+            "order": 2,
+            "title_ar": "الحوسبة السحابية للبيانات الضخمة ومهن الـ Big Data الست",
+            "title_fr": "Cloud Computing pour le Big Data & Les 6 Métiers de la Data",
+            "key_terms": [
+              {
+                "fr": "IaaS / PaaS / SaaS",
+                "ar": "نماذج الخدمات السحابية الثلاثة للبيانات",
+                "en": "Cloud Service Models"
+              },
+              {
+                "fr": "Cloud Public / Privé / Hybride",
+                "ar": "أنماط نشر السحابة",
+                "en": "Cloud Deployment Models"
+              },
+              {
+                "fr": "Data Engineer vs Data Scientist",
+                "ar": "هندسة خطوط البيانات مقابل النمذجة التنبؤية",
+                "en": "Data Engineering vs Data Science"
+              }
+            ],
+            "explanation_ar": "تُعد الحوسبة السحابية (Cloud Computing) البنية الممكّنة للبيانات الضخمة؛ فهي تخفض كلفة العتاد والطاقة وتتيح الوصول للموارد عبر النماذج الثلاثة: **IaaS** (عتاد افتراضي)، **PaaS** (منصة تطوير وتشغيل)، و**SaaS** (تطبيق جاهز)، وعبر أنماط النشر (عام، خاص، هجين، ومجتمعي).\n\nكما يوضح كتاب `Travailler dans le Big Data` والشرائح التمهيدية **المهن الرئيسية** في مشاريع البيانات:\n- **Data Engineer (مهندس البيانات)**: يبني خطوط السحب والتحويل والتخزين (Kafka, Spark, Data Warehouse, ETL/ELT).\n- **Data Scientist (عالم البيانات)**: يطور نماذج التعلم الآلي والتنقيب التنبؤي ويستخرج القيمة والـ KPIs.\n- **Data Analyst**: يحلل المؤشرات ويصمم لوحات القيادة (Dashboards) لدعم القرار.\n- **Big Data Architect / DPO**: يصمم البنية الموزعة ويضمن الامتثال لـ RGPD.",
+            "code_example": {
+              "language": "text",
+              "code": "# Chaîne de valeur des métiers Big Data (elivre + Cours Prof. Benkoudad)\n[Sources IoT/Logs] -> Data Engineer (Kafka/Spark/DW) -> Data Scientist (ML/KDD) -> Data Analyst (KPI/BI)",
+              "caption_ar": "تكامل الأدوار المهنية داخل مشاريع Big Data وData Science"
+            },
+            "key_takeaways_ar": [
+              "السحابة (IaaS/PaaS/SaaS) تمنح Big Data قابلية التوسع وخفض كلفة التجهيز الأولي.",
+              "Data Engineer يجهز البنية وخطوط البيانات، بينما Data Scientist يبني النماذج التنبؤية."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Quel rôle est principalement chargé de concevoir et maintenir les pipelines d'ingestion et de transformation (Kafka, Spark, Data Warehouse) ?",
+                "question_ar": "أي دور وظيفي يتولى أساساً بناء وصيانة خطوط سحب وتحويل البيانات (Kafka, Spark, Data Warehouse)؟",
+                "options": [
+                  "Data Engineer",
+                  "UI Designer",
+                  "Contrôleur de gestion",
+                  "Scrum Master"
+                ],
+                "correct_index": 0,
+                "hint_ar": "ركز على الجانب الهندسي لبناء الأنابيب والبنية التحتية للبيانات.",
+                "explanation_ar": "**Data Engineer** هو المسؤول عن هندسة الأنابيب (Ingestion/ETL/Spark) وتوفير البيانات نظيفة وجاهزة لـ Data Scientist وData Analyst.",
+                "remediation": {
+                  "explanation_ar": "توزيع الأدوار: Data Engineer يبني الأنابيب والمستودعات؛ Data Scientist يبني نماذج ML؛ Data Analyst يستخرج لوحات القيادة.",
+                  "question_ar": "أي نموذج سحابي يوفر منصة جاهزة لتطوير وتشغيل تطبيقات البيانات دون إدارة نظام التشغيل؟",
+                  "options": [
+                    "PaaS (Platform as a Service)",
+                    "IaaS (Infrastructure)",
+                    "SaaS (Software)"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch2",
+        "order": 2,
+        "title_ar": "مستودعات البيانات (Data Warehouse)، ETL/ELT، والنمذجة متعددة الأبعاد",
+        "title_fr": "Data Warehouse, ETL vs ELT & Modélisation Multidimensionnelle (Étoile/Constellation)",
+        "source_files": [
+          "4GI-ehei/S2/Bigdata&Data Mining/cours/bigdata et datamining v1.pptx"
+        ],
+        "steps": [
+          {
+            "id": "ch2-s1",
+            "order": 1,
+            "title_ar": "خصائص Data Warehouse الأربعة (Inmon)، Datamart، والفرق بين ETL وELT",
+            "title_fr": "Définition Data Warehouse (Inmon), Datamart & ETL vs ELT",
+            "key_terms": [
+              {
+                "fr": "Data Warehouse (DW)",
+                "ar": "مستودع بيانات تحليلي لدعم القرار",
+                "en": "Data Warehouse"
+              },
+              {
+                "fr": "Datamart",
+                "ar": "مستودع جزئي موجه لقسم معين (مثل المبيعات)",
+                "en": "Datamart"
+              },
+              {
+                "fr": "ETL vs ELT",
+                "ar": "الاستخراج والتحويل قبل أو بعد التحميل",
+                "en": "ETL vs ELT"
+              }
+            ],
+            "explanation_ar": "لماذا لا نجري التحليلات الثقيلة على قاعدة البيانات التشغيلية (OLTP)؟ لأنها ستُبطئ عمليات الزبائن اليومية ولا تحفظ التاريخ الكامل. لذا نبني **Data Warehouse (DW)**، الذي يعرّفه Bill Inmon بأربع خصائص:\n1. **Orientées sujet (موجهة بالموضوع)**: منظمة حول مواضيع القرار (المبيعات، الزبائن) وليس التطبيقات.\n2. **Intégrées (متكاملة)**: توحيد الصيغ والوحدات من مصادر متباينة.\n3. **Non volatiles (غير متطايرة)**: القراءة فقط للمحللين؛ لا تُحذف أو تُعدّل البيانات التاريخية.\n4. **Historisées / Datées (مؤرخة)**: تحتفظ بالتاريخ الزمني لدراسة التطور.\n\nأما **Datamart** فهو جزء مصغر من DW موجه لحاجة مهنة محددة (مثل التسويق).\nولنقل البيانات من المصادر إلى DW نستخدم:\n- **ETL (Extract, Transform, Load)**: التحويل قبل التحميل (أكثر أماناً وتنظيفاً، لكنه أثقل على خادم وسيط).\n- **ELT (Extract, Load, Transform)**: التحميل المباشر للبيانات الخام ثم التحويل داخل مستودع البيانات أو Data Lake (أسرع في Big Data السحابي).",
+            "code_example": {
+              "language": "text",
+              "code": "# Comparaison ETL vs ELT (Cours Big Data)\nETL : Sources -> [Extract] -> [Transform (Staging)] -> [Load] -> Data Warehouse\nELT : Sources -> [Extract] -> [Load (Brut)] -> Data Lake/DW -> [Transform à la demande]",
+              "caption_ar": "مقارنة مسار ETL (تحويل مسبق) ومسار ELT (تحويل داخل المستودع)"
+            },
+            "key_takeaways_ar": [
+              "خصائص Data Warehouse الأربع: موجه بالموضوع، متكامل، غير متطاير، ومؤرخ.",
+              "Datamart مجموعة فرعية من Data Warehouse مخصصة لقسم محدد.",
+              "ELT يتفوق في السحابة والبيانات الضخمة لتحميله البيانات سريعاً ثم تحويلها عند الحاجة."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Que signifie la caractéristique 'Non volatile' d'un Data Warehouse ?",
+                "question_ar": "ماذا تعني خاصية 'Non volatile' (غير متطاير) في مستودع البيانات Data Warehouse؟",
+                "options": [
+                  "البيانات تُحذف تلقائياً كل 24 ساعة",
+                  "البيانات لا تُعدّل ولا تُحذف بمجرد إدخالها بل تُقرأ وتُضاف تاريخياً فقط",
+                  "المستودع يعمل في الذاكرة RAM فقط",
+                  "يمنع استخدام جداول الأبعاد"
+                ],
+                "correct_index": 1,
+                "hint_ar": "تذكر الفرق بين قاعدة التشغيل اليومية (UPDATE/DELETE) ومستودع البيانات التاريخي.",
+                "explanation_ar": "غير متطاير (`Non volatile`) يعني أن البيانات المخزنة في DW ثابتة وتاريخية لا تخضع للتعديل والحذف اليومي، بل للقراءة والتحليل وإضافة دفعات جديدة.",
+                "remediation": {
+                  "explanation_ar": "على عكس قاعدة OLTP التي تعدل رصيد العميل باستمرار، يحتفظ DW بكل الأحداث المؤرخة لتحليل التطور عبر الزمن.",
+                  "question_ar": "ما الاسم الذي يُطلق على مستودع جزئي مشتق من DW ومخصص لقسم معين مثل قسم المالية؟",
+                  "options": [
+                    "Datamart",
+                    "DataFrame",
+                    "Staging Area"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch2-s2",
+            "order": 2,
+            "title_ar": "النمذجة متعددة الأبعاد: الحقائق (Faits)، الأبعاد (Dimensions)، ونماذج Étoile / Flocon / Constellation",
+            "title_fr": "Modèle Multidimensionnel : Faits, Dimensions, Étoile, Flocon & Constellation",
+            "key_terms": [
+              {
+                "fr": "Table de Faits & Mesures",
+                "ar": "جدول الوقائع والمقاييس الكمية",
+                "en": "Fact Table & Measures"
+              },
+              {
+                "fr": "Table de Dimensions",
+                "ar": "محاور التحليل (الزمان، المنتج، العميل)",
+                "en": "Dimension Table"
+              },
+              {
+                "fr": "Modèle en Étoile (Star Schema)",
+                "ar": "نموذج النجمة (حقيقة في الوسط وأبعاد غير مطبعة)",
+                "en": "Star Schema"
+              },
+              {
+                "fr": "Constellation / Flocon",
+                "ar": "دمج عدة حقائق أو تطبيع الأبعاد",
+                "en": "Constellation & Snowflake"
+              }
+            ],
+            "explanation_ar": "تُصمم مستودعات البيانات بـ **النمذجة متعددة الأبعاد** لتسريع استعلامات التحليل (OLAP):\n- **جدول الحقائق (`Fait`)**: في المركز، يمثل الحدث التجاري (مثل *بيع* أو *رحلة طيران*)، ويضم المفاتيح الأجنبية للأبعاد + **المقاييس الكمية (Mesures)** القابلة للتجميع (`Quantite_vendue`, `Montant_CA`). ملاحظة: يوجد أحياناً **Fait sans mesure (Factless Fact Table)** لتسجيل مجرد وقوع حدث مثل الحضور!\n- **جداول الأبعاد (`Dimensions`)**: تجيب عن أسئلة الـ **7 W's** (Who, What, When, Where, Why, How many, How much): مثل `Dim_Temps`، `Dim_Client`، `Dim_Produit` وتحتوي تسلسلات هرمية (`Jour -> Mois -> Année`).\n\n**النماذج الثلاثة**:\n1. **نموذج النجمة (`Modèle en Étoile`)**: جدول حقيقة مركزي محاط بأبعاد مباشرة **غير مُطبّعة (Dénormalisées)** ← أسرع في القراءة (أقل Joins).\n2. **نموذج ندفة الثلج (`Flocon / Snowflake`)**: تقسيم الأبعاد إلى جداول فرعية مُطبّعة (يقلل التكرار لكنه يزيد الـ Joins).\n3. **نموذج الكوكبة (`Constellation`)**: دمج **عدة جداول حقائق** تشترك في بعض الأبعاد (مثل `Fait_Ventes` و`Fait_Stock` يشتركان في `Dim_Produit` و`Dim_Temps`).",
+            "code_example": {
+              "language": "sql",
+              "code": "-- Exemple Schéma en Étoile : Analyse des ventes (Cours Big Data)\nSELECT d_t.Annee, d_p.Categorie, SUM(f.Montant) AS Chiffre_Affaires\nFROM Fait_Ventes f\nJOIN Dim_Temps d_t ON f.Id_Temps = d_t.Id_Temps\nJOIN Dim_Produit d_p ON f.Id_Produit = d_p.Id_Produit\nGROUP BY d_t.Annee, d_p.Categorie;",
+              "caption_ar": "استعلام تحليلي على نموذج النجمة يربط Fait_Ventes بأبعاد الزمان والمنتج"
+            },
+            "key_takeaways_ar": [
+              "جدول الفايت (Fait) يحتوي المفاتيح الأجنبية والمقاييس الرقمية؛ والـ Dimension تحوي الصفات الوصفية ومحاور التحليل.",
+              "Star Schema (النجمة) يفضل الأداء بتقليل الـ Joins، بينما Flocon يطبع الأبعاد لتقليل الحجم.",
+              "Constellation تجمع عدة جداول حقائق تتقاسم أبعاداً مشتركة."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Quelle différence distingue un modèle en Constellation d'un modèle en Étoile simple ?",
+                "question_ar": "ما الذي يميز نموذج Constellation عن نموذج النجمة (Étoile) البسيط؟",
+                "options": [
+                  "Constellation لا يحتوي على جدول حقائق",
+                  "Constellation يضم عدة جداول حقائق (Faits) تتشارك في جداول أبعاد مشتركة",
+                  "Constellation يستخدم للتخزين غير المهيكل فقط",
+                  "نموذج النجمة يمنع وجود Dim_Temps"
+                ],
+                "correct_index": 1,
+                "hint_ar": "تخيل عدة نجوم تتشارك في نفس الكواكب (الأبعاد).",
+                "explanation_ar": "نموذج **Constellation** هو دمج لعدة نماذج نجمة (عدة جداول حقائق مثل المبيعات والشحن) تتشارك في أبعاد موحدة مثل `Dim_Temps` و`Dim_Produit`.",
+                "remediation": {
+                  "explanation_ar": "تذكر الثلاثة: نجمة = حقيقة واحدة + أبعاد مسطحة؛ ندفة ثلج = حقيقة واحدة + أبعاد مُطبعة ومتشعبة؛ كوكبة = عدة حقائق + أبعاد مشتركة.",
+                  "question_ar": "في تحليل المبيعات، إلى أي جدول تنتمي صفات `Mois` و`Trimestre` و`Annee`؟",
+                  "options": [
+                    "جدول البعد Dim_Temps",
+                    "جدول الحقيقة Fait_Ventes",
+                    "ملف Kafka Topic"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch3",
+        "order": 3,
+        "title_ar": "منظومة المعالجة الموزعة (Apache Spark وKafka) ومسار Data Mining (KDD)",
+        "title_fr": "Spark, Kafka & Data Mining (KDD, Clustering K-Means, Règles d'association Apriori)",
+        "source_files": [
+          "4GI-ehei/S2/Bigdata&Data Mining/TP/Liste TP Big Data.docx",
+          "4GI-ehei/S2/Bigdata&Data Mining/TP/Sujets presentation.docx",
+          "4GI-ehei/S2/Bigdata&Data Mining/cours/Cours-Data-Mining.pdf"
+        ],
+        "steps": [
+          {
+            "id": "ch3-s1",
+            "order": 1,
+            "title_ar": "معالجة البيانات الضخمة بـ Apache Spark (RDD/DataFrames) وتدفق الأحداث بـ Kafka",
+            "title_fr": "Apache Spark (RDD/DataFrames) & Apache Kafka (Topics, Producers, Consumers)",
+            "key_terms": [
+              {
+                "fr": "Apache Spark (In-Memory)",
+                "ar": "محرك معالجة موزعة فائق السرعة في الذاكرة",
+                "en": "Apache Spark"
+              },
+              {
+                "fr": "RDD & DataFrame",
+                "ar": "بنى البيانات الموزعة في Spark",
+                "en": "RDD & DataFrame"
+              },
+              {
+                "fr": "Apache Kafka (Streaming)",
+                "ar": "منصة بث الرسائل والأحداث بالزمن الحقيقي",
+                "en": "Apache Kafka"
+              },
+              {
+                "fr": "Pipeline Ingestion -> Analyse",
+                "ar": "خط أنابيب البيانات السحابي",
+                "en": "Data Pipeline"
+              }
+            ],
+            "explanation_ar": "في الأعمال التطبيقية (`Liste TP Big Data.docx`)، يعتمد خط أنابيب البيانات الحديث على تكامل:\n1. **Apache Kafka (الالتقاط والتدفق - Ingestion / Vélocité)**: منصة بث موزعة تنقل الرسائل في الزمن الحقيقي. يرسل **Producers** الأحداث إلى **Topics** مقسمة إلى **Partitions** عبر وسطاء (**Brokers**)، ويقرؤها **Consumers** بشكل متوازٍ وموثوق (مثل تحليل تغريدات المشاعر أو سجلات السيرفرات أو بيانات IoT آنياً).\n2. **Apache Spark (المعالجة الموزعة - Processing)**: يتفوق على Hadoop MapReduce التقليدي بالمعالجة **في الذاكرة (In-Memory)**. يعتمد على **RDD (Resilient Distributed Dataset)** و**DataFrames** عالية الأداء، ويميز بين **Transformations** الكسولة (`map`, `filter`) و**Actions** المنفذة فعلياً (`count`, `collect`, `show`). يمكن نشر عناقيد Spark على السحابة لمعالجة تيرابايتات البيانات قبل تغذية نماذج Data Mining.",
+            "code_example": {
+              "language": "python",
+              "code": "# Exemple PySpark DataFrame (TP Introduction à Spark)\nfrom pyspark.sql import SparkSession\n\nspark = SparkSession.builder.appName(\"4GI-BigData\").getOrCreate()\ndf = spark.read.csv(\"logs.csv\", header=True, inferSchema=True)\n# Transformation (lazy) + Action\nerrors_count = df.filter(df[\"status\"] >= 500).groupBy(\"service\").count()\nerrors_count.show()",
+              "caption_ar": "تصفية وتجميع سجلات ضخمة باستخدام PySpark DataFrame"
+            },
+            "key_takeaways_ar": [
+              "Kafka مخصص لبث التدفقات والأحداث بالزمن الحقيقي (Topics/Partitions/Producers/Consumers).",
+              "Spark محرك معالجة موزعة في الذاكرة يعتمد RDDs وDataFrames وعمليات Lazy Transformations.",
+              "التكامل: Kafka يلتقط التدفق -> Spark يعالجه -> Data Warehouse / ML يحفظه ويحلله."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Dans une architecture Big Data temps réel (ex: détection d'anomalies IoT), quel rôle joue Apache Kafka face à Apache Spark ?",
+                "question_ar": "في معمارية Big Data بالزمن الحقيقي، ما دور Apache Kafka مقارنة بـ Apache Spark؟",
+                "options": [
+                  "Kafka يرسم الرسوم البيانية، وSpark يدير كلمات مرور SSH",
+                  "Kafka يتولى نقل وبث تدفقات الأحداث (Ingestion) عبر Topics، بينما يعالج Spark البيانات موزعاً في الذاكرة",
+                  "Kafka بديل عن Data Warehouse لتخزين التقارير السنوية",
+                  "Spark هو بروتوكول شبكة بديل لـ HTTP"
+                ],
+                "correct_index": 1,
+                "hint_ar": "ميز بين 'نقل التدفقات' (Messaging/Streaming) و'المعالجة الحسابية الموزعة' (Compute).",
+                "explanation_ar": "**Kafka** يضمن التقاط وبث الرسائل بموثوقية عالية عبر Topics وPartitions، بينما يقوم **Spark** بالمعالجة والتحويل والتحليل الموزع لهذه البيانات.",
+                "remediation": {
+                  "explanation_ar": "خط أنابيب البيانات في المقرر: Ingestion (Kafka) -> Processing (Spark) -> Storage (S3/DW) -> Data Mining.",
+                  "question_ar": "ما البنية الأساسية في Spark التي تخزن البيانات الجدولية الموزعة مع مخطط أعمدة (Schema)؟",
+                  "options": [
+                    "DataFrame",
+                    "Docker Volume",
+                    "Jenkinsfile"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch3-s2",
+            "order": 2,
+            "title_ar": "مسار KDD، التجميع (Clustering)، وقواعد الارتباط (Apriori)",
+            "title_fr": "Processus KDD, Clustering (K-Means) & Règles d'association (Apriori)",
+            "key_terms": [
+              {
+                "fr": "Processus KDD",
+                "ar": "مسار اكتشاف المعرفة في قواعد البيانات",
+                "en": "KDD Process"
+              },
+              {
+                "fr": "Clustering (Segmentation)",
+                "ar": "تقسيم غير خاضع للإشراف إلى مجموعات متشابهة",
+                "en": "Clustering"
+              },
+              {
+                "fr": "Apriori (Support & Confiance)",
+                "ar": "استخراج قواعد الارتباط من سلال الشراء",
+                "en": "Apriori Association Rules"
+              }
+            ],
+            "explanation_ar": "**Data Mining** هو قلب عملية **KDD (Knowledge Discovery in Databases)**، وهي عملية استقرائية (**Induction** - التعميم من أمثلة جزئية)، تكرارية وتفاعلية لاكتشاف أنماط صالحة وجديدة ومفيدة في قواعد البيانات الضخمة.\n**مراحل KDD**: فهم المجال ← اختيار العينة ← **التنظيف وإزالة الضجيج (Preprocessing) وFeature Engineering** ← **Data Mining** ← **التقييم والتصور البياني**.\n\n**أبرز تقنيات Data Mining في المقرر (`Cours-Data-Mining.pdf`)**:\n1. **التجميع (`Clustering` - غير خاضع للإشراف)**: تقسيم البيانات إلى عناقيد (**Clusters**) بحيث تتشابه العناصر داخل العنقود وتختلف عن باقي العناقيد (مثل **K-Means** بتحديث المراكز أو التجميع الهرمي **Dendrogramme**).\n2. **قواعد الارتباط (`Apriori` - Market Basket Analysis)**: لاكتشاف المنتجات المشتراة معاً (مثل `Si {Pain, Lait} -> {Beurre}`):\n   - **Support$(A \\cup B)$**: نسبة المعاملات التي تحتوي A وB معاً من إجمالي المعاملات.\n   - **Confiance$(A \\\rightarrow B)$**: $\\frac{\\text{Support}(A \\cup B)}{\\text{Support}(A)}$ (احتمال شراء B إذا اشترى A).\n   تستبعد خوارزمية **Apriori** المجموعات التي يقل دعمها عن `min_support` لسرعة البحث.",
+            "code_example": {
+              "language": "python",
+              "code": "# Calcul Support & Confiance pour une règle d'association (Market Basket)\ntransactions = [\n    {\"pain\", \"lait\", \"beurre\"},\n    {\"pain\", \"lait\"},\n    {\"pain\", \"cafe\"},\n    {\"lait\", \"beurre\"}\n]\nn = len(transactions)\nsup_pain_lait = sum(1 for t in transactions if {\"pain\", \"lait\"}.issubset(t)) / n\nsup_pain = sum(1 for t in transactions if \"pain\" in t) / n\nconfiance = sup_pain_lait / sup_pain\nprint(f\"Support(pain, lait) = {sup_pain_lait:.2f}, Confiance(pain -> lait) = {confiance:.2f}\")",
+              "caption_ar": "حساب الدعم (Support) والثقة (Confiance) لقاعدة ارتباط في سلات الشراء"
+            },
+            "key_takeaways_ar": [
+              "Data Mining يعتمد الاستدلال الاستقرائي (Induction) ويمثل المرحلة المركزية في مسار KDD.",
+              "Clustering تقسيم غير خاضع للإشراف يبحث عن تشابه داخلي وتباعد خارجي بين المجموعات.",
+              "في Apriori: Support يقيس شيوع المجموعة، وConfiance يقيس قوة القاعدة الشرطية A -> B."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Sur 100 paniers clients, 40 contiennent du café, et 30 contiennent à la fois du café et du sucre. Quelle est la Confiance de la règle {Café} -> {Sucre} ?",
+                "question_ar": "من أصل 100 سلة تسوق، تحتوي 40 سلة على القهوة، و30 سلة تحتوي معاً على القهوة والسكر. ما قيمة الثقة (Confiance) للقاعدة {Café} -> {Sucre}؟",
+                "options": [
+                  "0.30 (30%)",
+                  "0.40 (40%)",
+                  "0.75 (75%)",
+                  "1.33"
+                ],
+                "correct_index": 2,
+                "hint_ar": "استعمل الصيغة: Confiance(A -> B) = Support(A ∪ B) / Support(A).",
+                "explanation_ar": "$\\text{Support}(\\text{Café} \\cup \\text{Sucre}) = 30/100 = 0.30$، و$\\text{Support}(\\text{Café}) = 40/100 = 0.40$. إذن $\\text{Confiance} = 0.30 / 0.40 = 0.75$ (75%).",
+                "remediation": {
+                  "explanation_ar": "احذر الخلط بين Support وConfiance: Support القاعدة هو $30/100 = 30\\%$، أما Confiance فيقسم على عدد مرات ظهور الطرف الأيسر فقط ($30/40 = 75\\%$).",
+                  "question_ar": "في أي مرحلة من مسار KDD نقوم بحذف الضجيج (Bruit) ومعالجة القيم المفقودة؟",
+                  "options": [
+                    "مرحلة Prétraitement / Nettoyage (التحضير قبل Data Mining)",
+                    "مرحلة النشر النهائي فقط",
+                    "مرحلة K-Means بعد الرسم"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "synthesis": {
+      "definitions": [
+        {
+          "term_fr": "3V du Big Data",
+          "term_ar": "الأبعاد الثلاثة للبيانات الضخمة",
+          "definition_ar": "Volume (الحجم الهائل)، Vélocité (السرعة والتدفق المستمر)، وVariété (تنوع المصادر والصيغ)."
+        },
+        {
+          "term_fr": "Data Warehouse (Inmon)",
+          "term_ar": "مستودع البيانات",
+          "definition_ar": "مجموعة بيانات موجهة بالموضوع، متكاملة، غير متطايرة، ومؤرخة لدعم اتخاذ القرار."
+        },
+        {
+          "term_fr": "Modèle en Étoile vs Constellation",
+          "term_ar": "النموذج النجمي مقابل الكوكبة",
+          "definition_ar": "النجمة تضم جدول حقيقة واحد محاطاً بأبعاد مسطحة؛ الكوكبة تضم عدة جداول حقائق تشترك في أبعاد موحدة."
+        },
+        {
+          "term_fr": "KDD (Knowledge Discovery in Databases)",
+          "term_ar": "مسار اكتشاف المعرفة",
+          "definition_ar": "عملية شاملة تبدأ بالتحديد والتنظيف والتحويل (Feature Engineering) ثم Data Mining ثم التقييم."
+        },
+        {
+          "term_fr": "Apriori (Support / Confiance)",
+          "term_ar": "قواعد الارتباط",
+          "definition_ar": "Support نسبة ظهور المجموعة في كل المعاملات، وConfiance نسبة تحقق النتيجة B عند توفر الشرط A."
+        }
+      ],
+      "rules_and_formulas": [
+        "Confiance(A -> B) = Support(A ∪ B) / Support(A)",
+        "7 W's في الأبعاد: Who, What, When, Where, Why, How many, How much",
+        "Pipeline Big Data السحابي: Ingestion (Kafka) -> Processing (Spark RDD/DF) -> Storage (DW/Lake) -> Mining (KDD)"
+      ],
+      "common_exam_traps_ar": [
+        "وضع نصوص وصفية طويلة داخل جدول الفايت (Fait) بدل الاكتفاء بالمفاتيح الأجنبية والمقاييس الكمية.",
+        "الخلط بين Support(A ∪ B) وConfiance(A -> B) عند الحساب العددي في Apriori.",
+        "الاعتقاد بأن مستودع البيانات Data Warehouse يُحدث ويُحذف مثل قواعد OLTP: بل هو Non-volatile وHistorisé.",
+        "نسيان التنظيف وإزالة الضجيج (Preprocessing) قبل تطبيق خوارزميات Data Mining."
+      ],
+      "cheatsheet_code": {
+        "language": "sql",
+        "code": "-- Requête OLAP type sur Modèle en Étoile (Ventes billets / Commandes)\nSELECT t.Annee, c.Segment, COUNT(f.Id_Billet) AS Nb_Billets, SUM(f.Prix) AS Total_CA\nFROM Fait_Ventes_Billets f\nJOIN Dim_Temps t ON f.Temps_FK = t.Id\nJOIN Dim_Client c ON f.Client_FK = c.Id\nGROUP BY t.Annee, c.Segment;"
+      }
+    },
+    "mock_exam": {
+      "title_ar": "امتحان تجريبي شامل: Big Data, Data Warehouse, Spark/Kafka & Data Mining",
+      "title_fr": "Examen Blanc — Big Data, Entrepôts de Données & Data Mining",
+      "duration_minutes": 45,
+      "total_points": 20,
+      "questions": [
+        {
+          "id": "q1",
+          "points": 2,
+          "type": "mcq",
+          "question_fr": "Quelles sont les quatre caractéristiques qui définissent un Data Warehouse selon Bill Inmon ?",
+          "question_ar": "ما الخصائص الأربع التي تُعرّف مستودع البيانات Data Warehouse؟",
+          "decoder": {
+            "verbe": "énumérer",
+            "entite": "caractéristiques du Data Warehouse",
+            "condition": "définition classique"
+          },
+          "options": [
+            "Orienté sujet, intégré, non volatile, historisé",
+            "Volatil, normalisé 3FN, temps réel, sans schéma",
+            "Anonyme, chiffré, local, temporaire",
+            "Uniquement non structuré"
+          ],
+          "correct_index": 0,
+          "correction_ar": "المستودع موجه بالموضوع، متكامل، غير متطاير، ومؤرخ."
+        },
+        {
+          "id": "q2",
+          "points": 2,
+          "type": "mcq",
+          "question_fr": "Dans un modèle multidimensionnel, comment appelle-t-on une table de faits qui ne contient aucune colonne de mesure numérique (ex: suivi des présences) ?",
+          "question_ar": "في النمذجة متعددة الأبعاد، ماذا نسمي جدول الحقائق الذي لا يحتوي مقاييس رقمية (مثل تسجيل الحضور)؟",
+          "decoder": {
+            "verbe": "nommer",
+            "entite": "table de faits sans mesure",
+            "condition": "modèle multidimensionnel"
+          },
+          "options": [
+            "Fait sans mesure (Factless Fact Table)",
+            "Datamart vide",
+            "Modèle en flocon",
+            "Table de dimension dégénérée"
+          ],
+          "correct_index": 0,
+          "correction_ar": "وردت مباشرة في شريحة 47 من الكورس باسم `Fait sans mesure` لتسجيل وقوع الحدث فقط."
+        },
+        {
+          "id": "q3",
+          "points": 2,
+          "type": "mcq",
+          "question_fr": "Quelle différence existe-t-il entre ETL et ELT dans un environnement Cloud Big Data ?",
+          "question_ar": "ما الفرق بين ETL وELT في بيئة Big Data السحابية؟",
+          "decoder": {
+            "verbe": "distinguer",
+            "entite": "ETL vs ELT",
+            "condition": "ordre de transformation"
+          },
+          "options": [
+            "ELT charge d'abord les données brutes dans le Cloud/DW avant de les transformer",
+            "ETL ne fait jamais d'extraction",
+            "ELT interdit l'usage de Spark",
+            "ETL stocke uniquement des vidéos"
+          ],
+          "correct_index": 0,
+          "correction_ar": "في ELT تُحمّل البيانات الخام بسرعة ثم تُحوّل عند الطلب داخل المنصة السحابية."
+        },
+        {
+          "id": "q4",
+          "points": 2,
+          "type": "mcq",
+          "question_fr": "Quel type de raisonnement logique est à la base du Data Mining ?",
+          "question_ar": "أي نوع من الاستدلال المنطقي يشكل أساس Data Mining؟",
+          "decoder": {
+            "verbe": "identifier",
+            "entite": "raisonnement du Data Mining",
+            "condition": "Peirce 1903"
+          },
+          "options": [
+            "L'induction (généraliser à partir d'observations)",
+            "La déduction pure uniquement",
+            "La compilation statique",
+            "Le routage réseau"
+          ],
+          "correct_index": 0,
+          "correction_ar": "الاستقراء (Induction) يعمم نماذج من أمثلة وملاحظات متكررة في قاعدة البيانات."
+        },
+        {
+          "id": "q5",
+          "points": 2,
+          "type": "mcq",
+          "question_fr": "Dans Spark, pourquoi les opérations comme filter() et map() sont-elles dites 'lazy' (paresseuses) ?",
+          "question_ar": "في Apache Spark، لماذا توصف عمليات مثل filter() وmap() بأنها كسولة (Lazy)؟",
+          "decoder": {
+            "verbe": "expliquer",
+            "entite": "Transformations lazy dans Spark",
+            "condition": "filter et map"
+          },
+          "options": [
+            "Elles ne s'exécutent qu'au moment où une Action (count, show, collect) est appelée",
+            "Elles suppriment les données après lecture",
+            "Elles ne fonctionnent pas sur DataFrames",
+            "Elles s'exécutent uniquement sur un seul CPU"
+          ],
+          "correct_index": 0,
+          "correction_ar": "تحول Spark هذه العمليات إلى خطة تنفيذ مثلى (DAG) ولا تشغلها فعلياً إلا عند استدعاء Action."
+        },
+        {
+          "id": "q6",
+          "points": 2,
+          "type": "mcq",
+          "question_fr": "Parmi 50 transactions, {Lait, Pain} apparaît 20 fois et {Lait} apparaît 25 fois. Calculer Support(Lait, Pain) et Confiance(Lait -> Pain).",
+          "question_ar": "من أصل 50 معاملة، ظهر {حليب، خبز} 20 مرة وظهر {حليب} 25 مرة. احسب Support(حليب، خبز) وConfiance(حليب -> خبز).",
+          "decoder": {
+            "verbe": "calculer",
+            "entite": "Support et Confiance",
+            "condition": "50 transactions"
+          },
+          "options": [
+            "Support = 0.40, Confiance = 0.80",
+            "Support = 0.50, Confiance = 0.40",
+            "Support = 0.80, Confiance = 0.40",
+            "Support = 0.20, Confiance = 0.25"
+          ],
+          "correct_index": 0,
+          "correction_ar": "Support = 20/50 = 0.40؛ Confiance = (20/50) / (25/50) = 20/25 = 0.80."
+        },
+        {
+          "id": "q_case1",
+          "points": 4,
+          "type": "open_case",
+          "question_fr": "Cas d'école (extrait du cours) : Concevoir le schéma en étoile pour l'analyse des ventes de billets d'avion d'une compagnie aérienne. Identifier la table de faits (avec ses mesures) et au moins 4 dimensions pertinentes avec leurs attributs.",
+          "question_ar": "حالة تطبيقية من الكورس: صمّم نموذج النجمة (Star Schema) لتحليل مبيعات تذاكر الطيران لشركة جوية. حدد جدول الفايت مع مقاييسه وأربعة أبعاد مناسبة مع صفاتها.",
+          "rubric_ar": [
+            "1.5 pt: جدول Fait_Ventes_Billets بمقاييس كمية (Prix_Billet, Taxe, Nb_Billets) ومفاتيح أجنبية",
+            "2 pt: أربع أبعاد واضحة (Dim_Temps: Jour/Mois/Annee، Dim_Vol/Trajet: VilleDep/VilleArr/Compagnie، Dim_Passager: Nom/Age/Categorie، Dim_Agence/Canal)",
+            "0.5 pt: التأكيد على عدم التطبيع في نموذج النجمة"
+          ],
+          "model_answer": "- Table de Faits : Fait_Ventes_Billets (Id_Temps_FK, Id_Passager_FK, Id_Vol_FK, Id_Canal_FK, Montant_HT, Taxes, Quantite_Billets).\n- Dimensions (dénormalisées) :\n  1. Dim_Temps (Id_Temps, Date, Mois, Trimestre, Annee, Est_Saison_Haute).\n  2. Dim_Vol (Id_Vol, Num_Vol, Aeroport_Dep, Pays_Dep, Aeroport_Arr, Pays_Arr, Classe).\n  3. Dim_Passager (Id_Passager, Tranche_Age, Nationalite, Programme_Fidelite).\n  4. Dim_Canal_Vente (Id_Canal, Type_Canal [Web/Agence], Ville_Agence).",
+          "correction_ar": "تسمح المقاييس في الفايت والأبعاد الأربعة بتحليل الإيرادات حسب المسار، الفصل، الفئة العمرية، وقناة البيع."
+        },
+        {
+          "id": "q_case2",
+          "points": 4,
+          "type": "open_case",
+          "question_fr": "Décrire l'architecture d'un mini-projet Big Data temps réel (ex: Détection d'anomalies dans les données IoT ou Analyse des logs de cybersécurité) en précisant le rôle de Kafka, Spark, du stockage et du module Data Mining.",
+          "question_ar": "صف معمارية مشروع مصغر Big Data في الزمن الحقيقي (مثل كشف الشذوذ في بيانات IoT أو تحليل سجلات الأمن السيبراني) موضحاً دور Kafka وSpark والتخزين وخوارزميات Data Mining.",
+          "rubric_ar": [
+            "1 pt: Ingestion عبر Kafka (Topics/Partitions لتدفق الـ IoT أو Logs)",
+            "1.5 pt: Processing عبر Spark Streaming لتنظيف وتحويل DataFrames بالزمن الحقيقي",
+            "1.5 pt: تخزين (Data Lake/DW) وتطبيق Data Mining (K-Means أو Classification لاكتشاف الشذوذ والتنبيه)"
+          ],
+          "model_answer": "1. Ingestion (Vélocité) : Les capteurs IoT (ou serveurs) publient les événements JSON vers des Topics Apache Kafka.\n2. Traitement temps réel : Spark Structured Streaming consomme les partitions Kafka, nettoie le bruit (valeurs manquantes) et agrège les fenêtres temporelles via DataFrames.\n3. Stockage & Historisation : Sauvegarde dans un Data Lake (S3/Parquet) ou Data Warehouse pour l'audit.\n4. Data Mining : Un modèle entraîné (Classification supervisée ou Clustering pour anomalies) score les flux entrants et déclenche une alerte en cas de comportement anormal.",
+          "correction_ar": "تغطي المعمارية دورة الكورس كاملة من الالتقاط اللحظي إلى الاكتشاف الذكي للشذوذ."
+        }
+      ]
+    },
+    "flashcards": [
+      {
+        "front_fr": "3V du Big Data",
+        "front_ar": "ما هي الـ 3V للبيانات الضخمة؟",
+        "back_ar": "Volume (الحجم الضخم)، Vélocité (السرعة والتدفق الآني)، وVariété (تنوع الصيغ المهيكلة وغير المهيكلة).",
+        "tag": "Big Data"
+      },
+      {
+        "front_fr": "RGPD et Data Science",
+        "front_ar": "ما تأثير RGPD على مشاريع البيانات؟",
+        "back_ar": "يفرض الحصول على موافقة صريحة، الشفافية، وحماية أو إخفاء هوية البيانات الشخصية.",
+        "tag": "Gouvernance"
+      },
+      {
+        "front_fr": "4 propriétés d'un Data Warehouse",
+        "front_ar": "خصائص Data Warehouse الأربع حسب Inmon",
+        "back_ar": "Orienté sujet (بالموضوع)، Intégré (متكامل)، Non volatile (ثابت لا يُعدّل)، وHistorisé (مؤرخ).",
+        "tag": "Data Warehouse"
+      },
+      {
+        "front_fr": "Datamart",
+        "front_ar": "ما الفرق بين Data Warehouse وDatamart؟",
+        "back_ar": "Data Warehouse يشمل المؤسسة كلها، أما Datamart فمقطع فرعي مخصص لقسم أو مهنة واحدة.",
+        "tag": "Data Warehouse"
+      },
+      {
+        "front_fr": "Étoile vs Flocon vs Constellation",
+        "front_ar": "الفرق بين النجمة وندفة الثلج والكوكبة",
+        "back_ar": "Étoile: حقيقة واحدة وأبعاد مسطحة؛ Flocon: أبعاد مُطبعة؛ Constellation: عدة حقائق تتشارك أبعاداً.",
+        "tag": "Modélisation"
+      },
+      {
+        "front_fr": "Fait sans mesure",
+        "front_ar": "ما هو جدول الفايت بدون مقاييس؟",
+        "back_ar": "جدول حقائق يربط مفاتيح الأبعاد فقط لتسجيل وقوع حدث (مثل حضور طالب) دون أعمدة رقمية.",
+        "tag": "Modélisation"
+      },
+      {
+        "front_fr": "ETL vs ELT",
+        "front_ar": "متى نفضل ELT على ETL؟",
+        "back_ar": "في السحابة والبيانات الضخمة: ELT يحمّل البيانات الخام أولاً بسرعة ثم يحولها عند الطلب.",
+        "tag": "Pipeline"
+      },
+      {
+        "front_fr": "Kafka vs Spark",
+        "front_ar": "الفرق الوظيفي بين Apache Kafka وApache Spark",
+        "back_ar": "Kafka منصة بث ونقل تدفقات الأحداث بالزمن الحقيقي، وSpark محرك حساب ومعالجة موزعة في الذاكرة.",
+        "tag": "Écosystème"
+      },
+      {
+        "front_fr": "Processus KDD",
+        "front_ar": "ما مكانة Data Mining داخل مسار KDD؟",
+        "back_ar": "Data Mining هو القلب الخوارزمي لاستخلاص الأنماط، تسبقه مراحل الانتقاء والتنظيف والتحويل وتليه مرحلة التقييم.",
+        "tag": "Data Mining"
+      },
+      {
+        "front_fr": "Support & Confiance (Apriori)",
+        "front_ar": "معادلة Support وConfiance في Apriori",
+        "back_ar": "Support(A,B) = تكرار(A∩B)/N؛ وConfiance(A->B) = Support(A,B) / Support(A).",
+        "tag": "Data Mining"
+      }
+    ]
+  },
+  "s2-entrepreneuriat": {
+    "module_id": "s2-entrepreneuriat",
+    "overview_ar": "يُقدّم مقرر **ريادة الأعمال وتدبير المشاريع (Entrepreneuriat & Management de Projet)** (الأستاذة الكاديري القريبع + برنامج CLE) ركائز التسيير الاقتصادي وإطلاق المشاريع: المفاهيم الاقتصادية الأساسية (الندرة، الحاجيات، هرم ماسلو، تصنيف السلع، والأنظمة الاقتصادية)، منهجية ابتكار أفكار المشاريع (CLE Module 5)، تعريف المنظمات والمشاريع، مثلث القيود (**Coût - Délai - Qualité/Portée**) ومفارقة المعرفة مقابل القدرة على الفعل، والدورة الكاملة لإدارة المشروع في 4 مراحل مع أهداف **SMART**.",
+    "overview_fr": "Systèmes économiques et financiers (rareté, besoins de Maslow, classification des biens, systèmes planifié/mixte/marché), génération d'idées entrepreneuriales (CLE Module 5), et Management de Projet (définition, paradoxe projet, triangle d'or, management par projet AFNOR, cycle de vie en 4 phases & méthode SMART).",
+    "exam_strategy_ar": "في امتحانات الأستاذة الكاديري: (1) اضبط بدقة تصنيف الحاجيات في **هرم ماسلو** وتصنيفات السلع الستة (مع أمثلة)، (2) ميّز بين **الأنظمة الاقتصادية الثلاثة** (المخطط، المختلط، واقتصاد السوق)، (3) فرّق بين **Management de projet** و**Management par projet (AFNOR)** وبين **المثلث الحديدي + التسامحات (Management par exception)**، و(4) تذكر المراحل الأربع لدورة المشروع وكيفية صياغة هدف **SMART**.",
+    "estimated_hours": 8,
+    "chapters": [
+      {
+        "id": "ch1",
+        "order": 1,
+        "title_ar": "المفاهيم الاقتصادية الأساسية: الندرة، الحاجيات، السلع، والأنظمة الاقتصادية",
+        "title_fr": "Systèmes économiques : Rareté, Besoins (Maslow), Biens & Systèmes",
+        "source_files": [
+          "4GI-ehei/S2/Entreprenuriate/cours/cours1 3èmeA Info et gestion - copie.pdf",
+          "4GI-ehei/S2/Entreprenuriate/cours/Présentation2 4 GI.pdf",
+          "4GI-ehei/S2/Entreprenuriate/cours/CLE module5 à imprimer (1).pdf"
+        ],
+        "steps": [
+          {
+            "id": "ch1-s1",
+            "order": 1,
+            "title_ar": "المشكلة الاقتصادية (الندرة)، تصنيف الحاجيات وهرم ماسلو، وتصنيف السلع",
+            "title_fr": "Problème économique, Classification des besoins (Maslow) & Typologie des biens",
+            "key_terms": [
+              {
+                "fr": "Oikos + Nomos (Économie)",
+                "ar": "قواعد تدبير الموارد النادرة لإشباع الحاجات اللامحدودة",
+                "en": "Economics & Scarcity"
+              },
+              {
+                "fr": "Pyramide de Maslow",
+                "ar": "تدرج الحاجيات الخمس من الفيزيولوجية لتحقيق الذات",
+                "en": "Maslow's Hierarchy"
+              },
+              {
+                "fr": "Biens complémentaires vs substituables",
+                "ar": "سلع متكاملة مقابل سلع بديلة",
+                "en": "Complementary vs Substitute Goods"
+              }
+            ],
+            "explanation_ar": "كلمة **Économie** مشتقة من اليونانية `Oikos` (بيت) + `Nomos` (تدبير). جوهر المشكلة الاقتصادية هو **الندرة (Rareté)**: حاجيات بشرية **لامحدودة** مقابل موارد وخيرات **محدودة**، مما يفرض الاختيار. وتُدرس بمقاربتين: **Micro-économie** (سلوك الأفراد والشركات) و**Macro-économie** (الاقتصاد الوطني الكلي).\n\n**الحاجيات (`Besoins`)**: إحساس بالنقص. تُصنف تقليدياً إلى أولية/فيزيولوجية (أكل)، ثانوية (تنقل)، وثالثية/كمالية؛ أو وفق **هرم ماسلو (5 مستويات)**:\n1. **Physiologiques** (أكل)، 2. **Sécurité** (شراء سكن)، 3. **Appartenance** (الانتماء لجمعية)، 4. **Estime** (التقدير)، 5. **Accomplissement** (السفر أو كتابة رواية).\n\n**تصنيفات السلع (`Biens`) الستة في الدرس**:\n- **الندرة**: اقتصادية (نtouch لها ثمن) vs حرة/غير اقتصادية (الهواء).\n- **المادية**: مادية مخزنة (كتاب) vs غير مادية / خدمات (نقل، تعليم، برمجة).\n- **طبيعة التبادل**: تجارية `marchands` (بسعر) vs غير تجارية `non marchands` (خدمات الدولة المجانية).\n- **الاستعمال**: استهلاكية دائمة (سيارة) vs غير دائمة (خبز).\n- **العلاقة بين السلع**: **متكاملة (`complémentaires`)** كالسيارة والوقود vs **بديلة (`substituables`)** كالقهوة والشاي.\n- **التحول**: خام (`brut`) ← نصف مصنعة (`semi-fini`) ← تامة الصنع (`fini`).",
+            "code_example": {
+              "language": "text",
+              "code": "# Exemples d'application directe du cours (Maslow)\nManger                     -> Besoin physiologique\nAcheter un logement        -> Besoin de sécurité\nAppartenir à une assoc.    -> Besoin d'appartenance\nFaire un don               -> Besoin d'estime\nVoyager / Écrire un roman  -> Besoin d'accomplissement",
+              "caption_ar": "التصنيف النموذجي للحاجيات حسب هرم ماسلو كما ورد في محاضرة 4GI"
+            },
+            "key_takeaways_ar": [
+              "المشكلة الاقتصادية تنبع من تعارض الحاجات اللامحدودة مع ندرة الموارد.",
+              "تصنيف السلع يشمل 6 معايير (الندرة، المادية، التبادل، الاستعمال، العلاقة، ودرجة التحول).",
+              "الخدمات (مثل تطوير البرمجيات أو التعليم) تعتبر سلعاً غير مادية (Biens immatériels)."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Selon l'application du cours sur la pyramide de Maslow, à quel niveau correspond 'Voyager' ou 'Écrire un roman' ?",
+                "question_ar": "وفق تمرين الكورس حول هرم ماسلو، إلى أي مستوى ينتمي 'السفر' أو 'كتابة رواية'؟",
+                "options": [
+                  "حاجة فيزيولوجية (Physiologique)",
+                  "حاجة أمان (Sécurité)",
+                  "حاجة تحقيق الذات (Accomplissement)",
+                  "حاجة انتماء (Appartenance)"
+                ],
+                "correct_index": 2,
+                "hint_ar": "تذكر جدول الإجابات النموذجية في شريحة 8 من Présentation2.",
+                "explanation_ar": "في التمرين التطبيقي للمحاضرة، يندرج السفر وكتابة رواية ضمن قمة الهرم: **حاجة تحقيق الذات (`Besoin d'accomplissement`)**.",
+                "remediation": {
+                  "explanation_ar": "تذكر باقي أمثلة المحاضرة: السكن = أمان؛ الجمعية = انتماء؛ التبرع = تقدير (Estime)؛ الأكل = فيزيولوجي.",
+                  "question_ar": "كيف نصنف سلعتَي 'الحاسوب ونظام التشغيل' أو 'السيارة والوقود' حسب معيار العلاقة بين السلع؟",
+                  "options": [
+                    "سلع متكاملة (Biens complémentaires)",
+                    "سلع بديلة (Biens substituables)",
+                    "سلع غير اقتصادية"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch1-s2",
+            "order": 2,
+            "title_ar": "الأنظمة الاقتصادية الثلاثة وتوليد أفكار المشاريع (CLE Module 5)",
+            "title_fr": "Systèmes économiques (Planifié, Mixte, Marché) & Idéation entrepreneuriale (CLE)",
+            "key_terms": [
+              {
+                "fr": "Économie planifiée",
+                "ar": "تأميم وسائل الإنتاج وتحديد الأسعار من الدولة",
+                "en": "Planned Economy"
+              },
+              {
+                "fr": "Économie de marché (Libre entreprise)",
+                "ar": "حرية المبادرة الفردية وتحديد الأسعار بالعرض والطلب",
+                "en": "Market Economy"
+              },
+              {
+                "fr": "Économie mixte",
+                "ar": "تعايش القطاعين العام والخاص",
+                "en": "Mixed Economy"
+              },
+              {
+                "fr": "Innovation sur l'existant (CLE)",
+                "ar": "توليد أفكار مشاريع بتطوير منتجات قائمة",
+                "en": "Ideation on Existing Products"
+              }
+            ],
+            "explanation_ar": "**النظام الاقتصادي** هو طريقة تنظيم النشاط الاقتصادي للدولة وتوزيع الإنتاج والعمل:\n1. **الاقتصاد المخطط (`Économie planifiée`)**: تؤمم الدولة وسائل الإنتاج وتحدد مسبقاً الكميات والأسعار عبر خطط مركزية.\n2. **اقتصاد السوق / المبادرة الحرة (`Libre entreprise`)**: يمتلك الأفراد وسائل الإنتاج، ويُحدد السعر بقانون العرض والطلب والمنافسة.\n3. **الاقتصاد المختلط (`Économie mixte`)**: يجمع بين الملكية الخاصة وحرية المبادرة مع تدخل الدولة لتنظيم القطاعات الاستراتيجية وحماية المجتمع (وهو الواقع العملي لمعظم الدول الحديثة).\n\n**روح المبادرة وتوليد الأفكار (`CLE Module 5`)**: تقوم روح المبادرة على **اتخاذ إجراءات مبتكرة كلما تغيرت الظروف**. ومن الطرق العملية لإيجاد فكرة مشروع جديدة: تفكيك منتج حالي إلى عناصره الأساسية، ثم إضافة عنصر جديد، أو تغيير الحجم (**Maxi-formats économiques**)، أو تكييفه لخدمة حاجة غير مُشبعة في السوق الرقمي.",
+            "code_example": {
+              "language": "text",
+              "code": "# Méthode CLE Module 5 pour trouver une idée d'affaire\n1. Choisir un produit/service existant (ex: Cours particuliers / Livraison)\n2. Lister ses éléments de base (contenu, suivi, prix, format)\n3. Innover : ajouter un élément (IA/Quiz), changer la cible, ou proposer un format économique",
+              "caption_ar": "خطوات منهجية CLE Module 5 لتوليد أفكار مشاريع انطلاقاً من منتجات قائمة"
+            },
+            "key_takeaways_ar": [
+              "الأنظمة الاقتصادية في الواقع العملي غالباً ما تكون مختلطة تجمع حرية السوق وتنظيم الدولة.",
+              "روح المبادرة تعني التحرك المبتكر استجابة للتغيرات وتحويل المشاكل إلى فرص."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Dans quel système économique l'État nationalise-t-il les moyens de production et fixe-t-il les prix à l'avance par un plan ?",
+                "question_ar": "في أي نظام اقتصادي تؤمم الدولة وسائل الإنتاج وتحدد الأسعار والإنتاج مسبقاً عبر خطة؟",
+                "options": [
+                  "اقتصاد المبادرة الحرة",
+                  "الاقتصاد المخطط (Économie planifiée)",
+                  "الاقتصاد الفردي غير التجاري",
+                  "الاقتصاد التعاوني الرقمي"
+                ],
+                "correct_index": 1,
+                "hint_ar": "الاسم مأخوذ من التخطيط المركزي للدولة.",
+                "explanation_ar": "**الاقتصاد المخطط (`Économie planifiée`)** يقوم على ملكية الدولة لوسائل الإنتاج وتحديد الأسعار وخطط الإنتاج مركزياً.",
+                "remediation": {
+                  "explanation_ar": "تذكر الملاحظة المهمة في الدرس: نظرياً الأنظمة الثلاثة منفصلة، لكن عملياً معظم الاقتصادات الحديثة هي **أنظمة مختلطة**.",
+                  "question_ar": "ما الفكرة الأساسية التي يرتكز عليها تمرين CLE لتوليد أفكار المشاريع؟",
+                  "options": [
+                    "تفكيك منتج قائم وتطويره بإضافة عناصر أو صيغ جديدة",
+                    "انتظار اختراع تكنولوجيا غير موجودة تماماً",
+                    "نسخ المنافس دون أي تغيير"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch2",
+        "order": 2,
+        "title_ar": "أسس إدارة المشاريع: المنظمة، المفارقة، المثلث الحديدي، وAFNOR",
+        "title_fr": "Fondements du Management de Projet : Paradoxe, Triangle d'Or & AFNOR",
+        "source_files": [
+          "4GI-ehei/S2/Entreprenuriate/cours/cours 1  MP 5éme S1 EHEI.pdf",
+          "4GI-ehei/S2/Entreprenuriate/cours/Cours 2 5ème EHEI.pdf"
+        ],
+        "steps": [
+          {
+            "id": "ch2-s1",
+            "order": 1,
+            "title_ar": "تعريف المنظمة، الأطراف المعنية، المشروع، ومفارقة القدرة على الفعل مقابل المعرفة",
+            "title_fr": "Organisation, Parties Prenantes, Projet & Paradoxe du Management de Projet",
+            "key_terms": [
+              {
+                "fr": "Organisation & Parties prenantes",
+                "ar": "كيان منظم ذو غرض وأطراف داخلية وخارجية",
+                "en": "Organization & Stakeholders"
+              },
+              {
+                "fr": "Projet (Temporaire & Unique)",
+                "ar": "مسعى مؤقت وفريد بموعد بداية ونهاية",
+                "en": "Project Definition"
+              },
+              {
+                "fr": "Paradoxe du projet",
+                "ar": "قدرة عالية على الفعل مع معرفة قليلة في البداية",
+                "en": "Project Paradox"
+              }
+            ],
+            "explanation_ar": "تتميز **المنظمة (Organisation)** عن التجمعات العفوية بامتلاكها: هدفاً محدداً، موارد بشرية مؤهلة، وبنية تدعم التعاون، وتتفاعل مع **أطراف معنية (`Parties prenantes`)** داخلية (موظفون، مديرون) وخارجية (زبائن، موردون، دولة).\n\n**ما هو المشروع (`Projet`)؟** هو مسعى **مؤقت (Temporaire)** له تاريخ بداية ونهاية، و**فريد (Unique)** يختلف عن العمليات اليومية المتكررة (`Opérations`)، ويهدف لتحقيق تسليم (**Livrable**) وفق متطلبات محددة.\n\n**مفارقة إدارة المشروع (`Paradoxe`)**:\n- **في بداية المشروع**: يملك فريق العمل **قدرة عالية جداً على الفعل والتغيير** (تكلفة التغيير منخفضة)، لكن **المعرفة الدقيقة باحتياجات العميل تكون قليلة**.\n- **في نهاية المشروع**: تصبح المعرفة بالاحتياجات مكتملة، لكن القدرة على التغيير ضعيفة ومكلفة! لذا يجب الاستثمار في التأطير الأولي (**Cadrage**).",
+            "code_example": {
+              "language": "text",
+              "code": "# Le Paradoxe du Management de Projet\nDébut du projet : Capacité d'action = ÉLEVÉE  | Connaissance client = FAIBLE\nFin du projet   : Capacité d'action = FAIBLE  | Connaissance client = ÉLEVÉE\n-> D'où l'importance cruciale de bien analyser et cadrer avant de coder!",
+              "caption_ar": "تمثيل مفارقة المعرفة مقابل القدرة على التعديل خلال عمر المشروع"
+            },
+            "key_takeaways_ar": [
+              "المشروع مؤقت (بداية ونهاية) وفريد، على عكس الأنشطة التشغيلية اليومية الروتينية.",
+              "الاستثمار في تحليل الحاجيات في البداية يستثمر القدرة العالية على الفعل قبل ارتفاع كلفة التغيير."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Comment évoluent la 'connaissance client' et la 'capacité d'action' entre le début et la fin d'un projet ?",
+                "question_ar": "كيف تتطور 'معرفة حاجة العميل' و'القدرة على الفعل/التعديل' بين بداية المشروع ونهايته؟",
+                "options": [
+                  "في البداية: قدرة فعل عالية ومعرفة قليلة؛ وفي النهاية: العكس (معرفة عالية وقدرة تعديل ضعيفة ومكلفة)",
+                  "كلاهما يظل ثابتاً من البداية للنهاية",
+                  "في البداية: معرفة كاملة وقدرة فعل منعدمة",
+                  "القدرة على التعديل تزداد كلما اقتربنا من التسليم"
+                ],
+                "correct_index": 0,
+                "hint_ar": "فكر في تكلفة تعديل معمارية قاعدة البيانات في الأسبوع الأول مقابل اليوم الأخير.",
+                "explanation_ar": "تلك هي **مفارقة المشروع**: في البداية حرية التغيير كبيرة لكن فهم العميل ناقص؛ ومع التقدم ينعكس المنحنى.",
+                "remediation": {
+                  "explanation_ar": "لهذا السبب تؤكد الأستاذة الكاديري: «يجب التفكير جيداً قبل الانطلاق!» (Il faut bien réfléchir avant de se lancer).",
+                  "question_ar": "ما الصفتان الجوهريتان اللتان تميزان أي مشروع عن العمل اليومي المتكرر؟",
+                  "options": [
+                    "مؤقت (Temporaire) وفريد (Unique)",
+                    "دائم ومتكرر يومياً",
+                    "بدون موعد نهاية"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch2-s2",
+            "order": 2,
+            "title_ar": "المثلث الحديدي (القيود الثلاثة)، التسامحات (Management par exception)، وAFNOR",
+            "title_fr": "Triangle d'Or (Olsen/PMBOK), Tolérances & Management par projet (AFNOR)",
+            "key_terms": [
+              {
+                "fr": "Triangle des contraintes",
+                "ar": "مثلث الوقت والميزانية/الموارد والنطاق",
+                "en": "Triple Constraint"
+              },
+              {
+                "fr": "Management par exception",
+                "ar": "إدارة الهوامش والتسامحات المتفق عليها",
+                "en": "Management by Exception"
+              },
+              {
+                "fr": "Management par projet (AFNOR)",
+                "ar": "تنظيم الشركة بأكملها حول المشاريع",
+                "en": "Management by Project"
+              }
+            ],
+            "explanation_ar": "منذ 1971 (Olsen)، يُعرّف **مثلث القيود الثلاثة (`Triangle d'or`)** إدارة المشروع بالموازنة بين:\n1. **الوقت / الآجال (`Temps / Délai`)**\n2. **النطاق / المحتوى (`Portée / Contenu / Qualité`)**\n3. **الموارد / التكلفة (`Ressources / Coût`)**\n\nأي ضغط على أحد الأضلاع يؤثر حتمياً على البقية (تقليص المدة يرفع التكلفة أو ينقص النطاق). ولإدارة الواقع المرن، ندمج **هوامش تسامح (`Tolérances`)** في التكلفة والآجال والنطاق، وهو ما يسمى **Management par exception**. كما وسّع دليل **PMBOK (الطبعة 6)** الرؤية إلى 10 مجالات معرفية ورضا الأطراف المعنية.\n\n**الفرق بين المصطلحين (AFNOR)**:\n- **Gestion / Management de projet**: تقنيات تسيير مشروع واحد (تخطيط، تتبع، إغلاق).\n- **Management PAR projet**: تحول استراتيجي حيث تعيد المؤسسة بأكملها هيكلة تنظيمها وثقافتها حول العمل بنظام المشاريع.",
+            "code_example": {
+              "language": "text",
+              "code": "# Triangle des contraintes + Tolérances\n        Portée (Contenu / Livrable)\n           /               \\\n          /    QUALITÉ      \\\n   Temps (Délais) ---- Ressources (Budget)\n# Tolérance ex: Délai +/- 5 jours | Budget +/- 10% (Management par exception)",
+              "caption_ar": "مثلث القيود الثلاثة مع مبدأ التسامحات (Management par exception)"
+            },
+            "key_takeaways_ar": [
+              "القيود الثلاثة للمشروع هي: الوقت (Temps)، النطاق (Portée)، والموارد (Ressources).",
+              "Management par exception يمنح مدير المشروع هامش تسامح في الميزانية والآجال.",
+              "Management PAR projet يعني هيكلة المؤسسة نفسها حول المشاريع (معيار AFNOR)."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Selon l'AFNOR, quelle est la particularité du 'management par projet' par rapport au 'management de projet' ?",
+                "question_ar": "حسب معيار AFNOR، ما الذي يميز 'management par projet' عن 'management de projet'؟",
+                "options": [
+                  "يعني العمل بدون ميزانية",
+                  "يعني إعادة هيكلة وتنظيم المؤسسة بأكملها وتكييف ثقافتها للعمل كسلسلة مشاريع",
+                  "يقتصر على رسم مخطط جانت فقط",
+                  "هو ترجمة حرفية لكلمة Gestion فقط"
+                ],
+                "correct_index": 1,
+                "hint_ar": "انتبه لحرف الجر: 'بالمشروع / عبر المشاريع' (PAR projet) يؤثر في بنية المؤسسة كلها.",
+                "explanation_ar": "تُعرّف AFNOR **Management par projet** بأنه هيكلة المنظمة وتكييف قواعد عملها حول المشاريع، وليس مجرد أدوات تسيير مشروع فردي.",
+                "remediation": {
+                  "explanation_ar": "راجع شريحة 6 من Cours 2: Management de projet يطبق على المشروع، أما Management par projet فيؤثر على الهيكلة العامة للشركة.",
+                  "question_ar": "ماذا نقصد بـ 'Management par exception' في إطار مثلث القيود؟",
+                  "options": [
+                    "تحديد هوامش تسامح (Tolérances) للميزانية والآجال والنطاق",
+                    "إلغاء العقود القانونية",
+                    "توظيف مديرين فقط عند الطوارئ"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ch3",
+        "order": 3,
+        "title_ar": "دورة حياة إدارة المشروع في 4 مراحل ومنهجية SMART",
+        "title_fr": "Les 4 Phases du Cycle de Projet & Méthode SMART",
+        "source_files": [
+          "4GI-ehei/S2/Entreprenuriate/cours/Cours 2 5ème EHEI.pdf"
+        ],
+        "steps": [
+          {
+            "id": "ch3-s1",
+            "order": 1,
+            "title_ar": "المرحلتان الأولى والثانية: تحليل الحاجيات (SMART) والبناء والتخطيط (Cahier des charges)",
+            "title_fr": "Phase 1 : Analyser les besoins (SMART) & Phase 2 : Construire et Planifier",
+            "key_terms": [
+              {
+                "fr": "Livrable & Cadrage",
+                "ar": "المُخرج النهائي وتأطير المشروع",
+                "en": "Deliverable & Scoping"
+              },
+              {
+                "fr": "Méthode SMART",
+                "ar": "مواصفات الهدف الذكي الخمس",
+                "en": "SMART Objectives"
+              },
+              {
+                "fr": "Chiffrage & Plan de projet",
+                "ar": "التقدير الكمي للجهد وخريطة الطريق",
+                "en": "Estimation & Project Plan"
+              }
+            ],
+            "explanation_ar": "تُقسم المحاضرة إدارة المشروع إلى **4 مراحل رئيسية**:\n\n**1. تحليل الحاجيات (`Analyser les besoins`)**:\nنقطة الانطلاق هي تحديد **المخرج المتوقع (`Livrable`)** وتأطير المشروع بوضوح. ولصياغة هدف مشروع فعّال، نطبق منهجية **SMART**:\n- **S - Spécifique (محدد)**: واضح ودقيق لا لبس فيه.\n- **M - Mesurable (قابل للقياس)**: بمؤشرات وأرقام واضحة.\n- **A - Atteignable / Ambitieux (قابل للتحقيق/طموح)**.\n- **R - Réaliste (واقعي)**: متناسب مع الموارد المتاحة.\n- **T - Temporellement défini (محدد بزمن)**: له تاريخ استحقاق واضح.\n\n**2. البناء والتخطيط (`Construire et planifier`)**:\nبناءً على دفتر التحملات (**Cahier des charges**)، يعمل التصميم والتنفيذ معاً لتقدير الجهد والميزانية (**Phase de chiffrage**)، ثم صياغة **Plan de projet** الذي يخدم كخريطة طريق للفريق وأداة تواصل مع العميل.",
+            "code_example": {
+              "language": "text",
+              "code": "# Exemple d'objectif SMART pour un projet IT 4GI\nMauvais : \"Améliorer notre plateforme web rapidement.\"\nSMART   : \"Réduire le temps de réponse de l'API ASP.NET Core sous 200 ms (Mesurable/Spécifique)\n           en ajoutant un cache Redis (Réaliste/Atteignable) d'ici le 30 juin 2026 (Temporel).\" ",
+              "caption_ar": "تحويل هدف عام غامض إلى هدف SMART قابل للتنفيذ والقياس"
+            },
+            "key_takeaways_ar": [
+              "تبدأ المرحلة 1 بتأطير الحاجة وتحديد الـ Livrable وصياغة أهداف SMART.",
+              "في المرحلة 2 يتم التقدير (Chiffrage) وكتابة Plan de projet انطلاقاً من Cahier des charges."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Que signifie l'acronyme SMART pour la formulation des objectifs d'un projet ?",
+                "question_ar": "ماذا تعني الحروف الخمسة لكلمة SMART عند صياغة أهداف المشروع؟",
+                "options": [
+                  "Simple, Manuel, Rapide, Technique, Total",
+                  "Spécifique, Mesurable, Atteignable, Réaliste, Temporellement défini",
+                  "Stratégique, Marchand, Analytique, Risqué, Tardif",
+                  "Standard, Modulaire, Automatisé, Robuste, Testé"
+                ],
+                "correct_index": 1,
+                "hint_ar": "المعيار الخامس 'T' يرتبط بالزمن والموعد النهائي.",
+                "explanation_ar": "الاختصار **SMART** يرمز إلى: **S**pécifique, **M**esurable, **A**tteignable, **R**éaliste, **T**emporellement défini.",
+                "remediation": {
+                  "explanation_ar": "تطبيق SMART يمنع الأهداف الضبابية مثل 'تحسين المبيعات' ويحولها لأهداف قابلة للتتبع ('رفع المبيعات بـ 15% خلال 3 أشهر').",
+                  "question_ar": "في أي مرحلة من المراحل الأربع يتم تقدير الجهد والميزانية (Phase de chiffrage)؟",
+                  "options": [
+                    "المرحلة 2: البناء والتخطيط (Construire et planifier)",
+                    "المرحلة 4: الإغلاق والتقييم",
+                    "قبل تحليل الحاجيات"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch3-s2",
+            "order": 2,
+            "title_ar": "المرحلتان الثالثة والرابعة: القيادة والتوجيه، والإغلاق والتقييم (Dashboards & REX)",
+            "title_fr": "Phase 3 : Conduire et Piloter & Phase 4 : Clôturer et Évaluer",
+            "key_terms": [
+              {
+                "fr": "Conduire et piloter",
+                "ar": "متابعة التنفيذ وإدارة المخاطر ونقاط الاحتكاك",
+                "en": "Execution & Monitoring"
+              },
+              {
+                "fr": "Reporting & Dashboards",
+                "ar": "لوحات متابعة المؤشرات لإثبات بلوغ الهدف",
+                "en": "Reporting & Dashboards"
+              },
+              {
+                "fr": "Clôture & Retour d'expérience",
+                "ar": "الإغلاق الرسمي وتوثيق الدروس المستفادة",
+                "en": "Closure & Lessons Learned"
+              }
+            ],
+            "explanation_ar": "**3. القيادة والتوجيه (`Conduire et piloter`)**:\nهذه المرحلة تتطلب أعلى مهارات التواصل والقيادة (**Compétences interpersonnelles**) وسرعة الاستجابة من مدير المشروع (**Chef de projet**). يجب عليه مراقبة سير التنفيذ وتحديد:\n- **نقاط الاحتكاك (`Points de friction`)** داخل الفريق أو مع العميل.\n- **المخاطر (`Risques`)** والعمل على خطط التخفيف منها.\n- **الانحرافات (`Dérives`)** في الآجال أو الميزانية أو النطاق مقارنة بالخطة المرجعية.\n\n**4. الإغلاق والتقييم (`Clôturer et évaluer`)**:\nيصل المشروع لمرحلته الأخيرة عند تحقق أهدافه وتسليم المخرجات. هنا تصبح **تقارير المتابعة ولوحات القيادة (`Reportings et dashboards`)** ضرورية لإثبات بلوغ الأهداف بالأرقام. وكما يؤكد الدرس: لا ينتهي العمل بمجرد التسليم، بل تبقى خطوة حاسمة وهي **تقييم المشروع وتوثيق الدروس المستفادة (Bilan / Retour d'expérience)** لتحسين المشاريع المستقبلية.",
+            "code_example": {
+              "language": "text",
+              "code": "# Les 4 phases du cycle de projet (Cours 2 - Mme El Kadiri)\n1. Analyser les besoins   -> Cadrage, Livrable, Objectifs SMART\n2. Construire & planifier -> Cahier des charges, Chiffrage, Plan de projet\n3. Conduire & piloter     -> Gestion des risques, frictions, dérives, communication\n4. Clôturer & évaluer     -> Dashboards de validation, Bilan & Retour d'expérience",
+              "caption_ar": "خريطة المراحل الأربع لدورة حياة المشروع ومخرجات كل مرحلة"
+            },
+            "key_takeaways_ar": [
+              "مرحلة القيادة والتوجيه تتطلب مهارات تواصلية قوية لرصد المخاطر والانحرافات ونقاط الاحتكاك.",
+              "لا يُغلق المشروع بمجرد تسليم المنتج؛ بل يليه التقييم عبر Dashboards وتوثيق الدروس المستفادة."
+            ],
+            "exercises": [
+              {
+                "id": "ex1",
+                "type": "mcq",
+                "question_fr": "Lors de la phase 4 (Clôturer et évaluer), que reste-t-il à faire après avoir atteint l'objectif technique du projet ?",
+                "question_ar": "في المرحلة 4 (الإغلاق والتقييم)، ما الخطوة التي يشدد الدرس على عدم إهمالها بعد تحقق الهدف التقني؟",
+                "options": [
+                  "حذف كل وثائق المشروع وخططه",
+                  "إعداد التقارير/Dashboards لإثبات تحقيق الهدف وإجراء التقييم النهائي (Retour d'expérience)",
+                  "البدء في كتابة دفتر التحملات من الصفر",
+                  "إخفاء الميزانية عن العميل"
+                ],
+                "correct_index": 1,
+                "hint_ar": "تذكر آخر شريحة في Cours 2: 'il reste une dernière étape après l'atteinte de l'objectif...'.",
+                "explanation_ar": "بعد بلوغ الهدف التقني، يجب توثيق النجاح عبر Dashboards/Reportings، وإجراء تقييم شامل للمشروع (الدروس المستفادة) قبل إغلاقه رسمياً.",
+                "remediation": {
+                  "explanation_ar": "التقييم الختامي يثري ذاكرة المؤسسة ويجنب تكرار نفس نقاط الاحتكاك أو أخطاء التقدير (Chiffrage) في المشاريع القادمة.",
+                  "question_ar": "أي مرحلة من المراحل الأربع تتطلب أكبر قدر من المهارات التفاعلية والتواصلية من Chef de projet؟",
+                  "options": [
+                    "المرحلة 3: القيادة والتوجيه (Conduire et piloter)",
+                    "المرحلة 1: تحليل الحاجيات فقط",
+                    "المرحلة 0: ما قبل المشروع"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "synthesis": {
+      "definitions": [
+        {
+          "term_fr": "Rareté (Problème économique)",
+          "term_ar": "مشكلة الندرة",
+          "definition_ar": "التعارض بين الحاجات البشرية اللامحدودة ومحدودية الموارد والسلع، مما يفرض اتخاذ قرارات وتخصيص الموارد."
+        },
+        {
+          "term_fr": "Biens Immatériels (Services)",
+          "term_ar": "السلع غير المادية (الخدمات)",
+          "definition_ar": "سلع غير قابلة للتخزين ولا تملك وجوداً فيزيائياً مثل التعليم، النقل، والاستشارات البرمجية."
+        },
+        {
+          "term_fr": "Projet",
+          "term_ar": "المشروع",
+          "definition_ar": "عملية فريدة ومؤقتة تتألف من أنشطة منسقة لها بداية ونهاية لتحقيق هدف محدد ضمن قيود."
+        },
+        {
+          "term_fr": "Triangle des contraintes",
+          "term_ar": "مثلث القيود الثلاثة",
+          "definition_ar": "التوازن الدائم بين الوقت (Temps)، النطاق/المحتوى (Portée)، والموارد/التكلفة (Ressources)."
+        },
+        {
+          "term_fr": "Objectif SMART",
+          "term_ar": "هدف ذكي",
+          "definition_ar": "هدف مصاغ ليكون محدداً (Spécifique)، قابلاً للقياس (Mesurable)، قابلاً للتحقيق (Atteignable)، واقعياً (Réaliste)، ومقيداً بزمن (Temporel)."
+        }
+      ],
+      "rules_and_formulas": [
+        "هرم ماسلو (من القاعدة للقمة): Physiologiques -> Sécurité -> Appartenance -> Estime -> Accomplissement",
+        "المراحل الأربع لإدارة المشروع: 1. Analyser les besoins -> 2. Construire et planifier -> 3. Conduire et piloter -> 4. Clôturer et évaluer",
+        "مفارقة المشروع: قدرة فعل عالية + معرفة قليلة في البداية  <-->  قدرة فعل ضعيفة + معرفة عالية في النهاية"
+      ],
+      "common_exam_traps_ar": [
+        "الخلط بين السلع المتكاملة (Complémentaires: سيارة + وقود) والسلع البديلة (Substituables: قطار + طائرة).",
+        "تصنيف 'شراء سكن' كحاجة فيزيولوجية في تمرين ماسلو: في الكورس المصحح صُنّف كحاجة أمان (Sécurité).",
+        "اعتبار 'Management de projet' و'Management par projet (AFNOR)' مترادفين دائماً: الثاني يخص هيكلة المؤسسة كلها حول المشاريع.",
+        "نسيان حرف T (Temporellement défini) عند صياغة هدف SMART في دراسة الحالة."
+      ],
+      "cheatsheet_code": {
+        "language": "text",
+        "code": "# Checklist Projet & Entrepreneuriat (EHEI 4GI)\n[Économie]   Rareté | Maslow (5 niveaux) | Biens (6 critères) | Systèmes (Planifié / Mixte / Marché)\n[Idéation]   CLE Mod 5 : Produit existant -> Composants -> Innovation / Nouveau format\n[Projet]     Temporaire & Unique | Triangle (Temps, Portée, Ressources) + Tolérances\n[Cycle]      1. Analyser (SMART) -> 2. Planifier (Chiffrage) -> 3. Piloter (Risques) -> 4. Clôturer (Dashboards)"
+      }
+    },
+    "mock_exam": {
+      "title_ar": "امتحان تجريبي شامل: ريادة الأعمال والأنظمة الاقتصادية وتدبير المشاريع",
+      "title_fr": "Examen Blanc — Entrepreneuriat, Systèmes Économiques & Management de Projet",
+      "duration_minutes": 45,
+      "total_points": 20,
+      "questions": [
+        {
+          "id": "q1",
+          "points": 2,
+          "type": "mcq",
+          "question_fr": "Dans le classement des biens selon leur rapport, comment qualifie-t-on le café et le thé (ou la voiture et le train) ?",
+          "question_ar": "في تصنيف السلع حسب العلاقة بينها، كيف نصنف القهوة والشاي (أو القطار والطائرة)؟",
+          "decoder": {
+            "verbe": "classifier",
+            "entite": "café et thé",
+            "condition": "rapport entre les biens"
+          },
+          "options": [
+            "Biens complémentaires",
+            "Biens substituables (concurrents)",
+            "Biens bruts",
+            "Biens non marchands"
+          ],
+          "correct_index": 1,
+          "correction_ar": "السلع البديلة (Substituables) تشبع نفس الحاجة ويمكن أن يحل أحدها محل الآخر."
+        },
+        {
+          "id": "q2",
+          "points": 2,
+          "type": "mcq",
+          "question_fr": "Dans la pyramide de Maslow (application du cours), quel type de besoin correspond au fait de 'faire un don au profit d'une association' ?",
+          "question_ar": "في تمرين هرم ماسلو من الكورس، إلى أي مستوى ينتمي 'التبرع لصالح جمعية'؟",
+          "decoder": {
+            "verbe": "classer selon Maslow",
+            "entite": "faire un don",
+            "condition": "pyramide des besoins"
+          },
+          "options": [
+            "Besoin physiologique",
+            "Besoin d'estime",
+            "Besoin de sécurité",
+            "Besoin d'appartenance"
+          ],
+          "correct_index": 1,
+          "correction_ar": "حسب التصحيح الرسمي في Presentation2 (شريحة 8): التبرع للجمعية = حاجة التقدير (`Besoin d'estime`)، والانتماء لجمعية = `Appartenance`."
+        },
+        {
+          "id": "q3",
+          "points": 2,
+          "type": "mcq",
+          "question_fr": "Quels sont les trois sommets du triangle des contraintes classiques en management de projet ?",
+          "question_ar": "ما الرؤوس الثلاثة لمثلث القيود التقليدي في إدارة المشاريع؟",
+          "decoder": {
+            "verbe": "identifier",
+            "entite": "trois contraintes du triangle",
+            "condition": "management de projet"
+          },
+          "options": [
+            "Temps, Portée (Contenu), Ressources (Coût)",
+            "Marketing, Vente, Facturation",
+            "Serveur, Client, Réseau",
+            "Planifié, Mixte, Marché"
+          ],
+          "correct_index": 0,
+          "correction_ar": "المثلث الكلاسيكي يوازن بين الوقت (Temps)، النطاق/المحتوى (Portée)، والموارد/التكلفة (Ressources)."
+        },
+        {
+          "id": "q4",
+          "points": 2,
+          "type": "mcq",
+          "question_fr": "Comment appelle-t-on l'approche qui consiste à fixer des marges de manœuvre (délais/budget) au chef de projet ?",
+          "question_ar": "ماذا نسمي المقاربة التي تمنح مدير المشروع هوامش تسامح محددة في الآجال والميزانية؟",
+          "decoder": {
+            "verbe": "nommer",
+            "entite": "approche avec tolérances",
+            "condition": "marges de manœuvre"
+          },
+          "options": [
+            "Management par exception",
+            "Économie planifiée",
+            "Code tangling",
+            "Analyse SWOT"
+          ],
+          "correct_index": 0,
+          "correction_ar": "إدماج التسامحات في الميزانية والآجال والنطاق يُسمى **Management par exception**."
+        },
+        {
+          "id": "q5",
+          "points": 2,
+          "type": "mcq",
+          "question_fr": "Quelle est l'ordre exact des 4 phases principales de la gestion de projet vues en cours ?",
+          "question_ar": "ما الترتيب الصحيح للمراحل الأربع الرئيسية لإدارة المشروع؟",
+          "decoder": {
+            "verbe": "ordonner",
+            "entite": "4 phases de gestion de projet",
+            "condition": "cycle de vie"
+          },
+          "options": [
+            "1. Analyser les besoins -> 2. Construire et planifier -> 3. Conduire et piloter -> 4. Clôturer et évaluer",
+            "1. Clôturer -> 2. Planifier -> 3. Analyser -> 4. Vendre",
+            "1. Construire -> 2. Analyser -> 3. Évaluer -> 4. Piloter",
+            "1. Piloter -> 2. Analyser -> 3. Chiffrer -> 4. Clôturer"
+          ],
+          "correct_index": 0,
+          "correction_ar": "تبدأ بتحليل الحاجيات، ثم البناء والتخطيط، ثم القيادة والتوجيه، وتنتهي بالإغلاق والتقييم."
+        },
+        {
+          "id": "q6",
+          "points": 2,
+          "type": "mcq",
+          "question_fr": "Selon le module 5 CLE, sur quoi repose principalement l'esprit d'entreprise ?",
+          "question_ar": "حسب الوحدة 5 من برنامج CLE، على ماذا ترتكز روح المبادرة وريادة الأعمال؟",
+          "decoder": {
+            "verbe": "définir",
+            "entite": "esprit d'entreprise",
+            "condition": "module 5 CLE"
+          },
+          "options": [
+            "Entreprendre des actions innovantes lorsque les situations changent",
+            "Éviter tout changement dans l'entreprise",
+            "Attendre les ordres d'une économie planifiée",
+            "Supprimer l'analyse des besoins"
+          ],
+          "correct_index": 0,
+          "correction_ar": "روح المبادرة هي اتخاذ إجراءات مبتكرة كلما تغيرت الظروف المحيطة."
+        },
+        {
+          "id": "q_case1",
+          "points": 4,
+          "type": "open_case",
+          "question_fr": "Vous lancez une startup SaaS au Maroc proposant une plateforme d'aide à la révision pour étudiants ingénieurs (4GI-Academy). 1) Classer ce service selon 3 critères économiques vus en cours. 2) Formuler un objectif de lancement conforme à la méthode SMART.",
+          "question_ar": "تطلق شركة ناشئة SaaS في المغرب لمنصة مراجعة لطلبة الهندسة (4GI-Academy). 1) صنّف هذه الخدمة وفق 3 معايير اقتصادية من الدرس. 2) صُغ هدف إطلاق وفق منهجية SMART.",
+          "rubric_ar": [
+            "2 pt: تصنيف سليم حسب 3 معايير (سلعة اقتصادية/نادرة، غير مادية/خدمة immatériel، تجارية marchand باشتراك أو غير تجارية إذا كانت مجانية)",
+            "2 pt: هدف SMART يحقق الشروط الخمسة صراحة (S, M, A, R, T)"
+          ],
+          "model_answer": "1. Classification économique :\n   - Critère de rareté : Bien économique (résulte d'une activité de production informatique).\n   - Aspect matériel : Bien immatériel / Service (non stockable physiquement).\n   - Nature de l'échange : Bien marchand (si vendu par abonnement) ou non marchand (si fourni gratuitement par une institution).\n2. Objectif SMART :\n   \"Atteindre 500 étudiants actifs inscrits (Spécifique & Mesurable) sur la plateforme 4GI-Academy avec un taux de satisfaction >= 85% via les canaux étudiants de l'EHEI (Atteignable & Réaliste) dans un délai de 3 mois après le lancement officiel le 01/10/2026 (Temporel).\" ",
+          "correction_ar": "يمزج الجواب بين التصنيف الاقتصادي الدقيق وصياغة SMART الكاملة."
+        },
+        {
+          "id": "q_case2",
+          "points": 4,
+          "type": "open_case",
+          "question_fr": "En tant que Chef de projet informatique, un client vous demande d'ajouter 3 nouvelles fonctionnalités majeures à 2 semaines de la livraison finale sans changer ni le budget ni la date de livraison. En vous appuyant sur le triangle des contraintes et le paradoxe du projet, comment réagissez-vous ?",
+          "question_ar": "بصفتك مدير مشروع معلوماتي، طلب العميل إضافة 3 ميزات كبرى قبل أسبوعين فقط من التسليم النهائي دون تغيير الميزانية ولا الموعد. بالاعتماد على مثلث القيود ومفارقة المشروع، كيف تتصرف؟",
+          "rubric_ar": [
+            "1.5 pt: استحضار مفارقة المشروع (نهاية المشروع = كلفة التعديل مرتفعة جداً وقدرة الفعل ضيقة)",
+            "1.5 pt: تطبيق مثلث القيود (مستحيل زيادة Portée دون رفع Coût/Ressources أو تمديد Délai، وإلا ستتضرر الجودة)",
+            "1 pt: اقتراح حل عملي (تطبيق هامش التسامح إن وُجد، أو جدولة الميزات الجديدة في إصدار V2 بعقد/ملحق منفصل)"
+          ],
+          "model_answer": "1. Constat via le Paradoxe du projet : À 2 semaines de la fin, la capacité d'action sans impact est très faible et le coût de modification est maximal.\n2. Analyse via le Triangle d'or (Temps - Portée - Ressources) : On ne peut pas augmenter la Portée (+3 fonctionnalités) tout en gardant Temps et Ressources figés sans sacrifier la Qualité et l'intégrité du système.\n3. Décision & Négociation (Conduire et piloter) :\n   - Présenter au client l'impact chiffré (dérive délai/budget).\n   - Livrer la V1 dans les délais avec le périmètre initial validé (ou utiliser la tolérance prévue si mineur).\n   - Planifier les 3 nouvelles fonctionnalités dans une phase V2 avec nouveau chiffrage et nouveau planning.",
+          "correction_ar": "رد احترافي يجمع مفارقة المشروع ومثلث القيود لحماية جودة التسليم."
+        }
+      ]
+    },
+    "flashcards": [
+      {
+        "front_fr": "Économie (Oikos + Nomos)",
+        "front_ar": "ما تعريف الاقتصاد والمشكلة الاقتصادية؟",
+        "back_ar": "علم تدبير الموارد النادرة لإشباع الحاجات البشرية اللامحدودة؛ جوهرها مشكلة الندرة (Rareté).",
+        "tag": "Économie"
+      },
+      {
+        "front_fr": "Micro vs Macro-économie",
+        "front_ar": "الفرق بين الاقتصاد الجزئي والكلي",
+        "back_ar": "Micro يدرس سلوك الأفراد والشركات، بينما Macro يدرس الظواهر الكلية على مستوى الدولة.",
+        "tag": "Économie"
+      },
+      {
+        "front_fr": "Pyramide de Maslow",
+        "front_ar": "رتب مستويات هرم ماسلو من الأسفل للأعلى",
+        "back_ar": "1. الفيزيولوجية -> 2. الأمان -> 3. الانتماء -> 4. التقدير (Estime) -> 5. تحقيق الذات (Accomplissement).",
+        "tag": "Besoins"
+      },
+      {
+        "front_fr": "Biens complémentaires vs substituables",
+        "front_ar": "الفرق بين السلع المتكاملة والسلع البديلة",
+        "back_ar": "المتكاملة تُستخدم معاً (سيارة + وقود)، والبديلة تعوض بعضها لإشباع نفس الحاجة (قهوة + شاي).",
+        "tag": "Biens"
+      },
+      {
+        "front_fr": "Système Mixte vs Planifié",
+        "front_ar": "الفرق بين الاقتصاد المخطط والمختلط",
+        "back_ar": "المخطط تؤمم فيه الدولة الإنتاج وتحدد الأسعار، أما المختلط فيجمع المبادرة الخاصة بتنظيم الدولة.",
+        "tag": "Systèmes"
+      },
+      {
+        "front_fr": "Paradoxe du projet",
+        "front_ar": "ما هي مفارقة إدارة المشروع؟",
+        "back_ar": "في البداية قدرة التغيير عالية ومعرفة العميل قليلة؛ وفي النهاية معرفة العميل عالية لكن التغيير مكلف وصعب.",
+        "tag": "Projet"
+      },
+      {
+        "front_fr": "Triangle des contraintes",
+        "front_ar": "ما هي أضلاع مثلث القيود الثلاثة؟",
+        "back_ar": "الوقت (Temps/Délai)، النطاق/المحتوى (Portée)، والموارد/الميزانية (Ressources/Coût).",
+        "tag": "Projet"
+      },
+      {
+        "front_fr": "Management par exception",
+        "front_ar": "ما معنى Management par exception؟",
+        "back_ar": "إدماج هوامش تسامح (Tolérances) محددة للوقت والميزانية والنطاق تتيح لمدير المشروع التصرف بمرونة.",
+        "tag": "Projet"
+      },
+      {
+        "front_fr": "Management de vs par projet",
+        "front_ar": "الفرق بين Management de projet وManagement par projet",
+        "back_ar": "الأول تقنيات تسيير مشروع واحد، والثاني (AFNOR) هيكلة الشركة كلها حول العمل بالمشاريع.",
+        "tag": "AFNOR"
+      },
+      {
+        "front_fr": "Méthode SMART",
+        "front_ar": "ما شروط الهدف الذكي SMART؟",
+        "back_ar": "Spécifique (محدد)، Mesurable (قابل للقياس)، Atteignable (قابل للتحقيق)، Réaliste (واقعي)، Temporellement défini (مقيد بزمن).",
+        "tag": "Méthodologie"
+      }
+    ]
+  }
+}

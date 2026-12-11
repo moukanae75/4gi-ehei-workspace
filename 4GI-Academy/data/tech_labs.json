@@ -1,0 +1,913 @@
+{
+  "tracks": [
+    {
+      "id": "csharp-dotnet",
+      "name_ar": "C# و .NET 8 / ASP.NET Core / EF Core",
+      "name_fr": "C# & .NET Ecosystem",
+      "icon": "code",
+      "color": "#7c3aed",
+      "related_modules": [
+        "s1-dotnet-ado",
+        "s2-asp-ef"
+      ],
+      "runnable_lang": "none",
+      "labs": [
+        {
+          "id": "cs-1",
+          "level": "beginner",
+          "title_ar": "الاستعلامات الممررة الآمنة في ADO.NET (منع SQL Injection)",
+          "title_fr": "Requêtes paramétrées ADO.NET (Anti SQL-Injection)",
+          "objective_ar": "إصلاح دالة بحث معرضة لهجوم SQL Injection باستخدام SqlCommand وParameters.AddWithValue.",
+          "starter_code": "// TODO : Corriger cette requête vulnérable\nstring sql = \"SELECT * FROM Etudiants WHERE Nom = '\" + nom + \"'\";\nSqlCommand cmd = new SqlCommand(sql, cn);",
+          "expected_output": "Requête exécutée avec @nom sans concaténation directe",
+          "hints_ar": [
+            "تجنب دمج السلاسل النصية (+) داخل نص الاستعلام SQL.",
+            "استخدم المعامل @nom مع cmd.Parameters.AddWithValue(\"@nom\", nom)."
+          ],
+          "solution_code": "string sql = \"SELECT Id, Nom, Age FROM Etudiants WHERE Nom = @nom\";\nusing var cmd = new SqlCommand(sql, cn);\ncmd.Parameters.AddWithValue(\"@nom\", nom);\ncn.Open();\nusing var reader = cmd.ExecuteReader();",
+          "explanation_ar": "تمنع الاستعلامات الممررة تفسير مدخلات المستخدم كأوامر SQL وتحسن الأداء عبر حفظ خطة التنفيذ في Cache.",
+          "checklist_ar": [
+            "استبدال دمج النصوص بـ @nom",
+            "تمرير القيمة عبر cmd.Parameters.AddWithValue",
+            "استخدام using لإغلاق SqlCommand وSqlDataReader"
+          ]
+        },
+        {
+          "id": "cs-2",
+          "level": "intermediate",
+          "title_ar": "تحويل DTO ↔ Entity عبر Mapper مخصص (مبدأ SRP)",
+          "title_fr": "Classe Mapper & Contrôleur RESTful CRUD",
+          "objective_ar": "إنشاء صنف Mapper لتحويل ProductAddDto إلى Product، وإرجاع الأكواد الصحيحة 422 / 409 / 201 في دالة POST.",
+          "starter_code": "[HttpPost]\npublic IActionResult Add(ProductAddDto dto) {\n    // TODO : Vérifier ModelState, doublon Libelle, mapper et retourner 201\n    return Ok();\n}",
+          "expected_output": "HTTP 201 CreatedAtAction (ou 409 Conflict / 422 UnprocessableEntity)",
+          "hints_ar": [
+            "تحقق من !ModelState.IsValid لإرجاع UnprocessableEntity().",
+            "إذا وجد Libelle مكرر أرجع Conflict()، وعند النجاح CreatedAtAction()."
+          ],
+          "solution_code": "[HttpPost]\npublic IActionResult Add([FromBody] ProductAddDto dto)\n{\n    if (!ModelState.IsValid) return UnprocessableEntity(ModelState);\n    if (_repo.Exists(dto.Libelle)) return Conflict(\"Libellé déjà utilisé\");\n\n    var entity = ProductMapper.ToEntity(dto);\n    _repo.Add(entity);\n    return CreatedAtAction(nameof(GetById), new { id = entity.Id }, entity);\n}",
+          "explanation_ar": "يفصل الـ Mapper التحويل عن الـ Controller احتراماً لمبدأ المسؤولية الوحيدة، مع أكواد REST دقيقة.",
+          "checklist_ar": [
+            "إرجاع 422 عند فشل ModelState",
+            "إرجاع 409 عند تكرار Libelle",
+            "إرجاع 201 CreatedAtAction مع رابط GetById"
+          ]
+        },
+        {
+          "id": "cs-3",
+          "level": "intermediate",
+          "title_ar": "نمذجة علاقة Many-to-Many Porteuse في EF Core 8",
+          "title_fr": "Modélisation Many-to-Many Porteuse (EF Core)",
+          "objective_ar": "تمثيل علاقة طلبات ومنتجات مع حقل Quantite باستخدام كيان وسيط LigneCommande ومفتاح مركب.",
+          "starter_code": "public class Commande { public int Id { get; set; } }\npublic class Produit { public int Id { get; set; } public string Libelle { get; set; } = \"\"; }\n// TODO : Créer LigneCommande avec clé composite et Quantite",
+          "expected_output": "Table LigneCommandes générée avec PK composite (CommandeId, ProduitId)",
+          "hints_ar": [
+            "أنشئ صنف LigneCommande يضم CommandeId وProduitId وQuantite وخصائص التنقل.",
+            "استخدم [PrimaryKey(nameof(CommandeId), nameof(ProduitId))] على الصنف."
+          ],
+          "solution_code": "[PrimaryKey(nameof(CommandeId), nameof(ProduitId))]\npublic class LigneCommande\n{\n    public int CommandeId { get; set; }\n    public Commande Commande { get; set; } = null!;\n    public int ProduitId { get; set; }\n    public Produit Produit { get; set; } = null!;\n    public int Quantite { get; set; }\n}",
+          "explanation_ar": "عندما تحمل العلاقة بيانات إضافية مثل Quantite، تتحول إلى كيان وسيط صريح بين الطرفين.",
+          "checklist_ar": [
+            "إضافة خصائص التنقل في Commande وProduit وLigneCommande",
+            "تعريف المفتاح المركب عبر [PrimaryKey]",
+            "تحديد نوع Quantite"
+          ]
+        },
+        {
+          "id": "cs-4",
+          "level": "advanced",
+          "title_ar": "استعلامات LINQ to Entities مع التصفية والربط وAsNoTracking",
+          "title_fr": "Requêtes LINQ to Entities & Optimisation AsNoTracking",
+          "objective_ar": "كتابة استعلام LINQ يجلب الطلبة الذين يتجاوز سنهم 20 مع بيانات الشعبة، مرتبين، بالصفحة الثانية (5 عناصر)، وبأداء قراءة عالٍ.",
+          "starter_code": "// TODO : Compléter la requête LINQ sur _db.Etudiants\nvar result = _db.Etudiants;",
+          "expected_output": "Liste paginée (Skip 5, Take 5) sans tracking mémoire",
+          "hints_ar": [
+            "أضف .AsNoTracking() للقراءة السريعة و.Include(e => e.Grade) لتحميل الشعبة.",
+            "استخدم .OrderBy(e => e.Nom).Skip(5).Take(5).ToList()."
+          ],
+          "solution_code": "var result = _db.Etudiants\n    .AsNoTracking()\n    .Include(e => e.Grade)\n    .Where(e => e.Age > 20)\n    .OrderBy(e => e.Nom)\n    .Skip(5)\n    .Take(5)\n    .Select(e => new { e.Nom, e.Age, Grade = e.Grade.Libelle })\n    .ToList();",
+          "explanation_ar": "الجمع بين AsNoTracking وSelect (Projection) وSkip/Take يقلص حجم البيانات المنقولة من SQL Server ويمنع تتبع الذاكرة.",
+          "checklist_ar": [
+            "تطبيق AsNoTracking()",
+            "تضمين Grade عبر Include",
+            "تنفيذ الترتيب والترقيم Skip(5).Take(5)"
+          ]
+        },
+        {
+          "id": "cs-5",
+          "level": "exam",
+          "title_ar": "سيناريو امتحان: إعداد بوابة YARP + JWT في Program.cs وappsettings.json",
+          "title_fr": "Examen : Configuration YARP API Gateway & Validation JWT",
+          "objective_ar": "إعداد YARP Reverse Proxy للتحقق من JWT وتوجيه /api/todos/* إلى localhost:5002 مع رفض الـ IP التي تبدأ بـ 40.",
+          "starter_code": "// TODO : Middleware blocage IP + ReverseProxy\nvar builder = WebApplication.CreateBuilder(args);",
+          "expected_output": "Passerelle YARP active avec JWT + filtrage IP",
+          "hints_ar": [
+            "سجل AddReverseProxy().LoadFromConfig(builder.Configuration.GetSection(\"ReverseProxy\")).",
+            "في الـ pipeline: استخدم UseAuthentication/UseAuthorization ثم app.MapReverseProxy()."
+          ],
+          "solution_code": "var builder = WebApplication.CreateBuilder(args);\nbuilder.Services.AddAuthentication(\"Bearer\").AddJwtBearer(opt => { /* TokenValidationParameters */ });\nbuilder.Services.AddAuthorization();\nbuilder.Services.AddReverseProxy().LoadFromConfig(builder.Configuration.GetSection(\"ReverseProxy\"));\n\nvar app = builder.Build();\napp.Use(async (ctx, next) => {\n    var ip = ctx.Connection.RemoteIpAddress?.ToString() ?? \"\";\n    if (ip.StartsWith(\"40.\")) { ctx.Response.StatusCode = 403; return; }\n    await next();\n});\napp.UseAuthentication();\napp.UseAuthorization();\napp.MapReverseProxy();\napp.Run();",
+          "explanation_ar": "تعمل YARP كبوابة موحدة تحمي الخدمات الخلفية من هجمات الشبكة وتتحقق من التوكن قبل التوجيه.",
+          "checklist_ar": [
+            "تسجيل AddReverseProxy().LoadFromConfig",
+            "كتابة Middleware رفض IP 40.*",
+            "استبدال MapControllers بـ app.MapReverseProxy()"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java-spring",
+      "name_ar": "Java و Spring Framework / Spring Boot",
+      "name_fr": "Java & Spring Boot Ecosystem",
+      "icon": "coffee",
+      "color": "#16a34a",
+      "related_modules": [
+        "s2-springboot"
+      ],
+      "runnable_lang": "none",
+      "labs": [
+        {
+          "id": "jv-1",
+          "level": "beginner",
+          "title_ar": "فك الارتباط القوي (Couplage faible) بالواجهات وحقن المنشئ",
+          "title_fr": "Découplage par Interface & Injection par Constructeur",
+          "objective_ar": "تحويل فئة OrderService من استخدام new FileWriter() إلى الاعتماد على واجهة IWriter وحقنها في المنشئ.",
+          "starter_code": "public class OrderService {\n    private FileWriter writer = new FileWriter(); // Couplage fort!\n    public void process() { writer.write(\"Order OK\"); }\n}",
+          "expected_output": "OrderService ne dépend plus que de IWriter",
+          "hints_ar": [
+            "أنشئ واجهة IWriter بدالة write(String msg).",
+            "اجعل حقلاً private final IWriter writer; يتم تمريره عبر منشئ OrderService."
+          ],
+          "solution_code": "public interface IWriter { void write(String msg); }\n\n@Service\npublic class OrderService {\n    private final IWriter writer;\n    public OrderService(IWriter writer) { this.writer = writer; }\n    public void process() { writer.write(\"Order OK\"); }\n}",
+          "explanation_ar": "الاعتماد على الواجهة يسمح بتبديل التنفيذ (ملف، قاعدة بيانات، Mock في الاختبارات) دون تعديل OrderService.",
+          "checklist_ar": [
+            "تعريف واجهة IWriter",
+            "حقن IWriter عبر المنشئ",
+            "تمييز الصنف بـ @Service"
+          ]
+        },
+        {
+          "id": "jv-2",
+          "level": "intermediate",
+          "title_ar": "حل تعارض تعدد التنفيذات عبر @Qualifier ودورة الحياة @PostConstruct",
+          "title_fr": "@Qualifier & Cycle de vie JSR-250 (@PostConstruct)",
+          "objective_ar": "حقن تنفيذ محدد (paypalGateway) من بين تنفيذين لواجهة PaymentGateway مع دالة تهيئة @PostConstruct.",
+          "starter_code": "@Service\npublic class CheckoutService {\n    // TODO : Injecter spécifiquement le bean \"paypalGateway\" + @PostConstruct\n}",
+          "expected_output": "Bean paypalGateway injecté + init() appelé après DI",
+          "hints_ar": [
+            "أضف @Qualifier(\"paypalGateway\") قبل معامل المنشئ.",
+            "استخدم @PostConstruct من jakarta.annotation على دالة التهيئة."
+          ],
+          "solution_code": "@Service\npublic class CheckoutService {\n    private final PaymentGateway gateway;\n\n    public CheckoutService(@Qualifier(\"paypalGateway\") PaymentGateway gateway) {\n        this.gateway = gateway;\n    }\n\n    @PostConstruct\n    public void init() {\n        System.out.println(\"CheckoutService prêt avec \" + gateway.getClass().getSimpleName());\n    }\n}",
+          "explanation_ar": "يحل @Qualifier غموض الحقن عند وجود أكثر من Bean لنفس الواجهة، وتعمل @PostConstruct فور اكتمال الحقن.",
+          "checklist_ar": [
+            "استخدام @Qualifier(\"paypalGateway\")",
+            "إضافة @PostConstruct على دالة التهيئة",
+            "عدم الاعتماد على InitializingBean"
+          ]
+        },
+        {
+          "id": "jv-3",
+          "level": "intermediate",
+          "title_ar": "كتابة Aspect بـ Spring AOP (@Around) لقياس زمن التنفيذ",
+          "title_fr": "Spring AOP : Advice @Around sur la couche Service",
+          "objective_ar": "تطبيق جانب @Aspect يعترض كل دوال الحزمة com.ehei.service لحساب مدة تنفيذها بالمللي ثانية.",
+          "starter_code": "@Aspect\n@Component\npublic class PerformanceAspect {\n    // TODO : Pointcut execution(* com.ehei.service.*.*(..))\n}",
+          "expected_output": "[AOP] Méthode exécutée en X ms",
+          "hints_ar": [
+            "استعمل @Around(\"execution(* com.ehei.service.*.*(..))\").",
+            "استدعِ Object res = pjp.proceed(); وأعد res بعد طباعة المدة."
+          ],
+          "solution_code": "@Aspect\n@Component\npublic class PerformanceAspect {\n    @Around(\"execution(* com.ehei.service.*.*(..))\")\n    public Object profile(ProceedingJoinPoint pjp) throws Throwable {\n        long t0 = System.currentTimeMillis();\n        Object result = pjp.proceed();\n        long elapsed = System.currentTimeMillis() - t0;\n        System.out.println(\"[AOP] \" + pjp.getSignature().getName() + \" exécutée en \" + elapsed + \" ms\");\n        return result;\n    }\n}",
+          "explanation_ar": "يحصر AOP منطق قياس الأداء في مكان واحد ويمنع تبعثر الكود (Code Scattering) داخل الخدمات.",
+          "checklist_ar": [
+            "تعليق الصنف بـ @Aspect و@Component",
+            "كتابة Pointcut صحيح",
+            "إرجاع نتيجة pjp.proceed()"
+          ]
+        },
+        {
+          "id": "jv-4",
+          "level": "advanced",
+          "title_ar": "معاملة بنكية آمنة عبر JdbcTemplate و@Transactional(rollbackFor)",
+          "title_fr": "Spring JDBC & @Transactional ACID (rollbackFor)",
+          "objective_ar": "تنفيذ تحويل مالي بين حسابين يضمن التراجع التلقائي حتى عند رمي Checked Exception.",
+          "starter_code": "public void transfer(int fromId, int toId, double amount) throws BusinessException {\n    // TODO : Retirer de fromId, ajouter à toId avec garantie ACID complète\n}",
+          "expected_output": "Transaction annulée (Rollback) en cas de BusinessException",
+          "hints_ar": [
+            "أضف @Transactional(rollbackFor = Exception.class) لتشمل Checked Exceptions.",
+            "نفذ عمليتي jdbcTemplate.update في نفس المعاملة."
+          ],
+          "solution_code": "@Service\npublic class TransferService {\n    private final JdbcTemplate jdbc;\n    public TransferService(JdbcTemplate jdbc) { this.jdbc = jdbc; }\n\n    @Transactional(rollbackFor = Exception.class)\n    public void transfer(int fromId, int toId, double amount) throws BusinessException {\n        int rows1 = jdbc.update(\"UPDATE accounts SET balance = balance - ? WHERE id = ? AND balance >= ?\", amount, fromId, amount);\n        if (rows1 == 0) throw new BusinessException(\"Solde insuffisant\");\n        jdbc.update(\"UPDATE accounts SET balance = balance + ? WHERE id = ?\", amount, toId);\n    }\n}",
+          "explanation_ar": "بدون rollbackFor = Exception.class، لن يتراجع Spring عند رمي Checked Exception مثل BusinessException.",
+          "checklist_ar": [
+            "استخدام @Transactional(rollbackFor = Exception.class)",
+            "التحقق من الرصيد قبل الإيداع",
+            "استخدام JdbcTemplate باستعلام ممرر"
+          ]
+        },
+        {
+          "id": "jv-5",
+          "level": "exam",
+          "title_ar": "سيناريو امتحان: متحكم REST API + DTO Validation + @RestControllerAdvice",
+          "title_fr": "Examen : REST Controller + @Valid DTO + @RestControllerAdvice",
+          "objective_ar": "بناء Endpoint لإنشاء طالب مع التحقق من الاسم والعمر، ومعالجة خطأ عدم الوجود مركزياً بكود 404.",
+          "starter_code": "// TODO : StudentDTO (@NotNull, @Min/@Max) + StudentController + GlobalExceptionHandler",
+          "expected_output": "201 Created si valide, 400 si DTO invalide, 404 JSON si introuvable",
+          "hints_ar": [
+            "ضع @NotNull و@Size على DTO و@Valid في @PostMapping.",
+            "أنشئ @RestControllerAdvice مع @ExceptionHandler."
+          ],
+          "solution_code": "public record StudentDTO(@NotNull @Size(min=2, max=50) String nom, @Min(16) @Max(99) int age) {}\n\n@RestController\n@RequestMapping(\"/api/v1/students\")\npublic class StudentController {\n    private final StudentService service;\n    public StudentController(StudentService service) { this.service = service; }\n\n    @PostMapping\n    public ResponseEntity<Student> create(@Valid @RequestBody StudentDTO dto) {\n        return ResponseEntity.status(HttpStatus.CREATED).body(service.save(dto));\n    }\n}\n\n@RestControllerAdvice\npublic class GlobalExceptionHandler {\n    @ExceptionHandler(NoSuchElementException.class)\n    public ResponseEntity<Map<String, String>> notFound(NoSuchElementException e) {\n        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of(\"error\", e.getMessage()));\n    }\n}",
+          "explanation_ar": "تطبق هذه البنية معايير REST الاحترافية: التحقق التصريحي للـ DTO وأكواد HTTP الدلالية ومعالجة الأخطاء الموحدة.",
+          "checklist_ar": [
+            "قيود @NotNull/@Size/@Min/@Max على DTO",
+            "استعمال @Valid وResponseEntity 201",
+            "معالج @RestControllerAdvice لإرجاع 404 JSON"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-ai",
+      "name_ar": "Python للذكاء الاصطناعي وتعلم الآلة",
+      "name_fr": "Python IA & Machine Learning (Exécutable)",
+      "icon": "cpu",
+      "color": "#eab308",
+      "related_modules": [
+        "s1-tech-ia",
+        "s2-ia-avancee"
+      ],
+      "runnable_lang": "python",
+      "labs": [
+        {
+          "id": "py-1",
+          "level": "beginner",
+          "title_ar": "حساب الإنتروبيا وكسب المعلومات (خوارزمية ID3)",
+          "title_fr": "Calcul d'Entropie et Gain d'Information (ID3)",
+          "objective_ar": "كتابة دالة تحسب إنتروبيا شانون E(S) ثم كسب المعلومات Gain(S, A) لتقسيم عينة من 14 مثالاً.",
+          "starter_code": "import math\n\ndef entropy(counts):\n    # TODO : calculer -sum(p * log2(p)) pour les effectifs non nuls\n    return 0.0\n\n# Test : 7 Oui, 7 Non -> E(S) doit valoir 1.000\nprint(f\"E(S) = {entropy([7, 7]):.3f}\")\n",
+          "expected_output": "E(S) = 1.000\nGain = 0.507",
+          "hints_ar": [
+            "احسب المجموع total = sum(counts)، ولكل c > 0 احسب p = c / total ثم -p * math.log2(p).",
+            "كسب المعلومات = entropy(parent) - sum((sum(child)/total) * entropy(child))."
+          ],
+          "solution_code": "import math\n\ndef entropy(counts):\n    total = sum(counts)\n    if total == 0:\n        return 0.0\n    return -sum((c / total) * math.log2(c / total) for c in counts if c > 0)\n\ndef info_gain(parent_counts, children_counts):\n    total = sum(parent_counts)\n    weighted = sum((sum(ch) / total) * entropy(ch) for ch in children_counts)\n    return entropy(parent_counts) - weighted\n\nprint(f\"E(S) = {entropy([7, 7]):.3f}\")\n# Exemple du cours ID3 : Age -> [3,0], [3,4], [4,0] (approx)\nprint(f\"Gain = {info_gain([7, 7], [[3, 0], [3, 4], [0, 4]]):.3f}\")",
+          "explanation_ar": "تنفذ هذه الدوال معادلات ID3 الأساسية المستخدمة في محاضرة أشجار القرار لانتقاء الصفة ذات أعلى Gain.",
+          "checklist_ar": [
+            "التعامل مع c == 0 لتفادي math.log2(0)",
+            "التحقق من أن E([7,7]) == 1.000",
+            "حساب المتوسط المرجح لإنتروبيا الفروع"
+          ]
+        },
+        {
+          "id": "py-2",
+          "level": "beginner",
+          "title_ar": "تقييس البيانات (Centrage-Réduction / StandardScaler من الصفر)",
+          "title_fr": "Standardisation Z-score (préalable à l'ACP)",
+          "objective_ar": "تطبيق معادلة التقييس z = (x - moyenne) / ecart_type على متجه بيانات بحيث يصبح المتوسط 0 والانحراف المعياري 1.",
+          "starter_code": "import math\n\ndata = [10.0, 20.0, 30.0, 40.0, 50.0]\n# TODO : calculer mean, std (population) et normaliser data\nz_scores = []\nprint(\"Mean=0.0, Std=1.0\")",
+          "expected_output": "Z=[-1.41, -0.71, 0.0, 0.71, 1.41] | Mean=0.00, Std=1.00",
+          "hints_ar": [
+            "احسب mean = sum(data) / len(data).",
+            "احسب التباين sum((x - mean)**2 for x in data) / len(data) ثم الجذر التربيعي."
+          ],
+          "solution_code": "import math\n\ndata = [10.0, 20.0, 30.0, 40.0, 50.0]\nmean = sum(data) / len(data)\nstd = math.sqrt(sum((x - mean) ** 2 for x in data) / len(data))\nz_scores = [(x - mean) / std for x in data]\n\nz_mean = sum(z_scores) / len(z_scores)\nz_std = math.sqrt(sum((z - z_mean) ** 2 for z in z_scores) / len(z_scores))\nprint(\"Z=\" + str([round(z, 2) for z in z_scores]) + f\" | Mean={abs(z_mean):.2f}, Std={z_std:.2f}\")",
+          "explanation_ar": "هذا بالضبط ما يفعله StandardScaler قبل تشغيل ACP لمنع المتغيرات ذات القيم الكبيرة من السيطرة على المحور الأول.",
+          "checklist_ar": [
+            "حساب المتوسط والانحراف المعياري",
+            "تحويل كل عنصر بـ (x - mean) / std",
+            "التأكد من أن المتوسط الناتج 0 والانحراف 1"
+          ]
+        },
+        {
+          "id": "py-3",
+          "level": "intermediate",
+          "title_ar": "وزن الشجرة وتحديث أوزان العينات في AdaBoost",
+          "title_fr": "Calcul du poids Alpha et mise à jour AdaBoost",
+          "objective_ar": "حساب وزن التصويت alpha لشجرة Stump أخطأت في عينة من أصل 5 عينات متساوية الوزن (1/5)، ثم تطبيع الأوزان الجديدة.",
+          "starter_code": "import math\n\nweights = [0.2, 0.2, 0.2, 0.2, 0.2]\nerrors =  [0,   1,   0,   0,   0] # 1 = mauvaise prédiction\n# TODO : calculer total_error, alpha = 0.5 * ln((1-err)/err), et nouveaux poids normalisés",
+          "expected_output": "Alpha=0.693 | Nouveaux poids=[0.12, 0.5, 0.12, 0.12, 0.12]",
+          "hints_ar": [
+            "total_error = sum(w for w, e in zip(weights, errors) if e == 1).",
+            "احسب alpha = 0.5 * math.log((1 - err) / err)، ثم اضرب أوزان الخطأ في exp(alpha) والصحيحة في exp(-alpha) ثم قسّم على المجموع."
+          ],
+          "solution_code": "import math\n\nweights = [0.2, 0.2, 0.2, 0.2, 0.2]\nerrors =  [0,   1,   0,   0,   0]\ntotal_error = sum(w for w, e in zip(weights, errors) if e == 1)\nalpha = 0.5 * math.log((1 - total_error) / total_error)\n\nupdated = [w * math.exp(alpha if e == 1 else -alpha) for w, e in zip(weights, errors)]\ns = sum(updated)\nnorm_weights = [round(w / s, 2) for w in updated]\nprint(f\"Alpha={alpha:.3f} | Nouveaux poids={norm_weights}\")",
+          "explanation_ar": "يتضاعف وزن العينة المخطوءة من 0.20 إلى 0.50 لكي تركز عليها الشجرة الموالية في السلسلة.",
+          "checklist_ar": [
+            "حساب total_error = 0.2",
+            "حساب alpha ≈ 0.693 كما في محاضرة AdaBoost",
+            "إعادة تطبيع الأوزان بحيث يصبح مجموعها 1"
+          ]
+        },
+        {
+          "id": "py-4",
+          "level": "advanced",
+          "title_ar": "تدرج الخسارة والانتشار الأمامي لخلية عصبية (Sigmoïde + BCE)",
+          "title_fr": "Neurone artificiel : Forward & Descente de Gradient",
+          "objective_ar": "برمجة عصبون اصطناعي يستقبل (x1, x2)، يحسب z = w1*x1 + w2*x2 + b، يطبق Sigmoïde، ويحدث الأوزان بخطوة Gradient Descent.",
+          "starter_code": "import math\n\ndef sigmoid(z):\n    return 1 / (1 + math.exp(-z))\n\nx1, x2, y = 1.0, 2.0, 1.0\nw1, w2, b, lr = 0.5, -0.5, 0.0, 0.1\n# TODO : Forward pass puis mise à jour w1, w2, b",
+          "expected_output": "y_hat=0.378 | w1_new=0.562, w2_new=-0.376",
+          "hints_ar": [
+            "احسب z = w1*x1 + w2*x2 + b ثم y_hat = sigmoid(z).",
+            "تدرج الخسارة (Log-loss) بالنسبة لـ z هو dz = y_hat - y."
+          ],
+          "solution_code": "import math\n\ndef sigmoid(z):\n    return 1.0 / (1.0 + math.exp(-z))\n\nx1, x2, y = 1.0, 2.0, 1.0\nw1, w2, b, lr = 0.5, -0.5, 0.0, 0.1\n\nz = w1 * x1 + w2 * x2 + b\ny_hat = sigmoid(z)\ndz = y_hat - y\nw1 -= lr * dz * x1\nw2 -= lr * dz * x2\nb -= lr * dz\nprint(f\"y_hat={y_hat:.3f} | w1_new={w1:.3f}, w2_new={w2:.3f}\")",
+          "explanation_ar": "يمثل هذا المثال النواة الرياضية لعملية التعلم في الشبكات العصبية (Forward Pass + Backprop + Update).",
+          "checklist_ar": [
+            "تطبيق دالة Sigmoïde بدقة",
+            "حساب خطأ المخرج dz = y_hat - y",
+            "تحديث الأوزان عكس اتجاه التدرج"
+          ]
+        },
+        {
+          "id": "py-5",
+          "level": "exam",
+          "title_ar": "سيناريو امتحان: محاكاة Gradient Boosting على البواقي + مصفوفة الالتفاف 2D",
+          "title_fr": "Examen : Résidus Gradient Boosting + Convolution 2D (3x3)",
+          "objective_ar": "تنفيذ خطوتي Gradient Boosting على بيانات أسعار المنازل ثم حساب قيمة خرج مرشح التفاف 3×3 على رقعة صورة 3×3.",
+          "starter_code": "# Partie 1 : GBDT (y=220, F0=175, lr=0.1, tree_pred=[40, 35])\n# Partie 2 : Convolution produit scalaire patch 3x3 avec filtre Sobel vertical\npatch = [[250, 240, 100], [230, 220, 80], [200, 180, 60]]\nkernel = [[1, 0, -1], [2, 0, -2], [1, 0, -1]]\n# TODO : Calculer F2 et la valeur de convolution",
+          "expected_output": "F2=182.5 | Conv_out=590",
+          "hints_ar": [
+            "في GBDT: F = F0 + lr*40 + lr*35.",
+            "في الالتفاف: اجمع حاصل ضرب كل عنصر في patch بالعنصر المقابل في kernel."
+          ],
+          "solution_code": "F = 175.0\nlr = 0.1\nfor pred in [40.0, 35.0]:\n    F += lr * pred\n\npatch = [[250, 240, 100], [230, 220, 80], [200, 180, 60]]\nkernel = [[1, 0, -1], [2, 0, -2], [1, 0, -1]]\nconv_val = sum(patch[i][j] * kernel[i][j] for i in range(3) for j in range(3))\nprint(f\"F2={F:.1f} | Conv_out={conv_val}\")",
+          "explanation_ar": "يدمج هذا التمرين الحسابي مفهومي التحديث التراكمي في Gradient Boosting وعملية الضرب النقطي لمرشح Sobel في CNN.",
+          "checklist_ar": [
+            "حساب F2 التراكمي بالضرب في learning_rate",
+            "تطبيق الضرب العنصري بين patch 3x3 وkernel 3x3",
+            "طباعة الناتج المطابق"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql3-mongodb",
+      "name_ar": "SQL3 الكائنية، MongoDB، وData Warehouse",
+      "name_fr": "SQL3, MongoDB & Modélisation Data Warehouse",
+      "icon": "database",
+      "color": "#0ea5e9",
+      "related_modules": [
+        "s1-bd-nosql",
+        "s2-bigdata-dm"
+      ],
+      "runnable_lang": "none",
+      "labs": [
+        {
+          "id": "db-1",
+          "level": "beginner",
+          "title_ar": "إنشاء أنواع كائنية ومصفوفات VARRAY في SQL3 (Oracle)",
+          "title_fr": "Types Objets & Collections VARRAY en SQL3",
+          "objective_ar": "تعريف نوع كائني Adresse_T ثم جدول Etudiant_Obj يحتوي عموداً من نوع Adresse_T.",
+          "starter_code": "-- TODO : Créer CREATE TYPE Adresse_T et table Etudiants_Obj",
+          "expected_output": "Type Adresse_T et table Etudiants_Obj créés",
+          "hints_ar": [
+            "استخدم CREATE TYPE Adresse_T AS OBJECT (...);",
+            "أنشئ الجدول بـ CREATE TABLE Etudiants_Obj OF ... أو كعمود."
+          ],
+          "solution_code": "CREATE OR REPLACE TYPE Adresse_T AS OBJECT (\n    rue VARCHAR2(100),\n    ville VARCHAR2(50),\n    code_postal NUMBER(5)\n);\n/\nCREATE TABLE Etudiants_Obj (\n    id NUMBER PRIMARY KEY,\n    nom VARCHAR2(50),\n    adresse Adresse_T\n);",
+          "explanation_ar": "يمكّن SQL3 الكائني-العلائقي من تغليف البيانات المركبة داخل أنواع قابلة لإعادة الاستخدام.",
+          "checklist_ar": [
+            "استعمال CREATE TYPE ... AS OBJECT",
+            "تضمين Adresse_T كعمود داخل الجدول",
+            "تحديد المفتاح الأساسي"
+          ]
+        },
+        {
+          "id": "db-2",
+          "level": "intermediate",
+          "title_ar": "تحديث وحذف المصفوفات المدمجة في MongoDB ($push, $pull)",
+          "title_fr": "Manipulation de documents et tableaux MongoDB",
+          "objective_ar": "إضافة علامة (tag) لمستند منتج باستخدام $push وزيادة المخزون بـ $inc في استعلام واحد.",
+          "starter_code": "// TODO : Mettre à jour le produit 'Laptop' : +5 en stock et ajouter tag 'promo'\ndb.produits.updateOne(\n  { nom: \"Laptop\" },\n  { }\n);",
+          "expected_output": "matchedCount: 1, modifiedCount: 1",
+          "hints_ar": [
+            "المعامل $inc يزيد القيمة الرقمية: { $inc: { stock: 5 } }.",
+            "المعامل $addToSet أو $push يضيف عنصراً لمصفوفة tags."
+          ],
+          "solution_code": "db.produits.updateOne(\n  { nom: \"Laptop\" },\n  {\n    $inc: { stock: 5 },\n    $addToSet: { tags: \"promo\" }\n  }\n);",
+          "explanation_ar": "استخدام $addToSet بدل $push يمنع تكرار الوسم داخل المصفوفة.",
+          "checklist_ar": [
+            "استعمال $inc لزيادة stock",
+            "استعمال $addToSet لإضافة الوسم دون تكرار",
+            "تحديد شرط التصفية الصحيح"
+          ]
+        },
+        {
+          "id": "db-3",
+          "level": "intermediate",
+          "title_ar": "خط أنابيب التجميع MongoDB Aggregation ($match, $group, $sort)",
+          "title_fr": "Pipeline d'agrégation MongoDB ($match, $group, $sort)",
+          "objective_ar": "حساب إجمالي المبيعات (SUM) ومتوسط السعر لكل فئة للمنتجات المتوفرة فقط (stock > 0) مرتبة تنازلياً.",
+          "starter_code": "db.commandes.aggregate([\n  // TODO : $match -> $group -> $sort\n]);",
+          "expected_output": "Documents agrégés par catégorie triés par total décroissant",
+          "hints_ar": [
+            "المرحلة 1: $match لتصفية { stock: { $gt: 0 } }.",
+            "المرحلة 2: $group مع _id: \"$categorie\" و$sum."
+          ],
+          "solution_code": "db.commandes.aggregate([\n  { $match: { stock: { $gt: 0 } } },\n  { $group: {\n      _id: \"$categorie\",\n      totalVentes: { $sum: { $multiply: [\"$prix\", \"$qte\"] } },\n      moyennePrix: { $avg: \"$prix\" }\n  }},\n  { $sort: { totalVentes: -1 } }\n]);",
+          "explanation_ar": "تصفية المستندات مبكراً عبر $match تقلص حجم البيانات التي تمر عبر $group وتسرع الأداء.",
+          "checklist_ar": [
+            "تصفية مبكرة بـ $match",
+            "تجميع بـ $group وحساب $sum و$avg",
+            "ترتيب تنازلي بـ $sort: -1"
+          ]
+        },
+        {
+          "id": "db-4",
+          "level": "advanced",
+          "title_ar": "بناء نموذج النجمة (Star Schema) في SQL لمستودع بيانات المبيعات",
+          "title_fr": "Implémentation SQL d'un Schéma en Étoile (Data Warehouse)",
+          "objective_ar": "كتابة تعليمات CREATE TABLE لجدولي الأبعاد Dim_Temps وDim_Produit وجدول الحقيقة Fait_Ventes.",
+          "starter_code": "-- TODO : Dim_Temps, Dim_Produit, Fait_Ventes (avec clés étrangères et mesures)",
+          "expected_output": "Schéma en étoile opérationnel pour requêtes OLAP",
+          "hints_ar": [
+            "أبعاد غير مطبعة تحتوي التسلسل الهرمي (Jour, Mois, Annee).",
+            "Fait_Ventes يحتوي مفاتيح أجنبية + مقاييس Quantite وMontant."
+          ],
+          "solution_code": "CREATE TABLE Dim_Temps (\n    id_temps INT PRIMARY KEY,\n    date_complete DATE,\n    mois INT,\n    trimestre INT,\n    annee INT\n);\nCREATE TABLE Dim_Produit (\n    id_produit INT PRIMARY KEY,\n    libelle VARCHAR(100),\n    categorie VARCHAR(50)\n);\nCREATE TABLE Fait_Ventes (\n    id_temps INT REFERENCES Dim_Temps(id_temps),\n    id_produit INT REFERENCES Dim_Produit(id_produit),\n    quantite INT,\n    montant DECIMAL(12,2),\n    PRIMARY KEY (id_temps, id_produit)\n);",
+          "explanation_ar": "يحترم نموذج النجمة الفصل بين محاور التحليل (Dimensions) والمقاييس الرقمية القابلة للتجميع (Fait).",
+          "checklist_ar": [
+            "تعريف Dim_Temps بالتدرج الزمني",
+            "تعريف Dim_Produit غير مطبع",
+            "ربط Fait_Ventes بالمفاتيح الأجنبية والمقاييس"
+          ]
+        },
+        {
+          "id": "db-5",
+          "level": "exam",
+          "title_ar": "سيناريو امتحان: استعلام OLAP على Constellation (مبيعات + مخزون)",
+          "title_fr": "Examen : Requête OLAP sur Constellation & Pipeline MongoDB",
+          "objective_ar": "حساب رقم المعاملات السنوي لكل فئة في Star/Constellation Schema وتحديد الفئات الأعلى من 100000.",
+          "starter_code": "-- TODO : Agrégation OLAP sur Fait_Ventes + Dim_Temps + Dim_Produit avec HAVING",
+          "expected_output": "Catégories dépassant 100 000 DH par année",
+          "hints_ar": [
+            "اربط Fait_Ventes بـ Dim_Temps وDim_Produit عبر JOIN.",
+            "استخدم GROUP BY annee, categorie ثم HAVING SUM(montant) > 100000."
+          ],
+          "solution_code": "SELECT t.annee, p.categorie, SUM(f.montant) AS ca_total, SUM(f.quantite) AS qte_totale\nFROM Fait_Ventes f\nJOIN Dim_Temps t ON f.id_temps = t.id_temps\nJOIN Dim_Produit p ON f.id_produit = p.id_produit\nGROUP BY t.annee, p.categorie\nHAVING SUM(f.montant) > 100000\nORDER BY t.annee DESC, ca_total DESC;",
+          "explanation_ar": "تدمج الاستعلامات التحليلية OLAP الربط مع الأبعاد والتجميع متعدد المستويات والتصفية عبر HAVING.",
+          "checklist_ar": [
+            "ربط جدول الحقيقة بالأبعاد",
+            "تجميع GROUP BY t.annee, p.categorie",
+            "تصفية المجاميع بـ HAVING"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "php-symfony",
+      "name_ar": "PHP 8 و إطار العمل Symfony",
+      "name_fr": "PHP & Symfony Framework",
+      "icon": "layers",
+      "color": "#ec4899",
+      "related_modules": [
+        "s1-symfony"
+      ],
+      "runnable_lang": "none",
+      "labs": [
+        {
+          "id": "sf-1",
+          "level": "beginner",
+          "title_ar": "توجيه الطلبات Attribute Routing ومتحكم AbstractController",
+          "title_fr": "Contrôleur Symfony & Routing par Attributs PHP 8",
+          "objective_ar": "إنشاء متحكم ProductController بمسار /products/{id} يعيد استجابة JSON بالمعرف الممرر.",
+          "starter_code": "// TODO : Route /products/{id} avec méthode GET uniquement",
+          "expected_output": "JSON { \"id\": 42, \"status\": \"ok\" }",
+          "hints_ar": [
+            "استخدم السمة #[Route('/products/{id}', name: 'product_show', methods: ['GET'])] فوق الدالة.",
+            "ارث من AbstractController وأعد $this->json([...])."
+          ],
+          "solution_code": "<?php\nnamespace App\\Controller;\n\nuse Symfony\\Bundle\\FrameworkBundle\\Controller\\AbstractController;\nuse Symfony\\Component\\HttpFoundation\\JsonResponse;\nuse Symfony\\Component\\Routing\\Attribute\\Route;\n\nclass ProductController extends AbstractController\n{\n    #[Route('/products/{id}', name: 'product_show', requirements: ['id' => '\\d+'], methods: ['GET'])]\n    public function show(int $id): JsonResponse\n    {\n        return $this->json(['id' => $id, 'status' => 'ok']);\n    }\n}",
+          "explanation_ar": "تضمن سمات PHP 8 (`#[Route]`) مع `requirements` أن المعامل `id` عدد صحيح قبل دخول الدالة.",
+          "checklist_ar": [
+            "الوراثة من AbstractController",
+            "تعريف Attribute Route مع methods: ['GET']",
+            "إرجاع JsonResponse عبر $this->json()"
+          ]
+        },
+        {
+          "id": "sf-2",
+          "level": "intermediate",
+          "title_ar": "عرض القوائم والحلقات الآمنة في قوالب Twig",
+          "title_fr": "Templates Twig : Héritage, Boucles & Échappement XSS",
+          "objective_ar": "إنشاء قالب Twig يرث من base.html.twig ويعرض قائمة الطلبة مع معالجة حالة القائمة الفارغة.",
+          "starter_code": "{# TODO : Étendre base.html.twig et boucler sur students #}",
+          "expected_output": "Liste HTML échappée contre XSS avec fallback 'Aucun étudiant'",
+          "hints_ar": [
+            "استخدم {% extends 'base.html.twig' %} و{% block body %}.",
+            "استعمل {% for s in students %} ... {% else %} ... {% endfor %}."
+          ],
+          "solution_code": "{% extends 'base.html.twig' %}\n{% block title %}Liste des étudiants{% endblock %}\n{% block body %}\n  <ul>\n  {% for student in students %}\n    <li>{{ student.nom|upper }} — {{ student.filiere }}</li>\n  {% else %}\n    <li>Aucun étudiant inscrit.</li>\n  {% endfor %}\n  </ul>\n{% endblock %}",
+          "explanation_ar": "يقوم Twig تلقائياً بالترميز الآمن (Auto-escaping) للمتغيرات داخل `{{ ... }}` للحماية من هجمات XSS.",
+          "checklist_ar": [
+            "وراثة القالب الأب عبر extends",
+            "استعمال for...else في Twig",
+            "تطبيق فلتر مثل |upper"
+          ]
+        },
+        {
+          "id": "sf-3",
+          "level": "intermediate",
+          "title_ar": "كيان Doctrine ORM والترحيل (Migrations)",
+          "title_fr": "Entité Doctrine ORM & Repository",
+          "objective_ar": "تعريف كيان Article بسمات Doctrine ORM (#[ORM\\Entity], #[ORM\\Column]) وحفظه عبر EntityManagerInterface.",
+          "starter_code": "// TODO : Définir Article avec id, titre (string 150), prix (float)",
+          "expected_output": "Entité mappée et persistée avec flush()",
+          "hints_ar": [
+            "زيّن الصنف بـ #[ORM\\Entity] والمعرف بـ #[ORM\\Id] و#[ORM\\GeneratedValue].",
+            "استدعِ $em->persist($article); ثم $em->flush();."
+          ],
+          "solution_code": "#[ORM\\Entity]\nclass Article\n{\n    #[ORM\\Id, ORM\\GeneratedValue, ORM\\Column]\n    private ?int $id = null;\n\n    #[ORM\\Column(length: 150)]\n    private string $titre;\n\n    #[ORM\\Column]\n    private float $prix;\n}\n// Dans le contrôleur :\n// $em->persist($article); $em->flush();",
+          "explanation_ar": "يجمع Doctrine بين الكائنات وقاعدة البيانات عبر Data Mapper؛ `persist` يحضر الكائن و`flush` ينفذ SQL فعلياً.",
+          "checklist_ar": [
+            "وضع سمات Doctrine ORM",
+            "تحديد أطوال الأعمدة",
+            "التمييز بين persist() وflush()"
+          ]
+        },
+        {
+          "id": "sf-4",
+          "level": "advanced",
+          "title_ar": "التحقق من النماذج Forms وValidation في Symfony",
+          "title_fr": "Symfony FormType & Contraintes de Validation",
+          "objective_ar": "معالجة طلب POST عبر FormInterface والتحقق من $form->isSubmitted() && $form->isValid() قبل الحفظ.",
+          "starter_code": "public function new(Request $request, EntityManagerInterface $em): Response {\n    // TODO : createForm, handleRequest, validation et redirection\n}",
+          "expected_output": "Formulaire validé, persisté et redirigé (PRG Pattern)",
+          "hints_ar": [
+            "أنشئ النموذج عبر $this->createForm(ArticleType::class, $article).",
+            "مرر $request لـ handleRequest ثم افحص isSubmitted() && isValid()."
+          ],
+          "solution_code": "public function new(Request $request, EntityManagerInterface $em): Response\n{\n    $article = new Article();\n    $form = $this->createForm(ArticleType::class, $article);\n    $form->handleRequest($request);\n\n    if ($form->isSubmitted() && $form->isValid()) {\n        $em->persist($article);\n        $em->flush();\n        return $this->redirectToRoute('article_index');\n    }\n    return $this->render('article/new.html.twig', ['form' => $form]);\n}",
+          "explanation_ar": "إعادة التوجيه بعد POST الناجح (Post-Redirect-Get) تمنع إعادة إرسال النموذج عند تحديث الصفحة.",
+          "checklist_ar": [
+            "استدعاء handleRequest($request)",
+            "التحقق من isSubmitted() && isValid()",
+            "إعادة التوجيه بـ redirectToRoute"
+          ]
+        },
+        {
+          "id": "sf-5",
+          "level": "exam",
+          "title_ar": "سيناريو امتحان: استهلاك Spring Boot REST API من عميل PHP",
+          "title_fr": "Examen : Interopérabilité PHP -> API REST Spring Boot",
+          "objective_ar": "كتابة سكربت PHP يرسل طلب GET مع ترويسة Accept: application/json نحو API Spring Boot ويفك شيفرة JSON الناتج.",
+          "starter_code": "<?php\n$url = 'http://localhost:8080/api/v1/students/42';\n// TODO : Créer un contexte HTTP GET avec Accept: application/json et décoder JSON",
+          "expected_output": "Tableau associatif PHP avec les données de l'étudiant 42",
+          "hints_ar": [
+            "كما في محاضرة REST_API_SpringBoot.pdf: استخدم stream_context_create مع ['http' => ['method' => 'GET', 'header' => 'Accept: application/json']].",
+            "اقرأ الرد بـ file_get_contents ثم json_decode($resp, true)."
+          ],
+          "solution_code": "<?php\n$url = 'http://localhost:8080/api/v1/students/42';\n$opts = [\n    'http' => [\n        'method' => 'GET',\n        'header' => \"Accept: application/json\r\n\"\n    ]\n];\n$context = stream_context_create($opts);\n$response = file_get_contents($url, false, $context);\n$student = json_decode($response, true);\nprint_r($student);",
+          "explanation_ar": "تتيح معايير HTTP/JSON تكاملاً تاماً بين عميل PHP وخادم Java Spring Boot أو ASP.NET Core.",
+          "checklist_ar": [
+            "إعداد stream_context_create بترويسة Accept JSON",
+            "جلب المحتوى بـ file_get_contents",
+            "تحويل JSON إلى مصفوفة بـ json_decode(..., true)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devops-docker-cicd",
+      "name_ar": "DevOps: Docker وJenkins وAnsible وPrometheus",
+      "name_fr": "DevOps, CI/CD & Monitoring",
+      "icon": "terminal",
+      "color": "#f97316",
+      "related_modules": [
+        "s1-devops-usine",
+        "s2-devops-avance"
+      ],
+      "runnable_lang": "none",
+      "labs": [
+        {
+          "id": "dv-1",
+          "level": "beginner",
+          "title_ar": "كتابة Dockerfile نظيف لتطبيق Spring Boot / Python",
+          "title_fr": "Dockerfile multi-étapes & bonnes pratiques",
+          "objective_ar": "كتابة Dockerfile يعتمد صورة أساسية خفيفة، ينسخ التطبيق، يكشف المنفذ 8080، ويشغله.",
+          "starter_code": "# TODO : FROM, WORKDIR, COPY, EXPOSE, CMD/ENTRYPOINT",
+          "expected_output": "Image Docker construite et conteneur écoutant sur le port 8080",
+          "hints_ar": [
+            "ابدأ بصورة python:3.13-slim أو eclipse-temurin:21-jre-alpine.",
+            "انسخ الكود وحدد WORKDIR /app ثم EXPOSE 8080 وCMD."
+          ],
+          "solution_code": "FROM python:3.13-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nEXPOSE 8080\nCMD [\"uvicorn\", \"server:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8080\"]",
+          "explanation_ar": "نسخ requirements.txt وتثبيته قبل نسخ باقي الكود يستفيد من ذاكرة التخزين المؤقت لطبقات Docker (Layer Cache).",
+          "checklist_ar": [
+            "ترتيب COPY requirements قبل COPY . للاستفادة من Cache",
+            "استخدام صورة slim",
+            "تحديد 0.0.0.0 في CMD"
+          ]
+        },
+        {
+          "id": "dv-2",
+          "level": "intermediate",
+          "title_ar": "اختبارات JUnit 5 وMaven في Usine Logicielle",
+          "title_fr": "Tests Unitaires JUnit 5 & Cycle Maven (S1/S2)",
+          "objective_ar": "كتابة اختبار JUnit 5 باستخدام @BeforeEach و@Test وassertEquals وassertThrows قبل دمجه في خط Jenkins.",
+          "starter_code": "// TODO : Tester Calculatrice.diviser(10, 2) et division par zéro",
+          "expected_output": "Tests JUnit 5 passés (mvn test -> BUILD SUCCESS)",
+          "hints_ar": [
+            "استعمل @Test وAssertions.assertEquals(5, calc.diviser(10, 2)).",
+            "للقسمة على صفر: assertThrows(IllegalArgumentException.class, () -> calc.diviser(10, 0))."
+          ],
+          "solution_code": "import static org.junit.jupiter.api.Assertions.*;\nimport org.junit.jupiter.api.BeforeEach;\nimport org.junit.jupiter.api.Test;\n\nclass CalculatriceTest {\n    private Calculatrice calc;\n    @BeforeEach void setUp() { calc = new Calculatrice(); }\n\n    @Test\n    void testDivisionValide() {\n        assertEquals(5, calc.diviser(10, 2));\n    }\n\n    @Test\n    void testDivisionParZero() {\n        assertThrows(IllegalArgumentException.class, () -> calc.diviser(10, 0));\n    }\n}",
+          "explanation_ar": "تُشغل اختبارات JUnit 5 تلقائياً في مرحلة `mvn test` داخل خط أنابيب Jenkins لمنع دمج كود معطوب.",
+          "checklist_ar": [
+            "استعمال @BeforeEach للتهيئة",
+            "فحص النتيجة بـ assertEquals",
+            "فحص الاستثناء بـ assertThrows"
+          ]
+        },
+        {
+          "id": "dv-3",
+          "level": "intermediate",
+          "title_ar": "أتمتة خادم ويب عبر Ansible Playbook + Vault + Handler",
+          "title_fr": "Playbook Ansible avec Jinja2 Template, Handler & Vault",
+          "objective_ar": "كتابة Playbook يقرأ كلمة سر مشفرة من vault.yml ويثبت MySQL ويعيد تشغيله عند تعديل my.cnf.j2.",
+          "starter_code": "# TODO : vars_files: vars/vault.yml + tasks + notify + handlers",
+          "expected_output": "MySQL déployé sans mot de passe en clair dans Git",
+          "hints_ar": [
+            "أضف vars_files: [vars/vault.yml].",
+            "اربط مهمة template بـ notify: Restart mysql وأضف قسم handlers."
+          ],
+          "solution_code": "- hosts: dbservers\n  become: yes\n  vars_files:\n    - vars/vault.yml\n  tasks:\n    - name: Installer MySQL\n      apt: name=mysql-server state=present update_cache=yes\n    - name: Déployer my.cnf\n      template: src=templates/my.cnf.j2 dest=/etc/mysql/my.cnf\n      notify: Restart mysql\n  handlers:\n    - name: Restart mysql\n      service: name=mysql state=restarted",
+          "explanation_ar": "يحمي Ansible Vault الأسرار داخل المستودع، وتضمن Handlers عدم إعادة تشغيل القاعدة إلا عند تعديل الإعدادات.",
+          "checklist_ar": [
+            "استيراد vars/vault.yml",
+            "استخدام notify عند template",
+            "تعريف handler مطابق للاسم"
+          ]
+        },
+        {
+          "id": "dv-4",
+          "level": "advanced",
+          "title_ar": "رصد الخوادم عبر Prometheus (prometheus.yml) + PromQL",
+          "title_fr": "Configuration Prometheus Scrape & Requêtes PromQL",
+          "objective_ar": "ضبط سحب مقاييس Node Exporter في prometheus.yml ثم كتابة استعلام PromQL لحساب نسبة استهلاك المعالج.",
+          "starter_code": "# TODO : scrape_configs pour Node_Exporter (port 9100, interval 5s)",
+          "expected_output": "Target UP sur http://localhost:9090/targets",
+          "hints_ar": [
+            "اضبط job_name: 'Node_Exporter' وscrape_interval: 5s.",
+            "حدد المنفذ :9100 في targets."
+          ],
+          "solution_code": "global:\n  scrape_interval: 15s\n\nscrape_configs:\n  - job_name: 'Node_Exporter'\n    scrape_interval: 5s\n    static_configs:\n      - targets: ['192.168.1.10:9100']\n\n# Requête PromQL dans Grafana (Dashboard 14513) :\n# 100 - (avg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\"}[5m])) * 100)",
+          "explanation_ar": "تجمع هذه التهيئة مقاييس Linux كل 5 ثوانٍ ليتم عرضها وتصويرها على Grafana في المنفذ 3000.",
+          "checklist_ar": [
+            "ضبط scrape_interval: 5s",
+            "تحديد المنفذ 9100 للـ Node Exporter",
+            "فهم استعلام PromQL لاستهلاك المعالج"
+          ]
+        },
+        {
+          "id": "dv-5",
+          "level": "exam",
+          "title_ar": "سيناريو امتحان: Jenkinsfile متكامل (Git -> Test -> SonarQube -> Docker Hub)",
+          "title_fr": "Examen : Pipeline Jenkinsfile CI/CD Complet",
+          "objective_ar": "بناء Jenkinsfile يمر بأربع مراحل: سحب الكود، تشغيل الاختبارات، فحص SonarQube بـ sonar-token، وبناء/رفع صورة Docker.",
+          "starter_code": "pipeline {\n  agent any\n  stages {\n    // TODO : Checkout, Test, SonarQube, Docker Build & Push\n  }\n}",
+          "expected_output": "Pipeline vert avec Quality Gate SonarQube et image publiée",
+          "hints_ar": [
+            "استعمل withCredentials مع credentialsId: 'sonar-token'.",
+            "تأكد من عضوية jenkins في مجموعة docker لتشغيل أوامر docker."
+          ],
+          "solution_code": "pipeline {\n  agent any\n  stages {\n    stage('Checkout') { steps { checkout scm } }\n    stage('Test') { steps { sh 'mvn test' } }\n    stage('SonarQube') {\n      steps {\n        withCredentials([string(credentialsId: 'sonar-token', variable: 'TOKEN')]) {\n          sh 'mvn sonar:sonar -Dsonar.login=$TOKEN'\n        }\n      }\n    }\n    stage('Docker Push') {\n      steps {\n        withCredentials([usernamePassword(credentialsId: 'dockerhub', usernameVariable: 'U', passwordVariable: 'P')]) {\n          sh 'echo $P | docker login -u $U --password-stdin && docker build -t $U/app:1.0 . && docker push $U/app:1.0'\n        }\n      }\n    }\n  }\n}",
+          "explanation_ar": "يربط هذا الخط مؤشرات الجودة الآلية (JUnit + SonarQube) بالنشر المعبأ في حاويات Docker بأمان كامل للأسرار.",
+          "checklist_ar": [
+            "تمرير sonar-token عبر withCredentials",
+            "فصل مراحل Test وSonarQube وDocker",
+            "تجنب كتابة كلمات المرور نصياً"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloud-aws",
+      "name_ar": "الحوسبة السحابية Amazon AWS",
+      "name_fr": "Cloud Computing AWS",
+      "icon": "cloud",
+      "color": "#f59e0b",
+      "related_modules": [
+        "s2-cloud-aws"
+      ],
+      "runnable_lang": "none",
+      "labs": [
+        {
+          "id": "aws-1",
+          "level": "beginner",
+          "title_ar": "سياسة IAM JSON بأقل امتياز (Least Privilege) وشرط MFA",
+          "title_fr": "IAM Policy JSON : Moindre Privilège & Condition MFA",
+          "objective_ar": "كتابة سياسة IAM تسمح بقراءة وكتابة ملفات Bucket محدد فقط بشرط تفعيل MFA.",
+          "starter_code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [ ]\n}",
+          "expected_output": "Accès S3 autorisé uniquement avec MFA actif",
+          "hints_ar": [
+            "حدد Action: ['s3:GetObject', 's3:PutObject'] على arn:aws:s3:::mon-bucket/*.",
+            "أضف Condition -> Bool -> aws:MultiFactorAuthPresent: 'true'."
+          ],
+          "solution_code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"S3ReadWriteWithMFA\",\n      \"Effect\": \"Allow\",\n      \"Action\": [\"s3:GetObject\", \"s3:PutObject\"],\n      \"Resource\": \"arn:aws:s3:::mon-bucket/*\",\n      \"Condition\": {\n        \"Bool\": { \"aws:MultiFactorAuthPresent\": \"true\" }\n      }\n    }\n  ]\n}",
+          "explanation_ar": "تقييد الـ Action والـ Resource وشرط MFA يطبق مبدأ Least Privilege ضد تسرب المفاتيح.",
+          "checklist_ar": [
+            "استخدام Version: 2012-10-17",
+            "تحديد ARN المورد بدقة",
+            "إضافة شرط aws:MultiFactorAuthPresent"
+          ]
+        },
+        {
+          "id": "aws-2",
+          "level": "intermediate",
+          "title_ar": "تقييم IAM وPermissions Boundary (من يُمنع ومن يُسمح له؟)",
+          "title_fr": "Permissions Boundary & Logique d'évaluation IAM",
+          "objective_ar": "تحليل وتنفيذ Permissions Boundary عبر AWS CLI تحد من صلاحيات مستخدم يملك PowerUserAccess ليصل إلى S3 وCloudWatch فقط.",
+          "starter_code": "# TODO : Créer une boundary JSON limitant aux actions s3:* et cloudwatch:* et l'attacher à l'utilisateur dev1",
+          "expected_output": "dev1 bloqué sur ec2:RunInstances malgré PowerUserAccess",
+          "hints_ar": [
+            "أنشئ السياسة أولاً عبر aws iam create-policy.",
+            "أرفقها كحد أقصى عبر aws iam put-user-permissions-boundary."
+          ],
+          "solution_code": "# boundary.json : { \"Version\":\"2012-10-17\", \"Statement\":[{\"Effect\":\"Allow\",\"Action\":[\"s3:*\",\"cloudwatch:*\"],\"Resource\":\"*\"}] }\naws iam create-policy --policy-name DevBoundary --policy-document file://boundary.json\naws iam put-user-permissions-boundary --user-name dev1 --permissions-boundary arn:aws:iam::123456789012:policy/DevBoundary",
+          "explanation_ar": "حتى مع سياسة واسعة، التقاطع مع Permissions Boundary يمنع تنفيذ أي خدمة خارج النطاق المسموح.",
+          "checklist_ar": [
+            "إنشاء Policy مخصصة للحد",
+            "ربطها بـ put-user-permissions-boundary",
+            "فهم قاعدة التقاطع"
+          ]
+        },
+        {
+          "id": "aws-3",
+          "level": "intermediate",
+          "title_ar": "إطلاق EC2 وتكوين Security Group وتركيب قرص EBS عبر CLI",
+          "title_fr": "EC2, Security Group & Volume EBS via AWS CLI",
+          "objective_ar": "كتابة أوامر AWS CLI لإنشاء Security Group يفتح المنفذ 80، وإطلاق مثيل t3.micro مع ربط قرص EBS.",
+          "starter_code": "# TODO : create-security-group, authorize-security-group-ingress (port 80), run-instances",
+          "expected_output": "Instance EC2 running avec HTTP (80) ouvert",
+          "hints_ar": [
+            "استخدم aws ec2 create-security-group ثم authorize-security-group-ingress --port 80.",
+            "أطلق المثيل عبر aws ec2 run-instances --instance-type t3.micro."
+          ],
+          "solution_code": "SG_ID=$(aws ec2 create-security-group --group-name web-sg --description \"Web HTTP\" --query GroupId --output text)\naws ec2 authorize-security-group-ingress --group-id $SG_ID --protocol tcp --port 80 --cidr 0.0.0.0/0\naws ec2 run-instances --image-id ami-0abcdef1234567890 --instance-type t3.micro --security-group-ids $SG_ID",
+          "explanation_ar": "بما أن Security Group هو Stateful، فإن فتح المنفذ 80 في Inbound يسمح بالردود في Outbound تلقائياً.",
+          "checklist_ar": [
+            "فتح المنفذ 80/tcp في Inbound",
+            "اختيار نوع المثيل t3.micro",
+            "تجنب ترك المثيل شغالاً بعد انتهاء الـ TP"
+          ]
+        },
+        {
+          "id": "aws-4",
+          "level": "advanced",
+          "title_ar": "تأمين قاعدة Amazon RDS بـ Multi-AZ وعزل الشبكة + Billing Alarm",
+          "title_fr": "Amazon RDS Multi-AZ & Alarme de Facturation SNS",
+          "objective_ar": "إعداد إنذار CloudWatch Billing Alarm في us-east-1 عند تجاوز 5$ عبر SNS Topic.",
+          "starter_code": "# TODO : Créer SNS topic + subscription + cloudwatch put-metric-alarm sur EstimatedCharges",
+          "expected_output": "Alarme CloudWatch active sur EstimatedCharges >= 5 USD",
+          "hints_ar": [
+            "تذكر أن مقاييس الفوترة توجد حصراً في منطقة us-east-1.",
+            "المقياس هو EstimatedCharges ضمن Namespace AWS/Billing."
+          ],
+          "solution_code": "TOPIC_ARN=$(aws sns create-topic --name BillingAlerts --region us-east-1 --query TopicArn --output text)\naws sns subscribe --topic-arn $TOPIC_ARN --protocol email --notification-endpoint etudiant@ehei.ma --region us-east-1\naws cloudwatch put-metric-alarm --region us-east-1   --alarm-name \"Alert-5USD\" --metric-name EstimatedCharges --namespace AWS/Billing   --statistic Maximum --period 21600 --threshold 5 --comparison-operator GreaterThanOrEqualToThreshold   --evaluation-periods 1 --alarm-actions $TOPIC_ARN",
+          "explanation_ar": "تفعيل Billing Alarm منذ اليوم الأول يحمي حساب AWS Free Plan من أي تجاوز مفاجئ في الفاتورة.",
+          "checklist_ar": [
+            "تحديد region us-east-1",
+            "ربط SNS Topic وتأكيد البريد",
+            "استخدام المقياس EstimatedCharges"
+          ]
+        },
+        {
+          "id": "aws-5",
+          "level": "exam",
+          "title_ar": "سيناريو امتحان: معمارية Full-Stack AWS (S3 + CloudFront + ECS Fargate + RDS + Lambda)",
+          "title_fr": "Examen : Fonction Lambda déclenchée par S3 PutObject (Full-Stack)",
+          "objective_ar": "كتابة دالة AWS Lambda بلغة Python تستخرج اسم الـ Bucket والمفتاح عند حدث S3 PutObject وترجع رمز 200، مع سياسة S3 Trigger.",
+          "starter_code": "def lambda_handler(event, context):\n    # TODO : Extraire bucket et key de event['Records'] et traiter l'upload\n    pass",
+          "expected_output": "Lambda exécutée automatiquement à chaque PutObject sur S3",
+          "hints_ar": [
+            "تصفح record في event['Records'].",
+            "استخرج record['s3']['bucket']['name'] وurllib.parse.unquote_plus(record['s3']['object']['key'])."
+          ],
+          "solution_code": "import json, urllib.parse\n\ndef lambda_handler(event, context):\n    processed = []\n    for rec in event.get(\"Records\", []):\n        bucket = rec[\"s3\"][\"bucket\"][\"name\"]\n        key = urllib.parse.unquote_plus(rec[\"s3\"][\"object\"][\"key\"])\n        size = rec[\"s3\"][\"object\"].get(\"size\", 0)\n        print(f\"Traitement S3: s3://{bucket}/{key} ({size} bytes)\")\n        processed.append({\"bucket\": bucket, \"key\": key, \"size\": size})\n    return {\"statusCode\": 200, \"body\": json.dumps(processed)}",
+          "explanation_ar": "تكمل هذه الدالة مسار الرفع في مشروع FullStack (TP 5): الواجهة على S3+CloudFront -> ECS Fargate -> رفع لـ S3 -> تشغيل Lambda تلقائياً.",
+          "checklist_ar": [
+            "فك ترميز URL key عبر unquote_plus",
+            "التكرار على جميع Records",
+            "إرجاع statusCode 200 مع JSON"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parallel-networks",
+      "name_ar": "البرمجة المتوازية والشبكات والأمن المعلوماتي",
+      "name_fr": "Programmation Parallèle & Réseaux/Sécurité",
+      "icon": "network",
+      "color": "#06b6d4",
+      "related_modules": [
+        "s1-parallel-dist",
+        "s1-reseaux-sec"
+      ],
+      "runnable_lang": "none",
+      "labs": [
+        {
+          "id": "pn-1",
+          "level": "beginner",
+          "title_ar": "تجنب حالة السباق (Race Condition) بالـ Mutex / Lock في Threads",
+          "title_fr": "Synchronisation Thread-Safe (Mutex / synchronized)",
+          "objective_ar": "حماية عداد مشترك بين عدة خيوط تنفيذية (Threads) لمنع فقدان التحديثات المتزامنة.",
+          "starter_code": "// Java : Le compteur suivant perd des incréments sous concurrence!\nclass Counter {\n    private int count = 0;\n    public void increment() { count++; } // Non thread-safe\n}",
+          "expected_output": "Valeur finale exacte = N_threads * N_iterations",
+          "hints_ar": [
+            "استخدم كلمة synchronized في Java أو ReentrantLock أو AtomicInteger.",
+            "العملية count++ ليست ذرية (قراءة + جمع + كتابة)."
+          ],
+          "solution_code": "import java.util.concurrent.atomic.AtomicInteger;\n\nclass SafeCounter {\n    private final AtomicInteger count = new AtomicInteger(0);\n    public void increment() { count.incrementAndGet(); }\n    public int get() { return count.get(); }\n}",
+          "explanation_ar": "تضمن المتغيرات الذرية (Atomic) أو الأقفال (Mutex) استبعاداً متبادلاً يمنع Race Condition.",
+          "checklist_ar": [
+            "فهم أن count++ غير ذرية",
+            "استخدام AtomicInteger أو synchronized",
+            "التأكد من سلامة القراءة النهائية"
+          ]
+        },
+        {
+          "id": "pn-2",
+          "level": "intermediate",
+          "title_ar": "قانون أمدال (Amdahl's Law) وحساب التسريع الأقصى (Speedup)",
+          "title_fr": "Loi d'Amdahl & Calcul du Speedup Parallèle",
+          "objective_ar": "حساب التسريع الأقصى لبرنامج يمتلك جزءاً تسلسلياً 20% وجزءاً قابلاً للتوازي 80% عند تشغيله على 4 أنوية ثم ما لا نهاية من الأنوية.",
+          "starter_code": "# Formule : S(N) = 1 / ((1 - P) + P / N)\n# P = 0.80, N = 4 puis N -> infini",
+          "expected_output": "S(4) = 2.50x | S(infini) = 5.00x",
+          "hints_ar": [
+            "الجزء التسلسلي هو (1 - P) = 0.20.",
+            "عندما يؤول N إلى ما لا نهاية، يؤول Speedup إلى 1 / (1 - P)."
+          ],
+          "solution_code": "P = 0.80\nS_4 = 1 / ((1 - P) + P / 4)       # 1 / (0.20 + 0.20) = 2.50x\nS_inf = 1 / (1 - P)               # 1 / 0.20 = 5.00x\nprint(f\"Speedup(4 cores)={S_4:.2f}x, Max={S_inf:.2f}x\")",
+          "explanation_ar": "يوضح قانون أمدال أن الجزء التسلسلي (20% هنا) يفرض سقفاً صارماً على التسريع مهما أضفنا معالجات.",
+          "checklist_ar": [
+            "التعويض الصحيح لـ P=0.8 وN=4",
+            "استنتاج الحد الأقصى 1/(1-P)",
+            "تفسير عنق الزجاجة التسلسلي"
+          ]
+        },
+        {
+          "id": "pn-3",
+          "level": "intermediate",
+          "title_ar": "تقسيم الشبكات الفرعية (VLSM / Subnetting IPv4 CIDR)",
+          "title_fr": "Calcul d'adressage IPv4 & Subnetting CIDR",
+          "objective_ar": "تقسيم شبكة 192.168.10.0/24 إلى شبكتين فرعيتين على الأقل وتحديد قناع الشبكة وعنوان البث ونطاق المضيفين.",
+          "starter_code": "# Réseau : 192.168.10.0/24 -> diviser en 2 sous-réseaux (/25)\n# TODO : Donner Réseau, Masque, Plage hôtes et Broadcast du Sous-réseau 1",
+          "expected_output": "192.168.10.0/25 | Masque 255.255.255.128 | Hôtes .1-.126 | Broadcast .127",
+          "hints_ar": [
+            "استعارة بت واحد من المضيفين تحول القناع من /24 إلى /25 (255.255.255.128).",
+            "كل شبكة /25 تضم 128 عنواناً (126 صالحاً للمضيفين)."
+          ],
+          "solution_code": "# Sous-réseau 1 : 192.168.10.0/25\n# Masque        : 255.255.255.128\n# Plage hôtes   : 192.168.10.1 -> 192.168.10.126 (126 machines)\n# Broadcast     : 192.168.10.127\n# Sous-réseau 2 : 192.168.10.128/25 (.129 -> .254, Broadcast .255)",
+          "explanation_ar": "قناع الشبكة يحدد عدد البتات المحجوزة للشبكة، والبتات المتبقية تعطي $2^h - 2$ عنواناً صالحاً للأجهزة.",
+          "checklist_ar": [
+            "حساب القناع الجديد 255.255.255.128",
+            "استثناء عنوان الشبكة وعنوان البث",
+            "تحديد بداية ونهاية الشبكة الثانية"
+          ]
+        },
+        {
+          "id": "pn-4",
+          "level": "advanced",
+          "title_ar": "البرمجة الموزعة عبر Sockets TCP (Client-Serveur متعدد الخيوط)",
+          "title_fr": "Serveur TCP Multi-clients en Sockets",
+          "objective_ar": "تصميم خادم TCP يستقبل عدة عملاء بالتوازي عبر إنشاء Thread جديد لكل Socket مقبول.",
+          "starter_code": "// TODO : Boucle accept() créant un Thread par client connecté",
+          "expected_output": "Serveur TCP traitant N clients simultanément sans blocage",
+          "hints_ar": [
+            "استخدم ServerSocket(9000) في حلقة while(true).",
+            "عند accept() مرر الـ Socket إلى new Thread(() -> handle(client)).start()."
+          ],
+          "solution_code": "try (ServerSocket server = new ServerSocket(9000)) {\n    while (true) {\n        Socket client = server.accept();\n        new Thread(() -> handleClient(client)).start();\n    }\n}",
+          "explanation_ar": "بدون خيط مستقل (أو ThreadPool) لكل عميل، سيتجمد الخادم مع أول عميل ولن يخدم البقية.",
+          "checklist_ar": [
+            "فتح ServerSocket على المنفذ",
+            "قبول الاتصالات داخل while(true)",
+            "تفويض كل عميل لخيط أو ExecutorService"
+          ]
+        },
+        {
+          "id": "pn-5",
+          "level": "exam",
+          "title_ar": "سيناريو امتحان: قواعد جدار الحماية (Firewall) والتشفير المتماثل مقابل غير المتماثل",
+          "title_fr": "Examen : Règles Firewall & Architecture PKI/TLS",
+          "objective_ar": "كتابة قواعد جدار حماية iptables لحظر حركة غير مصرح بها والسماح بـ HTTPS (443) فقط، مع شرح تبادل المفاتيح في TLS.",
+          "starter_code": "# TODO : Règles iptables pour autoriser SSH (22) depuis admin 10.0.0.5, HTTPS (443) pour tous, et bloquer le reste",
+          "expected_output": "Politique DROP par défaut avec accès 443 et SSH restreint",
+          "hints_ar": [
+            "اجعل سياسة INPUT الافتراضية DROP.",
+            "اسمح بـ ESTABLISHED,RELATED، ثم 443 للجميع، و22 لـ 10.0.0.5 فقط."
+          ],
+          "solution_code": "iptables -P INPUT DROP\niptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT\niptables -A INPUT -p tcp --dport 443 -j ACCEPT\niptables -A INPUT -p tcp -s 10.0.0.5 --dport 22 -j ACCEPT\n# En TLS : chiffrement asymétrique (RSA/ECDH) pour échanger la clé de session symétrique (AES), plus rapide pour les données.",
+          "explanation_ar": "يجمع TLS بين أمان التشفير غير المتماثل لتبادل المفتاح وسرعة التشفير المتماثل لنقل البيانات، بينما يحصر الجدار الناري المنافذ.",
+          "checklist_ar": [
+            "سياسة DROP الافتراضية",
+            "السماح بالاتصالات القائمة ESTABLISHED",
+            "تقييد SSH بعنوان IP الإدارة فقط"
+          ]
+        }
+      ]
+    }
+  ]
+}

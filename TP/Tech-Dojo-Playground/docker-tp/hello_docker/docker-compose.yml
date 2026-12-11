@@ -1,0 +1,31 @@
+services:
+  # الحاوية الأولى: تطبيق الويب الخاص بك
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile   # نفس اسم ملفك الحالي بحرف F كبير
+    container_name: marhaba_web
+    ports:
+      - "8080:5000"
+    environment:
+      - REDIS_HOST=cache
+    depends_on:
+      - cache
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+
+  # الحاوية الثانية: قاعدة بيانات Redis
+  cache:
+    image: redis:7-alpine
+    container_name: marhaba_redis
+    volumes:
+      - redis_data:/data     # حفظ العداد على القرص الصلب حتى لو حُذفت الحاويات
+    deploy:
+      resources:
+        limits:
+          memory: 64M
+
+volumes:
+  redis_data:

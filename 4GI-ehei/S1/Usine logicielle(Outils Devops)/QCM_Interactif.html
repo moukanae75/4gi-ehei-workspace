@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QCM التفاعلي الذكي | Usine Logicielle & Outils DevOps (EHEI 4GI)</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #0a0f1d;
+            --bg-secondary: #121a2f;
+            --bg-card: rgba(23, 32, 54, 0.75);
+            --bg-card-hover: rgba(30, 42, 71, 0.85);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-glow: rgba(99, 102, 241, 0.3);
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            
+            --accent-primary: #6366f1;
+            --accent-primary-hover: #4f46e5;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            
+            --success: #10b981;
+            --success-bg: rgba(16, 185, 129, 0.15);
+            --success-border: rgba(16, 185, 129, 0.4);
+            
+            --danger: #ef4444;
+            --danger-bg: rgba(239, 68, 68, 0.15);
+            --danger-border: rgba(239, 68, 68, 0.4);
+            
+            --warning: #f59e0b;
+            --warning-bg: rgba(245, 158, 11, 0.15);
+            
+            --shadow-subtle: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f1f5f9;
+            --bg-secondary: #ffffff;
+            --bg-card: rgba(255, 255, 255, 0.9);
+            --bg-card-hover: rgba(248, 250, 252, 0.98);
+            --border-color: rgba(0, 0, 0, 0.08);
+            --border-glow: rgba(99, 102, 241, 0.2);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --shadow-subtle: 0 10px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Inter', system-ui, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(236, 72, 153, 0.08) 0%, transparent 40%);
+        }
+
+        /* Top Header */
+        header {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 12px 24px;
+        }
+
+        .header-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .brand-info h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-info p {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-icon {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 8px 12px;
+            height: 40px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 700;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .btn-icon:hover {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 12px var(--border-glow);
+            transform: translateY(-2px);
+        }
+
+        /* Controls Bar */
+        .controls-bar {
+            max-width: 1100px;
+            margin: 20px auto 0 auto;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .mode-selector {
+            display: flex;
+            background: var(--bg-secondary);
+            padding: 4px;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .mode-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 8px 18px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            font-family: inherit;
+            border-radius: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .mode-btn.active {
+            background: var(--accent-primary);
+            color: #ffffff;
+            box-shadow: 0 2px 10px rgba(99, 102, 241, 0.4);
+        }
+
+        .bilingual-toggle-btn {
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            color: #a5b4fc;
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: inherit;
+        }
+
+        .bilingual-toggle-btn.active {
+            background: var(--accent-primary);
+            color: white;
+            box-shadow: 0 2px 12px rgba(99, 102, 241, 0.45);
+        }
+
+        .categories-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+
+        .chip:hover, .chip.active {
+            color: #ffffff;
+            border-color: var(--accent-primary);
+            background: rgba(99, 102, 241, 0.2);
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.25);
+        }
+
+        /* Main Container */
+        main {
+            max-width: 950px;
+            width: 100%;
+            margin: 24px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        /* Quiz Stats Bar */
+        .stats-bar {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .stat-val {
+            color: var(--accent-primary);
+            font-size: 1.15rem;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .streak-fire {
+            animation: pulse-fire 1.5s infinite;
+        }
+
+        @keyframes pulse-fire {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.25); }
+        }
+
+        /* Progress Bar */
+        .progress-wrapper {
+            background: rgba(255, 255, 255, 0.05);
+            height: 8px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            border: 1px solid var(--border-color);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-gradient);
+            width: 5%;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 12px rgba(99, 102, 241, 0.5);
+        }
+
+        /* Question Card */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-subtle);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: relative;
+            animation: fadeIn 0.35s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .badge-category {
+            background: rgba(99, 102, 241, 0.18);
+            color: #a5b4fc;
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-trap {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            animation: pulse-border 2s infinite;
+        }
+
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(245, 158, 11, 0.35); }
+            50% { border-color: rgba(245, 158, 11, 0.8); }
+        }
+
+        .question-number {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .question-title-ar {
+            font-size: 1.25rem;
+            font-weight: 800;
+            line-height: 1.5;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .question-text-fr {
+            font-family: 'Inter', sans-serif;
+            direction: ltr;
+            text-align: left;
+            background: rgba(0, 0, 0, 0.25);
+            border-right: 4px solid var(--accent-primary);
+            padding: 14px 18px;
+            border-radius: var(--radius-sm);
+            font-size: 0.96rem;
+            color: #e2e8f0;
+            line-height: 1.6;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        [data-theme="light"] .question-text-fr {
+            background: rgba(0, 0, 0, 0.04);
+            color: #1e293b;
+        }
+
+        /* Vocab Helper Box */
+        .vocab-box {
+            background: rgba(99, 102, 241, 0.08);
+            border: 1px dashed rgba(99, 102, 241, 0.3);
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .vocab-label {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #a5b4fc;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .vocab-tag {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            display: inline-flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        [data-theme="light"] .vocab-tag {
+            background: white;
+            border-color: #cbd5e1;
+        }
+
+        .vocab-fr {
+            font-family: 'Inter', monospace;
+            font-weight: 700;
+            color: #38bdf8;
+            direction: ltr;
+        }
+
+        .vocab-ar {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Code Block Styling */
+        .code-container {
+            direction: ltr;
+            text-align: left;
+            background: #070b14;
+            border: 1px solid #1e293b;
+            border-radius: var(--radius-md);
+            padding: 16px;
+            margin-bottom: 22px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.88rem;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .code-keyword { color: #f472b6; font-weight: 600; }
+        .code-annotation { color: #fbbf24; font-weight: 600; }
+        .code-string { color: #34d399; }
+        .code-comment { color: #64748b; font-style: italic; }
+
+        /* Options */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .option-item {
+            background: var(--bg-secondary);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            user-select: none;
+        }
+
+        .option-item:hover:not(.disabled) {
+            border-color: var(--accent-primary);
+            background: var(--bg-card-hover);
+            transform: translateX(-4px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .option-item.selected {
+            border-color: var(--accent-primary);
+            background: rgba(99, 102, 241, 0.15);
+        }
+
+        .option-item.correct {
+            border-color: var(--success) !important;
+            background: var(--success-bg) !important;
+            color: #ecfdf5 !important;
+            box-shadow: 0 0 18px var(--success-border);
+        }
+
+        .option-item.wrong {
+            border-color: var(--danger) !important;
+            background: var(--danger-bg) !important;
+            color: #fff1f2 !important;
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(6px); }
+            40%, 80% { transform: translateX(-6px); }
+        }
+
+        .option-item.disabled {
+            cursor: default;
+        }
+
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            color: var(--text-secondary);
+        }
+
+        .option-item.correct .option-letter {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .option-item.wrong .option-letter {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        .option-text-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .option-text-fr {
+            direction: ltr;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.94rem;
+            line-height: 1.5;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .option-text-ar {
+            direction: rtl;
+            text-align: right;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.88rem;
+            line-height: 1.4;
+            color: #c7d2fe;
+            padding-top: 4px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.08);
+        }
+
+        [data-theme="light"] .option-text-ar {
+            color: #4338ca;
+            border-top-color: rgba(0, 0, 0, 0.08);
+        }
+
+        /* Explanation Box */
+        .explanation-box {
+            display: none;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid var(--border-glow);
+            border-radius: var(--radius-md);
+            padding: 22px;
+            margin-top: 15px;
+            animation: slideDown 0.35s ease-out forwards;
+        }
+
+        [data-theme="light"] .explanation-box {
+            background: #ffffff;
+            border-color: #cbd5e1;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .explanation-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            margin-bottom: 12px;
+        }
+
+        .explanation-content {
+            font-size: 0.92rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .trap-warning-card {
+            background: rgba(245, 158, 11, 0.1);
+            border-right: 4px solid var(--warning);
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            margin-top: 14px;
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: #fde68a;
+        }
+
+        [data-theme="light"] .trap-warning-card {
+            color: #b45309;
+            background: #fef3c7;
+        }
+
+        /* Nav Footer Buttons */
+        .nav-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 25px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.55);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        /* Result Modal / Screen */
+        .result-screen {
+            display: none;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow-subtle);
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px auto;
+            color: white;
+            box-shadow: 0 0 35px rgba(99, 102, 241, 0.5);
+        }
+
+        .score-number {
+            font-size: 3rem;
+            font-weight: 900;
+            font-family: 'Fira Code', monospace;
+            line-height: 1;
+        }
+
+        .score-total {
+            font-size: 1rem;
+            opacity: 0.85;
+        }
+
+        .result-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .result-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+        }
+
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 30px;
+            text-align: right;
+        }
+
+        .breakdown-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px;
+        }
+
+        .breakdown-title {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .breakdown-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .breakdown-fill {
+            height: 100%;
+            background: var(--accent-primary);
+        }
+
+        /* Glossary Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            max-width: 750px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+        }
+
+        .close-modal-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .glossary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        .glossary-table th, .glossary-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: right;
+        }
+
+        .glossary-table th {
+            color: var(--accent-primary);
+            font-weight: 700;
+        }
+
+        .term-fr {
+            direction: ltr;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        @media (max-width: 640px) {
+            .header-container { flex-direction: column; align-items: flex-start; }
+            .card { padding: 20px; }
+            .question-title-ar { font-size: 1.1rem; }
+            .btn { padding: 10px 18px; font-size: 0.88rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="brand">
+                <div class="brand-logo">⚡</div>
+                <div class="brand-info">
+                    <h1>QCM Usine Logicielle & DevOps</h1>
+                    <p>EHEI Oujda • 4GI • Pr. HADDOUTI (مع الترجمة المزدوجة والمصطلحات)</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" id="glossaryBtn" onclick="openGlossary()">
+                    <span>📖</span> معجم الامتحان
+                </button>
+                <button class="btn-icon" id="themeToggle" title="تبديل المظهر">🌓</button>
+                <button class="btn-icon" id="soundToggle" title="كتم/تشغيل الصوت">🔊</button>
+                <button class="btn-icon" id="restartQuiz" title="إعادة تشغيل الاختبار">🔄</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Controls Bar -->
+    <div class="controls-bar">
+        <div class="mode-selector">
+            <button class="mode-btn active" id="modeStudy" onclick="switchMode('study')">
+                <span>📚</span> وضع التدريب والشرح
+            </button>
+            <button class="mode-btn" id="modeExam" onclick="switchMode('exam')">
+                <span>⏱️</span> وضع الامتحان التجريبي
+            </button>
+        </div>
+
+        <button class="bilingual-toggle-btn active" id="bilingualBtn" onclick="toggleBilingual()">
+            <span>🌐</span> الترجمة المزدوجة (FR ⇄ AR): <strong>مفعّلة</strong>
+        </button>
+
+        <div class="categories-chips" id="categoriesContainer">
+            <!-- Injected by JS -->
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Stats / Status Bar -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span>السؤال:</span>
+                <span class="stat-val" id="currentQIndex">1</span>
+                <span>/</span>
+                <span class="stat-val" id="totalQuestions">20</span>
+            </div>
+            <div class="stat-item" id="timerBox" style="display: none;">
+                <span>⏱️ الوقت المتبقي:</span>
+                <span class="stat-val" id="timerVal">20:00</span>
+            </div>
+            <div class="stat-item">
+                <span>النقاط:</span>
+                <span class="stat-val" id="scoreVal">0</span>
+            </div>
+            <div class="stat-item" id="streakBox">
+                <span>السلسلة:</span>
+                <span class="stat-val streak-fire" id="streakVal">0 🔥</span>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-wrapper">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="card" id="questionCard">
+            <div class="card-top">
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <span class="badge-category" id="catBadge">📦 Maven</span>
+                    <span class="badge-trap" id="trapBadge" style="display: none;">⚠️ فخ امتحاني كلاسيكي</span>
+                </div>
+                <span class="question-number" id="qNumberTag">Q-01 / 20</span>
+            </div>
+
+            <h2 class="question-title-ar" id="qTitleAr">عنوان السؤال بالعربية</h2>
+            <div class="question-text-fr" id="qTextFr">Question en français...</div>
+
+            <!-- Vocab helper chips for this question -->
+            <div class="vocab-box" id="vocabBox">
+                <span class="vocab-label">🔑 مصطلحات السؤال بالفرنسية:</span>
+                <div id="vocabChips" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+            </div>
+
+            <!-- Optional Code block -->
+            <div class="code-container" id="codeBox" style="display: none;">
+                <div class="code-header">
+                    <span>Java / JUnit Snippet</span>
+                    <span>Test Case Execution</span>
+                </div>
+                <pre id="codeSnippet"></pre>
+            </div>
+
+            <!-- Options -->
+            <div class="options-list" id="optionsList">
+                <!-- Injected via JS -->
+            </div>
+
+            <!-- Explanation Box (Study Mode) -->
+            <div class="explanation-box" id="explanationBox">
+                <div class="explanation-header">
+                    <span>💡 الشرح البيداغوجي والتحليل المفصل:</span>
+                </div>
+                <div class="explanation-content" id="explanationText"></div>
+                <div class="trap-warning-card" id="trapExplanation" style="display: none;"></div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="nav-footer">
+                <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()" disabled>
+                    <span>⬅️</span> السؤال السابق
+                </button>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-secondary" id="explainBtn" onclick="toggleExplanation()" style="display: none;">
+                        <span>💡</span> إظهار الشرح
+                    </button>
+                    <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">
+                        السؤال التالي <span>➡️</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="result-screen" id="resultScreen">
+            <div class="score-circle">
+                <span class="score-number" id="finalScoreVal">18</span>
+                <span class="score-total">/ 20</span>
+            </div>
+            <h2 class="result-title" id="resultTitle">أداء متميز يا مهندس المستقبل! 🎉</h2>
+            <p class="result-subtitle" id="resultDesc">أنت الآن جاهز تماماً لاجتياز امتحان Usine Logicielle & DevOps بأعلى درجة بإذن الله.</p>
+
+            <div class="breakdown-grid" id="breakdownGrid">
+                <!-- Injected via JS -->
+            </div>
+
+            <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+                <button class="btn btn-primary" onclick="restartQuizAction()">
+                    <span>🔄</span> إعادة الاختبار من البداية
+                </button>
+                <button class="btn btn-secondary" onclick="reviewMistakes()" id="reviewBtn">
+                    <span>🔍</span> مراجعة الأسئلة الخاطئة فقط
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Glossary Modal -->
+    <div class="modal-overlay" id="glossaryModal" onclick="closeGlossary(event)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 class="modal-title">📖 معجم المصطلحات الفرنسية لامتحانات DevOps & Testing</h3>
+                <button class="close-modal-btn" onclick="closeGlossary()">&times;</button>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 15px;">
+                هذه أهم المفردات وأفعال الأسئلة (Verbes de Consigne) التي تتكرر باستمرار في امتحانات الأستاذ حادوتي:
+            </p>
+            <table class="glossary-table">
+                <thead>
+                    <tr>
+                        <th style="width: 45%;">المصطلح بالفرنسية (Terme FR)</th>
+                        <th>المعنى والشرح بالعربية</th>
+                    </tr>
+                </thead>
+                <tbody id="glossaryTableBody">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>مصمم لطلبة السنة الرابعة هندسة معلوماتية (4GI) - EHEI Oujda • دورس وامتحانات Pr. HADDOUTI • إعداد هندسي تفاعلي 🚀</p>
+    </footer>
+
+    <script>
+        // Sound synthesis (Offline Web Audio API)
+        class SoundFX {
+            constructor() {
+                this.enabled = true;
+                this.ctx = null;
+            }
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+            }
+            playCorrect() {
+                if (!this.enabled) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, now);
+                osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.1);
+                osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.2);
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                osc.start(now);
+                osc.stop(now + 0.35);
+            }
+            playWrong() {
+                if (!this.enabled) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.linearRampToValueAtTime(140, now + 0.25);
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            }
+            playFinish() {
+                if (!this.enabled) return;
+                this.init();
+                const notes = [440, 554, 659, 880];
+                notes.forEach((freq, idx) => {
+                    const now = this.ctx.currentTime + idx * 0.12;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                });
+            }
+        }
+        const sfx = new SoundFX();
+
+        // 20 Enriched Questions
+        const questionsData = [
+            {
+                id: 1,
+                module: "maven",
+                category: "📦 Maven",
+                trap: true,
+                titleAr: "التبعيات التعدية ومشاكل التضارب (Dépendances Transitivités)",
+                textFr: "Dans un projet logiciel géré par Maven, qu'appelle-t-on une « dépendance transitive » et quel problème d'architecture peut-elle engendrer ?",
+                vocab: [
+                    { fr: "engendrer", ar: "يولّد / يسبّب" },
+                    { fr: "dépendance transitive", ar: "تبعية تعدية (غير مباشرة)" },
+                    { fr: "problème du diamant", ar: "تضارب نسختين مختلفتين لنفس المكتبة" }
+                ],
+                options: [
+                    "Une dépendance temporaire active uniquement lors de la négociation réseau initiale.",
+                    "Une bibliothèque requise indirectement par l'une de vos dépendances directes, pouvant provoquer le problème du diamant (conflits de versions).",
+                    "Une dépendance dont la version change aléatoirement à chaque exécution du cycle de vie.",
+                    "Une dépendance compilée par la machine hôte sans passer par la JVM."
+                ],
+                optionsAr: [
+                    "تبعية شبكية مؤقتة لا تعمل إلا أثناء المفاوضة الأولية للاتصال عبر الشبكة.",
+                    "مكتبة برمجية تطلبها إحدى تبعياتك المباشرة بشكل غير مباشر، مما قد يسبب مشكلة الماسة (تضارب النسخ).",
+                    "تبعية يتغير رقم إصدارها عشوائياً عند كل تشغيل لدورة حياة البناء.",
+                    "تبعية يُجمّعها الجهاز المضيف مباشرة دون المرور عبر آلة الجافا الافتراضية (JVM)."
+                ],
+                correct: 1,
+                explanation: "عندما تطلب مكتبة A، والمكتبة A تحتاج إلى B و C لتعمل، يقوم Maven بجلب B و C تلقائياً؛ هذه هي التبعية التعدية. الخطر يكمن في Diamond Dependency عندما تعتمد مكتبتان مختلفتان على نسختين مختلفتين من نفس المكتبة، ويقوم Maven بحل النزاع عبر مبدأ الأقرب في شجرة التبعيات (Nearest Definition).",
+                trapWarning: "فخ امتحاني: قد تظن أن Maven يجلب أحدث إصدار دائماً، لكن Maven يتبع قاعدة الأقرب مسافة في الشجرة (Nearest Definition) حتى لو كانت نسخة أقدم!"
+            },
+            {
+                id: 2,
+                module: "maven",
+                category: "📦 Maven",
+                trap: false,
+                titleAr: "إحداثيات المشروع GAV في ملف pom.xml",
+                textFr: "Dans le fichier central de configuration Maven (pom.xml), que représentent exactement les coordonnées GAV ?",
+                vocab: [
+                    { fr: "coordonnées", ar: "إحداثيات / محددات الهوية" },
+                    { fr: "livrable", ar: "المخرج النهائي الجاهز للإنتاج (JAR/WAR)" },
+                    { fr: "domaine inversé", ar: "اسم النطاق المعكوس (ex: ma.ehei)" }
+                ],
+                options: [
+                    "groupId est le nom du binaire généré, artifactId est la date du build, version est la révision Git.",
+                    "groupId identifie l'organisation ou domaine inversé (ex: ma.ehei.gi4), artifactId le nom du projet/module, et version l'itération du livrable.",
+                    "groupId désigne le port du serveur, artifactId l'adresse IP, et version le protocole HTTP.",
+                    "Les coordonnées GAV ne sont obligatoires que si le livrable est un package WAR."
+                ],
+                optionsAr: [
+                    "groupId هو اسم الملف الثنائي المنشأ، artifactId هو تاريخ البناء، و version هي رقم المراجعة في Git.",
+                    "groupId يحدد المؤسسة أو اسم النطاق المعكوس (مثل ma.ehei.gi4)، artifactId اسم المشروع أو الموديول، و version تمثل رقم إصدار المخرجات.",
+                    "groupId يحدد منفذ السيرفر، artifactId عنوان IP، و version بروتوكول اتصال HTTP.",
+                    "إحداثيات GAV ليست إلزامية إلا إذا كان المخرج عبارة عن حزمة WAR مخصصة للويب."
+                ],
+                correct: 1,
+                explanation: "إحداثيات GAV (GroupId, ArtifactId, Version) هي بطاقة التعريف العالمية لأي مشروع Maven في مستودعات العالم. صيغة GroupId تكون مثل اسم النطاق المعكوس ma.ehei.gi4 لمنع تكرار الأسماء بين الشركات والمطورين.",
+                trapWarning: null
+            },
+            {
+                id: 3,
+                module: "maven",
+                category: "📦 Maven",
+                trap: false,
+                titleAr: "مستودعات ميفن ومسار البحث (Maven Repositories)",
+                textFr: "Lors du build d'un projet, dans quel ordre et dans quel emplacement local Maven recherche-t-il les dépendances déclarées ?",
+                vocab: [
+                    { fr: "emplacement", ar: "مكان / موضع التخزين" },
+                    { fr: "déclarées", ar: "المصرّح بها في ملف pom.xml" },
+                    { fr: "dépôt", ar: "مستودع حفظ الحزم (Repository)" }
+                ],
+                options: [
+                    "Il interroge d'abord Maven Central sur Internet et stocke les fichiers dans le dossier target du projet.",
+                    "Il vérifie d'abord le Dépôt Local situé dans ~/.m2/repository ; s'il ne les trouve pas, il interroge le Dépôt Central ou les dépôts distants configurés.",
+                    "Il cherche exclusivement dans le dossier d'installation du JDK Java.",
+                    "Il interroge obligatoirement un serveur Nexus d'entreprise avant de consulter le cache de la machine."
+                ],
+                optionsAr: [
+                    "يستعلم أولاً من Maven Central عبر الإنترنت ويخزن الملفات في مجلد target داخل المشروع.",
+                    "يتحقق أولاً من المستودع المحلي الموجود في ~/.m2/repository؛ وإذا لم يجدها يستعلم من Maven Central أو المستودعات البعيدة.",
+                    "يبحث حصرياً في مجلد تثبيت حزمة التطوير JDK الخاصة بجافا.",
+                    "يستعلم إلزامياً من سيرفر Nexus الخاص بالشركة قبل الاطلاع على الكاش المحلي للجهاز."
+                ],
+                correct: 1,
+                explanation: "يبدأ Maven بالبحث في مجلد الكاش المحلي الخاص بجهازك: ~/.m2/repository. إذا لم يجد المكتبة هناك، ينتقل لتحميلها من Maven Central أو المستودعات الخاصة (Nexus / Artifactory)، ثم يخزنها في ~/.m2 لكي لا يعيد تحميلها مستقبلاً.",
+                trapWarning: null
+            },
+            {
+                id: 4,
+                module: "maven",
+                category: "📦 Maven",
+                trap: true,
+                titleAr: "نطاقات التبعيات (Les Scopes) - سؤال امتحاني مكرر!",
+                textFr: "Dans un projet Java EE / Web, pourquoi l'API Servlet doit-elle être déclarée avec le scope <scope>provided</scope> et JUnit avec <scope>test</scope> ?",
+                vocab: [
+                    { fr: "embarquer", ar: "يُضمّن / يحزم داخلياً في الملف النهائي" },
+                    { fr: "fournie par le conteneur", ar: "مقدّمة مسبقاً من سيرفر الويب (مثل Tomcat)" },
+                    { fr: "portée (scope)", ar: "نطاق ومجال صلاحية التبعية" }
+                ],
+                options: [
+                    "Parce que provided signifie que la dépendance est téléchargée dynamiquement par le navigateur client lors de l'affichage de la page.",
+                    "Parce que provided rend la dépendance disponible à la compilation et aux tests, mais NE L'EMBARQUE PAS dans le WAR final car elle est déjà fournie par le conteneur (ex: Tomcat/WildFly).",
+                    "Parce que provided et test sont de simples alias sans aucun impact sur la taille du fichier final produit.",
+                    "Parce que JUnit doit être impérativement inclus dans le WAR en production pour tester les utilisateurs."
+                ],
+                optionsAr: [
+                    "لأن provided تعني أن التبعية تُحمّل ديناميكياً بواسطة متصفح العميل عند عرض الصفحة.",
+                    "لأن provided تجعل التبعية متوفرة أثناء التجميع والاختبار، ولكن لا تُحزم في ملف WAR النهائي لأنها متوفرة مسبقاً في السيرفر (Tomcat).",
+                    "لأن provided و test مجرد أسماء مترادفة ليس لها أي تأثير على حجم الملف النهائي المنتج.",
+                    "لأن JUnit يجب أن يُدمج إلزامياً في ملف WAR ببيئة الإنتاج لاختبار المستخدمين الحقيقيين."
+                ],
+                correct: 1,
+                explanation: "الفرق الجوهري للـ Scopes: الـ provided مطلوب للكومبيلاسيون ولكنه لا يُحزم في الـ WAR النهائي لأن السيرفر (Tomcat مثلاً) يحتوي عليه مسبقاً. إذا حزمته سيحدث تصادم كلاسات ClassCastException! أما JUnit فيحمل scope test لأنه غير مفيد بتاتاً في بيئة الإنتاج.",
+                trapWarning: "سؤال كلاسيكي للأستاذ حدوتي: ما هو Scope مكتبة Servlets ولماذا؟ الجواب: Provided لأنها مفروضة ومقدمة من طرف حاوية الويب (Serveur d'application)!"
+            },
+            {
+                id: 5,
+                module: "maven",
+                category: "📦 Maven",
+                trap: true,
+                titleAr: "دورة حياة ميفن وخيار -DskipTests (سؤال امتحان 2024 و 2025)",
+                textFr: "Si vous exécutez la commande « mvn package -DskipTests » et que le build échoue durant la phase « package », quelles phases se sont terminées AVEC SUCCÈS avant cet échec ?",
+                vocab: [
+                    { fr: "échouer", ar: "يفشل / يرسب" },
+                    { fr: "se terminer avec succès", ar: "ينتهي بنجاح تام" },
+                    { fr: "avant cet échec", ar: "قبل هذا الفشل" }
+                ],
+                options: [
+                    "validate, compile, et test-compile.",
+                    "compile et test uniquement.",
+                    "Aucune phase n'est exécutée car le paramètre -DskipTests annule tout le processus.",
+                    "validate, compile, test-compile, test, et install."
+                ],
+                optionsAr: [
+                    "validate و compile و test-compile (تم تجميع كود الاختبارات دون تشغيله).",
+                    "compile و test فقط.",
+                    "لم تُنفذ أي مرحلة لأن المعامل -DskipTests يلغي العملية برمتها.",
+                    "validate و compile و test-compile و test و install."
+                ],
+                correct: 0,
+                explanation: "دورة حياة Maven الافتراضية تتبع الترتيب: validate -> compile -> test-compile -> test -> package. الخيار -DskipTests يتخطى فقط تشغيل الاختبارات (test) لكنه يقوم بتجميعها في (test-compile)! لذلك تنتهي validate و compile و test-compile بنجاح تام قبل أن يفشل المشروع في package.",
+                trapWarning: "فخ الامتحان الشهير: تذكر دائماً أن -DskipTests لا يلغي تجميع كود التست (test-compile)! بل يمنع فقط مرحلة التنفيذ (test)."
+            },
+            {
+                id: 6,
+                module: "junit",
+                category: "🧪 JUnit 5 & TDD",
+                trap: false,
+                titleAr: "مصطلحات جودة البرمجيات (Anomalie vs Régression)",
+                textFr: "Quelle est la définition exacte d'une « Régression » logicielle et quel type de test vise spécifiquement à la prévenir ?",
+                vocab: [
+                    { fr: "régression", ar: "تراجع / تدهور في وظيفة قديمة كانت تعمل" },
+                    { fr: "prévenir", ar: "يمنع / يتفادى مسبقاً" },
+                    { fr: "TNR", ar: "Tests Non Régressifs (اختبارات عدم التراجع)" }
+                ],
+                options: [
+                    "Une anomalie qui empêche la compilation initiale du projet dans l'IDE.",
+                    "Un bug qui réapparaît ou une fonctionnalité existante qui se dégrade après une nouvelle modification de code ; prévenu par les TNR (Tests Non Régressifs).",
+                    "Le temps total nécessaire à l'exécution de la suite de tests unitaires.",
+                    "Le fait de supprimer des fonctionnalités obsolètes d'une version à une autre."
+                ],
+                optionsAr: [
+                    "خلل تركيبي يمنع التجميع الأولي للمشروع في بيئة التطوير (IDE).",
+                    "عيب يعود للظهور أو ميزة موجودة مسبقاً تتدهور بعد تعديل جديد في الكود؛ ويُتصدى لها باختبارات عدم التراجع (TNR).",
+                    "الوقت الإجمالي اللازم لتنفيذ مجموعة الاختبارات الوحدوية.",
+                    "عملية حذف الميزات القديمة المهملة من إصدار إلى آخر."
+                ],
+                correct: 1,
+                explanation: "الـ Régression هي التراجع؛ أي تعطل ميزة قديمة كانت تعمل بصورة مثالية بسبب كتابة كود جديد اليوم! الـ TNR (Tests Non Régressifs) هي درع الأمان الآلي الذي يعاد تشغيله مع كل تعديل لضمان عدم حدوث ريجريسيون.",
+                trapWarning: null
+            },
+            {
+                id: 7,
+                module: "junit",
+                category: "🧪 JUnit 5 & TDD",
+                trap: false,
+                titleAr: "أنماط ومستويات الاختبار (Boîte Blanche vs Boîte Noire)",
+                textFr: "Tester une méthode métier Java en inspectant les structures conditionnelles internes (if/else), les boucles et le taux de couverture correspond à :",
+                vocab: [
+                    { fr: "inspecter", ar: "يفحص / يعاين الكود الداخلي" },
+                    { fr: "taux de couverture", ar: "نسبة تغطية الاختبار للأسطر والمسارات" },
+                    { fr: "Boîte Blanche", ar: "الصندوق الأبيض (رؤية المنطق الداخلي بالكامل)" }
+                ],
+                options: [
+                    "Un Test Fonctionnel en mode Boîte Noire.",
+                    "Un Test Unitaire (TU) en mode Boîte Blanche.",
+                    "Un Test de Charge en mode Boîte Grise.",
+                    "Un Test d'Acceptation Client sans visibilité sur le code source."
+                ],
+                optionsAr: [
+                    "اختبار وظيفي بنمط الصندوق الأسود (Boîte Noire).",
+                    "اختبار وحدوي (TU) بنمط الصندوق الأبيض (Boîte Blanche).",
+                    "اختبار ضغط وحمل بنمط الصندوق الرمادي (Boîte Grise).",
+                    "اختبار قبول العميل النهائي دون أي رؤية للكود المصدري."
+                ],
+                correct: 1,
+                explanation: "الاختبار بالصندوق الأبيض (Boîte Blanche) يعني أن المختبر لديه اطلاع كامل على الكود الداخلي للدالة ويفحص مسارات التفرع (Branches Coverage). وبما أنه يختبر دالة واحدة معزولة فهو Test Unitaire.",
+                trapWarning: null
+            },
+            {
+                id: 8,
+                module: "junit",
+                category: "🧪 JUnit 5 & TDD",
+                trap: true,
+                titleAr: "لغز تتبع تنفيذ JUnit 5 (Tracing Puzzle - امتحان 2025-2026 الحرفي!)",
+                textFr: "Quel sera le résultat affiché sur la console lors de l'exécution de cette classe de test JUnit 5 ?",
+                code: `@AfterEach
+void tearDown() {
+    System.out.print("M");
+}
+
+@Test
+void testMethod() {
+    System.out.print("U");
+    assertEquals("abc", "ABC"); // Échec de l'assertion !
+    System.out.print("E");
+}
+
+@BeforeEach
+void setUp() {
+    System.out.print("R");
+}`,
+                vocab: [
+                    { fr: "affiché sur la console", ar: "المعروض والمطبوع على شاشة الكونسول" },
+                    { fr: "échec de l'assertion", ar: "فشل المقارنة وإطلاق استثناء فوراً" },
+                    { fr: "tearDown / cleanUp", ar: "مرحلة التنظيف الإلزامية بعد كل فحص" }
+                ],
+                options: [
+                    "RUEM",
+                    "MUER",
+                    "RUM",
+                    "MUR"
+                ],
+                optionsAr: [
+                    "RUEM",
+                    "MUER",
+                    "RUM (يبدأ بـ R ثم U ثم يفشل التست فيتخطى E وينتقل لـ M)",
+                    "MUR"
+                ],
+                correct: 2,
+                explanation: "مسار التنفيذ العبقري: 1) تبدأ دالة @BeforeEach أولاً وتطبع R. 2) تبدأ دالة @Test وتطبع U. 3) سطر assertEquals يفشل ويطلق AssertionFailedError، مما يوقف دالة التست فوراً فلا يُطبع E! 4) دالة @AfterEach مضمونة التنفيذ في كل الأحوال للتنظيف، فتطبع M. النتيجة الإجمالية هي RUM!",
+                trapWarning: "فخ الامتحان الذهبي للأستاذ حدوتي: ميثود @AfterEach تُنفذ دائماً حتى لو فشل التست! أما ما بعد سطر الخطأ داخل ميثود @Test فيتوقف فوراً ولا يُطبع أبداً."
+            },
+            {
+                id: 9,
+                module: "junit",
+                category: "🧪 JUnit 5 & TDD",
+                trap: false,
+                titleAr: "فحص الاستثناءات في JUnit 5 (Gestion des Exceptions)",
+                textFr: "Selon la règle de gestion RG004 du cours, si le prix d'un produit est négatif, le service doit lever une IllegalArgumentException. Quelle syntaxe JUnit 5 valide ce comportement ?",
+                vocab: [
+                    { fr: "lever une exception", ar: "يرمي / يطلق استثناء برمجياً عند الخطأ" },
+                    { fr: "comportement", ar: "السلوك البرمجي المتوقع للكود" },
+                    { fr: "règle de gestion (RG)", ar: "قاعدة العمل أو الشرط الوظيفي" }
+                ],
+                options: [
+                    "assertException(IllegalArgumentException.class, service.ajouter(p));",
+                    "assertThrows(IllegalArgumentException.class, () -> service.ajouter(p));",
+                    "@Test(expected = IllegalArgumentException.class)",
+                    "assertTrue(service.ajouter(p) == Exception.class);"
+                ],
+                optionsAr: [
+                    "assertException(IllegalArgumentException.class, service.ajouter(p));",
+                    "assertThrows(IllegalArgumentException.class, () -> service.ajouter(p));",
+                    "@Test(expected = IllegalArgumentException.class) (طريقة قديمة تخص JUnit 4)",
+                    "assertTrue(service.ajouter(p) == Exception.class);"
+                ],
+                correct: 1,
+                explanation: "في JUnit 5 (Jupiter)، الطريقة الرسمية لفحص رمي الاستثناءات هي assertThrows(ExceptionType.class, Executable lambda). الخيار C كان مستخدماً في JUnit 4 القديم وليس JUnit 5.",
+                trapWarning: null
+            },
+            {
+                id: 10,
+                module: "junit",
+                category: "🧪 JUnit 5 & TDD",
+                trap: false,
+                titleAr: "حلقة التطوير الموجه باختبارات (Le Cycle TDD)",
+                textFr: "Dans la démarche TDD (Test Driven Development), quel est l'ordre exact et itératif des étapes du cycle ?",
+                vocab: [
+                    { fr: "démarche", ar: "منهجية / مقاربة هندسية" },
+                    { fr: "itératif", ar: "تكراري ومتسلسل بخطوات ثابتة" },
+                    { fr: "faire passer le test", ar: "جعل الاختبار ينجح ويتحول للأخضر" }
+                ],
+                options: [
+                    "Écrire le code métier -> Exécuter les tests manuels -> Corriger les anomalies.",
+                    "Écrire un test unitaire qui échoue (RED) -> Écrire le code minimal pour faire passer le test (GREEN) -> Refactoriser et nettoyer le code (REFACTOR).",
+                    "Déployer l'application en pré-production -> Écrire les tests unitaires -> Recommencer.",
+                    "Générer le JAR -> Lancer SonarQube -> Rédiger les scénarios de tests."
+                ],
+                optionsAr: [
+                    "كتابة كود العمل ⬅️ تنفيذ الاختبارات اليدوية ⬅️ إصلاح الأخطاء.",
+                    "كتابة اختبار وحدوي يفشل (RED) ⬅️ كتابة الحد الأدنى من الكود ليمر الاختبار (GREEN) ⬅️ إعادة الهيكلة وتنظيف الكود (REFACTOR).",
+                    "نشر التطبيق في بيئة ما قبل الإنتاج ⬅️ كتابة الاختبارات الوحدوية ⬅️ البدء من جديد.",
+                    "توليد ملف JAR ⬅️ تشغيل SonarQube ⬅️ كتابة سيناريوهات الاختبار."
+                ],
+                correct: 1,
+                explanation: "دورة TDD الشهيرة هي RED - GREEN - REFACTOR: تكتب التست أولاً وهو يفشل (Red)، ثم تكتب الحد الأدنى من الكود ليمر الاختبار (Green)، ثم تنظف وتحسن البنية الهندسية (Refactor).",
+                trapWarning: null
+            },
+            {
+                id: 11,
+                module: "git",
+                category: "🌿 Git SCM",
+                trap: false,
+                titleAr: "حالات الملفات في مستودع Git (Git File Lifecycle)",
+                textFr: "Lorsque vous créez un tout nouveau fichier dans le répertoire d'un dépôt Git local, quel est son statut avant toute commande Git ?",
+                vocab: [
+                    { fr: "répertoire", ar: "مجلد / دليل ملفات" },
+                    { fr: "dépôt", ar: "مستودع (Repository)" },
+                    { fr: "statut", ar: "حالة الملف الحالية" }
+                ],
+                options: [
+                    "Tracked / Staged",
+                    "Tracked / Unstaged",
+                    "Untracked (Fichier non suivi)",
+                    "Committed"
+                ],
+                optionsAr: [
+                    "Tracked / Staged (متتبع ومجهز في الـ Index)",
+                    "Tracked / Unstaged (متتبع وغير مجهز)",
+                    "Untracked (ملف غير متتبع إطلاقاً من طرف Git)",
+                    "Committed (محفوظ في قاعدة بيانات المستودع)"
+                ],
+                correct: 2,
+                explanation: "أي ملف جديد يُنشأ في مجلد المشروع يعتبر Untracked (غير متتبع). لا يصبح متتبعاً ومجهزاً (Tracked / Staged) إلا بعد تنفيذ أمر git add.",
+                trapWarning: null
+            },
+            {
+                id: 12,
+                module: "git",
+                category: "🌿 Git SCM",
+                trap: true,
+                titleAr: "فخ التعديل بعد الـ Stage (Double Modification - سؤال امتحان 2025!)",
+                textFr: "Vous avez ajouté un fichier à l'Index avec « git add config.txt ». Immédiatement après, vous le modifiez à nouveau dans votre éditeur sans relancer git add. Quelle affirmation est correcte ?",
+                vocab: [
+                    { fr: "immédiatement après", ar: "مباشرة بعد ذلك" },
+                    { fr: "simultanément", ar: "في آن واحد / معاً في نفس الوقت" },
+                    { fr: "relancer", ar: "إعادة تشغيل الأمر من جديد" }
+                ],
+                options: [
+                    "Le fichier redevient totalement Untracked et quitte l'Index.",
+                    "Le fichier apparaît simultanément à l'état Staged ET Unstaged ; le prochain commit n'enregistrera QUE la version présente au moment du git add.",
+                    "Le prochain commit enregistrera automatiquement toutes les modifications sans devoir relancer git add.",
+                    "Git bloque l'opération de commit et force l'annulation des modifications."
+                ],
+                optionsAr: [
+                    "يعود الملف ليصبح غير متتبع (Untracked) تماماً ويغادر الـ Index.",
+                    "يظهر الملف في حالتي Staged و Unstaged في نفس الوقت؛ وأمر الـ commit القادم لن يسجل إلا النسخة التي كانت موجودة لحظة أمر git add.",
+                    "أمر الـ commit القادم سيسجل تلقائياً كل التعديلات دون الحاجة لإعادة git add.",
+                    "يقوم Git بحظر عملية الـ commit ويجبرك على إلغاء التعديلات."
+                ],
+                correct: 1,
+                explanation: "منطقة الـ Staging Area في Git تأخذ Snapshot للمحتوى في لحظة تنفيذ git add بالذات! إذا قمت بتعديل الملف بعد ذلك، فستكون النسخة القديمة في الـ Staged والنسخة الأحدث في الـ Unstaged، ولن يدخل التعديل الأخير في الـ commit إلا إذا أعدت git add من جديد.",
+                trapWarning: "سؤال امتحاني دقيق جداً: تذكر أن الملف يمكن أن يظهر في الحالتين معاً (Staged و Unstaged) إذا عدلته بعد عمل git add!"
+            },
+            {
+                id: 13,
+                module: "git",
+                category: "🌿 Git SCM",
+                trap: false,
+                titleAr: "المسار المعياري لحفظ ومشاركة التعديلات (Git Workflow)",
+                textFr: "Une modification est apportée au fichier Service.java. Quelle est la séquence standard d'actions pour enregistrer et partager cette modification ?",
+                vocab: [
+                    { fr: "enregistrer", ar: "تسجيل / حفظ في المستودع المحلي" },
+                    { fr: "partager", ar: "مشاركة ورفع على المستودع البعيد (Remote)" },
+                    { fr: "séquence", ar: "تسلسل وترتيب الخطوات" }
+                ],
+                options: [
+                    "git commit -m \"...\" -> git push",
+                    "git add Service.java -> git commit -m \"fix: update service\" -> git push",
+                    "git push -> git commit -m \"...\" -> git add Service.java",
+                    "git add Service.java -> git push"
+                ],
+                optionsAr: [
+                    "git commit -m \"...\" ⬅️ git push",
+                    "git add Service.java ⬅️ git commit -m \"fix: update service\" ⬅️ git push",
+                    "git push ⬅️ git commit -m \"...\" ⬅️ git add Service.java",
+                    "git add Service.java ⬅️ git push مباشرة"
+                ],
+                correct: 1,
+                explanation: "المسار الأساسي في Git هو: 1) النقل لمنطقة التجهيز عبر git add. 2) الحفظ في المستودع المحلي عبر git commit. 3) الرفع للمستودع السحابي عبر git push.",
+                trapWarning: null
+            },
+            {
+                id: 14,
+                module: "git",
+                category: "🌿 Git SCM",
+                trap: true,
+                titleAr: "دمج الفروع (Fusion de branches - سؤال امتحان EHEI)",
+                textFr: "Pour fusionner les développements de la branche A dans la branche B, quelle est la procédure exacte ?",
+                vocab: [
+                    { fr: "fusionner", ar: "دمج محتويات فرع في آخر" },
+                    { fr: "se positionner sur", ar: "الانتقال إلى / الوقوف على الفرع" },
+                    { fr: "développements", ar: "التعديلات والأكواد المنجزة" }
+                ],
+                options: [
+                    "Se positionner sur la branche A, puis lancer la commande : git merge B",
+                    "Se positionner sur la branche B, puis lancer la commande : git merge A",
+                    "Se positionner sur la branche A, puis lancer la commande : git rebase B",
+                    "Supprimer la branche B puis cloner la branche A."
+                ],
+                optionsAr: [
+                    "البقاء على الفرع A، ثم تشغيل الأمر: git merge B",
+                    "الوقوف على الفرع B (المستقبِل)، ثم تشغيل الأمر: git merge A",
+                    "الوقوف على الفرع A، ثم تشغيل الأمر: git rebase B",
+                    "حذف الفرع B ثم استنساخ الفرع A."
+                ],
+                correct: 1,
+                explanation: "قاعدة الدمج في Git: يجب أن تقف دائماً على الفرع المستقبِل للتغييرات! لدمج A في B: ننتقل أولاً إلى B عبر git switch B (أو git checkout B)، ثم نستدعي التغييرات بأمر git merge A.",
+                trapWarning: "فخ الامتحان الشهير: تذكر أنك تدمج الفرع المصدر في الفرع الحالي المستهدف. إذا أردت دمج A في B، تقف على B وتكتب git merge A!"
+            },
+            {
+                id: 15,
+                module: "git",
+                category: "🌿 Git SCM",
+                trap: false,
+                titleAr: "الممارسات الممنوعة في إدارة الإصدارات (Anti-patterns)",
+                textFr: "Parmi les comportements suivants dans un projet d'ingénierie logicielle, lequel constitue une MAUVAISE PRATIQUE (Anti-pattern) ?",
+                vocab: [
+                    { fr: "constituer", ar: "يشكّل / يعتبر" },
+                    { fr: "mauvaise pratique", ar: "ممارسة سيئة وخاطئة (Anti-pattern)" },
+                    { fr: "fichiers binaires", ar: "ملفات تنفيذية مترجمة (.jar, .class)" }
+                ],
+                options: [
+                    "Rédiger des messages de commits atomiques et explicites décrivant le pourquoi de la modification.",
+                    "Utiliser un fichier .gitignore pour ignorer le dossier target/ et les configurations locales de l'IDE.",
+                    "Commiter et pousser des fichiers binaires compilés (.class, .jar, .war) ainsi que des clés API et mots de passe secrets.",
+                    "Travailler avec des branches de fonctionnalités (Feature Branches) avant de fusionner vers develop."
+                ],
+                optionsAr: [
+                    "كتابة رسائل commit ذرية وصريحة توضح سبب التعديل بالتحديد.",
+                    "استخدام ملف .gitignore لتجاهل مجلد target/ ومخلفات الـ IDE المحلية.",
+                    "عمل commit و push لملفات ثنائية مترجمة (.class, .jar, .war) ومفاتيح API وكلمات سر سرية.",
+                    "العمل عبر فروع الميزات المنفصلة (Feature Branches) قبل الدمج في develop."
+                ],
+                correct: 2,
+                explanation: "الملفات الناتجة عن البناء (Binaires مثل .jar و .class) لا يجوز رفعها على Git أبداً لأنها تُنتج تلقائياً بواسطة Maven وتضخم حجم الريبو. كما أن رفع الأسرار ومفاتيح الـ API يمثل خطراً أمنياً كارثياً.",
+                trapWarning: null
+            },
+            {
+                id: 16,
+                module: "cicd",
+                category: "🏭 Usine Logicielle & CI",
+                trap: false,
+                titleAr: "مفهوم المصنع البرمجي (Usine Logicielle / Software Factory)",
+                textFr: "Qu'est-ce qu'une « Usine Logicielle » (Software Factory) dans l'écosystème de l'ingénierie logicielle moderne ?",
+                vocab: [
+                    { fr: "chaîne outillée", ar: "سلسلة أدوات مترابطة ومؤتمتة" },
+                    { fr: "écosystème", ar: "بيئة العمل ومنظومة التطوير" },
+                    { fr: "déploiement", ar: "النشر والتثبيت على السيرفرات" }
+                ],
+                options: [
+                    "Une usine industrielle robotisée fabriquant physiquement des serveurs et des disques durs.",
+                    "Une chaîne outillée intégrée et automatisée qui prend en charge le code depuis son commit jusqu'à son déploiement (SCM, Build, Tests, Qualité, CI/CD, Packaging).",
+                    "Un outil d'intelligence artificielle qui remplace complètement le rôle des architectes logiciels.",
+                    "Une base de données relationnelle distribuée optimisée pour le Big Data."
+                ],
+                optionsAr: [
+                    "مصنع صناعي به روبوتات لصناعة السيرفرات والأقراص الصلبة فيزيائياً.",
+                    "سلسلة أدوات برمجية متكاملة ومؤتمتة تدير الكود منذ كتابته وحتى نشره (إدارة النسخ، البناء، الاختبار، الجودة، التكامل والنشر، الحزم).",
+                    "أداة ذكاء اصطناعي تستبدل دور مهندسي المعمارية البرمجية بالكامل.",
+                    "قاعدة بيانات علائقية موزعة مخصصة للبيانات الضخمة."
+                ],
+                correct: 1,
+                explanation: "المصنع البرمجي (Usine Logicielle) هو خط إنتاج أوتوماتيكي متكامل: يربط Git (الكود) بميفن (البناء) بجونيور 5 (الاختبار) بسوناركيوب (فحص الجودة) بجينكينز ودودكر (الحزم والنشر).",
+                trapWarning: null
+            },
+            {
+                id: 17,
+                module: "cicd",
+                category: "🏭 Usine Logicielle & CI",
+                trap: false,
+                titleAr: "أهداف وفلسفة التكامل المستمر (Continuous Integration)",
+                textFr: "Quel est le bénéfice fondamental apporté par l'adoption d'une plateforme d'Intégration Continue (Jenkins, GitLab CI, GitHub Actions) ?",
+                vocab: [
+                    { fr: "bénéfice fondamental", ar: "الفائدة والمنفعة الجوهرية" },
+                    { fr: "au plus tôt", ar: "في أقرب وقت ممكن (Fail Fast)" },
+                    { fr: "conflits d'intégration", ar: "تضاربات دمج الأكواد بين المطورين" }
+                ],
+                options: [
+                    "Supprimer complètement le besoin d'écrire des tests unitaires dans le projet.",
+                    "Intégrer et valider automatiquement le code de l'équipe à chaque commit afin de détecter les conflits et les régressions au plus tôt (Fail Fast).",
+                    "Interdire aux développeurs d'effectuer des modifications sur les branches secondaires.",
+                    "Remplacer les conteneurs Docker par des machines virtuelles complètes."
+                ],
+                optionsAr: [
+                    "إلغاء الحاجة تماماً لكتابة اختبارات وحدوية في المشروع.",
+                    "دمج كود الفريق والتحقق منه آلياً عند كل commit لاكتشاف التضاربات والتراجعات في أقرب وقت ممكن (Fail Fast).",
+                    "منع المطورين من إجراء تعديلات على الفروع الثانوية.",
+                    "استبدال حاويات Docker بآلات افتراضية كاملة (VMs)."
+                ],
+                correct: 1,
+                explanation: "الهدف الأسمى للـ Continuous Integration هو Fail Fast: اكتشاف المشكلة بعد 5 دقائق من الـ push بدلاً من اكتشافها ليلة إطلاق المشروع بعد تراكم شهور من التضاربات والعيوب.",
+                trapWarning: null
+            },
+            {
+                id: 18,
+                module: "cicd",
+                category: "🏭 Usine Logicielle & CI",
+                trap: true,
+                titleAr: "دور خطوط الأنابيب ومشغلاتها (Pipeline CI/CD & Triggers - سؤال امتحان)",
+                textFr: "Quel est le rôle d'une « Pipeline » d'intégration continue et comment est-elle le plus souvent déclenchée ?",
+                vocab: [
+                    { fr: "déclencher", ar: "يُطلق / يُشغّل تلقائياً" },
+                    { fr: "séquentiellement", ar: "بالتتالي / تسلسلياً مرحلة تلو مرحلة" },
+                    { fr: "événement", ar: "حدث في Git (مثل push أو Pull Request)" }
+                ],
+                options: [
+                    "Décrire et exécuter séquentiellement ou en parallèle les étapes du build et des tests, déclenchée automatiquement par des événements du SCM (ex: Git push, Pull Request).",
+                    "Connecter les câbles réseaux physiques entre les postes des développeurs.",
+                    "Assurer la conversion du code Java en langage Assembleur.",
+                    "Elle est obligatoirement déclenchée manuellement une seule fois en fin de semestre."
+                ],
+                optionsAr: [
+                    "وصف وتنفيذ مراحل البناء والاختبار تسلسلياً أو على التوازي، وتُشغل تلقائياً بواسطة أحداث نظام إدارة النسخ (مثل Git push, Pull Request).",
+                    "توصيل كابلات الشبكة الفيزيائية بين أجهزة المطورين.",
+                    "ضمان تحويل كود جافا إلى لغة أسمبلي.",
+                    "يتم تشغيلها إلزامياً بشكل يدوي مرة واحدة في نهاية الفصل الدراسي."
+                ],
+                correct: 0,
+                explanation: "الـ Pipeline تحدد مراحل العمل المنطقية (Stages: Build -> Test -> Quality -> Deploy). وتعمل بشكل آلي بفضل Webhooks تستشعر أحداث الـ Git Push أو الـ Pull Request.",
+                trapWarning: "سؤال امتحان EHEI: ما هو دور خط أنابيب التكامل المستمر؟ الجواب: وصف وتنفيذ مراحل التكامل بشكل آلي عبر استشعار الأحداث (Événements)!"
+            },
+            {
+                id: 19,
+                module: "docker",
+                category: "🐳 Docker",
+                trap: false,
+                titleAr: "الفرق بين الصورة والحاوية (Image Docker vs Conteneur Docker)",
+                textFr: "Quelle analogie avec la programmation orientée objet décrit le mieux la relation entre une image Docker et un conteneur Docker ?",
+                vocab: [
+                    { fr: "analogie", ar: "مقارنة / تشبيه توضيحي" },
+                    { fr: "immuable", ar: "ثابت غير قابل للتغيير (قالب للقراءة فقط)" },
+                    { fr: "instance vivante", ar: "كائن حي يعمل في الذاكرة" }
+                ],
+                options: [
+                    "L'image est une interface et le conteneur est une variable primitive.",
+                    "L'image est équivalente à une « Classe » (modèle statique en lecture seule), tandis que le conteneur est un « Objet » (instance vivante et exécutable en mémoire).",
+                    "L'image est un conteneur supprimé et le conteneur est une image compressée.",
+                    "Les deux notions sont rigoureusement synonymes et interchangeables."
+                ],
+                optionsAr: [
+                    "الصورة عبارة عن Interface والحاوية عبارة عن متغير أولي Primitive.",
+                    "الصورة تعادل « الكلاس Class » (قالب ثابت للقراءة فقط)، بينما الحاوية تعادل « الكائن Object » (نسخة حية وقابلة للتنفيذ في الذاكرة).",
+                    "الصورة هي حاوية محذوفة والحاوية هي صورة مضغوطة.",
+                    "المصطلحان مترادفان تماماً ولا يوجد أي فرق بينهما."
+                ],
+                correct: 1,
+                explanation: "الصورة (Image) هي القالب الثابت الذي يحدد بيئة التشغيل، بينما الحاوية (Conteneur) هي الكائن الحي المعزول (Instance) الذي يعمل فعلياً في الذاكرة انطلاقاً من تلك الصورة.",
+                trapWarning: null
+            },
+            {
+                id: 20,
+                module: "docker",
+                category: "🐳 Docker",
+                trap: true,
+                titleAr: "مشاركة واستدامة البيانات (Docker Volumes - سؤال امتحان EHEI)",
+                textFr: "Comment peut-on partager un dossier ou des données persistantes entre la machine hôte et un conteneur Docker ?",
+                vocab: [
+                    { fr: "partager", ar: "مشاركة / تبادل الملفات" },
+                    { fr: "données persistantes", ar: "بيانات دائمة لا تُحذف بموت الحاوية" },
+                    { fr: "machine hôte", ar: "الحاسوب الأصلي الذي يستضيف الحاوية" }
+                ],
+                options: [
+                    "C'est strictement impossible en raison de l'isolation hermétique des conteneurs.",
+                    "En montant un Volume Docker ou un bind-mount avec l'option -v /chemin/hote:/chemin/conteneur lors du docker run.",
+                    "Tous les répertoires de l'hôte sont partagés automatiquement par défaut sans configuration.",
+                    "En créant une partition de disque dur dédiée dans le BIOS de la machine."
+                ],
+                optionsAr: [
+                    "هذا مستحيل تماماً بسبب العزل التام والمحكم للحاويات.",
+                    "عن طريق تركيب Volume لـ Docker أو bind-mount باستخدام الخيار -v /chemin/hote:/chemin/conteneur عند تشغيل docker run.",
+                    "جميع مجلدات الجهاز المضيف مشتركة تلقائياً بشكل افتراضي دون أي ضبط.",
+                    "عن طريق إنشاء قسم مخصص للقرص الصلب داخل إعدادات BIOS الجهاز."
+                ],
+                correct: 1,
+                explanation: "الحاويات بطبيعتها زائلة (Stateless / Ephemeral). إذا حذفت الحاوية تُحذف بياناتها، لذلك نستخدم الـ Volumes لربط مجلد من جهازك بمجلد داخل الحاوية (-v host:container) لضمان استدامة البيانات ومشاركتها.",
+                trapWarning: "سؤال امتحان EHEI الصريح: Comment partager un dossier entre un conteneur Docker et la machine hôte ? الجواب الحرفي: Monter un volume!"
+            }
+        ];
+
+        // Global Glossary Dictionary for Modal
+        const glossaryList = [
+            { fr: "Échouer / Échec", ar: "يفشل / فشل في إتمام العملية (عكس Réussir)" },
+            { fr: "S'exécuter", ar: "يُنفَّذ أو يعمل في النظام / الذاكرة" },
+            { fr: "Engendrer / Provoquer", ar: "يولّد / يتسبب في حدوث نتيجة معينة" },
+            { fr: "Embarquer", ar: "يُضمّن أو يحزم داخلياً في ملف الإخراج النهائي (JAR/WAR)" },
+            { fr: "Livrable / Artefact", ar: "المنتج البرمجي النهائي الناتج عن عملية البناء" },
+            { fr: "Déclencher", ar: "يُطلق أو يُشغّل أوتوماتيكياً استجابةً لحدث معين" },
+            { fr: "Lever une exception", ar: "يرمي أو يُطلق استثناءً برمجياً عند وقوع خطأ" },
+            { fr: "Prévenir", ar: "يتفادى أو يمنع حدوث مشكلة مسبقاً" },
+            { fr: "Régression", ar: "تراجع أو تعطل ميزة قديمة كانت تعمل بصورة سليمة" },
+            { fr: "Simultanément", ar: "في آن واحد / معاً في اللحظة نفسها" },
+            { fr: "Au plus tôt (Fail Fast)", ar: "في أسرع وقت ممكن لاكتشاف الأخطاء مبكراً" },
+            { fr: "Immuable", ar: "ثابت غير قابل للتغيير أو التعديل (مثل صورة Docker)" },
+            { fr: "Machine Hôte (Host)", ar: "الحاسوب الفيزيائي أو نظام التشغيل الأصلي الحاضن للحاوية" },
+            { fr: "Fusionner (Merge)", ar: "دمج الفروع ومزامنة الأكواد في Git" },
+            { fr: "Portée (Scope)", ar: "نطاق ومجال توفر وصلاحية المكتبة البرمجية" }
+        ];
+
+        // State
+        let currentMode = 'study';
+        let currentFilter = 'all';
+        let bilingualMode = true; // Enabled by default to help user!
+        let filteredQuestions = [...questionsData];
+        let currentIndex = 0;
+        let userAnswers = {};
+        let score = 0;
+        let streak = 0;
+        let examTimeSeconds = 20 * 60;
+        let timerInterval = null;
+
+        const categories = [
+            { id: 'all', label: 'الكل (20 سؤال)', count: 20 },
+            { id: 'maven', label: '📦 Maven (5)', count: 5 },
+            { id: 'junit', label: '🧪 JUnit 5 (5)', count: 5 },
+            { id: 'git', label: '🌿 Git (5)', count: 5 },
+            { id: 'cicd', label: '🏭 CI/CD (3)', count: 3 },
+            { id: 'docker', label: '🐳 Docker (2)', count: 2 }
+        ];
+
+        function initApp() {
+            renderCategoryChips();
+            populateGlossary();
+            loadQuestion();
+            updateStats();
+        }
+
+        function populateGlossary() {
+            const tbody = document.getElementById('glossaryTableBody');
+            tbody.innerHTML = '';
+            glossaryList.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="term-fr">${item.fr}</td>
+                    <td>${item.ar}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function openGlossary() {
+            document.getElementById('glossaryModal').style.display = 'flex';
+        }
+
+        function closeGlossary(e) {
+            document.getElementById('glossaryModal').style.display = 'none';
+        }
+
+        function toggleBilingual() {
+            bilingualMode = !bilingualMode;
+            const btn = document.getElementById('bilingualBtn');
+            btn.classList.toggle('active', bilingualMode);
+            btn.innerHTML = `<span>🌐</span> الترجمة المزدوجة (FR ⇄ AR): <strong>${bilingualMode ? 'مفعّلة' : 'معطّلة'}</strong>`;
+            loadQuestion();
+        }
+
+        function renderCategoryChips() {
+            const container = document.getElementById('categoriesContainer');
+            container.innerHTML = '';
+            categories.forEach(c => {
+                const chip = document.createElement('div');
+                chip.className = `chip ${c.id === currentFilter ? 'active' : ''}`;
+                chip.textContent = c.label;
+                chip.onclick = () => filterByCategory(c.id);
+                container.appendChild(chip);
+            });
+        }
+
+        function filterByCategory(catId) {
+            currentFilter = catId;
+            renderCategoryChips();
+            filteredQuestions = (catId === 'all') ? [...questionsData] : questionsData.filter(q => q.module === catId);
+            currentIndex = 0;
+            loadQuestion();
+            updateStats();
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            document.getElementById('modeStudy').classList.toggle('active', mode === 'study');
+            document.getElementById('modeExam').classList.toggle('active', mode === 'exam');
+
+            const timerBox = document.getElementById('timerBox');
+            if (mode === 'exam') {
+                timerBox.style.display = 'flex';
+                startTimer();
+            } else {
+                timerBox.style.display = 'none';
+                clearInterval(timerInterval);
+            }
+            loadQuestion();
+            updateStats();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            examTimeSeconds = 20 * 60;
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                examTimeSeconds--;
+                if (examTimeSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(examTimeSeconds / 60).toString().padStart(2, '0');
+            const secs = (examTimeSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timerVal').textContent = `${mins}:${secs}`;
+        }
+
+        function loadQuestion() {
+            const q = filteredQuestions[currentIndex];
+            if (!q) return;
+
+            document.getElementById('questionCard').style.display = 'block';
+            document.getElementById('resultScreen').style.display = 'none';
+
+            // Card Header
+            document.getElementById('catBadge').textContent = q.category;
+            document.getElementById('trapBadge').style.display = q.trap ? 'inline-flex' : 'none';
+            document.getElementById('qNumberTag').textContent = `Q-${q.id.toString().padStart(2, '0')} / 20`;
+
+            // Question titles
+            document.getElementById('qTitleAr').textContent = q.titleAr;
+            document.getElementById('qTextFr').textContent = q.textFr;
+
+            // Vocab helper chips
+            const vocabChips = document.getElementById('vocabChips');
+            vocabChips.innerHTML = '';
+            if (q.vocab && q.vocab.length > 0) {
+                document.getElementById('vocabBox').style.display = 'flex';
+                q.vocab.forEach(v => {
+                    const tag = document.createElement('div');
+                    tag.className = 'vocab-tag';
+                    tag.innerHTML = `<span class="vocab-fr">${v.fr}</span> <span style="opacity:0.4;">⇄</span> <span class="vocab-ar">${v.ar}</span>`;
+                    vocabChips.appendChild(tag);
+                });
+            } else {
+                document.getElementById('vocabBox').style.display = 'none';
+            }
+
+            // Optional Code
+            const codeBox = document.getElementById('codeBox');
+            if (q.code) {
+                codeBox.style.display = 'block';
+                document.getElementById('codeSnippet').innerHTML = highlightCode(q.code);
+            } else {
+                codeBox.style.display = 'none';
+            }
+
+            // Options List
+            const optionsList = document.getElementById('optionsList');
+            optionsList.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            const savedAnswer = userAnswers[q.id];
+
+            q.options.forEach((optFr, optIdx) => {
+                const optItem = document.createElement('div');
+                optItem.className = 'option-item';
+
+                if (savedAnswer !== undefined) {
+                    optItem.classList.add('disabled');
+                    if (currentMode === 'study') {
+                        if (optIdx === q.correct) optItem.classList.add('correct');
+                        if (savedAnswer === optIdx && optIdx !== q.correct) optItem.classList.add('wrong');
+                    } else {
+                        if (savedAnswer === optIdx) optItem.classList.add('selected');
+                    }
+                }
+
+                optItem.onclick = () => selectOption(optIdx);
+
+                const optAr = (q.optionsAr && q.optionsAr[optIdx]) ? q.optionsAr[optIdx] : '';
+
+                optItem.innerHTML = `
+                    <div class="option-letter">${letters[optIdx]}</div>
+                    <div class="option-text-wrapper">
+                        <div class="option-text-fr">${optFr}</div>
+                        ${bilingualMode && optAr ? `<div class="option-text-ar">🔍 الترجمة: ${optAr}</div>` : ''}
+                    </div>
+                `;
+                optionsList.appendChild(optItem);
+            });
+
+            // Explanation box
+            const explanationBox = document.getElementById('explanationBox');
+            const explainBtn = document.getElementById('explainBtn');
+
+            if (currentMode === 'study' && savedAnswer !== undefined) {
+                explanationBox.style.display = 'block';
+                document.getElementById('explanationText').textContent = q.explanation;
+                const trapBox = document.getElementById('trapExplanation');
+                if (q.trapWarning) {
+                    trapBox.style.display = 'block';
+                    trapBox.textContent = q.trapWarning;
+                } else {
+                    trapBox.style.display = 'none';
+                }
+                explainBtn.style.display = 'none';
+            } else {
+                explanationBox.style.display = 'none';
+                explainBtn.style.display = (savedAnswer !== undefined && currentMode === 'study') ? 'inline-flex' : 'none';
+            }
+
+            // Buttons
+            document.getElementById('prevBtn').disabled = currentIndex === 0;
+            const nextBtn = document.getElementById('nextBtn');
+            if (currentIndex === filteredQuestions.length - 1) {
+                nextBtn.innerHTML = 'إنهاء وتصحيح الامتحان <span>🏁</span>';
+            } else {
+                nextBtn.innerHTML = 'السؤال التالي <span>➡️</span>';
+            }
+
+            updateStats();
+        }
+
+        function highlightCode(code) {
+            return code
+                .replace(/(@\w+)/g, '<span class="code-annotation">$1</span>')
+                .replace(/\b(void|public|class|import|static)\b/g, '<span class="code-keyword">$1</span>')
+                .replace(/(".*?")/g, '<span class="code-string">$1</span>')
+                .replace(/(\/\/.*)/g, '<span class="code-comment">$1</span>');
+        }
+
+        function selectOption(optIdx) {
+            const q = filteredQuestions[currentIndex];
+            if (userAnswers[q.id] !== undefined) return;
+
+            userAnswers[q.id] = optIdx;
+            const isCorrect = (optIdx === q.correct);
+
+            if (isCorrect) {
+                score++;
+                streak++;
+                sfx.playCorrect();
+            } else {
+                streak = 0;
+                sfx.playWrong();
+            }
+
+            loadQuestion();
+        }
+
+        function toggleExplanation() {
+            const exp = document.getElementById('explanationBox');
+            exp.style.display = (exp.style.display === 'none' || exp.style.display === '') ? 'block' : 'none';
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                loadQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < filteredQuestions.length - 1) {
+                currentIndex++;
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('currentQIndex').textContent = currentIndex + 1;
+            document.getElementById('totalQuestions').textContent = filteredQuestions.length;
+            document.getElementById('scoreVal').textContent = score;
+            document.getElementById('streakVal').textContent = `${streak} 🔥`;
+
+            const percent = ((currentIndex + 1) / filteredQuestions.length) * 100;
+            document.getElementById('progressFill').style.width = `${percent}%`;
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            sfx.playFinish();
+
+            document.getElementById('questionCard').style.display = 'none';
+            const resultScreen = document.getElementById('resultScreen');
+            resultScreen.style.display = 'block';
+
+            const total = filteredQuestions.length;
+            document.getElementById('finalScoreVal').textContent = score;
+            document.querySelector('.score-total').textContent = `/ ${total}`;
+
+            const percent = Math.round((score / total) * 100);
+            const titleEl = document.getElementById('resultTitle');
+            const descEl = document.getElementById('resultDesc');
+
+            if (percent >= 80) {
+                titleEl.textContent = "أداء استثنائي يا بطل الهندسة! 🌟🎓";
+                descEl.textContent = `حققت ${percent}%! فهمك لفقرات دورة Usine Logicielle & DevOps وأدواتها عميق ومتقن. لغة الامتحان أصبحت تحت سيطرتك!`;
+            } else if (percent >= 50) {
+                titleEl.textContent = "نتيجة جيدة مع إمكانية التحسين! 👍";
+                descEl.textContent = `حققت ${percent}%. استخدم معجم المصطلحات وراجع الأسئلة التي تعثرت فيها لتثبيت المفاهيم.`;
+            } else {
+                titleEl.textContent = "تحتاج لمراجعة إضافية لفقرات الدرس 📖";
+                descEl.textContent = `حققت ${percent}%. لا تقلق، اقرأ الشروحات البيداغوجية والترجمات المزدوجة أسفل كل سؤال لتجاوز أي غموض لغوي.`;
+            }
+
+            // Breakdown by module
+            const breakdownGrid = document.getElementById('breakdownGrid');
+            breakdownGrid.innerHTML = '';
+
+            const modules = [
+                { id: 'maven', name: '📦 Maven Build & Repositories' },
+                { id: 'junit', name: '🧪 JUnit 5 & TDD Testing' },
+                { id: 'git', name: '🌿 Git Version Control' },
+                { id: 'cicd', name: '🏭 Usine Logicielle & CI' },
+                { id: 'docker', name: '🐳 Docker Containerization' }
+            ];
+
+            modules.forEach(m => {
+                const qs = questionsData.filter(q => q.module === m.id);
+                if (qs.length === 0) return;
+                const correctCount = qs.filter(q => userAnswers[q.id] === q.correct).length;
+                const modPercent = Math.round((correctCount / qs.length) * 100);
+
+                const card = document.createElement('div');
+                card.className = 'breakdown-card';
+                card.innerHTML = `
+                    <div class="breakdown-title">${m.name}</div>
+                    <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.95rem;">
+                        <span>${correctCount} / ${qs.length}</span>
+                        <span>${modPercent}%</span>
+                    </div>
+                    <div class="breakdown-bar">
+                        <div class="breakdown-fill" style="width: ${modPercent}%;"></div>
+                    </div>
+                `;
+                breakdownGrid.appendChild(card);
+            });
+        }
+
+        function restartQuizAction() {
+            userAnswers = {};
+            score = 0;
+            streak = 0;
+            currentIndex = 0;
+            if (currentMode === 'exam') startTimer();
+            loadQuestion();
+        }
+
+        function reviewMistakes() {
+            const mistakeIds = Object.keys(userAnswers)
+                .map(Number)
+                .filter(id => {
+                    const q = questionsData.find(item => item.id === id);
+                    return q && userAnswers[id] !== q.correct;
+                });
+
+            if (mistakeIds.length === 0) {
+                alert("تهانينا! لم ترتكب أي خطأ لتتم مراجعته! 🎉");
+                return;
+            }
+
+            filteredQuestions = questionsData.filter(q => mistakeIds.includes(q.id));
+            currentIndex = 0;
+            currentMode = 'study';
+            switchMode('study');
+            loadQuestion();
+        }
+
+        // Theme Toggle
+        const themeBtn = document.getElementById('themeToggle');
+        themeBtn.onclick = () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', newTheme);
+        };
+
+        // Sound Toggle
+        const soundBtn = document.getElementById('soundToggle');
+        soundBtn.onclick = () => {
+            sfx.enabled = !sfx.enabled;
+            soundBtn.textContent = sfx.enabled ? '🔊' : '🔇';
+        };
+
+        document.getElementById('restartQuiz').onclick = restartQuizAction;
+
+        window.onload = initApp;
+    </script>
+</body>
+</html>
