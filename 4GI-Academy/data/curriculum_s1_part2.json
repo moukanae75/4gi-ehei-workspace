@@ -212,7 +212,8 @@
           "4GI-ehei/S1/Techniques de l_intelligence artificielle/cours/DescGrad.pdf",
           "4GI-ehei/S1/Techniques de l_intelligence artificielle/cours/RegressPolyn.pdf",
           "4GI-ehei/S1/Techniques de l_intelligence artificielle/audio/REC_20261010_103901_transcript.md",
-          "4GI-ehei/S1/Techniques de l_intelligence artificielle/exam/Desc grad.pdf"
+          "4GI-ehei/S1/Techniques de l_intelligence artificielle/exam/Desc grad.pdf",
+          "4GI-ehei/S1/Techniques de l_intelligence artificielle/exam/TP4_Regression_Lineaire_EHEIM.pdf"
         ],
         "steps": [
           {
@@ -347,7 +348,8 @@
         "source_files": [
           "4GI-ehei/S1/Techniques de l_intelligence artificielle/cours/RegressPolyn.pdf",
           "4GI-ehei/S1/Techniques de l_intelligence artificielle/exam/DS1.pdf",
-          "4GI-ehei/S1/Techniques de l_intelligence artificielle/exam/Untitled (1).ipynb"
+          "4GI-ehei/S1/Techniques de l_intelligence artificielle/exam/Untitled (1).ipynb",
+          "4GI-ehei/S1/Techniques de l_intelligence artificielle/cours/Chapitre2_Regression_polynomialePartie 1.pdf"
         ],
         "steps": [
           {
@@ -880,6 +882,12 @@
         "front_ar": "الفرق بين منهجي ML في المقرر",
         "back_ar": "S1: تعلم خاضع للإشراف (انحدار وتصنيف بمخرجات معروفة)؛ S2: غير خاضع للإشراف وتقليص الأبعاد ACP.",
         "tag": "ML (10/10)"
+      },
+      {
+        "front_fr": "Régression polynomiale et régularisation (Chapitre 2 2026-2027)",
+        "front_ar": "متى نلجأ إلى الانحدار متعدد الحدود (Régression polynomiale) وما دور التنظيم (Régularisation)؟",
+        "back_ar": "نلجأ إليه عندما تكون العلاقة بين X و Y غير خطية؛ لكن رفع الدرجة d يسبب Overfitting، لذلك نستعمل التنظيم (Ridge L2 / Lasso L1) لمعاقبة المعاملات الكبيرة وتعميم النموذج.",
+        "tag": "Chapitre 2 2026-2027"
       }
     ]
   },
@@ -1394,7 +1402,8 @@
           "4GI-ehei/S1/Usine logicielle(Outils Devops)/cours/Testing_JUnit5.pptx",
           "4GI-ehei/S1/Usine logicielle(Outils Devops)/audio/REC_20261029_182539_transcript.md",
           "4GI-ehei/S1/Usine logicielle(Outils Devops)/QCM_Usine_Logicielle.md",
-          "4GI-ehei/S1/Usine logicielle(Outils Devops)/exam/Examen_devOps_HADDOUTI_2025-2026.pdf"
+          "4GI-ehei/S1/Usine logicielle(Outils Devops)/exam/Examen_devOps_HADDOUTI_2025-2026.pdf",
+          "4GI-ehei/S1/Usine logicielle(Outils Devops)/cours/Cours_DevOps_Tests_JUnit.pdf"
         ],
         "steps": [
           {
@@ -2058,6 +2067,12 @@
         "front_ar": "ما الفرق بين JAR القياسي و Fat JAR المنتج بـ Maven Shade؟",
         "back_ar": "الـ JAR القياسي يحتوي فقط على كلاسات مشروعك؛ أما Fat JAR (-all.jar) فيدمج كلاسات compile + runtime مفكوكة مع Main-Class (ManifestResourceTransformer) وملفات SPI (ServicesResourceTransformer)، بدون تضمين test (JUnit).",
         "tag": "Maven Shade"
+      },
+      {
+        "front_fr": "Erreur humaine vs Défaut (Bug) vs Défaillance (Failure)",
+        "front_ar": "ما الفرق بين الخطأ البشري (Erreur) والعيب (Défaut) والفشل (Défaillance) في اختبارات DevOps؟",
+        "back_ar": "الخطأ البشري (Erreur) يرتكبه المبرمج ← فيُدخل عيباً (Défaut/Bug) في الكود ← وعند تشغيل هذا الكود تظهر Défaillance (سلوك مخالف للـ SPEC). الهدف من الاختبارات كشف العيب مبكراً (Fail Fast).",
+        "tag": "Cours Tests & JUnit"
       }
     ]
   },

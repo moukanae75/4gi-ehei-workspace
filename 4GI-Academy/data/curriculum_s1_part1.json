@@ -3686,7 +3686,8 @@
         "title_fr": "Contrôleurs, Attributs #[Route] & Préfixe, HttpFoundation (Request/Response) et Twig",
         "source_files": [
           "4GI-ehei/S1/Symfony Framework/audio/REC_20261121_080948_transcript.md",
-          "2 - Evolution MVC avec PHP (2).pptx"
+          "2 - Evolution MVC avec PHP (2).pptx",
+          "4GI-ehei/S1/Symfony Framework/TP/TP 01/TP001 Symfony - Créer Un controleur + Manipuler Request et Response.html"
         ],
         "steps": [
           {

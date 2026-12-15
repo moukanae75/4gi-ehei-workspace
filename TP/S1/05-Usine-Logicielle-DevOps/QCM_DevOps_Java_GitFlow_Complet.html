@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QCM الشامل — DevOps, Maven, JUnit 5, Git Flow & Java (4GI EHEI)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #263349;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --good: #22c55e;
+      --good-bg: rgba(34, 197, 94, 0.14);
+      --bad: #ef4444;
+      --bad-bg: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0c4a6e 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      color: #fff;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0 0 14px;
+    }
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .pill.good { border-color: var(--good); color: #86efac; }
+    .pill.bad { border-color: var(--bad); color: #fca5a5; }
+    .pill.accent { border-color: var(--accent); color: #7dd3fc; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button.ctrl-btn {
+      background: var(--accent-dark);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    button.ctrl-btn:hover { background: var(--accent); color: #0f172a; }
+    button.ctrl-btn.secondary {
+      background: #334155;
+      color: var(--text);
+    }
+    button.ctrl-btn.secondary:hover { background: #475569; }
+    main {
+      max-width: 980px;
+      margin: 22px auto 60px;
+      padding: 0 18px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .filter-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent-dark);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      transition: border-color 0.2s;
+    }
+    .q-card.correct { border-color: var(--good); }
+    .q-card.wrong { border-color: var(--bad); }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .cat-tag {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .q-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0 0 14px;
+      color: #f8fafc;
+    }
+    code {
+      font-family: Consolas, "Cascadia Code", monospace;
+      background: #0b1220;
+      color: #7dd3fc;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.92em;
+      direction: ltr;
+      display: inline-block;
+    }
+    .options {
+      display: grid;
+      gap: 9px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: right;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.15s;
+      line-height: 1.55;
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--card-hover);
+      border-color: var(--accent);
+    }
+    .opt-btn:disabled { cursor: default; opacity: 0.95; }
+    .opt-letter {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: #1e293b;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+    .opt-btn.is-correct {
+      background: var(--good-bg);
+      border-color: var(--good);
+    }
+    .opt-btn.is-correct .opt-letter {
+      background: var(--good);
+      color: #052e16;
+      border-color: var(--good);
+    }
+    .opt-btn.is-wrong {
+      background: var(--bad-bg);
+      border-color: var(--bad);
+    }
+    .opt-btn.is-wrong .opt-letter {
+      background: var(--bad);
+      color: #fff;
+      border-color: var(--bad);
+    }
+    .explanation {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border-right: 4px solid var(--accent);
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      display: none;
+    }
+    .explanation.show { display: block; }
+    .progress-wrap {
+      height: 6px;
+      background: #0f172a;
+      border-radius: 999px;
+      margin-top: 12px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      transition: width 0.25s;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>🎯 QCM التفصيلي الشامل — DevOps + Maven + JUnit 5 + Git Flow + Java</h1>
+      <p class="subtitle">45 سؤالاً دقيقاً بخيارات متوازنة الطول ومخلوطة عشوائياً (Fisher-Yates) في كل تحميل — تغطي كل تفصيلة قد يسألك عنها الأستاذ.</p>
+      <div class="stats-bar">
+        <div class="pills">
+          <span class="pill accent" id="stat-answered">المجاب عليها: 0 / 45</span>
+          <span class="pill good" id="stat-correct">صحيحة: 0</span>
+          <span class="pill bad" id="stat-wrong">خاطئة: 0</span>
+          <span class="pill" id="stat-score">النسبة: 0%</span>
+        </div>
+        <div class="controls">
+          <button class="ctrl-btn" onclick="resetAndShuffle()">🔀 إعادة وخلط عشوائي جديد</button>
+          <button class="ctrl-btn secondary" id="btn-wrong-only" onclick="toggleWrongOnly()">❌ مراجعة أخطائي فقط</button>
+        </div>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="filters" id="filters"></div>
+    <div id="quiz-container"></div>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+      // ==================== 1. JAVA FUNDAMENTALS (12) ====================
+      {
+        cat: "Java & Syntaxe",
+        q: "لماذا نستعمل الفاصلة المنقوطة <code>;</code> في نهاية كل تعليمة (Statement) في لغة Java؟",
+        options: [
+          { t: "لتحديد نهاية التعليمة بوضوح للمترجم javac بغض النظر عن السطر الجديد.", ok: true },
+          { t: "لإجبار الـ JVM على تفريغ الذاكرة المؤقتة مباشرة بعد تنفيذ السطر.", ok: false },
+          { t: "لأن نظام التشغيل Windows لا يستطيع قراءة السطر الجديد داخل ملفات java.", ok: false },
+          { t: "لفصل اسم الكلاس عن اسم الباكيج عند توليد ملفات البايت كود النهائية.", ok: false }
+        ],
+        exp: "المترجم <code>javac</code> يتجاهل المسافات والأسطر الجديدة (Whitespace)، ولذلك يعتمد على <code>;</code> كعلامة فاصلة صريحة (Statement Terminator) لمعرفة أين تنتهي التعليمة وأين تبدأ التالية."
+      },
+      {
+        cat: "Java & Syntaxe",
+        q: "في ملف <code>src/main/java/ma/ehei/Task.java</code>، ما هو السطر الصحيح لـ <code>package</code>؟",
+        options: [
+          { t: "package ma.ehei; لأن مجلد src/main/java هو جذر المصادر فقط.", ok: true },
+          { t: "package main.java.ma.ehei; لكي يميز المترجم ملفات الكود عن الاختبارات.", ok: false },
+          { t: "package src.main.java.ma.ehei; لمطابقة المسار الكامل داخل المشروع.", ok: false },
+          { t: "package team.todo.list.ma.ehei; لربط الكلاس باسم الـ artifactId.", ok: false }
+        ],
+        exp: "في Maven، المجلد <code>src/main/java</code> هو الـ Source Root، واسم الـ <code>package</code> يبدأ دائماً من المجلدات التي تليه مباشرةً: <code>package ma.ehei;</code>."
+      },
+      {
+        cat: "Java & Syntaxe",
+        q: "في مشروع Maven، هل يجوز كتابة <code>package test.java.ma.ehei;</code> في أعلى <code>ToDoListTest.java</code>؟",
+        options: [
+          { t: "لا، يجب كتابة package ma.ehei; لأن src/test/java هو جذر الاختبارات.", ok: true },
+          { t: "نعم، لأن Surefire يبحث فقط عن الكلاسات التي تبدأ بباكيج test.java.", ok: false },
+          { t: "نعم، لكن بشرط إضافة هذا المسار يدوياً داخل وسم properties في pom.xml.", ok: false },
+          { t: "لا، لأن ملفات الاختبار في JUnit 5 ممنوع أن تحتوي على سطر package.", ok: false }
+        ],
+        exp: "المجلد <code>src/test/java</code> هو الـ Test Source Root، لذلك يبقى الباكيج <code>package ma.ehei;</code> فقط، مما يجعل ملف الاختبار في نفس باكيج الكلاس المختبَر."
+      },
+      {
+        cat: "Java & Syntaxe",
+        q: "ماذا يحدث عندما نكتب داخل الـ Constructor السطر <code>id = this.id;</code> بدلاً من <code>this.id = id;</code>؟",
+        options: [
+          { t: "تنجح الترجمة لكن تبقى خاصية الكائن على القيمة الافتراضية 0 عند التشغيل.", ok: true },
+          { t: "يرفض المترجم javac الملف فوراً بسبب خطأ في مطابقة أنواع المتغيرات.", ok: false },
+          { t: "يتم نسخ قيمة البارامتر إلى الكائن بنجاح لأن إشارة = تعمل بالاتجاهين.", ok: false },
+          { t: "يرمي البرنامج استثناء NullPointerException لحظة استدعاء new Task().", ok: false }
+        ],
+        exp: "في Java، الطرف الأيمن يُنسخ إلى الطرف الأيسر. السطر <code>id = this.id;</code> ينسخ القيمة الافتراضية <code>0</code> إلى البارامتر ويترك حقل الكائن <code>0</code>! وهذا خطأ منطقي في <code>Runtime</code> وليس خطأ ترجمة."
+      },
+      {
+        cat: "Java & Syntaxe",
+        q: "لماذا نجح <code>mvn compile</code> عندما كتبنا الدالة باسم <code>removetask()</code> بحرف t صغير بدل <code>removeTask(int id)</code>؟",
+        options: [
+          { t: "لأن javac يفحص صحة بنية Java فقط ولا يعرف الأسماء المطلوبة في الامتحان.", ok: true },
+          { t: "لأن لغة Java غير حساسة لحالة الأحرف في أسماء الدوال والكلاسات.", ok: false },
+          { t: "لأن Maven يصحح تلقائياً حالة الأحرف الصغيرة إلى كبيرة أثناء الترجمة.", ok: false },
+          { t: "لأن الدوال من نوع void لا يتم فحص أسمائها إلا عند تشغيل JUnit 5.", ok: false }
+        ],
+        exp: "Java حساسة تماماً لحالة الأحرف (<code>Case-Sensitive</code>). المترجم يرى <code>removetask()</code> كدالة صالحة نحوياً، لكن أي اختبار أو كود يستدعي <code>removeTask(1)</code> سيفشل في الترجمة."
+      },
+      {
+        cat: "Java & Syntaxe",
+        q: "في السطر <code>tasks.add(new Task(nextId++, task));</code>، ماذا يفعل المؤثر <code>nextId++</code> بالضبط إذا كانت <code>nextId = 1</code>؟",
+        options: [
+          { t: "يمرّر القيمة 1 إلى الـ Constructor أولاً ثم يرفع nextId إلى 2 بعدها.", ok: true },
+          { t: "يرفع قيمة nextId إلى 2 أولاً ثم يمرّر القيمة 2 إلى الـ Constructor.", ok: false },
+          { t: "يمرّر القيمة 1 ويبقي nextId ثابتاً على 1 حتى تنتهي الدالة الحالية.", ok: false },
+          { t: "ينشئ مهمتين متتاليتين برقمي 1 و 2 داخل نفس استدعاء الدالة add.", ok: false }
+        ],
+        exp: "<code>nextId++</code> هو <code>Post-increment</code>: يُرجع القيمة الحالية (<code>1</code>) ثم يزيد المتغير بمقدار 1 (ليصبح <code>2</code> للمهمة القادمة)."
+      },
+      {
+        cat: "Java & Syntaxe",
+        q: "في <code>ToDoList</code>، لماذا نكتب <code>private List&lt;Task&gt; tasks = new ArrayList&lt;&gt;();</code> بدل تركها <code>public</code>؟",
+        options: [
+          { t: "لتطبيق التغليف Encapsulation ومنع تعديل القائمة مباشرة من خارج الكلاس.", ok: true },
+          { t: "لأن ArrayList لا تعمل في الذاكرة إلا إذا عُرّفت دائماً بالكلمة private.", ok: false },
+          { t: "لأن اختبارات JUnit 5 تفشل تلقائياً إذا وجدت حقولاً من نوع public.", ok: false },
+          { t: "لتسريع عملية الترجمة وتقليل حجم ملف class الناتج داخل مجلد target.", ok: false }
+        ],
+        exp: "التغليف (<code>Encapsulation</code>) يحمي البيانات الداخلية (<code>tasks</code> و<code>nextId</code>) فلا يتم تعديلها إلا عبر دوال الكلاس المضبوطة (<code>addTask</code>, <code>updateTask</code>, <code>removeTask</code>)."
+      },
+      {
+        cat: "Java & Syntaxe",
+        q: "ما هو دور التعبير <code>t -&gt; t.getId() == id</code> داخل السطر <code>tasks.removeIf(t -&gt; t.getId() == id);</code>؟",
+        options: [
+          { t: "دالة لامدا تتحقق لكل عنصر t هل يطابق الشرط ليتم حذفه من القائمة.", ok: true },
+          { t: "حلقة تكرار لا نهائية تعدّل معرّف كل مهمة في القائمة ليصبح مساوياً لـ id.", ok: false },
+          { t: "مؤشر ذاكرة من لغة C يوجّه الحذف مباشرة إلى عنوان الكائن في RAM.", ok: false },
+          { t: "معامل مقارنة يرتّب عناصر القائمة تصاعدياً حسب رقم المعرّف قبل الحذف.", ok: false }
+        ],
+        exp: "<code>t -&gt; ...</code> هي <code>Lambda Expression</code> (تطبّق واجهة <code>Predicate&lt;Task&gt;</code>): تمر <code>removeIf</code> على كل مهمة <code>t</code>، وأي مهمة يعطي الشرط فيها <code>true</code> تُحذف بأمان من القائمة."
+      },
+      {
+        cat: "Java & Syntaxe",
+        q: "لماذا وضعنا <code>break;</code> داخل جملة <code>if (t.getId() == id)</code> في دالة <code>updateTask</code>؟",
+        options: [
+          { t: "لإيقاف الحلقة فور إيجاد المهمة وتعديلها لأن المعرّف id فريد ولا يتكرر.", ok: true },
+          { t: "لإغلاق البرنامج بالكامل وإرجاع التحكم فوراً إلى نظام التشغيل.", ok: false },
+          { t: "لأن المترجم javac يرفض كتابة جملة if داخل حلقة for بدون break.", ok: false },
+          { t: "لحذف المهمة من الذاكرة مباشرة بعد تغيير رسالتها بواسطة setMessage.", ok: false }
+        ],
+        exp: "بما أن كل مهمة لها <code>id</code> فريد، لا داعي لمواصلة فحص بقية عناصر القائمة بعد تعديل المهمة المطلوبة؛ <code>break;</code> تخرج فوراً من حلقة <code>for</code>."
+      },
+      {
+        cat: "Java & Syntaxe",
+        q: "في <code>ToDoListTest</code>، أضفنا مهمتين ثم استدعينا <code>updateTask(0, \"Nouveau\")</code> ففشل التعديل. لماذا؟",
+        options: [
+          { t: "لأن أول مهمة أخذت id = 1 بينما الرقم 0 هو الـ index في القائمة فقط.", ok: true },
+          { t: "لأن دالة updateTask تمنع تعديل العنصر الأول وتبدأ من العنصر الثاني.", ok: false },
+          { t: "لأن السلسلة النصية في Java ثابتة ولا يمكن استبدالها بـ setMessage.", ok: false },
+          { t: "لأن القائمة ArrayList تبدأ ترقيم الـ index فيها من الرقم 1 دائماً.", ok: false }
+        ],
+        exp: "يجب التمييز بين <code>index</code> القائمة (يبدأ من <code>0</code> في <code>get(0)</code>) وبين <code>id</code> المهمة الذي بدأناه بـ <code>nextId = 1</code>."
+      },
+      {
+        cat: "Java & Syntaxe",
+        q: "ما هو الغرض من تحديد النوع <code>&lt;Task&gt;</code> داخل <code>List&lt;Task&gt;</code> (Generics)؟",
+        options: [
+          { t: "تقييد القائمة بكائنات Task فقط وكشف أي نوع خاطئ في Compile Time.", ok: true },
+          { t: "تحديد الحجم الأقصى للقائمة بحيث لا تتجاوز عدداً ثابتاً من المهام.", ok: false },
+          { t: "توليد دوال Getters و Setters تلقائياً داخل كلاس Task عند البناء.", ok: false },
+          { t: "تحويل عناصر القائمة تلقائياً إلى صيغة XML عند حفظ المشروع.", ok: false }
+        ],
+        exp: "الـ <code>Generics</code> تضمن سلامة الأنواع (<code>Type Safety</code>) في وقت الترجمة (<code>Compile Time</code>)، فلا يمكنك إدخال <code>String</code> أو <code>Integer</code> بالخطأ داخل <code>List&lt;Task&gt;</code>."
+      },
+      {
+        cat: "Java & Syntaxe",
+        q: "لماذا لم نحتج إلى كتابة <code>import ma.ehei.Task;</code> داخل كلاس <code>ToDoList.java</code>؟",
+        options: [
+          { t: "لأن الكلاسين Task و ToDoList ينتميان معاً إلى نفس الـ package ma.ehei.", ok: true },
+          { t: "لأن كل الكلاسات الموجودة في مجلد src تُستورد تلقائياً في كل الملفات.", ok: false },
+          { t: "لأن سطر import java.util.*; يستورد أيضاً جميع كلاسات مشروعك المحلي.", ok: false },
+          { t: "لأن Maven يضيف جميع أسطر import الناقصة تلقائياً أثناء mvn compile.", ok: false }
+        ],
+        exp: "في Java، جميع الكلاسات داخل نفس الـ <code>package</code> ترى بعضها البعض تلقائياً بدون الحاجة إلى <code>import</code>."
+      },
+
+      // ==================== 2. MAVEN, POM, XML & CACHE (10) ====================
+      {
+        cat: "Maven & pom.xml",
+        q: "أي برنامج يقرأ ويفسّر ملف <code>pom.xml</code> فعلياً عند تشغيل أمر <code>mvn compile</code>؟",
+        options: [
+          { t: "محلل XML داخلي (XML Parser) داخل أداة Maven قبل استدعاء javac.", ok: true },
+          { t: "مترجم اللغة javac مباشرة لأنه يحول ملفات XML إلى بايت كود.", ok: false },
+          { t: "آلة الـ JVM مباشرة عند تشغيل أي ملف JAR ناتج عن المشروع.", ok: false },
+          { t: "نظام Git المحلي الذي يحلل التبعيات قبل إنشاء الـ Commit.", ok: false }
+        ],
+        exp: "لا <code>javac</code> ولا الـ <code>JVM</code> يعرفان <code>pom.xml</code>. أداة Maven هي التي تقرأه عبر XML Parser داخلي، ثم تستدعي <code>javac</code> بالـ Classpath وإعدادات Java المطلوبة."
+      },
+      {
+        cat: "Maven & pom.xml",
+        q: "ما هي حقيقة الرابط <code>xmlns=\"http://maven.apache.org/POM/4.0.0\"</code> في أعلى <code>pom.xml</code>؟",
+        options: [
+          { t: "معرّف فريد (Namespace URI) لقاموس الوسوم ولا يتصل بالإنترنت.", ok: true },
+          { t: "عنوان خادم يتصل به Maven في كل بناء لتحميل مكتبات Java 17.", ok: false },
+          { t: "رابط المستودع البعيد الذي تُرفع إليه ملفات JAR بعد mvn package.", ok: false },
+          { t: "عنوان إجباري لتحميل مترجم javac تلقائياً عند غياب الـ JDK.", ok: false }
+        ],
+        exp: "<code>xmlns</code> مجرد معرّف فريد (URI) لتحديد قاموس الوسوم ومنع تصادم الأسماء، ويعمل تماماً بدون إنترنت. أما <code>xsi:schemaLocation</code> فيشير لملف <code>.xsd</code> الذي يستخدمه المحرر للتحقق والإكمال التلقائي."
+      },
+      {
+        cat: "Maven & pom.xml",
+        q: "كيف يعمل الـ Cache المحلي في Maven (<code>~/.m2/repository</code>) ومن أين يقرأه Maven؟",
+        options: [
+          { t: "ملفات JAR و POM مخزّنة على القرص يقرؤها Maven بـ File I/O في Java.", ok: true },
+          { t: "قاعدة بيانات SQL مخفية داخل الـ JVM تُمسح تلقائياً عند إغلاق الحاسوب.", ok: false },
+          { t: "مجلد سحابي على خادم GitLab يُحفظ فيه الكود المترجم لكل مشروع.", ok: false },
+          { t: "ذاكرة خاصة داخل بطاقة الرسوميات لتسريع تشغيل اختبارات JUnit 5.", ok: false }
+        ],
+        exp: "الكاش المحلي ليس إلا مجلداً عادياً على القرص الصلب؛ يتحقق Maven (المكتوب بـ Java) عبر <code>File I/O</code> هل المكتبة موجودة محلياً، وإن لم توجد يحمّلها مرة واحدة ويحفظها فيه."
+      },
+      {
+        cat: "Maven & pom.xml",
+        q: "ماذا تعني كلمة <code>SNAPSHOT</code> في الوسم <code>&lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;</code>؟",
+        options: [
+          { t: "أن هذه النسخة لا تزال قيد التطوير المستمر وليست إصداراً نهائياً ثابتاً.", ok: true },
+          { t: "أن المشروع لا يحتوي على أي اختبارات وحدوية حتى هذه اللحظة.", ok: false },
+          { t: "أن Maven سيأخذ لقطة شاشة لتقرير الاختبارات داخل مجلد target.", ok: false },
+          { t: "أن المكتبة صالحة للاستعمال داخل اختبارات JUnit فقط دون الإنتاج.", ok: false }
+        ],
+        exp: "في Maven، اللاحقة <code>-SNAPSHOT</code> تدل على نسخة تطويرية متغيرة، بينما رقم مثل <code>1.0.0</code> بدون SNAPSHOT يدل على نسخة نهائية ثابتة (Release)."
+      },
+      {
+        cat: "Maven & pom.xml",
+        q: "ما هي القاعدة الذهبية لبنية وسوم المكتبات والإضافات داخل <code>pom.xml</code>؟",
+        options: [
+          { t: "حاوية الجمع تحيط بعناصر المفرد: dependencies ثم dependency و plugins ثم plugin.", ok: true },
+          { t: "كل مكتبة توضع في وسم dependency مستقل مباشرة تحت project دون حاوية.", ok: false },
+          { t: "الإضافات plugins توضع داخل dependencies مع تحديد scope بقيمة plugin.", ok: false },
+          { t: "وسوم properties يجب أن تُكتب دائماً في نهاية الملف بعد إغلاق build.", ok: false }
+        ],
+        exp: "القاعدة الذهبية في XML لـ Maven: <strong>الجمع يحيط بالمفرد</strong> (<code>&lt;dependencies&gt;&lt;dependency&gt;</code> و<code>&lt;build&gt;&lt;plugins&gt;&lt;plugin&gt;</code>)."
+      },
+      {
+        cat: "Maven & pom.xml",
+        q: "ما هو الفرق الجوهري بين <code>&lt;dependencies&gt;</code> و <code>&lt;plugins&gt;</code> في Maven؟",
+        options: [
+          { t: "dependencies مكتبات يحتاجها كودك Java، بينما plugins أدوات تشغّل مراحل Maven.", ok: true },
+          { t: "dependencies تُحمّل من الإنترنت، بينما plugins تُكتب يدوياً بلغة XML فقط.", ok: false },
+          { t: "dependencies تعمل في مرحلة test فقط، بينما plugins تعمل في runtime فقط.", ok: false },
+          { t: "لا يوجد فرق وظيفي بينهما سوى أن plugins خاصة بمشاريع الويب فقط.", ok: false }
+        ],
+        exp: "<code>&lt;dependencies&gt;</code> تضيف مكتبات يستعملها كودك (مثل <code>junit-jupiter</code> أو <code>h2</code>)، بينما <code>&lt;plugins&gt;</code> تضيف أدوات تنفّذ مهام البناء (مثل <code>compiler</code> و<code>surefire</code> و<code>shade</code>)."
+      },
+      {
+        cat: "Maven & pom.xml",
+        q: "ما هو الغرض الأساسي من تشغيل الأمر <code>mvn validate</code>؟",
+        options: [
+          { t: "التحقق من صحة بنية pom.xml وهيكل المشروع بدون ترجمة أي كود Java.", ok: true },
+          { t: "تشغيل جميع اختبارات JUnit 5 والتحقق من نجاح كل assertions في المشروع.", ok: false },
+          { t: "بناء ملف الـ JAR القابل للتشغيل والتحقق من وجود دالة main بداخله.", ok: false },
+          { t: "فحص تاريخ Git والتأكد من وجود فرعي main و develop قبل الرفع.", ok: false }
+        ],
+        exp: "<code>validate</code> هي أول مرحلة في دورة حياة Maven؛ تتحقق بسرعة من سلامة <code>pom.xml</code> واكتمال معلوماته دون تشغيل <code>javac</code> أو الاختبارات."
+      },
+      {
+        cat: "Maven & pom.xml",
+        q: "لماذا نضيف <code>&lt;maven.compiler.release&gt;17&lt;/maven.compiler.release&gt;</code> في <code>&lt;properties&gt;</code>؟",
+        options: [
+          { t: "لضمان ترجمة الكود وفق قواعد ومكتبات Java 17 نفسها على كل الأجهزة.", ok: true },
+          { t: "لتحميل وتثبيت نسخة JDK 17 تلقائياً في حال لم تكن مثبّتة على النظام.", ok: false },
+          { t: "لتحديد عدد الاختبارات القصوى التي يسمح لـ Surefire بتشغيلها.", ok: false },
+          { t: "لتشفير ملفات .class الناتجة بترميز 17-bit داخل مجلد target.", ok: false }
+        ],
+        exp: "يعادل هذا الإعداد <code>javac --release 17</code>، فيضمن توافق الكود مع Java 17 في جهازك وجهاز الأستاذ وسيرفر الـ CI/CD."
+      },
+      {
+        cat: "Maven & pom.xml",
+        q: "ما هو دور الأمر <code>mvn archetype:generate</code> في Maven؟",
+        options: [
+          { t: "توليد هيكل مشروع Maven جاهز مع pom.xml انطلاقاً من قالب محدد مسبقاً.", ok: true },
+          { t: "توليد اختبارات JUnit 5 تلقائياً لجميع الدوال الموجودة في src/main/java.", ok: false },
+          { t: "إنشاء مستودع Git محلي وربطه تلقائياً بمشروع عام على منصة GitLab.", ok: false },
+          { t: "توليد مخطط بياني يوضح جميع التبعيات الانتقالية داخل مجلد target.", ok: false }
+        ],
+        exp: "<code>mvn archetype:generate</code> ينشئ مشروعاً من قالب جاهز (مثل <code>maven-archetype-quickstart</code>)، لكنه قديم نسبياً ويضع JUnit 3/4 فتحتاج لتحديث <code>pom.xml</code> إلى JUnit 5."
+      },
+      {
+        cat: "Maven & pom.xml",
+        q: "لماذا نحتاج <code>maven-shade-plugin</code> (مع <code>ManifestResourceTransformer</code> و<code>ServicesResourceTransformer</code>) لتشغيل Fat JAR بـ <code>java -jar</code>؟",
+        options: [
+          { t: "لدمج مكتبات compile و runtime وتحديد Main-Class ودمج ملفات META-INF/services.", ok: true },
+          { t: "لضمّ مكتبات JUnit ذات scope test داخل الـ JAR لتشغيلها في الإنتاج.", ok: false },
+          { t: "لضغط ملفات Java المصدرية دون ترجمتها وتشغيلها مباشرة عبر Maven.", ok: false },
+          { t: "لربط الـ JAR بملف ~/.m2 المحلي تلقائياً دون الحاجة لنسخ أي كلاسات.", ok: false }
+        ],
+        exp: "الـ JAR القياسي يحتوي على كلاسات مشروعك فقط. أما <code>maven-shade-plugin</code> فيبني Fat JAR يضم تبعيات <code>compile + runtime</code> (دون <code>test</code>)، ويكتب <code>Main-Class</code>، ويدمج ملفات SPI مثل مشغّل JDBC <code>h2</code>."
+      },
+
+      // ==================== 3. MAVEN SCOPES & SUREFIRE (7) ====================
+      {
+        cat: "Scopes & Surefire",
+        q: "في مشروع <code>scope-lab</code>، لماذا اخترنا <code>&lt;scope&gt;runtime&lt;/scope&gt;</code> لمكتبة قاعدة البيانات <code>h2</code>؟",
+        options: [
+          { t: "لأن الكود يستعمل واجهات java.sql فقط في الترجمة ويحتاج H2 عند التشغيل فقط.", ok: true },
+          { t: "لأن مكتبة H2 تُستعمل في اختبارات JUnit فقط ولا تُشغّل في التطبيق.", ok: false },
+          { t: "لأن الكود يستورد org.h2.Driver مباشرة في كل دوال src/main/java.", ok: false },
+          { t: "لأن خادم الويب هو الذي يوفر مكتبة H2 خارجياً عند تشغيل java -jar.", ok: false }
+        ],
+        exp: "القاعدة الذهبية: إذا لم تكتب <code>import</code> للمكتبة في <code>src/main/java</code> (لأنك تعتمد على <code>java.sql.DriverManager</code> من الـ JDK)، فمكانها الأضيق هو <code>runtime</code>."
+      },
+      {
+        cat: "Scopes & Surefire",
+        q: "(التجربة A) أضفنا <code>org.h2.Driver.class.getName()</code> في <code>Application.java</code> بينما <code>h2</code> له <code>scope=runtime</code>. ماذا يحدث عند <code>mvn compile</code>؟",
+        options: [
+          { t: "تفشل الترجمة لأن Main Compile Classpath لا يرى مكتبات scope runtime.", ok: true },
+          { t: "تنجح الترجمة لكن يفشل البرنامج عند التشغيل بسبب تعارض في أسماء الكلاسات.", ok: false },
+          { t: "تنجح الترجمة والتشغيل معاً لأن Maven يحوّل runtime تلقائياً إلى compile.", ok: false },
+          { t: "تنجح الترجمة وتفشل الاختبارات فقط لأن H2 يختفي من Test Classpath.", ok: false }
+        ],
+        exp: "مسار الترجمة الرئيسي (<code>Main Compile Classpath</code>) يرى فقط <code>compile</code> و<code>provided</code>، ولا يرى <code>runtime</code>، فتظهر رسالة <code>package org.h2 does not exist</code>."
+      },
+      {
+        cat: "Scopes & Surefire",
+        q: "(التجربة B) نقلنا ملف اختبار يحتوي <code>import org.junit.jupiter.api.Test;</code> إلى <code>src/main/java/</code> ثم شغّلنا <code>mvn compile</code>. ما النتيجة؟",
+        options: [
+          { t: "تفشل الترجمة لأن JUnit له scope test غير المرئي في Main Compile Classpath.", ok: true },
+          { t: "تنجح الترجمة ويشغّل Surefire الاختبار تلقائياً داخل مجلد src/main/java.", ok: false },
+          { t: "تنجح الترجمة مع تحذير بسيط لكن يُحذف ملف الاختبار عند بناء الـ JAR.", ok: false },
+          { t: "يتجاهل المترجم الملف تلقائياً ما دام اسمه ينتهي بكلمة Test.java.", ok: false }
+        ],
+        exp: "في <code>src/main/java</code> يُستخدم <code>Main Compile Classpath</code> الذي لا يحتوي على مكتبات <code>&lt;scope&gt;test&lt;/scope&gt;</code>، فتفشل جميع استيرادات JUnit."
+      },
+      {
+        cat: "Scopes & Surefire",
+        q: "(التجربة C) غيّرنا <code>h2</code> إلى <code>&lt;scope&gt;test&lt;/scope&gt;</code>. ماذا يحدث عند <code>mvn clean test</code> ثم عند <code>mvn compile exec:java</code>؟",
+        options: [
+          { t: "ينجح mvn test، بينما يفشل exec:java في التشغيل بـ No suitable driver found.", ok: true },
+          { t: "يفشل mvn test فوراً، بينما ينجح exec:java في الاتصال بقاعدة البيانات.", ok: false },
+          { t: "يفشل الأمران معاً في مرحلة الترجمة قبل أن يبدأ تشغيل أي كود.", ok: false },
+          { t: "ينجح الأمران معاً لأن exec:java يضم مكتبات test إلى مسار التشغيل.", ok: false }
+        ],
+        exp: "<code>Test Classpath</code> يرى <code>test</code> فينجح <code>mvn test</code>؛ أما <code>exec:java</code> فيستخدم <code>Runtime Classpath</code> (<code>compile + runtime</code> فقط)، فيختفي مشغّل H2 عند التشغيل."
+      },
+      {
+        cat: "Scopes & Surefire",
+        q: "متى نختار <code>&lt;scope&gt;provided&lt;/scope&gt;</code> لمكتبة ما في Maven؟",
+        options: [
+          { t: "عندما نحتاجها للترجمة والاختبار، لكن السيرفر أو بيئة التشغيل توفرها وقت التنفيذ.", ok: true },
+          { t: "عندما لا نحتاجها في الترجمة أبداً لكن نريد حزمها داخل الـ Fat JAR.", ok: false },
+          { t: "عندما تكون المكتبة مستخدمة داخل ملفات src/test/java فقط دون غيرها.", ok: false },
+          { t: "عندما نريد تضمين المكتبة في كل المراحل وحزمها داخل الـ JAR النهائي.", ok: false }
+        ],
+        exp: "<code>provided</code> (مثل <code>Jakarta Servlet API</code> في تطبيقات Tomcat) متاح في <code>Compile</code> و<code>Test</code>، لكنه لا يُحزم لأن السيرفر يوفره في <code>Runtime</code>."
+      },
+      {
+        cat: "Scopes & Surefire",
+        q: "كتب طالب اختباراً صحيحاً بـ <code>@Test</code> في <code>src/test/java/ma/ehei/CalculatriceVerif.java</code> فطبع <code>mvn test</code> رسالة <code>Tests run: 0</code>. ما السبب؟",
+        options: [
+          { t: "اسم الملف لا يطابق اتفاقية Surefire الافتراضية (*Test أو Test* أو *Tests).", ok: true },
+          { t: "ملف الاختبار يجب أن يوضع داخل مجلد src/main/test بدلاً من src/test/java.", ok: false },
+          { t: "مكتبة JUnit 5 لا تشغّل إلا ملفاً واحداً فقط في المشروع اسمه AppTest.java.", ok: false },
+          { t: "المترجم javac لا يترجم أي ملف داخل src/test/java إلا عند تشغيل package.", ok: false }
+        ],
+        exp: "إضافة <code>maven-surefire-plugin</code> تكتشف افتراضياً الكلاسات المطابقة لـ <code>*Test.java</code> أو <code>Test*.java</code> أو <code>*Tests.java</code> أو <code>*TestCase.java</code>؛ تسميته <code>CalculatriceTest.java</code> تحل المشكلة فوراً."
+      },
+      {
+        cat: "Scopes & Surefire",
+        q: "لماذا ثبّتنا إصداراً حديثاً لـ <code>maven-surefire-plugin</code> (<code>3.5.2</code>) داخل <code>pom.xml</code>؟",
+        options: [
+          { t: "لأن الإصدار الافتراضي القديم في Maven لا يكتشف اختبارات JUnit 5 (Jupiter).", ok: true },
+          { t: "لأن Surefire هو الإضافة المسؤولة عن ترجمة كود Java 17 إلى ملفات class.", ok: false },
+          { t: "لأن Maven يرفض تشغيل mvn validate إذا لم يُذكر Surefire في pom.xml.", ok: false },
+          { t: "لأن Surefire هو الذي يدمج التبعيات داخل ملف Fat JAR القابل للتشغيل.", ok: false }
+        ],
+        exp: "الإصدار الافتراضي القديم لـ Surefire في Maven لا يدعم منصة JUnit 5، مما يسبب تشغيل 0 اختبار؛ تثبيت إصدار حديث مثل <code>3.5.2</code> يضمن اكتشاف وتشغيل اختبارات JUnit 5."
+      },
+
+      // ==================== 4. JUNIT 5 TESTING (6) ====================
+      {
+        cat: "JUnit 5",
+        q: "ما هو دور التعليمة التوضيحية <code>@BeforeEach</code> فوق دالة <code>setUp()</code> في <code>ToDoListTest</code>؟",
+        options: [
+          { t: "تنفيذ setUp() قبل كل دالة @Test على حدة لضمان عزل الاختبارات تماماً.", ok: true },
+          { t: "تنفيذ setUp() مرة واحدة فقط قبل جميع الاختبارات لتشارك نفس البيانات.", ok: false },
+          { t: "تشغيل الاختبارات بالترتيب الأبجدي لأسماء الدوال داخل ملف الاختبار.", ok: false },
+          { t: "تنظيف مجلد target وحذف ملفات البايت كود قبل بدء مرحلة الترجمة.", ok: false }
+        ],
+        exp: "<code>@BeforeEach</code> تنشئ <code>new ToDoList()</code> فارغة وجديدة قبل كل <code>@Test</code>، وهذا يضمن مبدأ <strong>عزل الاختبارات (Test Isolation)</strong> فلا يتأثر اختبار ببيانات اختبار سبقه."
+      },
+      {
+        cat: "JUnit 5",
+        q: "ما هو الترتيب الصحيح للمعاملين في دالة التحقق <code>assertEquals(..., ...)</code> في JUnit 5؟",
+        options: [
+          { t: "القيمة المتوقعة أولاً (expected)، ثم القيمة الفعلية الناتجة ثانياً (actual).", ok: true },
+          { t: "القيمة الفعلية أولاً (actual)، ثم القيمة المتوقعة ثانياً (expected).", ok: false },
+          { t: "رسالة الخطأ أولاً دائماً، ثم القيمة التي نريد فحصها ثانياً.", ok: false },
+          { t: "لا يوجد ترتيب قياسي لأن JUnit يبدّل المعاملين تلقائياً في التقارير.", ok: false }
+        ],
+        exp: "في JUnit 5: <code>assertEquals(expected, actual)</code> — القيمة المتوقعة أولاً ثم الفعلية، حتى تكون رسالة الفشل واضحة: <code>expected: &lt;2&gt; but was: &lt;1&gt;</code>."
+      },
+      {
+        cat: "JUnit 5",
+        q: "إذا فشل اختبار واحد داخل <code>ToDoListTest.java</code> أثناء تشغيل <code>mvn package</code> (بدون خيارات إضافية)، ماذا يحدث؟",
+        options: [
+          { t: "يتوقف البناء برسالة BUILD FAILURE ولا يُنشئ Maven ملف الـ JAR.", ok: true },
+          { t: "يطبع Maven تحذيراً فقط ثم يكمل بناء ملف الـ JAR داخل مجلد target.", ok: false },
+          { t: "يحذف Maven الاختبار الفاشل تلقائياً ويعيد بناء المشروع بنجاح.", ok: false },
+          { t: "يبني Maven ملف JAR خاصاً بالاختبارات فقط دون الكود الرئيسي.", ok: false }
+        ],
+        exp: "مراحل Maven تراكمية: <code>package</code> تشغّل <code>test</code> قبلها كبوابة جودة (<code>Quality Gate</code>)؛ إذا فشل اختبار واحد يتوقف البناء ولا يُنتَج الـ JAR (إلا بالتجاوز الاستثنائي <code>-DskipTests</code>)."
+      },
+      {
+        cat: "JUnit 5",
+        q: "لماذا نكتب كلمة <code>static</code> في السطر <code>import static org.junit.jupiter.api.Assertions.*;</code>؟",
+        options: [
+          { t: "لكي نستدعي assertEquals مباشرة بدون كتابة اسم الكلاس Assertions قبلها.", ok: true },
+          { t: "لكي تصبح جميع دوال الاختبار في الكلاس ثابتة لا تقبل أي تعديل.", ok: false },
+          { t: "لأن JUnit 5 يرفض استيراد كلاس Assertions عبر السطر import العادي.", ok: false },
+          { t: "لإجبار المترجم على تحميل مكتبة JUnit في مرحلة Runtime أيضاً.", ok: false }
+        ],
+        exp: "<code>import static</code> في Java يسمح باستدعاء الدوال الثابتة (<code>static methods</code>) مثل <code>assertEquals</code> مباشرة بدلاً من تكرار <code>Assertions.assertEquals</code>."
+      },
+      {
+        cat: "JUnit 5",
+        q: "عندما نضيف التبعية <code>org.junit.jupiter:junit-jupiter</code> في <code>pom.xml</code>، كيف نحصل على المحرك <code>junit-jupiter-engine</code> بدون إضافته يدوياً؟",
+        options: [
+          { t: "عبر آلية التبعيات الانتقالية (Transitive Dependencies) التي يديرها Maven.", ok: true },
+          { t: "لأن محرك JUnit 5 مدمج أصلاً داخل مكتبات الـ JDK القياسية منذ Java 17.", ok: false },
+          { t: "لأن إضافة maven-compiler-plugin تولّد المحرك تلقائياً داخل target.", ok: false },
+          { t: "لأن GitLab يحقن المحرك تلقائياً داخل المشروع عند عمل git push.", ok: false }
+        ],
+        exp: "Maven يقرأ ملف <code>.pom</code> الخاص بـ <code>junit-jupiter</code> ويجلب تلقائياً كل التبعيات التي يعتمد عليها (<code>junit-jupiter-api</code>, <code>junit-jupiter-params</code>, <code>junit-jupiter-engine</code>)."
+      },
+      {
+        cat: "JUnit 5",
+        q: "ظهرت رسالة الخطأ <code>package main.java.ma.ehei does not exist</code> في <code>ToDoListTest.java</code>. ما السبب والحل؟",
+        options: [
+          { t: "سطر import خاطئ أضافه المحرر بمسار المجلد؛ والحل حذفه لأن الباكيج واحد.", ok: true },
+          { t: "مجلد src/main/java غير موجود؛ والحل إعادة تسميته إلى main/java.", ok: false },
+          { t: "نقص في scope مكتبة JUnit؛ والحل تحويلها من test إلى compile.", ok: false },
+          { t: "خطأ في إصدار Java؛ والحل تغيير maven.compiler.release إلى 11.", ok: false }
+        ],
+        exp: "أحياناً يولّد المحرر <code>import main.java.ma.ehei.ToDoList;</code> بالخطأ. اسم الباكيج الصحيح هو <code>ma.ehei</code> فقط، وبما أن الملفين في نفس الباكيج لا حاجة لسطر <code>import</code> أصلاً."
+      },
+
+      // ==================== 5. GIT, GITLAB, GITHUB & GIT FLOW + CI/CD (10) ====================
+      {
+        cat: "Git, Git Flow & CI/CD",
+        q: "ما هو الترتيب الصحيح للمراحل الأربع التي يمر بها ملف جديد من حاسوبك حتى سيرفر GitLab؟",
+        options: [
+          { t: "Working Directory ثم Staging Area ثم Local Repo (.git) ثم Remote Repo.", ok: true },
+          { t: "Staging Area ثم Working Directory ثم Remote Repo ثم Local Repo.", ok: false },
+          { t: "Local Repo ثم Staging Area ثم Working Directory ثم Remote Repo.", ok: false },
+          { t: "Working Directory ثم Remote Repo ثم Staging Area ثم Local Repo.", ok: false }
+        ],
+        exp: "الأوامر تطابق المراحل الأربع: التعديل في <code>Working Directory</code> ← <code>git add</code> إلى <code>Staging Area</code> ← <code>git commit</code> إلى <code>Local Repo (.git)</code> ← <code>git push</code> إلى <code>Remote Repo</code>."
+      },
+      {
+        cat: "Git, Git Flow & CI/CD",
+        q: "لماذا فضّلنا كتابة <code>git init -b main</code> بدلاً من الاكتفاء بـ <code>git init</code> فقط؟",
+        options: [
+          { t: "لضمان تسمية الفرع الابتدائي main بدل الاسم الافتراضي القديم master.", ok: true },
+          { t: "لأن git init بدون -b لا ينشئ أي فرع ولا مجلد .git في المشروع.", ok: false },
+          { t: "لربط المستودع المحلي مباشرة بمستودع GitLab دون الحاجة لـ git remote.", ok: false },
+          { t: "لإنشاء فرعي main و develop معاً في خطوة واحدة تلقائياً.", ok: false }
+        ],
+        exp: "<code>git init</code> وحده قد ينشئ فرعاً باسم <code>master</code> حسب إعدادات النظام؛ بينما <code>-b main</code> يفرض تسمية الفرع الأول <code>main</code> كما يطلب الامتحان."
+      },
+      {
+        cat: "Git, Git Flow & CI/CD",
+        q: "أخطأنا في رابط <code>origin</code> وأردنا تعديله؛ لماذا فشل <code>git remote add origin ...</code> ونجح <code>git remote set-url origin ...</code>؟",
+        options: [
+          { t: "لأن الاسم المستعار origin موجود مسبقاً في .git/config فـ add يرفض تكراره.", ok: true },
+          { t: "لأن أمر add يعمل مع GitHub فقط بينما set-url مخصص لـ GitLab فقط.", ok: false },
+          { t: "لأن add يقبل روابط SSH فقط بينما set-url يقبل روابط HTTPS فقط.", ok: false },
+          { t: "لأن تغيير الرابط يتطلب مطابقة اسم المجلد المحلي مع اسم المستودع.", ok: false }
+        ],
+        exp: "<code>origin</code> مجرد اسم مستعار مخزّن في <code>.git/config</code> (ولا يهم تطابق اسم المجلد المحلي مع المستودع البعيد). لإنشائه نستخدم <code>add</code>، ولتعديل رابطه لاحقاً نستخدم <code>set-url</code>."
+      },
+      {
+        cat: "Git, Git Flow & CI/CD",
+        q: "بعد أول <code>git push</code>، ظهر ملف <code>.gitignore</code> في GitLab ولم يظهر مجلد <code>src/</code> الفارغ. لماذا؟",
+        options: [
+          { t: "لأن Git يتتبع الملفات فقط ويتجاهل المجلدات الفارغة حتى يُضاف ملف بداخلها.", ok: true },
+          { t: "لأن ملف .gitignore يمنع افتراضياً رفع أي مجلد اسمه src إلى الخادم.", ok: false },
+          { t: "لأن GitLab يخفي مجلد src تلقائياً حتى يتم إنشاء فرع release/1.0.0.", ok: false },
+          { t: "لأننا نسينا تنفيذ mvn compile قبل git add لتوليد محتوى مجلد src.", ok: false }
+        ],
+        exp: "قاعدة أساسية في Git: لا يتم تتبع المجلدات الفارغة أبداً. بمجرد وضع أول ملف <code>.java</code> داخل <code>src/main/java/ma/ehei/</code> يظهر المسار كاملاً."
+      },
+      {
+        cat: "Git, Git Flow & CI/CD",
+        q: "ما هو المعنى الصحيح لحد <strong>100 MB</strong> في GitHub، ولماذا استثنينا ملفات <code>.m4a</code> في <code>.gitignore</code>؟",
+        options: [
+          { t: "هو الحد الأقصى للملف الواحد في أي Commit وليس لحجم المستودع ككل.", ok: true },
+          { t: "هو الحد الأقصى لحجم المستودع ككل ويسري على أول git push فقط.", ok: false },
+          { t: "هو الحد الأقصى لمجموع ملفات الكود النصية دون احتساب الصور والصوتيات.", ok: false },
+          { t: "هو الحد الأقصى لحجم ملف .gitignore نفسه في المستودعات المجانية.", ok: false }
+        ],
+        exp: "GitHub يرفض أي <strong>ملف واحد</strong> يتجاوز 100 MB في أي Push (ويحذّر عند 50 MB)، بينما حجم المستودع ككل يمكن أن يصل إلى عدة مئات الميغابايت (وأكثر من 1 GB)."
+      },
+      {
+        cat: "Git, Git Flow & CI/CD",
+        q: "في GitLab، لماذا كان خيار الرؤية <code>Public</code> مقفلاً (معطّلاً) في البداية عند إنشاء المشروع؟",
+        options: [
+          { t: "لأن المشروع كان يُنشأ داخل Group خاص (Private Group) بدل الحساب الشخصي.", ok: true },
+          { t: "لأن المشاريع العامة Public في GitLab متاحة فقط في الاشتراكات المدفوعة.", ok: false },
+          { t: "لأن اسم المشروع team-todo-list يحتوي على شرطات تمنع جعله عاماً.", ok: false },
+          { t: "لأن GitLab لا يفتح خيار Public إلا بعد رفع أول Commit عبر الطرفية.", ok: false }
+        ],
+        exp: "في GitLab، أي مشروع داخل Private Group يرث قيد الخصوصية ولا يمكن جعله Public. الحل كان اختيار الـ Namespace الشخصي (<code>moukanae75</code>) في خانة Project URL."
+      },
+      {
+        cat: "Git, Git Flow & CI/CD",
+        q: "في <code>Git Flow</code>، ما هي طبيعة الاسم <code>feature/update-remove-tasks</code> ومن أي فرع يجب إنشاؤه؟",
+        options: [
+          { t: "هو اسم فرع واحد ببادئة تنظيمية feature/ ويُنشأ دائماً انطلاقاً من develop.", ok: true },
+          { t: "هو فرع فرعي (sub-branch) داخل فرع feature ويُنشأ انطلاقاً من main.", ok: false },
+          { t: "هو اسم مجلد داخل .git ويُنشأ دائماً انطلاقاً من آخر فرع feature سابق.", ok: false },
+          { t: "هو Tag مؤقت للتطوير ويُنشأ انطلاقاً من فرع release/1.0.0.", ok: false }
+        ],
+        exp: "<code>feature/</code> مجرد بادئة تسمية تنظيمية، والاسم كله فرع واحد يُنشأ دائماً من <code>develop</code> (وليس من <code>main</code> ولا من <code>feature</code> آخر)."
+      },
+      {
+        cat: "Git, Git Flow & CI/CD",
+        q: "عند دمج <code>feature/add-get-tasks</code> في <code>develop</code> عبر Merge Request على GitLab، ما الذي يحدث؟",
+        options: [
+          { t: "يستقبل develop التعديلات بـ Merge Commit ولا يتأثر main، ونحتاج git pull محلياً.", ok: true },
+          { t: "يُدمج الكود تلقائياً في main و develop معاً وتُحدّث نسخة حاسوبك فورياً.", ok: false },
+          { t: "يستبدل Git ملفات develop بالكامل ويحذف أي ملفات لم تُعدّل في الـ feature.", ok: false },
+          { t: "تنتقل تعديلات develop إلى فرع feature بينما يبقى develop على حالته القديمة.", ok: false }
+        ],
+        exp: "الدمج أحادي الاتجاه (<code>Source → Target</code>) نحو <code>develop</code> فقط مع إنشاء Merge Commit؛ ولا يتأثر <code>main</code>، ولأن الدمج تم على السيرفر ننفّذ <code>git pull origin develop</code> لتحديث جهازنا."
+      },
+      {
+        cat: "Git, Git Flow & CI/CD",
+        q: "بعد دمج فروع <code>feature/*</code> في GitLab، اختفت من قائمة <code>Branches</code>. هل يعني ذلك ضياع تاريخ Git Flow؟",
+        options: [
+          { t: "لا، GitLab يحذف فرع الـ feature المنتهي افتراضياً ويبقى تاريخه في Repository graph.", ok: true },
+          { t: "نعم، حذف الفرع يمسح جميع الـ Commits والـ Merge Requests المرتبطة به نهائياً.", ok: false },
+          { t: "نعم، لذلك يجب إعادة إنشاء الفروع الثلاثة يدوياً قبل إرسال الرابط للأستاذ.", ok: false },
+          { t: "لا، لكن الكود المكتوب داخل تلك الفروع يختفي من develop حتى نعيد دفعها.", ok: false }
+        ],
+        exp: "خيار <code>Delete source branch</code> في GitLab ينظف الفروع المنتهية فقط (ممارسة مثالية في Git Flow)، بينما تبقى جميع الـ Commits وعقد الدمج والـ Merge Requests محفوظة للأبد في <code>Repository graph</code> وتبويب <code>Merged</code>."
+      },
+      {
+        cat: "Git, Git Flow & CI/CD",
+        q: "ما هو الفرق الدقيق بين <strong>CI</strong> و <strong>CD</strong> في هندسة البرمجيات (<code>Usine Logicielle</code>)؟",
+        options: [
+          { t: "CI يبني ويختبر الكود تلقائياً عند كل push، وCD يغلفه ويجهّزه أو ينشره تلقائياً.", ok: true },
+          { t: "CI هو كتابة الكود بلغة Java، بينما CD هو رفع المشروع يدوياً عبر Git.", ok: false },
+          { t: "CI يعمل على فرع main فقط، بينما CD يعمل داخل حاسوب المطور المحلي فقط.", ok: false },
+          { t: "CI خاص بإنشاء الفروع في Git، بينما CD خاص بكتابة ملفات pom.xml فقط.", ok: false }
+        ],
+        exp: "<strong>CI (Continuous Integration)</strong> يشغّل البناء والاختبارات آلياً عند كل دفع لكشف الأخطاء فوراً؛ و<strong>CD (Continuous Delivery/Deployment)</strong> يجهّز الحزمة للنشر بضغطة زر (Delivery) أو ينشرها تلقائياً (Deployment)."
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let state = [];
+    let activeCat = "الكل";
+    let wrongOnly = false;
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function initState() {
+      const shuffledQs = shuffle(QUESTIONS);
+      state = shuffledQs.map((q, idx) => ({
+        id: idx,
+        cat: q.cat,
+        q: q.q,
+        exp: q.exp,
+        options: shuffle(q.options),
+        picked: null
+      }));
+    }
+
+    function renderFilters() {
+      const cats = ["الكل", ...new Set(QUESTIONS.map(q => q.cat))];
+      const el = document.getElementById("filters");
+      el.innerHTML = cats.map(c => {
+        const count = c === "الكل" ? state.length : state.filter(x => x.cat === c).length;
+        return `<button class="filter-btn ${activeCat === c ? "active" : ""}" onclick="setCat('${c.replace(/'/g, "\\'")}')">${c} (${count})</button>`;
+      }).join("");
+    }
+
+    function setCat(cat) {
+      activeCat = cat;
+      renderFilters();
+      renderQuiz();
+    }
+
+    function toggleWrongOnly() {
+      wrongOnly = !wrongOnly;
+      const btn = document.getElementById("btn-wrong-only");
+      btn.textContent = wrongOnly ? "📋 عرض جميع الأسئلة" : "❌ مراجعة أخطائي فقط";
+      renderQuiz();
+    }
+
+    function updateStats() {
+      const answered = state.filter(s => s.picked !== null);
+      const correct = answered.filter(s => s.options[s.picked].ok).length;
+      const wrong = answered.length - correct;
+      const pct = answered.length ? Math.round((correct / answered.length) * 100) : 0;
+
+      document.getElementById("stat-answered").textContent = `المجاب عليها: ${answered.length} / ${state.length}`;
+      document.getElementById("stat-correct").textContent = `صحيحة: ${correct}`;
+      document.getElementById("stat-wrong").textContent = `خاطئة: ${wrong}`;
+      document.getElementById("stat-score").textContent = `النسبة: ${pct}%`;
+      document.getElementById("progress-bar").style.width = `${(answered.length / state.length) * 100}%`;
+    }
+
+    function pickOption(qId, optIdx) {
+      const item = state.find(s => s.id === qId);
+      if (!item || item.picked !== null) return;
+      item.picked = optIdx;
+      updateStats();
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quiz-container");
+      const visible = state.filter(item => {
+        if (activeCat !== "الكل" && item.cat !== activeCat) return false;
+        if (wrongOnly && (item.picked === null || item.options[item.picked].ok)) return false;
+        return true;
+      });
+
+      if (!visible.length) {
+        container.innerHTML = `<div class="q-card"><p class="q-text" style="margin:0;text-align:center;color:#94a3b8;">لا توجد أسئلة مطابقة لهذا الفلتر حالياً.</p></div>`;
+        return;
+      }
+
+      container.innerHTML = visible.map((item, displayIdx) => {
+        const answered = item.picked !== null;
+        const isRight = answered && item.options[item.picked].ok;
+        const cardCls = answered ? (isRight ? "q-card correct" : "q-card wrong") : "q-card";
+
+        const optsHtml = item.options.map((opt, idx) => {
+          let cls = "opt-btn";
+          if (answered) {
+            if (opt.ok) cls += " is-correct";
+            else if (idx === item.picked) cls += " is-wrong";
+          }
+          return `
+            <button class="${cls}" ${answered ? "disabled" : ""} onclick="pickOption(${item.id}, ${idx})">
+              <span class="opt-letter">${LETTERS[idx]}</span>
+              <span>${opt.t}</span>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <article class="${cardCls}">
+            <div class="q-meta">
+              <span class="cat-tag">${item.cat}</span>
+              <span>سؤال ${displayIdx + 1} من ${visible.length}</span>
+            </div>
+            <p class="q-text">${item.q}</p>
+            <div class="options">${optsHtml}</div>
+            <div class="explanation ${answered ? "show" : ""}">
+              <strong>${isRight ? "✅ إجابة صحيحة!" : "❌ إجابة خاطئة — التوضيح:"}</strong> ${item.exp}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function resetAndShuffle() {
+      wrongOnly = false;
+      document.getElementById("btn-wrong-only").textContent = "❌ مراجعة أخطائي فقط";
+      initState();
+      renderFilters();
+      updateStats();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    initState();
+    renderFilters();
+    updateStats();
+    renderQuiz();
+  </script>
+</body>
+</html>

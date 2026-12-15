@@ -7,6 +7,150 @@
     "estimated_hours": 15,
     "chapters": [
       {
+        "id": "ch0_knn",
+        "order": 0,
+        "title_ar": "التصنيف الخاضع للإشراف: خوارزمية k-NN ومصفوفة الالتباس ومقاييس الأداء (ذ. Mouhib 2026-2027)",
+        "title_fr": "Classification Supervisée : Méthode k-NN et Métriques (Matrice de Confusion, Accuracy, Précision, Recall, F1)",
+        "source_files": [
+          "4GI-ehei/S2/Intelligence artificielle/cours/cours KNN.pptx",
+          "4GI-ehei/S2/Intelligence artificielle/TP/TP KNN Les plantes IRIS.pdf"
+        ],
+        "steps": [
+          {
+            "id": "ch0-s1",
+            "order": 1,
+            "title_ar": "خوارزمية k-NN (أقرب k جيران): المبدأ، اختيار k، وأهمية التقييس (Scaling)",
+            "title_fr": "Méthode k-NN (K-Nearest Neighbors) : Principe, choix de k, avantages et limites",
+            "key_terms": [
+              {
+                "fr": "K-Nearest Neighbors (k-NN)",
+                "ar": "أقرب k جيران",
+                "en": "k-NN"
+              },
+              {
+                "fr": "Choix de k impair",
+                "ar": "اختيار k فردياً لتفادي التعادل",
+                "en": "Odd k value"
+              },
+              {
+                "fr": "Mise à l'échelle (Scaling)",
+                "ar": "تقييس البيانات قبل حساب المسافات",
+                "en": "Feature Scaling"
+              },
+              {
+                "fr": "Malédiction de la dimensionnalité",
+                "ar": "لعنة الأبعاد العالية",
+                "en": "Curse of Dimensionality"
+              }
+            ],
+            "explanation_ar": "وفق درس الأستاذ **Imad Mouhib (2026-2027 — `cours KNN.pptx`)** و**`TP KNN Les plantes IRIS.pdf`**:\n\n- **فكرة k-NN:** لتصنيف نقطة جديدة (مثل «فؤاد»)، نحسب المسافة بينها وبين جميع النقاط المعروفة، نأخذ **أقرب `k` جيران**، ونصوّت بالأغلبية!\n- **اختيار قيمة `k` (مهم جداً للامتحان!):**\n  - في التصنيف الثنائي (`2` فئات)، يُنصح دائماً باختيار **`k` فردي (`impair`: 1, 3, 5...)** لتفادي التعادل في الأصوات.\n  - إذا كان **`k` صغيراً جداً** (مثل `k=1`): حساس جداً للضجيج والقيم الشاذة (**Overfitting**).\n  - إذا كان **`k` كبيراً جداً**: يفقد التفاصيل المحلية ويطغى عليه التصنيف الأغلبي (**Underfitting**).\n- **المزايا:** بسيطة جداً وفعّالة على مجموعات البيانات الصغيرة (مثل `Iris`).\n- **العيوب:** بطيئة عند التنبؤ في البيانات الضخمة، **حساسة جداً لمقياس البيانات (يجب عمل `StandardScaler` قبل k-NN!)**، وتضعف عند كثرة الأعمدة (لعنة الأبعاد).",
+            "code_example": {
+              "language": "python",
+              "code": "from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.pipeline import make_pipeline\n\nX, y = load_iris(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nmodel = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5))\nmodel.fit(X_train, y_train)\nprint('Accuracy:', model.score(X_test, y_test))",
+              "caption_ar": "تطبيق k-NN مع StandardScaler على بيانات زهور Iris (TP KNN)"
+            },
+            "key_takeaways_ar": [
+              "في التصنيف الثنائي نختار k فردياً (1, 3, 5...) لتفادي التعادل.",
+              "k-NN تعتمد على المسافة، لذا StandardScaler ضروري جداً قبل التدريب!",
+              "k صغير جداً = حساسية للضجيج (Overfitting) | k كبير جداً = تبسيط مفرط (Underfitting)."
+            ],
+            "exercises": [
+              {
+                "id": "ex-knn-1",
+                "type": "mcq",
+                "question_fr": "Dans un problème de classification binaire avec k-NN (cours M. Mouhib), pourquoi conseille-t-on de choisir une valeur de k impaire et d'appliquer un scaling préalable ?",
+                "question_ar": "في مسألة تصنيف ثنائي بـ k-NN، لماذا يُنصح باختيار k فردي وتطبيق تقييس (Scaling) للبيانات قبلها؟",
+                "options": [
+                  "Pour éviter les égalités de votes entre les 2 classes, et empêcher une variable à grande échelle de dominer le calcul des distances",
+                  "Pour réduire le nombre de colonnes à zéro",
+                  "Parce que Scikit-Learn refuse les nombres pairs",
+                  "Pour remplacer la matrice de confusion"
+                ],
+                "correct_index": 0,
+                "hint_ar": "فكّر في حالتين: ماذا لو كان k=2 وتساوى التصويت 1-1؟ وماذا لو كان عمود الراتب بالآلاف وعمود العمر بالعشرات عند حساب المسافة؟",
+                "explanation_ar": "k الفردي يمنع التعادل بين الفئتين، والـ Scaling يمنع الأعمدة ذات الأرقام الكبيرة من السيطرة على حساب المسافة الإقليدية.",
+                "remediation": {
+                  "explanation_ar": "صحيح! k=1 يعتمد على أقرب نقطة واحدة فقط فيتأثر بأي قيمة شاذة.",
+                  "question_ar": "ماذا يحدث إذا اخترنا k=1 (صغيراً جداً) في k-NN؟",
+                  "options": [
+                    "يصبح النموذج حساساً جداً للضجيج والتغيرات العشوائية الصغيرة (Overfitting)",
+                    "يصبح النموذج أسرع 100 مرة في البيانات الضخمة بدون أي أخطاء",
+                    "يتجاهل جميع الجيران"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "ch0-s2",
+            "order": 2,
+            "title_ar": "مصفوفة الالتباس (Matrice de Confusion) ومقاييس Accuracy و Précision و Recall و F1-Score",
+            "title_fr": "Matrice de Confusion (VP, FP, VN, FN), Accuracy, Précision, Recall et F1-Score",
+            "key_terms": [
+              {
+                "fr": "Matrice de confusion",
+                "ar": "مصفوفة الالتباس (VP/FP/VN/FN)",
+                "en": "Confusion Matrix"
+              },
+              {
+                "fr": "Précision",
+                "ar": "الدقة الإيجابية VP / (VP + FP)",
+                "en": "Precision"
+              },
+              {
+                "fr": "Recall (Rappel)",
+                "ar": "الاستدعاء / الحساسية VP / (VP + FN)",
+                "en": "Recall"
+              },
+              {
+                "fr": "F1-Score",
+                "ar": "المتوسط التوافقي بين Précision و Recall",
+                "en": "F1-Score"
+              }
+            ],
+            "explanation_ar": "من السلايدات 10–17 في **`cours KNN.pptx`** (ذ. Imad Mouhib):\n\nتتكون **مصفوفة الالتباس (`Matrice de confusion`)** من 4 خانات:\n- **VP (`Vrais Positifs`):** إيجابي حقيقي وتوقّعه النموذج إيجابياً ✅\n- **VN (`Vrais Négatifs`):** سلبي حقيقي وتوقّعه النموذج سلبياً ✅\n- **FP (`Faux Positifs`):** سلبي حقيقي لكن النموذج أخطأ وتوقّعه إيجابياً ❌\n- **FN (`Faux Négatifs`):** إيجابي حقيقي لكن النموذج أخطأ وتوقّعه سلبياً ❌\n\n### المقاييس الـ 4 الأساسية (حفظها ضروري للامتحان!):\n1. **`Accuracy`:** نسبة التوقعات الصحيحة الإجمالية: `(VP + VN) / (VP + VN + FP + FN)` — *(مضللة إذا كانت الفئات غير متوازنة!)*.\n2. **`Précision`:** من بين كل من توقّعناهم إيجابيين، كم منهم صحيح فعلاً؟ `VP / (VP + FP)` *(مهمة عند كشف Spam لتفادي حذف بريد مهم)*.\n3. **`Recall` (`Rappel`):** من بين كل الإيجابيين الحقيقيين، كم نجحنا في اكتشافهم؟ `VP / (VP + FN)` *(مهمة جداً في تشخيص الأمراض الخطيرة لتفادي تفويت مريض!)*.\n4. **`F1-Score`:** المتوسط التوافقي الذي يوازن بينهما: `2 * (Précision * Recall) / (Précision + Recall)`.",
+            "code_example": {
+              "language": "python",
+              "code": "from sklearn.metrics import confusion_matrix, classification_report\n\ny_pred = model.predict(X_test)\nprint(confusion_matrix(y_test, y_pred))\nprint(classification_report(y_test, y_pred))",
+              "caption_ar": "حساب مصفوفة الالتباس و Accuracy / Précision / Recall / F1-Score بـ Scikit-Learn"
+            },
+            "key_takeaways_ar": [
+              "Accuracy قد تخدعك في البيانات غير المتوازنة (مثل 99% سليم و1% مريض).",
+              "Précision = VP / (VP + FP) | Recall = VP / (VP + FN).",
+              "F1-Score يجمع بين Précision و Recall ويعطي قيمة منخفضة إذا كان أحدهما ضعيفاً."
+            ],
+            "exercises": [
+              {
+                "id": "ex-knn-2",
+                "type": "mcq",
+                "question_fr": "Dans un système de détection d'une maladie grave où manquer un vrai malade (FN) est très dangereux, quelle métrique doit-on prioriser ?",
+                "question_ar": "في نظام تشخيص مرض خطير حيث تفويت مريض حقيقي (FN) أمر بالغ الخطورة، أي مقياس نعطيه الأولوية؟",
+                "options": [
+                  "Le Recall (Rappel) = VP / (VP + FN)",
+                  "Uniquement l'Accuracy même si 99% des patients sont sains",
+                  "La vitesse de compilation",
+                  "Le nombre de colonnes X"
+                ],
+                "correct_index": 0,
+                "hint_ar": "أي صيغة تحتوي في مقامها على FN (Faux Négatifs)؟",
+                "explanation_ar": "الـ Recall = VP / (VP + FN) يقيس نسبة المرضى الحقيقيين الذين اكتشفناهم؛ تقليل FN يرفع الـ Recall مباشرة.",
+                "remediation": {
+                  "explanation_ar": "ممتاز! Précision = VP / (VP + FP).",
+                  "question_ar": "ما الصيغة الصحيحة للـ Précision؟",
+                  "options": [
+                    "VP / (VP + FP)",
+                    "VP / (VP + FN)",
+                    "(VP + FP) / (VN + FN)"
+                  ],
+                  "correct_index": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "ch1",
         "order": 1,
         "title_ar": "أشجار القرار (ID3, CART) وطرق التجميع (Random Forest, AdaBoost, Gradient Boosting)",
@@ -695,6 +839,18 @@
         "front_ar": "ما معادلة وما فائدة Skip Connection؟",
         "back_ar": "sortie = F(x) + x؛ تسهل تدريب الشبكات العميقة وتمنع تلاشي التدرج.",
         "tag": "CNN"
+      },
+      {
+        "front_fr": "k-NN : choix de k et importance du Scaling",
+        "front_ar": "كيف نختار k في خوارزمية k-NN ولماذا نحتاج Scaling؟",
+        "back_ar": "نختار k فردياً في التصنيف الثنائي لتفادي التعادل (k صغير جداً = Overfitting، كبير جداً = Underfitting)، ونطبّق StandardScaler قبلها لأنها تعتمد على حساب المسافات.",
+        "tag": "k-NN (M. Mouhib)"
+      },
+      {
+        "front_fr": "Matrice de confusion : Précision vs Recall vs F1-Score",
+        "front_ar": "ما الفرق بين Précision و Recall و F1-Score؟",
+        "back_ar": "Précision = VP/(VP+FP) تركز على تقليل الإنذارات الكاذبة، Recall = VP/(VP+FN) تركز على عدم تفويت الحالات الحقيقية، و F1-Score هو المتوسط التوافقي بينهما.",
+        "tag": "Métriques Classification"
       }
     ]
   },
